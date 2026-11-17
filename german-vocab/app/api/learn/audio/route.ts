@@ -24,7 +24,7 @@ export async function GET(request: Request) {
       .object({
         audio_word_url: z.string().nullable(),
         audio_example_url: z.string().nullable(),
-        lektion: z.number(),
+        lektion: z.number().nullable(),
       })
       .parse(data);
     if (!auth?.data.user && word.lektion !== 1)

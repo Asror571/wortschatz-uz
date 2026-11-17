@@ -1,4 +1,5 @@
 import "server-only";
+import { canReadWord } from "./access";
 import { z } from "zod";
 import { createClient } from "../supabase/server";
 import { createAdmin } from "../supabase/admin";
@@ -17,6 +18,8 @@ export async function persistReview(
   event: ReviewEvent,
   guestMerge = false,
 ) {
+  if (!(await canReadWord(event.word_id)))
+    return { status: "unpublished" as const };
   const admin = createAdmin();
   const { data: rawWord, error: wordError } = await admin
     .from("words")

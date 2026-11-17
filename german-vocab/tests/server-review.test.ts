@@ -4,11 +4,26 @@ import { wordSchema, eventSchema } from "../lib/learning/schema";
 import { initialState } from "../lib/srs";
 const mocks = vi.hoisted(() => ({
   results: [] as unknown[],
+  visible: true,
   rpc: vi.fn(),
   client: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
-vi.mock("../lib/supabase/server", () => ({ createClient: vi.fn() }));
+vi.mock("../lib/supabase/server", () => ({
+  createClient: async () => ({
+    from: () => {
+      const chain = {
+        select: () => chain,
+        eq: () => chain,
+        maybeSingle: async () => ({
+          data: mocks.visible ? { id: "visible" } : null,
+          error: null,
+        }),
+      };
+      return chain;
+    },
+  }),
+}));
 vi.mock("../lib/supabase/admin", () => ({
   createAdmin: () => ({
     from: () => {
@@ -41,6 +56,7 @@ const state = {
   last_reviewed_at: "2026-11-16T10:00:00Z",
 };
 beforeEach(() => {
+  mocks.visible = true;
   mocks.results = [];
   mocks.rpc.mockReset();
   mocks.rpc.mockResolvedValue({ data: "saved", error: null });
@@ -123,4 +139,12 @@ it("never writes a withdrawn word", async () => {
   mocks.results = [null];
   expect((await persistReview("user", event)).status).toBe("unpublished");
   expect(mocks.rpc).not.toHaveBeenCalled();
+});
+
+it("cannot grade or reveal a published word hidden by caller RLS", async () => {
+  mocks.visible = false;
+  mocks.results = [word];
+  expect((await persistReview("user", event)).status).toBe("unpublished");
+  expect(mocks.rpc).not.toHaveBeenCalled();
+  expect(mocks.results).toHaveLength(1);
 });

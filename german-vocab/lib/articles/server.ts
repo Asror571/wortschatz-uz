@@ -1,4 +1,5 @@
 import "server-only";
+import { canReadWord } from "../learning/access";
 import { z } from "zod";
 import { createClient } from "../supabase/server";
 import { createAdmin } from "../supabase/admin";
@@ -156,6 +157,8 @@ export async function persistArticle(
   sessionId: string | null,
   guestMerge = false,
 ) {
+  if (!(await canReadWord(event.word_id)))
+    return { status: "unavailable" as const };
   const admin = createAdmin();
   const { data: rawWord, error: wordError } = await admin
     .from("words")

@@ -2,9 +2,27 @@ import { beforeEach, it, expect, vi } from "vitest";
 import source from "./fixtures/article-nouns.json";
 import { wordSchema } from "../lib/learning/schema";
 import { articleEventSchema, gameSchema } from "../lib/articles/schema";
-const mock = vi.hoisted(() => ({ results: [] as unknown[], rpc: vi.fn() }));
+const mock = vi.hoisted(() => ({
+  results: [] as unknown[],
+  visible: true,
+  rpc: vi.fn(),
+}));
 vi.mock("server-only", () => ({}));
-vi.mock("../lib/supabase/server", () => ({ createClient: vi.fn() }));
+vi.mock("../lib/supabase/server", () => ({
+  createClient: async () => ({
+    from: () => {
+      const chain = {
+        select: () => chain,
+        eq: () => chain,
+        maybeSingle: async () => ({
+          data: mock.visible ? { id: "visible" } : null,
+          error: null,
+        }),
+      };
+      return chain;
+    },
+  }),
+}));
 vi.mock("../lib/supabase/admin", () => ({
   createAdmin: () => ({
     from: () => {
@@ -51,6 +69,7 @@ const game = gameSchema.parse({
   revision: 0,
 });
 beforeEach(() => {
+  mock.visible = true;
   mock.results = [];
   mock.rpc.mockReset();
   mock.rpc.mockResolvedValue({ data: "saved", error: null });
@@ -165,4 +184,14 @@ it("guest merge preserves account-owned article state", async () => {
     "existing",
   );
   expect(mock.rpc).not.toHaveBeenCalled();
+});
+
+it("rejects hidden internal words before privileged article grading or guest merge", async () => {
+  mock.visible = false;
+  mock.results = [word];
+  expect((await persistArticle("user", event, null, true)).status).toBe(
+    "unavailable",
+  );
+  expect(mock.rpc).not.toHaveBeenCalled();
+  expect(mock.results).toHaveLength(1);
 });
