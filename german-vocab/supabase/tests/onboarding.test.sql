@@ -1,0 +1,16 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(6);
+insert into auth.users(id,email) values('20000000-0000-4000-8000-000000000001','onboarding-a@example.invalid'),('20000000-0000-4000-8000-000000000002','onboarding-b@example.invalid');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000001',true);
+select lives_ok($$select public.save_learning_profile('exam','A2',5,'{}'::uuid[])$$,'Learner can save own profile');
+select is((select settings->>'daily_goal' from public.users),'5','Goal is saved in actual grading settings');
+select throws_ok($$select public.save_learning_profile('exam','A2',20,array['ffffffff-ffff-4fff-8fff-ffffffffffff']::uuid[])$$,'22023',null,'Unknown topic rejected');
+select is((select settings->>'daily_goal' from public.users),'5','Failed profile update leaves goal intact');
+select set_config('request.jwt.claim.sub','20000000-0000-4000-8000-000000000002',true);
+select is((select count(*)::int from public.learning_profiles),0,'Other learners cannot read profile');
+set local role anon;
+select throws_ok($$select public.save_learning_profile('exam','A2',20,'{}'::uuid[])$$,'42501',null,'Anonymous cannot write profile');
+reset role;
+select * from finish();rollback;

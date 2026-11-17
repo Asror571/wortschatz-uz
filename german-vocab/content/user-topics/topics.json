@@ -1,0 +1,302 @@
+[
+  {
+    "id": "6891221d-c539-5d6f-bd45-07823d0880e9",
+    "slug": "owner-topic-01",
+    "title": "Begrüßung & Vorstellung",
+    "level": "A1",
+    "order": 1,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Salomlashish va tanishuv"
+  },
+  {
+    "id": "c1b254af-5a9c-5c51-a74c-7924cc933c4a",
+    "slug": "owner-topic-02",
+    "title": "Zahlen",
+    "level": "A1",
+    "order": 2,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Sonlar"
+  },
+  {
+    "id": "398722ca-0825-5829-b407-379db5d5701c",
+    "slug": "owner-topic-03",
+    "title": "Zeit",
+    "level": "A1",
+    "order": 3,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Vaqt"
+  },
+  {
+    "id": "47b7a7c6-155a-55b1-9b36-2d79d5b061cf",
+    "slug": "owner-topic-04",
+    "title": "Familie",
+    "level": "A1",
+    "order": 4,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Oila"
+  },
+  {
+    "id": "716ae899-d14f-515a-8595-4470ffbd02f8",
+    "slug": "owner-topic-05",
+    "title": "Essen",
+    "level": "A1",
+    "order": 5,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Oziq-ovqat"
+  },
+  {
+    "id": "8b1ad445-28a4-5329-bab1-e660f25641f2",
+    "slug": "owner-topic-06",
+    "title": "Trinken",
+    "level": "A1",
+    "order": 6,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Ichimliklar"
+  },
+  {
+    "id": "cbb927f0-6e8e-54d6-bb34-59dd38cc7e37",
+    "slug": "owner-topic-07",
+    "title": "Einkaufen",
+    "level": "A1",
+    "order": 7,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Xarid"
+  },
+  {
+    "id": "0833ebde-03a7-51ba-9365-88f96ca0ee5e",
+    "slug": "owner-topic-08",
+    "title": "Wohnen",
+    "level": "A1",
+    "order": 8,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Uy-joy"
+  },
+  {
+    "id": "4293ccf0-6333-535e-b5cf-86dd1b3dfbef",
+    "slug": "owner-topic-09",
+    "title": "Möbel & Haushalt",
+    "level": "A1",
+    "order": 9,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Mebel va ro‘zg‘or"
+  },
+  {
+    "id": "965a92a8-3e60-5cae-9412-e241ffbf9cdc",
+    "slug": "owner-topic-10",
+    "title": "Körper",
+    "level": "A1",
+    "order": 10,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Tana a’zolari"
+  },
+  {
+    "id": "37e172ad-8b10-5045-92bb-da443d4f029a",
+    "slug": "owner-topic-11",
+    "title": "Kleidung",
+    "level": "A1",
+    "order": 11,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Kiyim"
+  },
+  {
+    "id": "82c16ac0-d761-5ae1-97fe-c27b5f016807",
+    "slug": "owner-topic-12",
+    "title": "Farben",
+    "level": "A1",
+    "order": 12,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Ranglar"
+  },
+  {
+    "id": "70cc221d-7f1e-53fe-9d2b-2ba3448714c3",
+    "slug": "owner-topic-13",
+    "title": "Tiere",
+    "level": "A1",
+    "order": 13,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Hayvonlar"
+  },
+  {
+    "id": "4cb42899-445d-555c-bbfc-f60ce70d4492",
+    "slug": "owner-topic-14",
+    "title": "Wetter & Jahreszeiten",
+    "level": "A1",
+    "order": 14,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Ob-havo va fasllar"
+  },
+  {
+    "id": "297d1e21-64a1-5b7b-9040-aee048f9b15b",
+    "slug": "owner-topic-15",
+    "title": "Verkehr",
+    "level": "A1",
+    "order": 15,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Transport"
+  },
+  {
+    "id": "5f34c509-bbc4-5bb3-a4a7-c457c79e7895",
+    "slug": "owner-topic-16",
+    "title": "Stadt & Orte",
+    "level": "A1",
+    "order": 16,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Shahar va joylar"
+  },
+  {
+    "id": "d6f261e6-9be4-508a-b6ed-56e5d60f5d1d",
+    "slug": "owner-topic-17",
+    "title": "Schule & Uni",
+    "level": "A1",
+    "order": 17,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Maktab va universitet"
+  },
+  {
+    "id": "897dec03-6e05-5b65-9eb0-1ae0bb4d081a",
+    "slug": "owner-topic-18",
+    "title": "Berufe",
+    "level": "A1",
+    "order": 18,
+    "source_note": " -in qo’shiladi (die Ärztin, die Köchin).",
+    "word_count": 10,
+    "title_uz": "Kasblar"
+  },
+  {
+    "id": "f5afe2e3-e38b-578f-8636-42e32556d856",
+    "slug": "owner-topic-19",
+    "title": "Freizeit & Hobbys",
+    "level": "A1",
+    "order": 19,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Bo‘sh vaqt va hobbi"
+  },
+  {
+    "id": "ab0768f4-889a-5f52-972e-7ff6cade7169",
+    "slug": "owner-topic-20",
+    "title": "Gesundheit & Arzt",
+    "level": "A2",
+    "order": 20,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Salomatlik va shifokor"
+  },
+  {
+    "id": "bbd59568-a779-5bc4-b91f-42e45a3ce37d",
+    "slug": "owner-topic-21",
+    "title": "Reisen & Hotel",
+    "level": "A2",
+    "order": 21,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Sayohat va mehmonxona"
+  },
+  {
+    "id": "e5af1c10-6ff7-57b7-a714-b1164d2b580c",
+    "slug": "owner-topic-22",
+    "title": "Restaurant",
+    "level": "A2",
+    "order": 22,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Restoran"
+  },
+  {
+    "id": "e1ef0167-554a-50ab-b6ad-ca93a3fe94a1",
+    "slug": "owner-topic-23",
+    "title": "Arbeit & Büro",
+    "level": "A2",
+    "order": 23,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Ish va ofis"
+  },
+  {
+    "id": "9d5314ac-9a78-51ac-9b62-dc1e6193dba8",
+    "slug": "owner-topic-24",
+    "title": "Behörden & Formulare",
+    "level": "A2",
+    "order": 24,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Idoralar va blankalar"
+  },
+  {
+    "id": "a2732bcf-27d0-50d0-9167-da949e73980d",
+    "slug": "owner-topic-25",
+    "title": "Bank & Post",
+    "level": "A2",
+    "order": 25,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Bank va pochta"
+  },
+  {
+    "id": "5928691b-7ca0-5b24-b722-1409cb321285",
+    "slug": "owner-topic-26",
+    "title": "Technik & Internet",
+    "level": "A2",
+    "order": 26,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Texnika va internet"
+  },
+  {
+    "id": "66b2b516-9d1a-5089-9801-e13fcdd3ad9d",
+    "slug": "owner-topic-27",
+    "title": "Gefühle",
+    "level": "A2",
+    "order": 27,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "His-tuyg‘ular"
+  },
+  {
+    "id": "dafc19d3-87cb-5932-adeb-f206b75f75de",
+    "slug": "owner-topic-28",
+    "title": "Adjektive & Gegensätze",
+    "level": "A2",
+    "order": 28,
+    "source_note": null,
+    "word_count": 11,
+    "title_uz": "Sifatlar va antonimlar"
+  },
+  {
+    "id": "25132de1-30ed-5379-b43a-5be505f83b4a",
+    "slug": "owner-topic-29",
+    "title": "Natur & Umwelt",
+    "level": "A2",
+    "order": 29,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Tabiat va atrof-muhit"
+  },
+  {
+    "id": "71250e7e-60cb-55de-8779-c233691aaace",
+    "slug": "owner-topic-30",
+    "title": "Wichtige Verben",
+    "level": "A2",
+    "order": 30,
+    "source_note": null,
+    "word_count": 10,
+    "title_uz": "Muhim fe’llar"
+  }
+]

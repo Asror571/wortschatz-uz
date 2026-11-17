@@ -1,0 +1,909 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { preloadNextAudio } from "@/lib/audio/client-cache";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useLearning } from "./provider";
+import { LoadingOrEmpty, Shell } from "./shell";
+import { Exercise, Matching } from "./exercise";
+import { WordCard, GermanWord } from "./word-card";
+import { Button } from "@/components/ui/button";
+import { tashkentDay } from "@/lib/srs";
+import { useJourney, resumable } from "@/lib/navigation/store";
+import {
+  selectWords,
+  emptySelection,
+  collectionHref,
+} from "@/lib/navigation/core";
+import { useSaved, ExitPrompt } from "@/components/study/shared";
+import { buildQueue, isLeech } from "@/lib/srs";
+import { matchingSet, supportsMode } from "@/lib/learning/exercises";
+import {
+  modes,
+  type ExerciseMode,
+  type ReviewEvent,
+  type Word,
+} from "@/lib/learning/schema";
+import { readEventClock } from "@/lib/learning/clock";
+import type { AnswerResult } from "@/lib/typing/check";
+import { evaluate } from "@/lib/learning/exercises";
+import { guidedMode, firstAttempts } from "@/lib/learning/session";
+import { useOnboarding } from "@/lib/onboarding/store";
+import { Icon } from "@/components/design/icon";
+type Attempt = { word: Word; result: AnswerResult };
+export function Study({
+  category,
+  initialMode,
+  introductory = false,
+  practiceOnly = false,
+  categoryIds = [],
+  article = null,
+  reviewOnly = false,
+  personal = null,
+  startImmediately = false,
+  initialCount = 10,
+  resume = false,
+  sessionPath = "/study/session",
+  returnTo,
+}: {
+  category: string | null;
+  initialMode?: ExerciseMode;
+  introductory?: boolean;
+  practiceOnly?: boolean;
+  categoryIds?: string[];
+  article?: "der" | "die" | "das" | null;
+  reviewOnly?: boolean;
+  personal?: "saved" | "difficult" | "new" | null;
+  startImmediately?: boolean;
+  initialCount?: 5 | 10 | 20;
+  resume?: boolean;
+  sessionPath?: string;
+  returnTo?: string;
+}) {
+  const t = useTranslations("Study");
+  const nav = useTranslations("Nav");
+  const { ids: savedIds } = useSaved();
+  const hydrated = useOnboarding((state) => state.hydrated);
+  const [exitOpen, setExitOpen] = useState(false);
+  const restored = useRef(false);
+  const { now, catalog, status, states, daily, save } = useLearning();
+  const [sessionSize, setSessionSize] = useState<number>(
+    introductory ? 5 : initialCount,
+  );
+  const [initialSize, setInitialSize] = useState(0);
+  const [introTotal, setIntroTotal] = useState(0);
+  const [activeMode, setActiveMode] = useState<ExerciseMode>("flashcard");
+  const [stage, setStage] = useState<
+    "setup" | "intro" | "exercise" | "feedback" | "done"
+  >("setup");
+  const [introductions, setIntroductions] = useState<Word[]>([]);
+  const [remaining, setRemaining] = useState<Word[]>([]);
+  const [selectedMode, setSelectedMode] = useState<ExerciseMode | "auto">(
+    initialMode ?? "auto",
+  );
+  const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [feedback, setFeedback] = useState<AnswerResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState<{ word: Word; event: ReviewEvent } | null>(
+    null,
+  );
+  const lock = useRef(false);
+  const introductoryStarted = useRef(false);
+  const startedAt = useRef(0);
+  const shown = useRef(new Set<string>());
+  const retries = useRef<Record<string, number>>({});
+  const reinforced = useRef(new Set<string>());
+  const lastEvent = useRef<ReviewEvent | null>(null);
+  useEffect(() => {
+    void preloadNextAudio(remaining.slice(1, 6));
+  }, [remaining]);
+  const chosen = category
+    ? catalog?.categories.find((c) => c.id === category)
+    : null;
+  const selection = {
+    ...emptySelection,
+    categoryIds: categoryIds.length ? categoryIds : category ? [category] : [],
+    article,
+    reviewOnly,
+    personal,
+  };
+  const hasSelection =
+    selection.categoryIds.length > 0 || !!article || !!personal;
+  const pool = catalog
+    ? selectWords(
+        catalog,
+        personal === "new" ? { ...selection, personal: null } : selection,
+        states,
+        savedIds,
+      )
+    : [];
+  const queuePool =
+    personal === "new" ? pool.filter((w) => !states[w.id]) : pool;
+  const returnHref =
+    returnTo ??
+    (chosen
+      ? collectionHref(chosen)
+      : article
+        ? `/study/articles/${article}`
+        : reviewOnly
+          ? "/study/review"
+          : personal === "new"
+            ? "/study/new"
+            : personal
+              ? "/study/my-words"
+              : "/study");
+  const queue = practiceOnly
+    ? reviewOnly
+      ? queuePool.filter(
+          (w) => states[w.id] && Date.parse(states[w.id].due_at) <= now,
+        )
+      : queuePool
+    : buildQueue(
+        queuePool,
+        states,
+        new Date(now),
+        reviewOnly
+          ? 0
+          : Math.max(0, (catalog?.settings.daily_goal ?? 10) - daily.new_words),
+        Math.max(0, 100 - (daily.reviews - daily.new_words)),
+      );
+  const planned = queue.slice(
+    0,
+    selectedMode === "matching" ? Math.max(6, sessionSize) : sessionSize,
+  );
+  const word = remaining[0];
+  const categoryPool = word
+    ? hasSelection
+      ? pool
+      : pool.filter((w) => w.lektion === word.lektion)
+    : pool;
+  const matchPool = word
+    ? remaining.filter((w) => categoryPool.some((p) => p.id === w.id))
+    : [];
+  const mode = activeMode;
+  const matches =
+    word && mode === "matching" ? matchingSet(word, matchPool) : [];
+  function begin(queue: Word[], initial = false) {
+    if (initial) setInitialSize(queue.length);
+    setRemaining(queue);
+    setFeedback(null);
+    setError(null);
+    lastEvent.current = null;
+    startedAt.current = readEventClock();
+    if (!queue.length) {
+      setStage("done");
+      return;
+    }
+    const target = queue[0];
+    const nextPool = hasSelection
+      ? pool
+      : pool.filter((w) => w.lektion === target.lektion);
+    const groupPool = queue.filter((w) => nextPool.some((p) => p.id === w.id));
+    const requested =
+      selectedMode === "auto"
+        ? guidedMode(
+            target,
+            nextPool,
+            states[target.id]?.box ?? 1,
+            (retries.current[target.id] ?? 0) > 0,
+            firstAttempts(attempts).length,
+          )
+        : selectedMode;
+    const chosenMode = supportsMode(
+      target,
+      requested === "matching" ? groupPool : nextPool,
+      requested,
+    )
+      ? requested
+      : "typing";
+    setActiveMode(chosenMode);
+    const candidates =
+      chosenMode === "matching" ? matchingSet(target, groupPool) : [target];
+    const newCards = (
+      initial && selectedMode === "auto" ? queue : candidates
+    ).filter((w) => !states[w.id] && !shown.current.has(w.id));
+    setIntroductions(newCards);
+    setIntroTotal(newCards.length);
+    setStage(newCards.length ? "intro" : "exercise");
+  }
+  useEffect(() => {
+    if (
+      (!resume &&
+        (
+          performance.getEntriesByType("navigation")[0] as
+            | PerformanceNavigationTiming
+            | undefined
+        )?.type !== "reload") ||
+      restored.current ||
+      !catalog ||
+      status !== "ready" ||
+      !hydrated
+    )
+      return;
+    restored.current = true;
+    const draft = useJourney.getState().draft;
+    if (
+      !resumable(draft, catalog.user?.id ?? "guest", new Date(now)) ||
+      !draft ||
+      draft.href !== sessionPath
+    )
+      return;
+    const byId = new Map(pool.map((w) => [w.id, w]));
+    if (
+      [
+        ...draft.remaining,
+        ...draft.introductions,
+        ...draft.attempts.map((a) => a.id),
+      ].some((id) => !byId.has(id))
+    )
+      return;
+    introductoryStarted.current = true;
+    void Promise.resolve().then(() => {
+      setInitialSize(draft.initialSize);
+      setIntroTotal(draft.introTotal);
+      setRemaining(draft.remaining.map((id) => byId.get(id)!));
+      setIntroductions(draft.introductions.map((id) => byId.get(id)!));
+      setActiveMode(draft.activeMode);
+      setSelectedMode(draft.selectedMode);
+      setAttempts(
+        draft.attempts.map((a) => ({
+          word: byId.get(a.id)!,
+          result: a.result,
+        })),
+      );
+      setFeedback(draft.feedback);
+      shown.current = new Set(draft.shown);
+      retries.current = draft.retries;
+      reinforced.current = new Set(draft.reinforced);
+      startedAt.current = readEventClock();
+      setStage(draft.pending ? "exercise" : draft.stage);
+      if (draft.pending && byId.has(draft.pending.word_id)) {
+        setRetry({
+          word: byId.get(draft.pending.word_id)!,
+          event: draft.pending,
+        });
+        setError("saveError");
+      }
+    });
+  });
+  useEffect(() => {
+    if (!catalog || !hydrated || stage === "setup") return;
+    try {
+      if (stage === "done") {
+        const current = useJourney.getState().draft;
+        if (current?.scope === (catalog.user?.id ?? "guest"))
+          useJourney.getState().setDraft(null);
+        return;
+      }
+      useJourney.getState().setDraft({
+        scope: catalog.user?.id ?? "guest",
+        day: tashkentDay(new Date(now)),
+        href: sessionPath,
+        stage,
+        remaining: remaining.map((w) => w.id),
+        introductions: introductions.map((w) => w.id),
+        initialSize,
+        introTotal,
+        activeMode,
+        selectedMode,
+        attempts: attempts.map((a) => ({ id: a.word.id, result: a.result })),
+        feedback,
+        shown: [...shown.current],
+        retries: { ...retries.current },
+        reinforced: [...reinforced.current],
+        pending: retry?.event ?? (busy ? lastEvent.current : null),
+      });
+    } catch {
+      /* Completed answer persistence is independent from optional resume storage. */
+    }
+  }, [
+    catalog,
+    hydrated,
+    stage,
+    now,
+    sessionPath,
+    remaining,
+    introductions,
+    initialSize,
+    introTotal,
+    activeMode,
+    selectedMode,
+    attempts,
+    feedback,
+    retry,
+    busy,
+  ]);
+  useEffect(() => {
+    if (
+      (introductory || startImmediately) &&
+      !resume &&
+      hydrated &&
+      status === "ready" &&
+      catalog &&
+      !introductoryStarted.current
+    ) {
+      introductoryStarted.current = true;
+      const next = planned.slice(0, introductory ? 5 : initialCount);
+      if (next.length) void Promise.resolve().then(() => begin(next, true));
+    }
+  });
+  useEffect(() => {
+    if (introductory && stage === "done" && attempts.length) {
+      try {
+        useOnboarding.getState().completeLesson();
+      } catch {
+        /* Account reviews remain persisted if browser preferences are unavailable. */
+      }
+    }
+  }, [introductory, stage, attempts.length]);
+  if (!catalog || status !== "ready")
+    return (
+      <Shell>
+        <LoadingOrEmpty />
+      </Shell>
+    );
+  async function record(
+    target: Word,
+    answer: string,
+    exerciseMode: ExerciseMode,
+    existing?: ReviewEvent,
+  ): Promise<AnswerResult | null> {
+    if (lock.current || !catalog) return null;
+    lock.current = true;
+    setBusy(true);
+    setError(null);
+    const event = existing ??
+      lastEvent.current ?? {
+        id: crypto.randomUUID(),
+        word_id: target.id,
+        mode: exerciseMode,
+        answer,
+        response_ms: Math.min(
+          120000,
+          Math.max(0, Math.round(readEventClock() - startedAt.current)),
+        ),
+        created_at: new Date().toISOString(),
+        typing_mode: catalog.settings.typing_mode,
+      };
+    lastEvent.current = event;
+    try {
+      const alreadyGraded = attempts.some(
+        (attempt) => attempt.word.id === target.id,
+      );
+      const result =
+        alreadyGraded || practiceOnly
+          ? evaluate(
+              target,
+              exerciseMode,
+              event.answer,
+              catalog.settings.typing_mode,
+            )
+          : await save(target, event);
+      setAttempts((previous) => [...previous, { word: target, result }]);
+      setRetry(null);
+      if (exerciseMode === "matching" && result.correct) {
+        const solved = new Set([
+          ...attempts.filter((a) => a.result.correct).map((a) => a.word.id),
+          target.id,
+        ]);
+        if (matches.length === 6 && matches.every((w) => solved.has(w.id)))
+          begin(
+            remaining.filter(
+              (w) => !matches.some((match) => match.id === w.id),
+            ),
+          );
+      }
+      lastEvent.current = null;
+      return result;
+    } catch (cause) {
+      setError(
+        cause instanceof Error && cause.message === "dailyLimit"
+          ? "dailyLimit"
+          : "saveError",
+      );
+      setRetry({ word: target, event });
+      return null;
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  async function answer(value: string) {
+    if (!word || retry) return;
+    const result = await record(word, value, mode);
+    if (result) {
+      setFeedback(result);
+      setStage("feedback");
+    }
+  }
+  async function retrySave() {
+    if (!retry) return;
+    const result = await record(
+      retry.word,
+      retry.event.answer,
+      retry.event.mode,
+      retry.event,
+    );
+    if (result) {
+      // A matching retry also re-renders the group so it can be completed using the stored state.
+      if (retry.event.mode !== "matching") {
+        setFeedback(result);
+        setStage("feedback");
+      }
+    }
+  }
+  function next() {
+    if (!word) return;
+    const rest = remaining.slice(1);
+    if (feedback && !feedback.correct && (retries.current[word.id] ?? 0) < 2) {
+      retries.current[word.id] = (retries.current[word.id] ?? 0) + 1;
+      rest.push(word);
+    }
+    if (
+      feedback?.correct &&
+      states[word.id] &&
+      isLeech(states[word.id]) &&
+      !reinforced.current.has(word.id) &&
+      daily.reviews - daily.new_words < 100
+    ) {
+      reinforced.current.add(word.id);
+      rest.push(word);
+    }
+    begin(rest);
+  }
+  const gradedAttempts = firstAttempts(attempts);
+  const success = gradedAttempts.filter((a) => a.result.correct).length;
+  const difficult = [
+    ...new Map(
+      attempts.filter((a) => !a.result.correct).map((a) => [a.word.id, a.word]),
+    ).values(),
+  ];
+  const activeBusy = busy || !!retry;
+  if (introductory && stage === "setup" && planned.length)
+    return (
+      <Shell immersive>
+        <section
+          role="status"
+          aria-label={t("previewHint")}
+          className="surface p-6"
+        >
+          <div
+            aria-hidden="true"
+            className="h-64 rounded-2xl bg-[var(--surface-blue)]"
+          />
+        </section>
+      </Shell>
+    );
+  return (
+    <Shell immersive={stage !== "setup" && stage !== "done"}>
+      {stage === "setup" ? (
+        <section className="surface p-5 sm:p-8">
+          <p className="text-xs font-bold tracking-widest text-primary">
+            {t("eyebrow")}
+          </p>
+          <h1 className="mt-3 text-3xl font-bold">
+            {chosen?.title_uz ??
+              (selection.categoryIds.length > 1
+                ? nav("combinedTitle", { count: selection.categoryIds.length })
+                : article
+                  ? article.toUpperCase()
+                  : reviewOnly
+                    ? nav("review")
+                    : t("title"))}
+          </h1>
+          <p className="mt-4 leading-7 text-slate-600">
+            {t(practiceOnly ? "practiceOnlyNote" : "sessionIntro")}
+          </p>
+          <div className="my-7 grid grid-cols-3 gap-2">
+            {(["meet", "recall", "strengthen"] as const).map((step, i) => (
+              <div
+                key={step}
+                className="rounded-2xl bg-[var(--surface-blue)] p-3 sm:p-4"
+              >
+                <span className="mb-3 flex size-7 items-center justify-center rounded-full bg-white text-xs font-bold text-primary">
+                  {i + 1}
+                </span>
+                <p className="text-xs font-bold sm:text-sm">
+                  {t(`steps.${step}`)}
+                </p>
+              </div>
+            ))}
+          </div>
+          {pool.length ? (
+            <>
+              <fieldset className="mb-6">
+                <legend className="mb-3 text-sm font-bold">
+                  {t("sessionSize")}
+                </legend>
+                <div className="grid grid-cols-3 gap-3">
+                  {[5, 10, 20].map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      aria-pressed={sessionSize === count}
+                      onClick={() => setSessionSize(count)}
+                      className={`min-h-14 rounded-xl border px-2 text-sm font-bold ${sessionSize === count ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-600"}`}
+                    >
+                      {t("sizeWords", { count })}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <label htmlFor="mode" className="mt-7 mb-2 block font-semibold">
+                {t("mode")}
+              </label>
+              <select
+                id="mode"
+                value={selectedMode}
+                onChange={(event) =>
+                  setSelectedMode(event.target.value as ExerciseMode | "auto")
+                }
+                className="min-h-12 w-full rounded-xl border border-border bg-white p-3"
+              >
+                <option value="auto">{t("auto")}</option>
+                {modes.map((value) => (
+                  <option
+                    key={value}
+                    value={value}
+                    disabled={
+                      !queue.some((w) =>
+                        supportsMode(
+                          w,
+                          value === "matching"
+                            ? queue
+                            : category
+                              ? pool
+                              : pool.filter((p) => p.lektion === w.lektion),
+                          value,
+                        ),
+                      )
+                    }
+                  >
+                    {t(`modes.${value}`)}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-3 text-xs leading-5 text-slate-500">
+                {t(selectedMode === "auto" ? "guidedHint" : "manualHint")}
+              </p>
+              <p className="mt-5 text-sm text-slate-600">
+                {t("planned", { count: planned.length })}
+              </p>
+              <Button
+                className="mt-5 w-full"
+                disabled={!planned.length}
+                onClick={() => begin(planned, true)}
+              >
+                {t("start")}
+              </Button>
+              {!planned.length ? (
+                <p role="status" className="mt-4 leading-6 text-slate-600">
+                  {t("nothingDue")}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <div className="mt-7">
+              <LoadingOrEmpty empty />
+            </div>
+          )}
+        </section>
+      ) : stage === "done" ? (
+        <section>
+          <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-[28px] bg-[#e9f0d7] text-[#50682c]">
+            <Icon name="check" className="size-10" />
+          </div>
+          <h1 className="text-center text-3xl font-bold">{t("complete")}</h1>
+          <p className="mt-4 leading-7 text-slate-600">{t("encouragement")}</p>
+          <div className="mt-7 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-border bg-white p-5">
+              <p className="text-sm text-slate-600">{t("accuracy")}</p>
+              <p className="mt-2 text-3xl font-bold">
+                {gradedAttempts.length
+                  ? Math.round((success / gradedAttempts.length) * 100)
+                  : 0}
+                %
+              </p>
+            </div>
+            <div className="rounded-xl bg-primary p-5 text-white">
+              <p className="text-sm">{t("xp")}</p>
+              <p className="mt-2 text-3xl font-bold">
+                +{practiceOnly ? 0 : success * 10}
+              </p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm text-slate-600">
+            {t("answers", { correct: success, total: gradedAttempts.length })}
+          </p>
+          {introductory && (!catalog.user || catalog.internal_pilot) ? (
+            <section className="mt-5 rounded-2xl border border-border bg-[var(--surface-blue)] p-5">
+              <h2 className="text-lg font-bold">{t("firstLessonTitle")}</h2>
+              <p className="mt-3 text-base leading-7 text-slate-700">
+                {t("saveProgressHint")}
+              </p>
+              <Link href="/login" className="primary-link mt-4 w-full">
+                {t("saveProgress")}
+              </Link>
+              <Link
+                href="/"
+                className="mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-slate-600"
+              >
+                {t("later")}
+              </Link>
+            </section>
+          ) : null}
+          <p className="mt-4 rounded-xl bg-[var(--surface-blue)] p-4 text-sm leading-6 text-primary">
+            {t(practiceOnly ? "practiceOnlyNote" : "nextReviewHint")}
+          </p>
+          {difficult.length ? (
+            <>
+              <h2 className="mt-8 text-xl font-bold">{t("difficult")}</h2>
+              <ul className="mt-4 space-y-3">
+                {difficult.map((w) => (
+                  <li
+                    key={w.id}
+                    className="rounded-xl border border-border bg-white p-4"
+                  >
+                    <p className="font-semibold">
+                      <GermanWord word={w} />
+                    </p>
+                    <p className="mt-2 text-sm text-slate-600">
+                      {w.translation_uz}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <section className="surface mt-6 p-5">
+            <h2 className="text-base font-extrabold">{t("nextStepTitle")}</h2>
+            <p className="mt-2 text-xs leading-6 text-slate-500">
+              {t(difficult.length ? "nextRepair" : "nextSuccess")}
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Link
+                href="/progress"
+                className="inline-flex items-center justify-center rounded-xl bg-[var(--surface-blue)] p-3 text-center text-xs font-bold text-primary"
+              >
+                {t("viewProgress")}
+              </Link>
+              <Link
+                href={difficult.length ? "/games#mistake_recall" : "/articles"}
+                className="inline-flex items-center justify-center rounded-xl border border-border p-3 text-center text-xs font-bold"
+              >
+                {t(difficult.length ? "repairGame" : "articleGame")}
+              </Link>
+            </div>
+          </section>
+          {(practiceOnly
+            ? pool
+            : buildQueue(
+                pool,
+                states,
+                new Date(now),
+                reviewOnly
+                  ? 0
+                  : Math.max(0, catalog.settings.daily_goal - daily.new_words),
+                Math.max(0, 100 - (daily.reviews - daily.new_words)),
+              )
+          ).some((w) => !attempts.some((a) => a.word.id === w.id)) ? (
+            <button
+              className="primary-link mt-5 w-full"
+              onClick={() => {
+                const rest = (
+                  practiceOnly
+                    ? pool
+                    : buildQueue(
+                        pool,
+                        states,
+                        new Date(now),
+                        reviewOnly
+                          ? 0
+                          : Math.max(
+                              0,
+                              catalog.settings.daily_goal - daily.new_words,
+                            ),
+                        Math.max(0, 100 - (daily.reviews - daily.new_words)),
+                      )
+                )
+                  .filter((w) => !attempts.some((a) => a.word.id === w.id))
+                  .slice(0, 5);
+                if (rest.length) {
+                  setAttempts([]);
+                  shown.current.clear();
+                  retries.current = {};
+                  reinforced.current.clear();
+                  begin(rest, true);
+                }
+              }}
+            >
+              {nav("nextFive")}
+            </button>
+          ) : null}
+          <Link
+            className={`mt-7 inline-flex w-full items-center justify-center rounded-xl p-3 font-semibold ${introductory ? "border border-border bg-white text-primary" : "bg-primary text-white"}`}
+            href={returnHref}
+          >
+            {nav("exit")}
+          </Link>
+        </section>
+      ) : word ? (
+        <section>
+          {practiceOnly ? (
+            <p className="mb-4 rounded-xl border border-border bg-[var(--surface-blue)] p-4 text-sm leading-6 text-[var(--ink-blue)]">
+              {t("practiceOnlyNote")}
+            </p>
+          ) : null}
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <button
+              onClick={() => setExitOpen(true)}
+              aria-label={t("exit")}
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-white text-slate-500"
+            >
+              <Icon name="close" />
+            </button>
+            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+              <Icon
+                name={stage === "intro" ? "book" : "target"}
+                className="size-4"
+              />
+              {t(stage === "intro" ? "previewStage" : "recallStage")}
+            </div>
+            <span className="text-xs text-slate-500">
+              {stage === "intro"
+                ? `${introTotal - introductions.length + 1} / ${introTotal}`
+                : `${gradedAttempts.length} / ${initialSize}`}
+            </span>
+          </div>
+          <progress
+            max={Math.max(1, initialSize)}
+            value={gradedAttempts.length}
+            aria-label={t("sessionProgress")}
+            className="mb-6 h-2 w-full"
+          />
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <p className="text-sm text-slate-600">
+              {t("remaining", { count: remaining.length })}
+            </p>
+            <span className="rounded-full border border-border px-3 py-2 text-xs font-semibold">
+              {stage === "intro" ? t("newWord") : t(`modes.${mode}`)}
+            </span>
+          </div>
+          {attempts.some((a) => a.word.id === word.id) ? (
+            <p className="mb-4 rounded-xl bg-[var(--surface-blue)] p-4 text-xs leading-5 text-primary">
+              {t("repairNote")}
+            </p>
+          ) : null}
+          {states[word.id] && isLeech(states[word.id]) ? (
+            <p className="mb-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+              {t("leech")}
+            </p>
+          ) : null}
+          {error ? (
+            <div
+              role="alert"
+              className="mb-5 rounded-xl border border-red-300 bg-red-50 p-4 text-red-900"
+            >
+              <p>{t(error === "dailyLimit" ? "dailyLimit" : "saveError")}</p>
+              {error !== "dailyLimit" ? (
+                <Button
+                  variant="outline"
+                  className="mt-3"
+                  disabled={busy}
+                  onClick={() => void retrySave()}
+                >
+                  {t("retry")}
+                </Button>
+              ) : (
+                <Link
+                  href="/"
+                  className="mt-3 inline-flex items-center underline"
+                >
+                  {t("home")}
+                </Link>
+              )}
+            </div>
+          ) : null}
+          {stage === "intro" ? (
+            <>
+              <p className="mb-4 text-center text-sm leading-6 text-slate-500">
+                {t("previewHint")}
+              </p>
+              <WordCard
+                word={introductions[0] ?? word}
+                autoPlay={catalog.settings.autoplay}
+              />
+              <Button
+                className="mt-5 w-full"
+                data-testid="preview-next"
+                onClick={() => {
+                  startedAt.current = readEventClock();
+                  if (introductions[0]) shown.current.add(introductions[0].id);
+                  const rest = introductions.slice(1);
+                  setIntroductions(rest);
+                  if (!rest.length) setStage("exercise");
+                }}
+              >
+                {t(
+                  selectedMode === "auto"
+                    ? introductions.length > 1
+                      ? "previewNext"
+                      : "previewDone"
+                    : "practice",
+                )}
+              </Button>
+            </>
+          ) : stage === "feedback" && feedback ? (
+            <div
+              role="status"
+              className={`surface p-6 sm:p-8 ${feedback.correct ? "border-[#c8ddcb]" : "border-[#e6cdb8]"}`}
+            >
+              <h2
+                className={`text-2xl font-bold ${feedback.correct ? "text-primary" : feedback.score === 0.5 ? "text-amber-900" : "text-red-800"}`}
+              >
+                {t(
+                  feedback.correct
+                    ? "correct"
+                    : feedback.score === 0.5
+                      ? "almost"
+                      : "incorrect",
+                )}
+              </h2>
+              <p className="mt-4 text-sm leading-6 text-slate-500">
+                {t(feedback.correct ? "correctReason" : "repairReason")}
+              </p>
+              {feedback.issues.map((issue) => (
+                <p key={issue} className="mt-3 leading-7">
+                  {t(`issues.${issue}`)}
+                </p>
+              ))}
+              <p className="mt-5 text-sm text-slate-600">
+                {t("correctAnswer")}
+              </p>
+              <p className="mt-2 break-words text-xl font-semibold">
+                {feedback.expected}
+              </p>
+              <p className="mt-3 text-sm text-slate-500">
+                {word.translation_uz}
+              </p>
+              <Button className="mt-6 w-full" disabled={busy} onClick={next}>
+                {t("next")}
+              </Button>
+            </div>
+          ) : mode === "matching" ? (
+            <Matching
+              key={`${word.id}-matching`}
+              words={matches}
+              busy={activeBusy}
+              onAttempt={async (target, value) => {
+                const result = await record(target, value, "matching");
+                return result?.correct ?? false;
+              }}
+              matched={attempts
+                .filter((a) => a.result.correct)
+                .map((a) => a.word.id)
+                .filter((id) => matches.some((w) => w.id === id))}
+            />
+          ) : (
+            <Exercise
+              key={`${word.id}-${mode}`}
+              word={word}
+              pool={categoryPool}
+              mode={mode}
+              busy={activeBusy}
+              onAnswer={(value) => void answer(value)}
+            />
+          )}
+        </section>
+      ) : null}
+      {exitOpen ? (
+        <ExitPrompt
+          href={returnHref}
+          pending={busy || !!retry}
+          onClose={() => setExitOpen(false)}
+        />
+      ) : null}
+    </Shell>
+  );
+}

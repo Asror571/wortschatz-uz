@@ -1,0 +1,228 @@
+"use client";
+import { useEffect } from "react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
+import { useLearning } from "@/components/learning/provider";
+import { Icon } from "@/components/design/icon";
+import { useFilterURL, useScrollRestore, CollectionHeader } from "./shared";
+import { categoryWords } from "@/lib/learning/insights";
+import {
+  collectionHref,
+  collectionProgress,
+  sessionHref,
+  emptySelection,
+} from "@/lib/navigation/core";
+import { topicInfo, collectionLevel } from "@/lib/learning/topics";
+import { useJourney } from "@/lib/navigation/store";
+export function CollectionBrowser({
+  kind,
+}: {
+  kind: "categories" | "lessons";
+}) {
+  const t = useTranslations("Nav");
+  const { catalog, status, states } = useLearning();
+  const { params, href, update } = useFilterURL();
+  const q = params.get("q") ?? "",
+    level = params.get("level") ?? "all",
+    selecting = params.get("select") === "1",
+    selected = (params.get("selected") ?? "").split(",").filter(Boolean);
+  useScrollRestore(status === "ready");
+  useEffect(() => {
+    try {
+      useJourney.getState().setMode(kind);
+    } catch {}
+  }, [kind]);
+  if (!catalog || status !== "ready")
+    return (
+      <Shell>
+        <LoadingOrEmpty />
+      </Shell>
+    );
+  const base = catalog.categories
+    .filter((c) => c.type === (kind === "categories" ? "topic" : "lesson"))
+    .map((c) => ({ category: c, words: categoryWords(c, catalog) }))
+    .filter((c) => c.words.length);
+  const filtered = base
+    .filter(
+      ({ category: c, words }) =>
+        (level === "all" || collectionLevel(c.id, words).startsWith(level)) &&
+        `${c.title_uz} ${topicInfo(c.id)?.title ?? ""}`
+          .toLocaleLowerCase("uz")
+          .includes(q.toLocaleLowerCase("uz")),
+    )
+    .sort((a, b) =>
+      kind === "categories"
+        ? Number(!!topicInfo(b.category.id)) -
+            Number(!!topicInfo(a.category.id)) ||
+          a.category.sort_order - b.category.sort_order
+        : a.category.sort_order - b.category.sort_order,
+    );
+  const validSelected = selected.filter((id) =>
+    base.some((c) => c.category.id === id),
+  );
+  function toggle(id: string) {
+    update({
+      selected: (selected.includes(id)
+        ? selected.filter((x) => x !== id)
+        : [...selected, id]
+      ).join(","),
+    });
+  }
+  return (
+    <Shell>
+      <CollectionHeader title={t(kind)} detail={t(`${kind}Detail`)} />
+      <div className="mt-6 flex gap-2">
+        <label className="sr-only" htmlFor="collection-search">
+          {t("collectionSearch")}
+        </label>
+        <div className="relative min-w-0 flex-1">
+          <Icon
+            name="search"
+            className="absolute top-4 left-4 size-5 text-primary"
+          />
+          <input
+            id="collection-search"
+            type="search"
+            value={q}
+            onChange={(e) => update({ q: e.target.value })}
+            placeholder={t("collectionSearch")}
+            className="min-h-13 w-full rounded-full border border-border bg-white py-3 pr-4 pl-12 text-base"
+          />
+        </div>
+        <button
+          aria-pressed={selecting}
+          onClick={() =>
+            update({ select: selecting ? null : "1", selected: null })
+          }
+          className="min-h-11 rounded-full border border-border bg-white px-5 text-sm font-bold text-primary"
+        >
+          {t(selecting ? "cancel" : "select")}
+        </button>
+      </div>
+      <div
+        role="group"
+        aria-label={t("levelFilter")}
+        className="mt-4 flex gap-2 overflow-x-auto pb-2"
+      >
+        {["all", "A1", "A2", "B1", "B2"].map((value) => (
+          <button
+            key={value}
+            aria-pressed={level === value}
+            onClick={() => update({ level: value })}
+            className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold ${level === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
+          >
+            {value === "all" ? t("all") : value}
+          </button>
+        ))}
+      </div>
+      <div
+        className={`mt-5 ${kind === "lessons" ? "mx-auto max-w-3xl space-y-4" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}`}
+      >
+        {filtered.map(({ category: c, words }, i) => {
+          const progress = collectionProgress(words, states);
+          const content = (
+            <>
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] font-bold text-primary">
+                  {kind === "lessons"
+                    ? String(c.sort_order).padStart(2, "0")
+                    : String(topicInfo(c.id)?.order ?? i + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded-full border border-border px-3 py-1 text-xs font-bold text-slate-600">
+                  {collectionLevel(c.id, words)}
+                </span>
+                {selecting ? (
+                  <span
+                    aria-hidden="true"
+                    className={`flex size-7 items-center justify-center rounded-full border ${selected.includes(c.id) ? "border-primary bg-primary text-white" : "border-border"}`}
+                  >
+                    {selected.includes(c.id) ? (
+                      <Icon name="check" className="size-4" />
+                    ) : null}
+                  </span>
+                ) : (
+                  <Icon name="chevron" className="size-4 text-primary" />
+                )}
+              </div>
+              <h2 className="mt-4 text-lg font-bold">{c.title_uz}</h2>
+              {topicInfo(c.id) ? (
+                <p lang="de" className="mt-1 text-sm text-slate-500">
+                  {topicInfo(c.id)?.title}
+                </p>
+              ) : null}
+              <p className="mt-3 text-base text-slate-600">
+                {t("words", { count: words.length })}
+                {kind === "lessons"
+                  ? ` · ${t("minutes", { count: Math.max(1, Math.ceil(words.length / 2)) })}`
+                  : ""}
+              </p>
+              <progress
+                max={100}
+                value={progress.percent}
+                className="mt-4 h-2 w-full"
+                aria-label={t("seenProgress", { count: progress.percent })}
+              />
+              <p className="mt-2 text-sm text-slate-600">
+                {t("seenCount", { count: progress.seen, total: words.length })}
+              </p>
+            </>
+          );
+          return selecting ? (
+            <button
+              key={c.id}
+              role="checkbox"
+              aria-checked={selected.includes(c.id)}
+              onClick={() => toggle(c.id)}
+              className={`surface w-full p-5 text-left ${selected.includes(c.id) ? "border-primary" : ""}`}
+            >
+              {content}
+            </button>
+          ) : (
+            <Link
+              key={c.id}
+              href={collectionHref(c) + "?from=" + encodeURIComponent(href)}
+              className="surface lesson-tile block p-5"
+            >
+              {content}
+            </Link>
+          );
+        })}
+      </div>
+      {!filtered.length ? (
+        <section className="surface mt-5 p-6">
+          <h2 className="text-lg font-bold">{t("noCollections")}</h2>
+          <p className="mt-3 text-base leading-7 text-slate-600">
+            {t("noCollectionsDetail")}
+          </p>
+          <button
+            className="primary-link mt-4"
+            onClick={() => update({ q: null, level: null })}
+          >
+            {t("clearFilters")}
+          </button>
+        </section>
+      ) : null}
+      {selecting ? (
+        <div className="sticky bottom-20 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg lg:bottom-4">
+          <p className="text-sm font-bold">
+            {t("selected", { count: validSelected.length })}
+          </p>
+          {validSelected.length ? (
+            <Link
+              href={sessionHref(
+                { ...emptySelection, categoryIds: validSelected },
+                { start: "1" },
+              )}
+              className="primary-link text-sm"
+            >
+              {t("start")}
+            </Link>
+          ) : (
+            <span className="text-sm text-slate-500">{t("selectHint")}</span>
+          )}
+        </div>
+      ) : null}
+    </Shell>
+  );
+}
