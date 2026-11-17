@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-18 — Phase 2 audit and reliability polish
+
+- Preserved baseline on phase2/polish; added route/component/schema audit, prioritized plan and measured performance/accessibility reports.
+- Closed privileged-grading visibility leak; fixed nullable-lesson audio retrieval and transient-catalog screen loss.
+- Added real account/guest settings, validated atomic SQL preferences, acknowledged guest preference merge, dark semantic surfaces and central effects controls.
+- Fixed duplicate word-dialog dismissal and context breadcrumbs; preserved category/new/mistake cards at the top of Library.
+- Paged source/state queries beyond 1000 rows, bounded long-list rendering and direct returning-learner Home start.
+- Added renamed OFL-compliant font subset, axe/theme/motion/viewport tests, visual baselines and scoped CI workflow.
+- Broader content/admin/PWA/retention/localization and upstream dependency advisory remain open; this is not a full public-release claim.
+
 ## 2026-11-17 — Study hierarchy and compact library
 
 - Added five-tab navigation, Study Hub, category/lesson/article drilldowns, due review, personal saved/difficult collections and full word deep links.

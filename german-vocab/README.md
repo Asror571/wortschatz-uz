@@ -380,3 +380,14 @@ Library filters are collapsed by default and stored in the URL together with sea
 Migration `202611170009_saved_words.sql` adds private saved words with own-user RLS. Account favorites persist in Postgres; guest favorites stay local and join the existing account merge flow. On an existing local database, apply pending migrations with `npx supabase migration up --local`; do not reset a populated database merely to apply this change. Current development instance runs with `npm run dev -- --port 3001` at http://localhost:3001/study.
 
 Assumption: use actual source lesson/category mappings and retain Leitner scheduling in this milestone. New lesson dialogs/goals, article sub-rule collections, custom decks, additional languages, SM-2/FSRS migration, media generation and retention systems remain listed in `docs/implementation-plan.md`; they are not implied by the new navigation. Audio generation remains paused by the owner.
+
+
+## Phase 2 reliability and polish
+
+Audit: AUDIT.md; prioritized remaining work: UPGRADE_PLAN.md; tradeoffs: DECISIONS.md. New settings at `/profile/settings` persist daily goal/session size/typing/theme/effects/autoplay/audio speed. Apply migrations 010–011 on an existing local DB with `npx supabase migration up --local`. Source data is unchanged. Offline handling retains the current in-memory screen and clearly requires retry for an unacknowledged account answer; it is not PWA/offline queue support.
+
+Current port: 3001 belongs to another local project. Run `APP_URL=http://localhost:3013 npm run dev -- --port 3013` and open http://localhost:3013. Tests use `PLAYWRIGHT_BASE_URL=http://localhost:3013`. Do not kill other projects to reclaim a port. Build remains `npm run build`.
+
+`npm run test:e2e` now includes axe accessibility and visual comparisons. To intentionally update reviewed visual references: `npm run test:e2e -- tests/e2e/polish-visual.spec.ts --update-snapshots`, inspect results, then rerun without that flag. Root workflow `.github/workflows/wortschatz-quality.yml` runs checks/build/e2e on project changes. Raw local benchmark reports are under artifacts/quality; committed summaries are PERFORMANCE.md, ACCESSIBILITY.md and docs/phase2-performance.json. Optional font regeneration: install fonttools + brotli separately and run scripts/quality/subset-font.py; preserve OFL notices.
+
+Production readiness is not claimed: LCP target, full translations, content completeness, offline/PWA, admin, advanced retention and the unresolved picomatch advisory remain tracked. Audio generation stays paused.

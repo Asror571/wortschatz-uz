@@ -99,3 +99,10 @@ Navigation map:
 Shared inventory: HubCard, CollectionHeader, CollectionCard, ArticleBadge, WordRow, WordCard, WordDrawer, FilterChips, StickyCTA and ProgressRing. Cards in the new collection browser open details when tapped; selection mode chooses several collections and exposes one combined-session CTA. Detail pages have an explicit parent, a source-word list and bottom start action. Search/filter state belongs in shareable URLs; scroll restoration supplements those URLs. Active sessions hide the tabs; setup and results keep navigation available.
 
 Lesson organization uses actual existing source lessons and their levels. No fictitious A1.2/B1 lesson content, dialogs, stars or CEFR coverage is fabricated. Unavailable exercise/media/retention features remain in the implementation plan. Personal saved words require own-user RLS; guest preferences remain local until an explicit account save.
+
+
+## Phase 2 polish — 2026-11-18
+
+Preserve the established blue/white geometry and article symbols. Add semantic `--surface`, `--banner-blue`, `--warm-text` dark variants under `data-theme`; no alternate visual brand. Public theme/effects cookies prevent navigation flashes while account/guest preferences remain the source of truth. The modified Latin font family is WortSans under OFL (upstream RFN respected); appearance/weight axis match the source face.
+
+Motion: `lib/preferences/motion.ts` and CSS tokens use 180ms micro / 240ms page timings. Existing onboarding fades use the shared token; press feedback uses transform, skeleton breathing uses opacity. OS reduced motion and the Effects off setting disable/simplify motion. No unmeasured 60fps or animation-completeness claim. Settings groups are Learning, Appearance and Audio with >=44px targets, 16px controls and live saving confirmation. Added 8 visual snapshots for mobile/desktop light/dark Library and Settings.

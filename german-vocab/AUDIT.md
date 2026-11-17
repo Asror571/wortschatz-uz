@@ -202,3 +202,18 @@ Routes below are derived from every page/route module. Component and library tab
 - `202611170009_saved_words.sql`: `saved_words`.
 
 SQL-owned tables: `users`, `words`, `word_proposals`, `categories`, `word_categories`, `user_word_state`, `user_article_state`, `review_log`, `daily_stats`, `badges`, `user_badges`, `reports`, `article_rules`, `audit_log`, `auth_rate_limits`, `word_article_rules`, `article_game_sessions`, `learning_profiles`, `saved_words`.
+
+
+## Resolution update — 2026-11-18
+
+SEC-01 fixed: both privileged vocabulary and article grading first query the caller's RLS-visible published words. Regression tests fail before the fix, and a real local Auth test verifies that an ordinary learner gets 404 without an answer payload for an internal-only ID. AUDIO-01 fixed with nullable lesson validation and two route tests. NET-01 fixed for transient failures: current validated memory survives with a connection/retry notice; no offline account-save success is invented. A new dialog finding (duplicate Escape/history-back) is fixed by a one-shot dismiss guard, with repeated browser checks. Profile/settings breadcrumb roots now match the actual section.
+
+UX-01 implemented for daily goal, session size, typing mode, theme, effects, autoplay and audio speed. Guest settings merge into an account only after acknowledgement. SQL migrations validate direct RPC types and keep the onboarding goal in agreement. Account deletion/export, reminders, haptics and complete locale packs remain open; the UI does not expose fake controls.
+
+SCALE-01 fixed in learner/article source+state reads through stable 500-row pages (100-page safety guard fails explicitly). Saved words and category links are paged too. Source rendering uses 40-item incremental pages, not a new virtualizer. A11Y-01 count contrast and sampled dark surfaces pass axe; settings text scaling and responsive theme/motion matrix are covered. Full human WCAG certification is still open.
+
+Dependency recheck: after removing temporary Lighthouse tooling, npm audit reports 17 high dependency paths (2 in omit-dev). They trace to the newly reviewed picomatch repeated-extglob ReDoS advisory, including next-intl's build/file-watcher dependency. Latest registry release is 4.0.7; the [reviewed advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) lists no patched version. No route accepts user glob patterns. This is an unresolved supply-chain finding, not a clean-audit claim. `npm audit fix` hit an npm edgesOut error; force downgrades of Next/ESLint/Vitest were not applied. Re-evaluate when upstream ships a fix or after a separately tested replacement; don't expose untrusted globs to build/watch tools.
+
+Open release gaps remain I18N-01, CONTENT-01, PWA-01, ADMIN-01, RET-01 and physical-device performance/coverage. See UPGRADE_PLAN.md; this batch is an existing-feature reliability/polish milestone, not completion of the expanded v1 roadmap.
+
+Additional source QA inventory: 103 repeated `(lower(trim(lemma)), article, part-of-speech)` keys exist among published entries across the approved source packs. These are review candidates, not proof of erroneous duplicates: separate source meanings/translations and IDs must be compared before merging. No row was silently deleted. Published levels: A1=190, A1.1=409, A2=111; no published lesson-null word lacks a category mapping. Level alignment and duplicate resolution remain human content QA.
