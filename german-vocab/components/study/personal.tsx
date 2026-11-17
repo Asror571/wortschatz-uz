@@ -24,6 +24,10 @@ export function PersonalWords({
   const { catalog, status, states, now } = useLearning();
   const { ids } = useSaved();
   const { params, update } = useFilterURL();
+  const visibleLimit = Math.min(
+    1000,
+    Math.max(40, Number(params.get("limit")) || 40),
+  );
   const opened = useRef(false);
   if (!catalog || status !== "ready")
     return (
@@ -87,7 +91,7 @@ export function PersonalWords({
             {t(review ? "quickReview" : "startLearning")}
           </Link>
           <div className="surface mt-5 px-4">
-            {words.map((w) => (
+            {words.slice(0, visibleLimit).map((w) => (
               <WordRow
                 key={w.id}
                 word={w}
@@ -99,6 +103,16 @@ export function PersonalWords({
               />
             ))}
           </div>
+          {words.length > visibleLimit ? (
+            <button
+              className="mt-4 min-h-12 rounded-full border border-border bg-white px-5 text-base font-semibold text-primary"
+              onClick={() => update({ limit: String(visibleLimit + 40) })}
+            >
+              {t("showMore", {
+                count: Math.min(40, words.length - visibleLimit),
+              })}
+            </button>
+          ) : null}
         </>
       ) : (
         <section className="surface mt-6 p-6">

@@ -1,5 +1,6 @@
 import "server-only";
 import { canReadWord } from "../learning/access";
+import { readPages } from "../learning/pagination";
 import { z } from "zod";
 import { createClient } from "../supabase/server";
 import { createAdmin } from "../supabase/admin";
@@ -28,29 +29,43 @@ export async function loadArticles(
   userId: string | null,
 ) {
   const [words, rules, links, states, daily, profile] = await Promise.all([
-    client
-      .from("words")
-      .select(WORD_COLUMNS)
-      .eq("status", "published")
-      .eq("pos", "noun")
-      .eq("pl_only", false)
-      .not("article", "is", null)
-      .order("lektion")
-      .order("id")
-      .limit(1000),
-    client
-      .from("article_rules")
-      .select("id,kind,pattern,article,explanation_uz,examples,exceptions")
-      .eq("status", "published")
-      .order("id")
-      .limit(1000),
-    client.from("word_article_rules").select("word_id,rule_id").limit(5000),
+    readPages((from, to) =>
+      client
+        .from("words")
+        .select(WORD_COLUMNS)
+        .eq("status", "published")
+        .eq("pos", "noun")
+        .eq("pl_only", false)
+        .not("article", "is", null)
+        .order("lektion")
+        .order("id")
+        .range(from, to),
+    ),
+    readPages((from, to) =>
+      client
+        .from("article_rules")
+        .select("id,kind,pattern,article,explanation_uz,examples,exceptions")
+        .eq("status", "published")
+        .order("id")
+        .range(from, to),
+    ),
+    readPages((from, to) =>
+      client
+        .from("word_article_rules")
+        .select("word_id,rule_id")
+        .order("word_id")
+        .order("rule_id")
+        .range(from, to),
+    ),
     userId
-      ? client
-          .from("user_article_state")
-          .select("*")
-          .eq("user_id", userId)
-          .limit(1000)
+      ? readPages((from, to) =>
+          client
+            .from("user_article_state")
+            .select("*")
+            .eq("user_id", userId)
+            .order("word_id")
+            .range(from, to),
+        )
       : Promise.resolve({ data: [], error: null }),
     userId
       ? client

@@ -21,7 +21,7 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
-  const { catalog, events, articlePending } = useLearning();
+  const { catalog, events, articlePending, stale, refresh } = useLearning();
   const focus = path === "/study/session";
   const packLevels = [
     ...new Set(catalog?.words.map((w) => w.level.split(".")[0]) ?? []),
@@ -131,6 +131,20 @@ export function Shell({
             </summary>
             <p className="pb-3 leading-5">{t("pilotNotice")}</p>
           </details>
+        ) : null}
+        {stale && catalog ? (
+          <div
+            role="status"
+            className="surface mb-5 flex flex-wrap items-center justify-between gap-3 p-4 text-base"
+          >
+            <p className="max-w-2xl text-slate-700">{t("connectionLost")}</p>
+            <button
+              className="min-h-11 rounded-full border border-border px-4 font-semibold text-primary"
+              onClick={() => void refresh()}
+            >
+              {t("reconnect")}
+            </button>
+          </div>
         ) : null}
         <main id="main-content">{children}</main>
         {!focus && !immersive ? (

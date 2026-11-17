@@ -157,6 +157,7 @@ test("corrupt preferences recover and onboarding fits all required widths", asyn
 });
 test("profile writes reject cross-origin requests and invalid choices", async ({
   page,
+  baseURL,
 }) => {
   const cross = await page.request.post("/api/learn/profile", {
     headers: { origin: "https://untrusted.example" },
@@ -164,7 +165,7 @@ test("profile writes reject cross-origin requests and invalid choices", async ({
   });
   expect(cross.status()).toBe(403);
   const invalid = await page.request.post("/api/learn/profile", {
-    headers: { origin: "http://localhost:3001" },
+    headers: { origin: new URL(baseURL ?? "http://localhost:3000").origin },
     data: { purpose: "work", level: "A1", daily_goal: 999, topic_ids: [] },
   });
   expect(invalid.status()).toBe(400);

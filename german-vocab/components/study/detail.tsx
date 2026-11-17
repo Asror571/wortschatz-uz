@@ -36,6 +36,10 @@ export function CollectionDetail({
   const { catalog, status, states, now, daily } = useLearning();
   const { ids, set } = useSaved();
   const { params, path, update } = useFilterURL();
+  const visibleLimit = Math.min(
+    1000,
+    Math.max(40, Number(params.get("limit")) || 40),
+  );
   const opened = useRef(false);
   const [saveBusy, setBusy] = useState(false),
     [saveError, setError] = useState(false);
@@ -285,7 +289,7 @@ export function CollectionDetail({
         <div
           className={`mt-4 ${view === "cards" ? "grid gap-3 sm:grid-cols-2" : "surface px-4"}`}
         >
-          {filtered.map((w) => (
+          {filtered.slice(0, visibleLimit).map((w) => (
             <div key={w.id} className={view === "cards" ? "surface px-4" : ""}>
               <WordRow
                 word={w}
@@ -295,6 +299,16 @@ export function CollectionDetail({
             </div>
           ))}
         </div>
+        {filtered.length > visibleLimit ? (
+          <button
+            className="mt-4 min-h-12 rounded-full border border-border bg-white px-5 text-base font-semibold text-primary"
+            onClick={() => update({ limit: String(visibleLimit + 40) })}
+          >
+            {t("showMore", {
+              count: Math.min(40, filtered.length - visibleLimit),
+            })}
+          </button>
+        ) : null}
         {!filtered.length ? (
           <p className="surface mt-4 p-5 text-base text-slate-600">
             {t("noWords")}

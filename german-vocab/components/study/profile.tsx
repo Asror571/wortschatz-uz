@@ -34,7 +34,7 @@ export function ProfileHome() {
             icon: "user",
           },
           {
-            href: "/onboarding",
+            href: "/profile/settings",
             title: "preferences",
             detail: "preferencesDetail",
             icon: "target",

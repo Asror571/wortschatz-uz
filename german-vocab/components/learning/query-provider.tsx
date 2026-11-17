@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MotionConfig } from "framer-motion";
+import { usePreferences } from "@/lib/preferences/store";
 import { useJourney } from "@/lib/navigation/store";
 import { useOnboarding } from "@/lib/onboarding/store";
 export function ClientStateProvider({
@@ -21,6 +21,7 @@ export function ClientStateProvider({
     void Promise.all([
       useOnboarding.persist.rehydrate(),
       useJourney.persist.rehydrate(),
+      usePreferences.persist.rehydrate(),
     ])
       .catch(() => {})
       .finally(() => {
@@ -31,9 +32,5 @@ export function ClientStateProvider({
         }
       });
   }, []);
-  return (
-    <QueryClientProvider client={client}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </QueryClientProvider>
-  );
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }

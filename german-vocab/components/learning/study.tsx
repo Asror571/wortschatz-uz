@@ -41,7 +41,7 @@ export function Study({
   reviewOnly = false,
   personal = null,
   startImmediately = false,
-  initialCount = 10,
+  initialCount,
   resume = false,
   sessionPath = "/study/session",
   returnTo,
@@ -67,9 +67,12 @@ export function Study({
   const [exitOpen, setExitOpen] = useState(false);
   const restored = useRef(false);
   const { now, catalog, status, states, daily, save } = useLearning();
-  const [sessionSize, setSessionSize] = useState<number>(
-    introductory ? 5 : initialCount,
-  );
+  const [chosenSize, setSessionSize] = useState<number | null>(null);
+  const sessionSize =
+    chosenSize ??
+    (introductory
+      ? 5
+      : (initialCount ?? catalog?.settings.session_length ?? 10));
   const [initialSize, setInitialSize] = useState(0);
   const [introTotal, setIntroTotal] = useState(0);
   const [activeMode, setActiveMode] = useState<ExerciseMode>("flashcard");
@@ -324,7 +327,7 @@ export function Study({
       !introductoryStarted.current
     ) {
       introductoryStarted.current = true;
-      const next = planned.slice(0, introductory ? 5 : initialCount);
+      const next = planned.slice(0, introductory ? 5 : sessionSize);
       if (next.length) void Promise.resolve().then(() => begin(next, true));
     }
   });

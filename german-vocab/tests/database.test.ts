@@ -37,6 +37,8 @@ beforeAll(async () => {
   await db.exec(await migration("202611170007_onboarding.sql"));
   await db.exec(await migration("202611170008_topic_learning.sql"));
   await db.exec(await migration("202611170009_saved_words.sql"));
+  await db.exec(await migration("202611170010_preferences.sql"));
+  await db.exec(await migration("202611170011_preferences_validation.sql"));
   await db.exec(
     await readFile(new URL("../supabase/seed.sql", import.meta.url), "utf8"),
   );
@@ -704,4 +706,41 @@ it("saved words are private and only visible published content can be starred", 
     1,
   );
   await asUser("delete from public.saved_words");
+});
+
+it("preferences update only the caller and preserve unrelated user data", async () => {
+  const input = {
+    daily_goal: 20,
+    typing_mode: "strict",
+    theme: "dark",
+    session_length: 5,
+    audio_speed: 0.75,
+    autoplay: false,
+    effects: false,
+    dark_mode: true,
+  };
+  await asUser(
+    `select public.save_preferences('${JSON.stringify(input)}'::jsonb)`,
+  );
+  await expect(
+    asUser(
+      `select public.save_preferences('${JSON.stringify({ ...input, daily_goal: "20" })}'::jsonb)`,
+    ),
+  ).rejects.toThrow();
+  const own = await asUser("select settings from public.users");
+  expect(own.rows[0]).toMatchObject({
+    settings: { daily_goal: 20, theme: "dark" },
+  });
+  const other = await asUser("select settings from public.users", b);
+  expect(other.rows[0]).not.toMatchObject({ settings: { theme: "dark" } });
+  await expect(
+    asUser(`select public.save_preferences('{"theme":"dark"}'::jsonb)`),
+  ).rejects.toThrow();
+  await expect(
+    asUser(
+      `select public.save_preferences('${JSON.stringify(input)}'::jsonb)`,
+      "",
+      "anon",
+    ),
+  ).rejects.toThrow();
 });

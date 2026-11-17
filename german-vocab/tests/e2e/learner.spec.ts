@@ -73,6 +73,15 @@ test("a returning guest completes ten source words and retains progress after re
   );
   await page.goto("/");
   await page.getByRole("link", { name: "Davom etish" }).click();
+  await expect(page.locator(".word-face")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Mashg‘ulotdan chiqish", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Chiqish", exact: true })
+    .click();
+  await page.goto("/study/session");
   await page.getByRole("button", { name: "10 ta so‘z", exact: true }).click();
   await page.getByLabel("Mashq turi").selectOption("flashcard");
   await page.getByRole("button", { name: "Mashg‘ulotni boshlash" }).click();

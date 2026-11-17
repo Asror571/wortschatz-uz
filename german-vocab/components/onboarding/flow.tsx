@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { motionTokens } from "@/lib/preferences/motion";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLearning } from "@/components/learning/provider";
 import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
@@ -19,8 +20,9 @@ import { saveLearningProfile } from "@/lib/onboarding/client";
 export function OnboardingFlow() {
   const t = useTranslations("Onboarding");
   const router = useRouter();
-  const reduced = useReducedMotion();
+  const osReduced = useReducedMotion();
   const { catalog, status, refresh } = useLearning();
+  const reduced = osReduced || catalog?.settings.effects === false;
   const stored = useOnboarding((s) => s.profile);
   const hydrated = useOnboarding((s) => s.hydrated);
   const [step, setStep] = useState(0);
@@ -107,7 +109,7 @@ export function OnboardingFlow() {
           key={step}
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.12 }}
+          transition={{ duration: reduced ? 0 : motionTokens.duration.micro }}
           className="surface p-5 pb-24 sm:p-8"
         >
           {step === 0 ? (

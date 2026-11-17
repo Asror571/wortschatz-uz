@@ -103,7 +103,9 @@
     "searchWords": "Lug‘atdan qidirish",
     "lessonOverview": "Darsni ko‘rish",
     "practiceNav": "Mashq",
-    "profileNav": "Profil"
+    "profileNav": "Profil",
+    "connectionLost": "Aloqa uzildi. Ochilgan so‘zlar saqlanib turibdi. Hisobdagi yangi javobni saqlash uchun internetga qayta ulaning.",
+    "reconnect": "Qayta ulanish"
   },
   "Auth": {
     "title": "O‘rganishni davom ettiring",
@@ -753,6 +755,40 @@
     "newTitle": "Yangi so‘zlar",
     "newDetail": "Hali o‘rganmagan so‘zlaringiz. Kichik mashg‘ulotdan boshlang.",
     "noNew": "Barcha mavjud so‘zlar bilan tanishgansiz",
-    "noNewDetail": "Endi takrorlash yoki kategoriyalar orqali mashqni davom ettiring."
+    "noNewDetail": "Endi takrorlash yoki kategoriyalar orqali mashqni davom ettiring.",
+    "showMore": "Yana {count} ta so‘z"
+  },
+  "Settings": {
+    "title": "Sozlamalar",
+    "profile": "Profil",
+    "search": "Sozlamani qidirish",
+    "accountScope": "O‘zgarishlar hisobingizga saqlanadi.",
+    "guestScope": "O‘zgarishlar shu brauzerda saqlanadi.",
+    "saving": "Saqlanmoqda…",
+    "saved": "O‘zgarish saqlandi",
+    "saveError": "Saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+    "learning": "O‘rganish",
+    "appearance": "Ko‘rinish va effektlar",
+    "audio": "Ovoz",
+    "daily_goal": "Kunlik yangi so‘zlar maqsadi",
+    "session_length": "Mashg‘ulotdagi so‘zlar soni",
+    "typing_mode": "Javobni tekshirish",
+    "theme": "Mavzu",
+    "effects": "Effektlar",
+    "autoplay": "Ovozni avtomatik ijro etish",
+    "audio_speed": "Ovoz tezligi",
+    "on": "Yoqilgan",
+    "off": "O‘chirilgan",
+    "wordCount": "{count} ta so‘z",
+    "noResults": "Mos sozlama topilmadi. Qidiruvni o‘zgartiring.",
+    "options": {
+      "lenient": "Yumshoq: ae/oe/ue/ss qabul qilinadi",
+      "strict": "Qat’iy yozilish",
+      "light": "Yorug‘",
+      "dark": "Qorong‘i",
+      "system": "Qurilmaga mos",
+      "1": "Oddiy",
+      "0_75": "Sekin"
+    }
   }
 }

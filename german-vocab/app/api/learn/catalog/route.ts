@@ -1,3 +1,4 @@
+import { readPages } from "@/lib/learning/pagination";
 import { z } from "zod";
 import { localPilotEnabled } from "@/lib/pilot/config";
 import { cookies } from "next/headers";
@@ -20,8 +21,7 @@ export async function GET() {
       .select(WORD_COLUMNS)
       .eq("status", "published")
       .order("lektion")
-      .order("id")
-      .limit(1000);
+      .order("id");
     if (!user) query = query.eq("lektion", 1);
     const [
       words,
@@ -34,18 +34,32 @@ export async function GET() {
       learningProfile,
       saved,
     ] = await Promise.all([
-      query,
-      client.from("categories").select("*").order("sort_order"),
-      client
-        .from("word_categories")
-        .select("word_id,category_id,sort_order")
-        .limit(5000),
+      readPages((from, to) => query.range(from, to)),
+      readPages((from, to) =>
+        client
+          .from("categories")
+          .select("*")
+          .order("sort_order")
+          .order("id")
+          .range(from, to),
+      ),
+      readPages((from, to) =>
+        client
+          .from("word_categories")
+          .select("word_id,category_id,sort_order")
+          .order("category_id")
+          .order("word_id")
+          .range(from, to),
+      ),
       user
-        ? client
-            .from("user_word_state")
-            .select("*")
-            .eq("user_id", user.id)
-            .limit(1000)
+        ? readPages((from, to) =>
+            client
+              .from("user_word_state")
+              .select("*")
+              .eq("user_id", user.id)
+              .order("word_id")
+              .range(from, to),
+          )
         : Promise.resolve({ data: [], error: null }),
       user
         ? client
@@ -79,11 +93,14 @@ export async function GET() {
             .maybeSingle()
         : Promise.resolve({ data: null, error: null }),
       user
-        ? client
-            .from("saved_words")
-            .select("word_id")
-            .eq("user_id", user.id)
-            .limit(2000)
+        ? readPages((from, to) =>
+            client
+              .from("saved_words")
+              .select("word_id")
+              .eq("user_id", user.id)
+              .order("word_id")
+              .range(from, to),
+          )
         : Promise.resolve({ data: [], error: null }),
     ]);
     if (

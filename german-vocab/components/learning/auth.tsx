@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
+import { usePreferences } from "@/lib/preferences/store";
 import { useJourney } from "@/lib/navigation/store";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { saveLearningProfile } from "@/lib/onboarding/client";
@@ -160,7 +161,8 @@ export function Login({
 }
 export function AuthComplete() {
   const t = useTranslations("Auth");
-  const { catalog, status, merge, events, articlePending } = useLearning();
+  const { catalog, status, merge, events, articlePending, refresh } =
+    useLearning();
   const [state, setState] = useState<
     "waiting" | "working" | "done" | "deferred" | "error"
   >("waiting");
@@ -171,6 +173,17 @@ export function AuthComplete() {
       const complete = await merge();
       const profile = useOnboarding.getState().profile;
       if (complete && profile) await saveLearningProfile(profile);
+      const guestPreferences = usePreferences.getState().guest;
+      if (complete && guestPreferences) {
+        const response = await fetch("/api/learn/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(guestPreferences),
+        });
+        if (!response.ok) throw new Error("preferences");
+        usePreferences.getState().clearGuest();
+        await refresh();
+      }
       const stars = useJourney.getState().stars.guest ?? [];
       const visible = stars.filter((id) =>
         catalog?.words.some((w) => w.id === id),

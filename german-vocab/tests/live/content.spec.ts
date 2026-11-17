@@ -31,6 +31,90 @@ test("actual local source content, Auth session, study and article writes work w
     expect(catalog.internal_pilot).toBe(true);
     expect(catalog.words.length).toBeGreaterThan(0);
     expect(ownTestUser).toBeTruthy();
+    const privilegedHeaders = {
+      apikey: key!,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    };
+    // Own ephemeral fixture account only: verify internal content stays hidden to an ordinary learner.
+    const endpoint = `${url}/rest/v1/users?id=eq.${ownTestUser}`;
+    try {
+      expect(
+        (
+          await fetch(endpoint, {
+            method: "PATCH",
+            headers: privilegedHeaders,
+            body: JSON.stringify({ auth_provider: "email" }),
+          })
+        ).ok,
+      ).toBe(true);
+      const blocked = await page.evaluate(async (word_id) => {
+        const r = await fetch("/api/learn/review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: crypto.randomUUID(),
+            word_id,
+            mode: "typing",
+            answer: "hidden",
+            response_ms: 1000,
+            created_at: new Date().toISOString(),
+            typing_mode: "lenient",
+          }),
+        });
+        return { status: r.status, body: await r.json() };
+      }, catalog.words[0].id);
+      expect(blocked.status).toBe(404);
+      expect(blocked.body).not.toHaveProperty("result");
+    } finally {
+      await fetch(endpoint, {
+        method: "PATCH",
+        headers: privilegedHeaders,
+        body: JSON.stringify({ auth_provider: "local_pilot" }),
+      });
+    }
+    const preferences = {
+      daily_goal: 20,
+      typing_mode: "lenient",
+      autoplay: false,
+      dark_mode: false,
+      theme: "light",
+      effects: true,
+      session_length: 5,
+      audio_speed: 1,
+    };
+    expect(
+      await page.evaluate(
+        async (settings) =>
+          (
+            await fetch("/api/learn/settings", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(settings),
+            })
+          ).status,
+        preferences,
+      ),
+    ).toBe(200);
+    const actualSettings = await page.evaluate(
+      async () =>
+        (await fetch("/api/learn/catalog").then((r) => r.json())).settings,
+    );
+    expect(actualSettings.daily_goal).toBe(20);
+    expect(actualSettings.session_length).toBe(5);
+    expect(
+      await page.evaluate(
+        async (settings) =>
+          (
+            await fetch("/api/learn/settings", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(settings),
+            })
+          ).status,
+        { ...preferences, daily_goal: 10, session_length: 10 },
+      ),
+    ).toBe(200);
     const savedId = catalog.words[0].id;
     expect(
       await page.evaluate(

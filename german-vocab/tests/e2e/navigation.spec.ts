@@ -243,3 +243,30 @@ test("new-word session resumes its first graded answer after refresh", async ({
   );
   expect(events).toHaveLength(1);
 });
+test("foreground catalog failure keeps current collection and offers retry", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/categories/topic-0");
+  await expect(
+    page.getByRole("heading", { name: "Oila", exact: true }),
+  ).toBeVisible();
+  await page.unroute("**/api/learn/catalog");
+  await page.route("**/api/learn/catalog", (r) =>
+    r.fulfill({ status: 503, json: { error: "unavailable" } }),
+  );
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("visibilitychange")),
+  );
+  await expect(
+    page.getByRole("heading", { name: "Oila", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Aloqa uzildi" }),
+  ).toBeVisible();
+  await ready(page);
+  await page
+    .getByRole("button", { name: "Qayta ulanish", exact: true })
+    .click();
+  await expect(page.getByText(/Aloqa uzildi/)).toHaveCount(0);
+});

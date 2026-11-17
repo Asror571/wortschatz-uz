@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -78,16 +78,17 @@ export function CollectionHeader({
   detail?: string;
 }) {
   const t = useTranslations("Nav");
+  const rootHref = parent.startsWith("/study") ? "/study" : "/";
   return (
     <>
       <nav
         aria-label={t("breadcrumb")}
         className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-600"
       >
-        <Link href="/study" className="inline-flex items-center">
-          {t("study")}
+        <Link href={rootHref} className="inline-flex items-center">
+          {t(rootHref === "/study" ? "study" : "home")}
         </Link>
-        {parent !== "/study" ? (
+        {parent !== rootHref ? (
           <>
             <Icon name="chevron" className="size-3" />
             <Link href={parent} className="inline-flex items-center">
@@ -298,6 +299,12 @@ export function WordDrawer({
           (l) => l.word_id === word.id && l.category_id === c.id,
         ),
   );
+  const dismissed = useRef(false);
+  const dismiss = useCallback(() => {
+    if (dismissed.current) return;
+    dismissed.current = true;
+    onClose();
+  }, [onClose]);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -309,20 +316,30 @@ export function WordDrawer({
       document.body.style.overflow = overflow;
     };
   }, []);
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && ref.current?.open) {
+        event.preventDefault();
+        dismiss();
+      }
+    };
+    document.addEventListener("keydown", escape, true);
+    return () => document.removeEventListener("keydown", escape, true);
+  }, [dismiss]);
   return (
     <dialog
       ref={ref}
       aria-label={`${t("wordDetail")}: ${word.lemma}`}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        dismiss();
       }}
       className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none rounded-t-3xl border border-border bg-white p-4 text-foreground shadow-xl backdrop:bg-slate-950/40 sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-dvh sm:w-[520px] sm:rounded-none sm:p-6"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <button
           autoFocus
-          onClick={onClose}
+          onClick={dismiss}
           aria-label={t("closeWord")}
           className="flex size-11 items-center justify-center rounded-full border border-border"
         >

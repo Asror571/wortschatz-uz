@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLearning } from "@/components/learning/provider";
 import { useTranslations } from "next-intl";
 import type { Word } from "@/lib/learning/schema";
 import { audioSource, type AudioKind } from "@/lib/audio/client-cache";
@@ -14,6 +15,7 @@ export function AudioPlayer({
   autoPlay?: boolean;
 }) {
   const t = useTranslations("Audio");
+  const speed = useLearning().catalog?.settings.audio_speed ?? 1;
   const audio = useRef<HTMLAudioElement>(null);
   const autoPlayed = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,7 +31,7 @@ export function AudioPlayer({
         const player = audio.current;
         if (!player) return;
         player.src = src;
-        player.playbackRate = slow ? 0.75 : 1;
+        player.playbackRate = slow ? 0.75 : speed;
         player.preservesPitch = true;
         await player.play();
       } catch (cause) {
@@ -45,7 +47,7 @@ export function AudioPlayer({
         setBusy(false);
       }
     },
-    [word, kind, path],
+    [word, kind, path, speed],
   );
   useEffect(() => {
     const element = audio.current;

@@ -9,6 +9,7 @@ import {
   useMemo,
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { usePreferences } from "@/lib/preferences/store";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { z } from "zod";
 import {
@@ -56,6 +57,7 @@ type LearningContext = {
   status: "loading" | "ready" | "unavailable";
   events: ReviewEvent[];
   articlePending: number;
+  stale: boolean;
   states: Record<string, SrsState>;
   daily: { new_words: number; reviews: number; correct: number };
   refresh: () => Promise<void>;
@@ -65,6 +67,7 @@ type LearningContext = {
 const Context = createContext<LearningContext | null>(null);
 export function LearningProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
+  const guestPreferences = usePreferences((s) => s.guest);
   const preferences = useOnboarding((state) => state.profile);
   const [now, setNow] = useState(() => Date.now());
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -72,6 +75,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
   const [events, setEvents] = useState<ReviewEvent[]>([]);
   const [articlePending, setArticlePending] = useState(0);
   const pending = useRef(false);
+  const [stale, setStale] = useState(false);
   const refresh = useCallback(async () => {
     try {
       const next = await queryClient.fetchQuery({
@@ -96,9 +100,11 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         },
       });
       setCatalog(next);
+      setStale(false);
       setStatus("ready");
     } catch {
-      setStatus("unavailable");
+      setStale(true);
+      setStatus((current) => (current === "ready" ? "ready" : "unavailable"));
     }
   }, [queryClient]);
   useEffect(() => {
@@ -125,9 +131,15 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         void refresh();
       }
     }
+    const offline = () => setStale(true);
+    const online = () => void refresh();
+    window.addEventListener("offline", offline);
+    window.addEventListener("online", online);
     document.addEventListener("visibilitychange", visible);
     return () => {
       clearInterval(timer);
+      window.removeEventListener("offline", offline);
+      window.removeEventListener("online", online);
       document.removeEventListener("visibilitychange", visible);
     };
   }, [catalog, refresh]);
@@ -174,7 +186,10 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
           (seen && counts.reviews - counts.new_words >= 100) ||
           (!seen &&
             counts.new_words >=
-              (preferences?.daily_goal ?? catalog?.settings.daily_goal ?? 10))
+              (guestPreferences?.daily_goal ??
+                preferences?.daily_goal ??
+                catalog?.settings.daily_goal ??
+                10))
         )
           throw new Error("dailyLimit");
         const updated = [...events, event];
@@ -275,18 +290,23 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       value={{
         now,
         catalog:
-          catalog && !catalog.user && preferences
+          catalog && !catalog.user && (preferences || guestPreferences)
             ? {
                 ...catalog,
                 settings: {
                   ...catalog.settings,
-                  daily_goal: preferences.daily_goal,
+                  ...guestPreferences,
+                  daily_goal:
+                    guestPreferences?.daily_goal ??
+                    preferences?.daily_goal ??
+                    catalog.settings.daily_goal,
                 },
               }
             : catalog,
         status,
         events,
         articlePending,
+        stale,
         states,
         daily,
         refresh,

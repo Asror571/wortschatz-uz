@@ -1,3 +1,4 @@
+import { experienceSchema } from "../preferences/schema";
 import { learningProfileSchema } from "../onboarding/schema";
 import { z } from "zod";
 export const wordSchema = z.object({
@@ -71,7 +72,7 @@ export const categorySchema = z.object({
   sort_order: z.number(),
   icon: z.string().nullable(),
 });
-export const settingsSchema = z.object({
+export const settingsSchema = experienceSchema.extend({
   daily_goal: z.union([z.literal(5), z.literal(10), z.literal(20)]).default(10),
   typing_mode: z.enum(["lenient", "strict"]).default("lenient"),
   autoplay: z.boolean().default(true),

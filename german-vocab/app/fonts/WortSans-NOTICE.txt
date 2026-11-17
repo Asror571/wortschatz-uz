@@ -1,0 +1,6 @@
+WortSans is a Latin/German/Uzbek subset derived from Mona Sans.
+Copyright 2022 The Mona Sans Project Authors.
+The original Reserved Font Name "Mona" is not used as the modified font's family name.
+Licensed under the SIL Open Font License 1.1; see MonaSans-OFL.txt.
+The original upstream font is retained unmodified in MonaSans.woff2.
+Regenerate with scripts/quality/subset-font.py (fonttools + brotli).

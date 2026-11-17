@@ -57,7 +57,6 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
-    "lighthouse": "12.6.1",
     "supabase": "3.1.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",

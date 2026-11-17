@@ -322,7 +322,7 @@ export function Dictionary() {
             className={`min-h-11 shrink-0 rounded-full border px-3 text-xs font-bold ${view === value ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-600"}`}
           >
             {t(`collectionsNames.${value}`)}{" "}
-            <span className="ml-1 opacity-70">
+            <span className="ml-1">
               {
                 (catalog?.words ?? []).filter(
                   (w) =>

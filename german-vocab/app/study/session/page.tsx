@@ -29,7 +29,15 @@ export default async function Page({
       introductory={p.intro === "1" && p.practice !== "1"}
       practiceOnly={p.practice === "1"}
       initialMode={mode}
-      initialCount={p.size === "5" ? 5 : p.size === "20" ? 20 : 10}
+      initialCount={
+        p.size === "5"
+          ? 5
+          : p.size === "20"
+            ? 20
+            : p.size === "10"
+              ? 10
+              : undefined
+      }
       startImmediately={p.start === "1"}
       resume={p.resume === "1"}
       sessionPath={href}

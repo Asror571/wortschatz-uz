@@ -46,7 +46,7 @@ export function Dashboard() {
         Math.max(0, 100 - (daily.reviews - daily.new_words)),
       ).slice(0, 10)
     : [];
-  const studyHref = `/study/session${recommended ? `?category=${recommended.id}` : ""}`;
+  const studyHref = `/study/session?start=1${recommended ? `&category=${recommended.id}` : ""}`;
   const lessons = catalog?.categories.filter((c) => c.type === "lesson") ?? [];
   const activeDays = catalog?.user
     ? catalog.active_days
@@ -313,7 +313,7 @@ export function Dashboard() {
                   {daily.new_words} / {goal}
                 </p>
                 <p className="mt-2 text-xs text-slate-600">{t("newWords")}</p>
-                <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[#91501a]">
+                <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--warm-text)]">
                   <Icon name="flame" className="size-4" />
                   {t("streak", { count: streak })}
                 </p>
@@ -371,7 +371,7 @@ export function Dashboard() {
           <section className="surface p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-extrabold">{t("yourRhythm")}</h2>
-              <span className="flex items-center gap-1 text-xs font-bold text-[#a15c25]">
+              <span className="flex items-center gap-1 text-xs font-bold text-[var(--warm-text)]">
                 <Icon name="flame" className="size-4" />
                 {streak}
               </span>
@@ -399,12 +399,12 @@ export function Dashboard() {
               {t("rhythmHint")}
             </p>
           </section>
-          <section className="rounded-[24px] bg-[var(--ink-blue)] p-5 text-white">
+          <section className="rounded-[24px] bg-[var(--banner-blue)] p-5 text-white">
             <Icon name="repeat" className="mb-4 size-6 text-[#dbe9ab]" />
             <h2 className="text-lg font-extrabold">
               {t(insights.difficult.length ? "repairTitle" : "coachTitle")}
             </h2>
-            <p className="mt-3 text-xs leading-6 text-[var(--border)]">
+            <p className="mt-3 text-xs leading-6 text-[#dbe7f0]">
               {t(insights.difficult.length ? "repairDetail" : "coachDetail", {
                 count: insights.difficult.length,
               })}

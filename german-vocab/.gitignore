@@ -19,3 +19,6 @@ artifacts/audio/
 artifacts/ux/
 
 artifacts/sources/
+
+# Detailed local audit artifacts (compact summaries are in docs).
+artifacts/quality/
