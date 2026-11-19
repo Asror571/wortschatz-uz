@@ -19,6 +19,7 @@ export function Exercise({
   onAnswer: (answer: string) => void;
 }) {
   const t = useTranslations("Study");
+  const answerInput = useRef<HTMLInputElement>(null);
   const gesture = useRef<{ x: number; y: number } | null>(null);
   const [input, setInput] = useState("");
   const [flipped, setFlipped] = useState(false);
@@ -26,6 +27,17 @@ export function Exercise({
   const [letters] = useState(() => shuffled(Array.from(german(word))));
   const [picked, setPicked] = useState<number[]>([]);
   const gap = mode === "cloze" ? cloze(word) : null;
+  function insertCharacter(char: string) {
+    const field = answerInput.current;
+    const start = field?.selectionStart ?? input.length;
+    const end = field?.selectionEnd ?? start;
+    setInput(input.slice(0, start) + char + input.slice(end));
+    requestAnimationFrame(() => {
+      field?.focus();
+      field?.setSelectionRange(start + char.length, start + char.length);
+    });
+  }
+
   if (mode === "flashcard")
     return (
       <div
@@ -183,6 +195,7 @@ export function Exercise({
           </label>
           <input
             autoFocus
+            ref={answerInput}
             id="answer"
             autoComplete="off"
             autoCapitalize="off"
@@ -192,18 +205,33 @@ export function Exercise({
             onChange={(event) => setInput(event.target.value)}
             disabled={busy}
           />
-          <div className="mt-3 flex gap-2" aria-label={t("germanCharacters")}>
-            {["ä", "ö", "ü", "ß"].map((char) => (
-              <button
-                type="button"
-                key={char}
-                className="min-w-11 rounded-lg border border-border p-2 text-lg"
-                disabled={busy}
-                onClick={() => setInput((value) => value + char)}
-              >
-                {char}
-              </button>
-            ))}
+          {mode === "typing" ? (
+            <p className="mt-3 text-sm text-slate-600">
+              {t("answerLettersHint")}
+            </p>
+          ) : null}
+          <div
+            role="group"
+            className="mt-3 flex flex-wrap gap-2"
+            aria-label={t(
+              mode === "typing" ? "answerLetters" : "germanCharacters",
+            )}
+          >
+            {(mode === "typing" ? letters : ["ä", "ö", "ü", "ß"]).map(
+              (char, index) => (
+                <button
+                  type="button"
+                  key={`${char}-${index}`}
+                  className="min-w-11 rounded-lg border border-border bg-white p-2 text-lg"
+                  disabled={busy}
+                  aria-label={char === " " ? t("space") : char}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => insertCharacter(char)}
+                >
+                  {char === " " ? "␣" : char}
+                </button>
+              ),
+            )}
           </div>
           <Button className="mt-5 w-full" disabled={busy || !input.trim()}>
             {t("check")}

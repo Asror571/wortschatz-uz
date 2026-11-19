@@ -73,3 +73,9 @@ The latest brief places Telegram reminders, an optional weekly league and referr
 - Added clear session-stage markers and delayed mistake repair rather than always appending at the end.
 - Added one-tap typed repair of the exact missed session set, with ungraded draft restoration and no duplicated SRS/XP.
 - Kept vocabulary, source content, audio pause and existing review schedule intact.
+
+## 2026-11-19 — Answer-specific typing letters
+
+- Replaced fixed special-character shortcuts under typing prompts with shuffled characters from that exact German source answer, including article, repeated letters, case, spaces and punctuation.
+- Letter buttons insert at the caret or replace selected text, then return focus to the answer. Listening/cloze keep their special-character shortcuts.
+- Added browser regressions for the exact letter inventory, answer submission and caret insertion.

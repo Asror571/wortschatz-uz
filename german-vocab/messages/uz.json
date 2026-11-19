@@ -247,7 +247,9 @@
     "learningSteps": "O‘rganish bosqichlari",
     "meetStep": "Tanishish",
     "recallStep": "Eslab topish",
-    "resultStep": "Natija"
+    "resultStep": "Natija",
+    "answerLetters": "Shu javobning harflari",
+    "answerLettersHint": "Javobni yozing yoki pastdagi harflardan foydalaning. ␣ — bo‘sh joy."
   },
   "Articles": {
     "title": "Artiklni his qiling.\nEslab qoling.",
