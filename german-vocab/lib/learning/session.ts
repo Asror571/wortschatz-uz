@@ -31,3 +31,14 @@ export function firstAttempts<T extends { word: { id: string } }>(
     return true;
   });
 }
+
+/** Leave two other retrievals between a mistake and its ungraded repair where possible. */
+export function spacedRepair<T>(
+  remaining: readonly T[],
+  word: T,
+  gap = 2,
+): T[] {
+  const next = [...remaining];
+  next.splice(Math.min(next.length, Math.max(0, gap)), 0, word);
+  return next;
+}

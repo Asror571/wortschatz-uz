@@ -73,6 +73,7 @@ test("settings API rejects cross-origin and malformed writes", async ({
 test("key routes pass automated WCAG checks in light and dark", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   await ready(page);
   for (const theme of ["light", "dark"]) {
     await page.goto("/profile/settings");

@@ -27,7 +27,11 @@ import {
 import { readEventClock } from "@/lib/learning/clock";
 import type { AnswerResult } from "@/lib/typing/check";
 import { evaluate } from "@/lib/learning/exercises";
-import { guidedMode, firstAttempts } from "@/lib/learning/session";
+import {
+  guidedMode,
+  firstAttempts,
+  spacedRepair,
+} from "@/lib/learning/session";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { Icon } from "@/components/design/icon";
 type Attempt = { word: Word; result: AnswerResult };
@@ -60,6 +64,8 @@ export function Study({
   sessionPath?: string;
   returnTo?: string;
 }) {
+  const [repairSession, setRepairSession] = useState(false);
+  const ungraded = practiceOnly || repairSession;
   const t = useTranslations("Study");
   const nav = useTranslations("Nav");
   const { ids: savedIds } = useSaved();
@@ -136,7 +142,7 @@ export function Study({
             : personal
               ? "/study/my-words"
               : "/study");
-  const queue = practiceOnly
+  const queue = ungraded
     ? reviewOnly
       ? queuePool.filter(
           (w) => states[w.id] && Date.parse(states[w.id].due_at) <= now,
@@ -167,7 +173,7 @@ export function Study({
   const mode = activeMode;
   const matches =
     word && mode === "matching" ? matchingSet(word, matchPool) : [];
-  function begin(queue: Word[], initial = false) {
+  function begin(queue: Word[], initial = false, forcedMode?: ExerciseMode) {
     if (initial) setInitialSize(queue.length);
     setRemaining(queue);
     setFeedback(null);
@@ -184,7 +190,8 @@ export function Study({
       : pool.filter((w) => w.lektion === target.lektion);
     const groupPool = queue.filter((w) => nextPool.some((p) => p.id === w.id));
     const requested =
-      selectedMode === "auto"
+      forcedMode ??
+      (selectedMode === "auto"
         ? guidedMode(
             target,
             nextPool,
@@ -192,7 +199,7 @@ export function Study({
             (retries.current[target.id] ?? 0) > 0,
             firstAttempts(attempts).length,
           )
-        : selectedMode;
+        : selectedMode);
     const chosenMode = supportsMode(
       target,
       requested === "matching" ? groupPool : nextPool,
@@ -243,6 +250,7 @@ export function Study({
       return;
     introductoryStarted.current = true;
     void Promise.resolve().then(() => {
+      setRepairSession(draft.repair);
       setInitialSize(draft.initialSize);
       setIntroTotal(draft.introTotal);
       setRemaining(draft.remaining.map((id) => byId.get(id)!));
@@ -284,6 +292,8 @@ export function Study({
         day: tashkentDay(new Date(now)),
         href: sessionPath,
         stage,
+        practice: ungraded,
+        repair: repairSession,
         remaining: remaining.map((w) => w.id),
         introductions: introductions.map((w) => w.id),
         initialSize,
@@ -316,6 +326,8 @@ export function Study({
     feedback,
     retry,
     busy,
+    ungraded,
+    repairSession,
   ]);
   useEffect(() => {
     if (
@@ -375,7 +387,7 @@ export function Study({
         (attempt) => attempt.word.id === target.id,
       );
       const result =
-        alreadyGraded || practiceOnly
+        alreadyGraded || ungraded
           ? evaluate(
               target,
               exerciseMode,
@@ -438,10 +450,10 @@ export function Study({
   }
   function next() {
     if (!word) return;
-    const rest = remaining.slice(1);
+    let rest = remaining.slice(1);
     if (feedback && !feedback.correct && (retries.current[word.id] ?? 0) < 2) {
       retries.current[word.id] = (retries.current[word.id] ?? 0) + 1;
-      rest.push(word);
+      rest = spacedRepair(rest, word);
     }
     if (
       feedback?.correct &&
@@ -480,6 +492,26 @@ export function Study({
     );
   return (
     <Shell immersive={stage !== "setup" && stage !== "done"}>
+      {stage !== "setup" ? (
+        <ol
+          aria-label={t("learningSteps")}
+          className="mb-5 grid grid-cols-3 gap-2"
+        >
+          {["meetStep", "recallStep", "resultStep"].map((key, index) => {
+            const active = stage === "intro" ? 0 : stage === "done" ? 2 : 1;
+            return (
+              <li
+                key={key}
+                aria-current={active === index ? "step" : undefined}
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-2 text-xs font-semibold sm:text-sm ${active === index ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border text-slate-600"}`}
+              >
+                <span aria-hidden="true">{index + 1}</span>
+                {t(key)}
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
       {stage === "setup" ? (
         <section className="surface p-5 sm:p-8">
           <p className="text-xs font-bold tracking-widest text-primary">
@@ -496,7 +528,7 @@ export function Study({
                     : t("title"))}
           </h1>
           <p className="mt-4 leading-7 text-slate-600">
-            {t(practiceOnly ? "practiceOnlyNote" : "sessionIntro")}
+            {t(ungraded ? "practiceOnlyNote" : "sessionIntro")}
           </p>
           <div className="my-7 grid grid-cols-3 gap-2">
             {(["meet", "recall", "strengthen"] as const).map((step, i) => (
@@ -612,7 +644,7 @@ export function Study({
             <div className="rounded-xl bg-primary p-5 text-white">
               <p className="text-sm">{t("xp")}</p>
               <p className="mt-2 text-3xl font-bold">
-                +{practiceOnly ? 0 : success * 10}
+                +{ungraded ? 0 : success * 10}
               </p>
             </div>
           </div>
@@ -637,7 +669,7 @@ export function Study({
             </section>
           ) : null}
           <p className="mt-4 rounded-xl bg-[var(--surface-blue)] p-4 text-sm leading-6 text-primary">
-            {t(practiceOnly ? "practiceOnlyNote" : "nextReviewHint")}
+            {t(ungraded ? "practiceOnlyNote" : "nextReviewHint")}
           </p>
           {difficult.length ? (
             <>
@@ -659,6 +691,23 @@ export function Study({
               </ul>
             </>
           ) : null}
+          {difficult.length ? (
+            <button
+              className="primary-link mt-6 w-full"
+              onClick={() => {
+                setRepairSession(true);
+                setAttempts([]);
+                shown.current = new Set(difficult.map((w) => w.id));
+                retries.current = {};
+                reinforced.current.clear();
+                setSelectedMode("typing");
+                begin(difficult, true, "typing");
+              }}
+            >
+              {t("retrySet", { count: difficult.length })}
+              <Icon name="repeat" className="size-5" />
+            </button>
+          ) : null}
           <section className="surface mt-6 p-5">
             <h2 className="text-base font-extrabold">{t("nextStepTitle")}</h2>
             <p className="mt-2 text-xs leading-6 text-slate-500">
@@ -679,7 +728,9 @@ export function Study({
               </Link>
             </div>
           </section>
-          {(practiceOnly
+          {!repairSession &&
+          !difficult.length &&
+          (ungraded
             ? pool
             : buildQueue(
                 pool,
@@ -695,7 +746,7 @@ export function Study({
               className="primary-link mt-5 w-full"
               onClick={() => {
                 const rest = (
-                  practiceOnly
+                  ungraded
                     ? pool
                     : buildQueue(
                         pool,
@@ -733,7 +784,7 @@ export function Study({
         </section>
       ) : word ? (
         <section>
-          {practiceOnly ? (
+          {ungraded ? (
             <p className="mb-4 rounded-xl border border-border bg-[var(--surface-blue)] p-4 text-sm leading-6 text-[var(--ink-blue)]">
               {t("practiceOnlyNote")}
             </p>

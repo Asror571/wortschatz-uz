@@ -66,3 +66,10 @@ The latest brief places Telegram reminders, an optional weekly league and referr
 
 - Placed three large learning cards at the start of `/words`: category learning, unseen words and mistakes. Cards navigate to dedicated learning collections; search/filter controls follow below.
 - Added `/study/new` and unseen-only session queues, retaining assessed words in the session restoration pool so refresh never loses feedback or duplicates an answer.
+
+## 2026-11-19 — Learning-first comfort pass
+
+- Prioritized the real learning/resume CTA on Home; retained dictionary search and collection shortcuts as secondary actions.
+- Added clear session-stage markers and delayed mistake repair rather than always appending at the end.
+- Added one-tap typed repair of the exact missed session set, with ungraded draft restoration and no duplicated SRS/XP.
+- Kept vocabulary, source content, audio pause and existing review schedule intact.

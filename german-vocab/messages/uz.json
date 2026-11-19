@@ -213,9 +213,9 @@
     "previewStage": "1 · Tanishuv",
     "recallStage": "2 · Eslab topish",
     "previewHint": "So‘zni ma’nosi bilan bog‘lang. Ot bo‘lsa, artikli bilan bir butun deb eslab qoling.",
-    "repairNote": "Mustahkamlash: bu qo‘shimcha urinish XP yoki SRS bosqichini oshirmaydi.",
+    "repairNote": "Mustahkamlash: bu qo‘shimcha urinish. Natijangiz ikki marta hisoblanmaydi.",
     "correctReason": "Javobni xotiradan topdingiz. Keyingi takrorlashda yana tekshiramiz.",
-    "repairReason": "To‘g‘ri shaklga qarang va ichingizda qaytaring. Bu so‘z sessiya oxirida yana keladi.",
+    "repairReason": "To‘g‘ri shaklga qarang va ovoz chiqarib qaytaring. Bu so‘zni birozdan keyin yana eslab ko‘ramiz.",
     "flashcardHint": "Tarjimani ochishdan oldin ma’nosini o‘zingiz eslab ayting.",
     "previewNext": "Keyingi kartochka",
     "previewDone": "Eslab topishni boshlash",
@@ -242,7 +242,12 @@
     "pluralNotationHelp": "Ko‘plik belgilarini tushunish",
     "pluralNotationDetail": "“–” — o‘zgarmaydi. “-e”, “-n”, “-en”, “-er”, “-s” — oxiriga qo‘shiladi. “¨” — umlaut; “¨e” va “¨er” — umlaut va qo‘shimcha. Bu manbadagi qisqa yozuv, so‘zning to‘liq ko‘plik shakli emas.",
     "ownerSource": "Manba: siz taqdim etgan mavzuli ro‘yxat.",
-    "practiceOnlyNote": "Erkin mashq: javoblaringiz tekshiriladi. Bu rejim XP, kunlik hisob va takrorlash jadvalini o‘zgartirmaydi."
+    "practiceOnlyNote": "Erkin mashq: javoblaringiz tekshiriladi. Bu rejim XP, kunlik hisob va takrorlash jadvalini o‘zgartirmaydi.",
+    "retrySet": "Adashilgan {count} ta so‘zni mustahkamlash",
+    "learningSteps": "O‘rganish bosqichlari",
+    "meetStep": "Tanishish",
+    "recallStep": "Eslab topish",
+    "resultStep": "Natija"
   },
   "Articles": {
     "title": "Artiklni his qiling.\nEslab qoling.",
@@ -460,7 +465,7 @@
     "learnHero": "{count} ta yangi so‘z bilan tanishing",
     "restHero": "Bugungi reja bajarildi",
     "reviewDetail": "Avval takrorlash: esdan chiqishidan oldin xotirani mustahkamlaymiz.",
-    "learnDetail": "Rasm, ma’no va faol eslash orqali kichik guruhda o‘rganing.",
+    "learnDetail": "Kichik guruhda o‘rganing: ma’nosini eslang va nemischa javobni o‘zingiz yozing.",
     "restDetail": "Xohlasangiz, bosimsiz o‘yin bilan mashqni davom ettiring.",
     "lightPractice": "Yengil mashq qilish",
     "sessionMeta": "{count} ta so‘z · o‘z sur’atingizda",
@@ -500,7 +505,15 @@
     "coachTitle": "Bilish boshqa, eslash boshqa",
     "repairDetail": "{count} ta qiyin so‘zga qaytib, javobni mustaqil eslab ko‘ring.",
     "coachDetail": "Tarjimani berkitib, javobni yozish xotirani faol ishlatadi.",
-    "coachAction": "Mashq qilib ko‘rish"
+    "coachAction": "Mashq qilib ko‘rish",
+    "learningHome": "BUGUNGI KICHIK YUTUG‘INGIZ",
+    "warmWelcome": "Keling, birga o‘rganamiz.",
+    "resumeWelcome": "Boshlagan mashg‘ulotingiz sizni kutyapti. Qolgan joydan davom eting.",
+    "dueWelcome": "{count} ta so‘z takrorlashga tayyor. Avval xotirani mustahkamlaymiz.",
+    "smallWelcome": "Kichik mashg‘ulotdan boshlang: so‘zni ko‘ring, ma’nosini eslang, keyin o‘zingiz yozing.",
+    "quickSearchTitle": "Biror so‘z kerakmi?",
+    "quickSearchHint": "Nemischa yoki o‘zbekcha qidiring. O‘rganishni keyin ham davom ettirishingiz mumkin.",
+    "topicShortcut": "Mavzular bo‘yicha"
   },
   "Lesson": {
     "notFound": "Dars topilmadi",

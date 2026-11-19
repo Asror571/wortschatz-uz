@@ -22,6 +22,8 @@ export const draftSchema = z.object({
   day: z.string(),
   href: z.string().startsWith("/study/session"),
   stage: z.enum(["intro", "exercise", "feedback"]),
+  practice: z.boolean().default(false),
+  repair: z.boolean().default(false),
   remaining: z.array(z.uuid()).max(100),
   introductions: z.array(z.uuid()).max(20),
   initialSize: z.number().int().min(1).max(20),

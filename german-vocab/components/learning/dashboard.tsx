@@ -20,7 +20,6 @@ import { currentStreak } from "@/lib/learning/progress";
 import { visualFor } from "@/lib/learning/visuals";
 export function Dashboard() {
   const t = useTranslations("Home");
-  const discovery = useTranslations("Discovery");
   const learn = useTranslations("Learn");
   const { catalog, status, states, daily, now, events } = useLearning();
   const onboardingProfile = useOnboarding((state) => state.profile);
@@ -82,37 +81,29 @@ export function Dashboard() {
     );
   return (
     <Shell>
-      <section className="discovery-hero mb-7 px-3 py-7 text-center sm:px-8 sm:py-10">
-        <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2 text-xs font-medium text-white">
-          <Icon name="spark" className="size-4" />
-          {discovery("eyebrow")}
-        </p>
-        <h1 className="mx-auto max-w-3xl text-[30px] leading-[1.15] font-bold text-white sm:text-[44px] lg:text-[52px]">
-          {discovery("title")}
-          <br />
-          <span>{discovery("subtitle")}</span>
+      <header className="mb-6 relative pr-14">
+        <Link
+          href="/words"
+          aria-label={learn("dictionary")}
+          className="absolute right-0 top-0 flex size-11 items-center justify-center rounded-full border border-border bg-white text-primary"
+        >
+          <Icon name="search" className="size-5" />
+        </Link>
+        <p className="eyebrow">{t("learningHome")}</p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+          {t("warmWelcome")}
         </h1>
-        <p className="mx-auto mt-4 hidden max-w-xl text-sm leading-6 text-white sm:block">
-          {discovery("detail")}
+        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
+          {t(
+            canResume
+              ? "resumeWelcome"
+              : insights.due.length
+                ? "dueWelcome"
+                : "smallWelcome",
+            { count: insights.due.length },
+          )}
         </p>
-        <HomeSearch />
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          {[
-            { href: "/words", label: "dictionary", icon: "book" },
-            { href: "/study/categories", label: "categories", icon: "grid" },
-            { href: "/study/articles", label: "articles", icon: "cards" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-xs font-semibold text-white"
-            >
-              <Icon name={item.icon as IconName} className="size-4" />
-              {learn(item.label)}
-            </Link>
-          ))}
-        </div>
-      </section>
+      </header>
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
         <div className="min-w-0 space-y-7">
           <section className="course-hero relative overflow-hidden rounded-[28px] p-5 sm:p-8">
@@ -428,6 +419,31 @@ export function Dashboard() {
           {learn("guestNotice")}
         </p>
       ) : null}
+      <section className="surface mt-7 p-5 sm:p-7">
+        <h2 className="text-xl font-bold">{t("quickSearchTitle")}</h2>
+        <p className="mt-2 text-base leading-7 text-slate-600">
+          {t("quickSearchHint")}
+        </p>
+        <HomeSearch />
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            { href: "/words", label: "dictionary", icon: "book" },
+            { href: "/study/categories", label: "categories", icon: "grid" },
+            { href: "/study/articles", label: "articles", icon: "cards" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-primary"
+            >
+              <Icon name={item.icon as IconName} className="size-4" />
+              {item.label === "categories"
+                ? t("topicShortcut")
+                : learn(item.label)}
+            </Link>
+          ))}
+        </div>
+      </section>
     </Shell>
   );
 }
