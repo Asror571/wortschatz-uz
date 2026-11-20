@@ -115,7 +115,9 @@ export function Dashboard() {
                 </span>
                 <h2 className="max-w-md text-[32px] leading-[1.12] font-extrabold tracking-[-.055em] sm:text-[40px]">
                   {t(
-                    insights.due.length
+                    !words.length
+                      ? "contentPendingHero"
+                      : insights.due.length
                       ? "reviewHero"
                       : planned.length
                         ? "learnHero"
@@ -125,7 +127,9 @@ export function Dashboard() {
                 </h2>
                 <p className="mt-4 max-w-md text-sm leading-6 text-[var(--text-secondary)]">
                   {t(
-                    insights.due.length
+                    !words.length
+                      ? "contentPendingDetail"
+                      : insights.due.length
                       ? "reviewDetail"
                       : planned.length
                         ? "learnDetail"
@@ -168,15 +172,13 @@ export function Dashboard() {
               {preview ? (
                 <Link
                   href="/words"
-                  className="relative hidden rotate-3 rounded-[24px] border border-[var(--border)] bg-white p-3 shadow-[8px_8px_0_var(--surface-blue)] sm:block"
+                  className="relative flex items-center gap-3 rounded-[24px] border border-[var(--border)] bg-white p-3 shadow-[5px_5px_0_var(--surface-blue)] sm:block sm:rotate-3"
                 >
-                  <WordPicture word={preview} />
-                  <p className="mt-3 text-center text-sm font-extrabold">
-                    <GermanWord word={preview} />
-                  </p>
-                  <p className="mt-1 text-center text-xs text-slate-500">
-                    {preview.translation_uz}
-                  </p>
+                  <div className="w-28 shrink-0 sm:w-auto"><WordPicture word={preview} /></div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-extrabold sm:mt-3 sm:text-center"><GermanWord word={preview} /></p>
+                    <p className="mt-1 text-xs text-slate-500 sm:text-center">{preview.translation_uz}</p>
+                  </div>
                 </Link>
               ) : null}
             </div>

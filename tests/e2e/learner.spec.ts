@@ -43,6 +43,8 @@ test("empty published content is honest and mobile layout does not overflow", as
   await expect(
     page.getByRole("heading", { name: "Darslar hali ochilmagan" }),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "O‘rganishga tayyorlanamiz" })).toBeVisible();
+  await expect(page.getByText("Bugungi reja bajarildi", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Davom etish" })).toHaveCount(0);
   expect(
     await page.evaluate(

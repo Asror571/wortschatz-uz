@@ -530,7 +530,9 @@
     "smallWelcome": "Kichik mashg‘ulotdan boshlang: so‘zni ko‘ring, ma’nosini eslang, keyin o‘zingiz yozing.",
     "quickSearchTitle": "Biror so‘z kerakmi?",
     "quickSearchHint": "Nemischa yoki o‘zbekcha qidiring. O‘rganishni keyin ham davom ettirishingiz mumkin.",
-    "topicShortcut": "Mavzular bo‘yicha"
+    "topicShortcut": "Mavzular bo‘yicha",
+    "contentPendingHero": "O‘rganishga tayyorlanamiz",
+    "contentPendingDetail": "So‘zlar tekshiruvdan o‘tyapti. Nashr qilingan kontent tayyor bo‘lgach, birinchi mashg‘ulotingiz shu yerda ochiladi."
   },
   "Lesson": {
     "notFound": "Dars topilmadi",
