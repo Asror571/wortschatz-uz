@@ -1,0 +1,28 @@
+{
+  "before": {
+    "scores": {
+      "performance": 88,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 3784.1254,
+      "cumulative-layout-shift": 0.07284502589389989,
+      "total-blocking-time": 64
+    },
+    "script_transfer_bytes": 254028
+  },
+  "after": {
+    "scores": {
+      "performance": 90,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 3474.21545,
+      "cumulative-layout-shift": 0.07284502589389989,
+      "total-blocking-time": 59
+    },
+    "script_transfer_bytes": 227189
+  }
+}

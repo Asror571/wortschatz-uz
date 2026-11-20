@@ -1,0 +1,344 @@
+{
+  "attribution": "Wiktionary contributors",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrieved_at": "2026-11-17",
+  "teacher_reviewed": false,
+  "words": [
+    {
+      "id": "6e27ba3b-e23c-57cf-b39f-25a49bd48e4d",
+      "lemma": "Auge",
+      "article": "das",
+      "pos": "noun",
+      "plural": "Augen",
+      "translation_uz": "koʻz",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Auge&oldid=10714549",
+      "source_revision": "10714549",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=n",
+        "plural": "|Nominativ Plural=Augen",
+        "translation": "*{{uz}}: {{Ü|uz|koʻz}}"
+      },
+      "source_sha256": "a9f3af47c1456a3948ee6b807453f7be86851a7ac5e5d15fe2aed46349718c2c"
+    },
+    {
+      "id": "fdbbcc6c-86c0-580d-b1bf-94779829e27c",
+      "lemma": "Baum",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Bäume",
+      "translation_uz": "daraxt",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Baum&oldid=10817040",
+      "source_revision": "10817040",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Bäume",
+        "translation": "*{{uz}}: {{Ü|uz|daraxt}}"
+      },
+      "source_sha256": "e76dcc38fd40629b55c579017c60c6bf0d896ed006ab76b719b849f566cb8503"
+    },
+    {
+      "id": "ce01f6f6-0c92-55bf-9554-2b9c4ebcb470",
+      "lemma": "Berg",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Berge",
+      "translation_uz": "togʻ",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Berg&oldid=10685334",
+      "source_revision": "10685334",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Berge",
+        "translation": "*{{uz}}: {{Ü|uz|togʻ}}"
+      },
+      "source_sha256": "1918df0a6b18d1c9fa2f73c72cf531ef48a3d4dd661635ed90461698239a3456"
+    },
+    {
+      "id": "9944a377-36b0-57ec-8ab4-9713fba278d9",
+      "lemma": "Fenster",
+      "article": "das",
+      "pos": "noun",
+      "plural": "Fenster",
+      "translation_uz": "deraza",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Fenster&oldid=10699059",
+      "source_revision": "10699059",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=n",
+        "plural": "|Nominativ Plural=Fenster",
+        "translation": "*{{uz}}: {{Ü|uz|deraza}}"
+      },
+      "source_sha256": "b6d5e24db2297f7c2ffc47b7c728642b69b4513fe45249971a1da02c7ef94aae"
+    },
+    {
+      "id": "2f90b7cd-13f3-514a-8ee2-4c9d2516df8a",
+      "lemma": "Fluss",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Flüsse",
+      "translation_uz": "daryo",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Fluss&oldid=10825014",
+      "source_revision": "10825014",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Flüsse",
+        "translation": "*{{uz}}: {{Ü|uz|daryo}}"
+      },
+      "source_sha256": "34797df61db2fda4a58dfe9d1dc066f41c40a6ebef12e1e24898bcf9dd4da9f7"
+    },
+    {
+      "id": "2bf76978-b15b-5096-be72-94ab607dfccf",
+      "lemma": "Hand",
+      "article": "die",
+      "pos": "noun",
+      "plural": "Hände",
+      "translation_uz": "qoʻl",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Hand&oldid=10765570",
+      "source_revision": "10765570",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=f",
+        "plural": "|Nominativ Plural=Hände",
+        "translation": "*{{uz}}: {{Ü|uz|qoʻl}}"
+      },
+      "source_sha256": "e6752bfb5b6e56ae49cfc5d4c4bb1304832f5fa824795d88808767f35735483a"
+    },
+    {
+      "id": "1e92fd76-065c-5598-b333-4ad3f6ecce44",
+      "lemma": "Hund",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Hunde",
+      "translation_uz": "it",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Hund&oldid=10821800",
+      "source_revision": "10821800",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Hunde",
+        "translation": "*{{uz}}: {{Ü|uz|it}}"
+      },
+      "source_sha256": "2d2bd207533a9d3f6c1c8cafa305541338f1bc0257d21989863dd061ee0abdfe"
+    },
+    {
+      "id": "f9f0d769-d368-567f-b51e-a858a04f2866",
+      "lemma": "Katze",
+      "article": "die",
+      "pos": "noun",
+      "plural": "Katzen",
+      "translation_uz": "mushuk",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Katze&oldid=10804892",
+      "source_revision": "10804892",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=f",
+        "plural": "|Nominativ Plural=Katzen",
+        "translation": "*{{uz}}: {{Ü|uz|mushuk}}"
+      },
+      "source_sha256": "301c3ba2762dd7ceb6d76873491de98a1a6f3266a7b7ec1f86e593d34a6eb200"
+    },
+    {
+      "id": "a473a608-5b81-59c4-8cb1-a7b989113424",
+      "lemma": "Kind",
+      "article": "das",
+      "pos": "noun",
+      "plural": "Kinder",
+      "translation_uz": "bola",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Kind&oldid=10766131",
+      "source_revision": "10766131",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=n",
+        "plural": "|Nominativ Plural=Kinder",
+        "translation": "*{{uz}}: {{Ü|uz|bola}}"
+      },
+      "source_sha256": "4fbc3176554ea3273efe404ab83ef216d76dade837f03cc0056e351699788783"
+    },
+    {
+      "id": "0a025384-419f-5bd9-9582-4e8b3fdc07bb",
+      "lemma": "Kopf",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Köpfe",
+      "translation_uz": "bosh, kalla",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Kopf&oldid=10781456",
+      "source_revision": "10781456",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Köpfe",
+        "translation": "*{{uz}}: {{Ü|uz|bosh}}, {{Ü|uz|kalla}}"
+      },
+      "source_sha256": "f68260d75232d37c81069aa5820e94fc89f7b757a33c7d8904a14dea02fdade3"
+    },
+    {
+      "id": "3799e651-36fc-5368-9167-151773e3b37e",
+      "lemma": "Meer",
+      "article": "das",
+      "pos": "noun",
+      "plural": "Meere",
+      "translation_uz": "dengiz",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Meer&oldid=10652492",
+      "source_revision": "10652492",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=n",
+        "plural": "|Nominativ Plural=Meere",
+        "translation": "*{{uz}}: {{Ü|uz|dengiz}}"
+      },
+      "source_sha256": "18501ebd5200a2b3e5e1875585cf47c3b865a4b360d6cf73d58914beef4b74e3"
+    },
+    {
+      "id": "72d6e21e-d16d-5c26-ad20-9df8b4cd1176",
+      "lemma": "Nase",
+      "article": "die",
+      "pos": "noun",
+      "plural": "Nasen",
+      "translation_uz": "burun",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Nase&oldid=10740272",
+      "source_revision": "10740272",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=f",
+        "plural": "|Nominativ Plural=Nasen",
+        "translation": "*{{uz}}: {{Ü|uz|burun}}"
+      },
+      "source_sha256": "5d971d586fa4e68005b5c7b5ca45c1b8f8894ce0dc172aaa14c5598376a0b0c9"
+    },
+    {
+      "id": "f1fc30a5-cdf6-5cfe-aec1-9e5e32db0f9c",
+      "lemma": "Schuh",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Schuhe",
+      "translation_uz": "tufli",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Schuh&oldid=10686713",
+      "source_revision": "10686713",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Schuhe",
+        "translation": "*{{uz}}: {{Ü|uz|tufli}}"
+      },
+      "source_sha256": "409a0eaca4a7a508ed7d15cc8cd009195a7be5f0e77ae28ab2f79a61b1fa94e0"
+    },
+    {
+      "id": "25fa80e7-508a-5888-b924-4d1c6748e18d",
+      "lemma": "See",
+      "article": "der",
+      "pos": "noun",
+      "plural": "Seen",
+      "translation_uz": "koʻl",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=See&oldid=10799705",
+      "source_revision": "10799705",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=m",
+        "plural": "|Nominativ Plural=Seen",
+        "translation": "*{{uz}}: {{Ü|uz|koʻl}}"
+      },
+      "source_sha256": "2e473f3c82ece05b306f902b380e90d08f37b5c14523be3d54ebef64239f055a"
+    },
+    {
+      "id": "3251dc25-2e20-58dd-a263-1bbbb0a1e2dc",
+      "lemma": "Sonne",
+      "article": "die",
+      "pos": "noun",
+      "plural": "Sonnen",
+      "translation_uz": "quyosh",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Sonne&oldid=10710614",
+      "source_revision": "10710614",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=f",
+        "plural": "|Nominativ Plural=Sonnen",
+        "translation": "*{{uz}}: {{Ü|uz|quyosh}}"
+      },
+      "source_sha256": "df430eea6ef4a3fa29cdabdade1b348b0d6c05e23709664797896276e6e3c881"
+    },
+    {
+      "id": "d37a1bcc-9311-57a3-9789-d0592ca7a1b6",
+      "lemma": "Wolke",
+      "article": "die",
+      "pos": "noun",
+      "plural": "Wolken",
+      "translation_uz": "bulut",
+      "source_url": "https://de.wiktionary.org/w/index.php?title=Wolke&oldid=10802781",
+      "source_revision": "10802781",
+      "source_license": "CC-BY-SA-4.0",
+      "source": "Wiktionary (Deutsch–Usbekisch)",
+      "lektion": null,
+      "level": "A1.1",
+      "license_status": "internal_only",
+      "evidence": {
+        "genus": "|Genus=f",
+        "plural": "|Nominativ Plural=Wolken",
+        "translation": "*{{uz}}: {{Ü|uz|bulut}}"
+      },
+      "source_sha256": "2cffbf7273387bd606d9e3fbb7e216abf94cad46302542c57f1ea671946edc61"
+    }
+  ]
+}

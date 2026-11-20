@@ -1,0 +1,27 @@
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+supabase/.temp/
+
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+# Private licensed staging data: regenerate from the supplied local PDF.
+artifacts/import/
+artifacts/screenshots/
+artifacts/audio/
+
+artifacts/ux/
+
+artifacts/sources/
+
+# Detailed local audit artifacts (compact summaries are in docs).
+artifacts/quality/
+
+# Local Vercel project linkage and pulled environment files.
+.vercel/

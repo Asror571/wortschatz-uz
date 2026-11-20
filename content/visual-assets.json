@@ -1,0 +1,120 @@
+{
+  "generator": "Built-in image_gen imagegen tool",
+  "date": "2026-11-17",
+  "enabled_assets": 15,
+  "source_text_changed": false,
+  "assets": [
+    {
+      "asset": "book",
+      "path": "public/vocabulary/book.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. Create one square vocabulary flashcard illustration, no text or lettering anywhere. Subject: a single clearly recognizable closed hardcover book, slightly open cover showing cream pages, purple cloth cover. Isolated centered object, generous margins, warm ivory background #f6f2ea. Friendly high quality soft clay 3D educational illustration for an adult German learning app, tactile matte materials, gentle studio shadows, clean silhouette. No other objects, no people, no logo, no decorative symbols. It must unambiguously depict a book. Square composition."
+    },
+    {
+      "asset": "apple",
+      "path": "public/vocabulary/apple.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one ripe red apple with a tiny green leaf, no slices. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "key",
+      "path": "public/vocabulary/key.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one classic brass house key with a circular bow and toothed blade. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "cat",
+      "path": "public/vocabulary/cat.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one friendly orange domestic cat sitting, four paws, tail visible. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "dog",
+      "path": "public/vocabulary/dog.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one friendly golden domestic dog sitting, floppy ears, four paws, tail visible. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "chair",
+      "path": "public/vocabulary/chair.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one simple wooden dining chair, four legs, seat and backrest. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "tree",
+      "path": "public/vocabulary/tree.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one green leafy deciduous tree, brown trunk, rounded canopy. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "sun",
+      "path": "public/vocabulary/sun.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one bright yellow sun with short rounded sun rays, no face. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "phone",
+      "path": "public/vocabulary/phone.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one modern smartphone with a blank dark screen, no interface or text. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "bed",
+      "path": "public/vocabulary/bed.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one neatly made bed with a lavender blanket and cream pillow, a clear simple wooden bedframe. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "table",
+      "path": "public/vocabulary/table.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one simple wooden dining table, rectangular top and four legs, no chairs or objects on top. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "sofa",
+      "path": "public/vocabulary/sofa.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one comfortable three-seat green sofa with backrest and armrests. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "plane",
+      "path": "public/vocabulary/plane.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one passenger airplane seen in three-quarter view, wings and tail clearly visible, no airline branding. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "bus",
+      "path": "public/vocabulary/bus.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one yellow city bus seen in three-quarter view, clear windows and wheels, no lettering. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "water",
+      "path": "content/visuals-review/water-proposal.png",
+      "status": "needs_review",
+      "note": "Not used: glass versus water is ambiguous in a picture-only quiz.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one clear tumbler filled with drinking water, plain transparent glass, no bottle. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    },
+    {
+      "asset": "bread",
+      "path": "public/vocabulary/bread.png",
+      "status": "enabled",
+      "note": "Visually inspected for subject clarity; not a teacher-reviewed vocabulary proposal.",
+      "prompt": "Use case: scientific-educational. One square vocabulary flashcard illustration. Subject: one golden loaf of bread with a scored crust, no slices or other food. Single isolated centered subject, generous empty margin, warm ivory background #f6f2ea. Friendly premium soft clay 3D educational illustration for an adult language app, matte tactile materials, gentle studio shadow, clear instantly recognizable silhouette. No text, no lettering, no labels, no numbers, no logo, no additional objects. Square composition."
+    }
+  ]
+}
