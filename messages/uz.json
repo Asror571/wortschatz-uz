@@ -111,12 +111,12 @@
   },
   "Auth": {
     "title": "O‘rganishni davom ettiring",
-    "description": "Hisobingiz bilan kiring yoki birinchi darsni mehmon sifatida sinab ko‘ring.",
+    "description": "Web va ilovada bir xil hisob bilan o‘rganing. Google yoki Telegram orqali kiring.",
     "google": "Google orqali kirish",
     "telegram": "Telegram orqali kirish",
     "guest": "Mehmon sifatida boshlash",
     "guestDetail": "Mehmon rejimida Lektion 1 ochiq. Progress shu qurilmada saqlanadi.",
-    "providersUnavailable": "Hisobga kirish hozircha mavjud emas. Birinchi dars ochilgach, mehmon sifatida o‘rganishingiz mumkin.",
+    "providersUnavailable": "Google va Telegram kirishi hali sozlanmoqda. Hozircha mehmon sifatida davom etishingiz mumkin.",
     "error": "Kirish yoki progressni birlashtirish amalga oshmadi. Yana urinib ko‘ring.",
     "accountTitle": "Hisobim",
     "signedIn": "Hisobingizga kirgansiz. O‘rganishni davom ettirishingiz mumkin.",
@@ -128,7 +128,11 @@
     "mergeDeferred": "Ba’zi javoblar hozircha birlashtirilmadi. Ular qurilmangizda saqlanadi; keyinroq yana urinib ko‘ring.",
     "goHome": "O‘rganishga qaytish",
     "remaining": "Qurilmada {count} ta javob qoldi.",
-    "retry": "Qayta urinish"
+    "retry": "Qayta urinish",
+    "sameAccount": "Web va ilovada bir xil kirish usulidan foydalaning — hisobingiz bitta bo‘ladi.",
+    "linkGoogle": "Google hisobini ulash",
+    "linkTelegram": "Telegram hisobini ulash",
+    "linkHint": "Ikkinchi kirish usulini shu hisob ichidan ulang. Boshqa hisobga ulangan usulni avtomatik ko‘chirmaymiz."
   },
   "Study": {
     "eyebrow": "O‘Z SUR’ATINGIZDA O‘RGANING",

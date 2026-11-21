@@ -39,3 +39,8 @@ it("fails startup for partially enabled authentication", () => {
     }).AUTH_GOOGLE_ENABLED,
   ).toBe("true");
 });
+
+it("requires complete server configuration before enabling Telegram OIDC", () => {
+  expect(() => parseServerEnv({ AUTH_TELEGRAM_ENABLED: "true" })).toThrow();
+  expect(parseServerEnv({ AUTH_TELEGRAM_ENABLED: "true", APP_URL: "https://app.example", SUPABASE_SERVICE_ROLE_KEY: "test-server-key-long-enough" }).AUTH_TELEGRAM_ENABLED).toBe("true");
+});

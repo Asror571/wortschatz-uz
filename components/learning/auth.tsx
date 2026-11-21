@@ -10,35 +10,6 @@ import { saveLearningProfile } from "@/lib/onboarding/client";
 import { Shell } from "./shell";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
-function TelegramWidget({ bot, callback }: { bot: string; callback: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const t = useTranslations("Auth");
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const script = document.createElement("script");
-    script.src = "https://telegram.org/js/telegram-widget.js?22";
-    script.async = true;
-    script.dataset.telegramLogin = bot;
-    script.dataset.size = "large";
-    script.dataset.authUrl = callback;
-    script.dataset.userpic = "false";
-    script.onerror = () => setError(true);
-    element.replaceChildren(script);
-    return () => element.replaceChildren();
-  }, [bot, callback]);
-  return (
-    <div>
-      <div ref={ref} className="min-h-11" />
-      {error ? (
-        <p role="alert" className="mt-3 text-sm text-red-800">
-          {t("error")}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 export function Login({
   google,
   telegram,
@@ -52,30 +23,17 @@ export function Login({
   const { catalog } = useLearning();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(failed);
-  const [widget, setWidget] = useState<{
-    bot: string;
-    callback: string;
-  } | null>(null);
-  async function start(provider: "google" | "telegram") {
-    setBusy(true);
-    setError(false);
+  async function start(provider: "google" | "telegram", intent: "login" | "link" = "login") {
+    setBusy(true); setError(false);
     try {
-      const response = await fetch(
-        provider === "google" ? "/auth/google" : "/auth/telegram/start",
-        { method: "POST" },
-      );
+      const response = await fetch(`/auth/social/${provider}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ intent }),
+      });
       if (!response.ok) throw new Error("auth");
       const raw: unknown = await response.json();
-      if (provider === "google") {
-        window.location.assign(z.object({ url: z.url() }).parse(raw).url);
-      } else {
-        setWidget(z.object({ bot: z.string(), callback: z.url() }).parse(raw));
-      }
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
+      window.location.assign(z.object({ url: z.url() }).parse(raw).url);
+    } catch { setError(true); } finally { setBusy(false); }
   }
   async function logout() {
     setBusy(true);
@@ -108,6 +66,10 @@ export function Login({
         <div className="mt-7 grid gap-3">
           {catalog?.user ? (
             <>
+              <p className="text-sm leading-6 text-slate-600">{t("sameAccount")}</p>
+              <Button disabled={busy || !google} onClick={() => void start("google", "link")}>{t("linkGoogle")}</Button>
+              <Button variant="outline" disabled={busy || !telegram} onClick={() => void start("telegram", "link")}>{t("linkTelegram")}</Button>
+              <p className="text-sm leading-6 text-slate-600">{t("linkHint")}</p>
               <Link
                 href="/auth/complete"
                 className="inline-flex items-center justify-center rounded-xl border border-border bg-white p-3 font-semibold"
@@ -137,7 +99,7 @@ export function Login({
               >
                 {t("telegram")}
               </Button>
-              {widget ? <TelegramWidget {...widget} /> : null}
+              
               {!google && !telegram ? (
                 <p className="text-sm leading-6 text-slate-600">
                   {t("providersUnavailable")}

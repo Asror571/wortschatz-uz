@@ -1,5 +1,5 @@
 import { Login } from "@/components/learning/auth";
-import { serverEnv } from "@/lib/env/server";
+import { enabledProviders } from "@/lib/auth/providers";
 export default async function Page({
   searchParams,
 }: {
@@ -8,15 +8,7 @@ export default async function Page({
   const params = await searchParams;
   return (
     <Login
-      google={
-        serverEnv.AUTH_GOOGLE_ENABLED === "true" &&
-        !!serverEnv.SUPABASE_SERVICE_ROLE_KEY
-      }
-      telegram={
-        !!serverEnv.TELEGRAM_BOT_TOKEN &&
-        !!serverEnv.TELEGRAM_BOT_USERNAME &&
-        !!serverEnv.SUPABASE_SERVICE_ROLE_KEY
-      }
+      {...enabledProviders()}
       failed={!!params.error}
     />
   );

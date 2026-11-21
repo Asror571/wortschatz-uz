@@ -20,6 +20,7 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
         .optional(),
       APP_URL: z.url().optional(),
       AUTH_GOOGLE_ENABLED: z.enum(["true", "false"]).optional(),
+      AUTH_TELEGRAM_ENABLED: z.enum(["true", "false"]).optional(),
       LOCAL_PILOT_ENABLED: z.enum(["true", "false"]).optional(),
       GOOGLE_CLOUD_TTS_API_KEY: z.string().min(20).optional(),
     })
@@ -27,7 +28,7 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       const telegram =
         !!value.TELEGRAM_BOT_TOKEN || !!value.TELEGRAM_BOT_USERNAME;
       if (
-        (value.AUTH_GOOGLE_ENABLED === "true" || telegram) &&
+        (value.AUTH_GOOGLE_ENABLED === "true" || value.AUTH_TELEGRAM_ENABLED === "true" || telegram) &&
         (!value.SUPABASE_SERVICE_ROLE_KEY || !value.APP_URL)
       )
         ctx.addIssue({
@@ -50,6 +51,7 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       TELEGRAM_BOT_USERNAME: input.TELEGRAM_BOT_USERNAME || undefined,
       APP_URL: input.APP_URL || undefined,
       AUTH_GOOGLE_ENABLED: input.AUTH_GOOGLE_ENABLED || undefined,
+      AUTH_TELEGRAM_ENABLED: input.AUTH_TELEGRAM_ENABLED || undefined,
       LOCAL_PILOT_ENABLED: input.LOCAL_PILOT_ENABLED || undefined,
       GOOGLE_CLOUD_TTS_API_KEY: input.GOOGLE_CLOUD_TTS_API_KEY || undefined,
     });
