@@ -14,10 +14,12 @@ export function Login({
   google,
   telegram,
   failed,
+  connected,
 }: {
   google: boolean;
   telegram: boolean;
   failed: boolean;
+  connected: { google: boolean; telegram: boolean };
 }) {
   const t = useTranslations("Auth");
   const { catalog } = useLearning();
@@ -67,8 +69,8 @@ export function Login({
           {catalog?.user ? (
             <>
               <p className="text-sm leading-6 text-slate-600">{t("sameAccount")}</p>
-              <Button disabled={busy || !google} onClick={() => void start("google", "link")}>{t("linkGoogle")}</Button>
-              <Button variant="outline" disabled={busy || !telegram} onClick={() => void start("telegram", "link")}>{t("linkTelegram")}</Button>
+              <Button disabled={busy || !google || connected.google} onClick={() => void start("google", "link")}>{t(connected.google ? "googleConnected" : "linkGoogle")}</Button>
+              <Button variant="outline" disabled={busy || !telegram || connected.telegram} onClick={() => void start("telegram", "link")}>{t(connected.telegram ? "telegramConnected" : "linkTelegram")}</Button>
               <p className="text-sm leading-6 text-slate-600">{t("linkHint")}</p>
               <Link
                 href="/auth/complete"

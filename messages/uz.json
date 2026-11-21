@@ -132,7 +132,9 @@
     "sameAccount": "Web va ilovada bir xil kirish usulidan foydalaning — hisobingiz bitta bo‘ladi.",
     "linkGoogle": "Google hisobini ulash",
     "linkTelegram": "Telegram hisobini ulash",
-    "linkHint": "Ikkinchi kirish usulini shu hisob ichidan ulang. Boshqa hisobga ulangan usulni avtomatik ko‘chirmaymiz."
+    "linkHint": "Ikkinchi kirish usulini shu hisob ichidan ulang. Boshqa hisobga ulangan usulni avtomatik ko‘chirmaymiz.",
+    "googleConnected": "Google ulangan",
+    "telegramConnected": "Telegram ulangan"
   },
   "Study": {
     "eyebrow": "O‘Z SUR’ATINGIZDA O‘RGANING",
