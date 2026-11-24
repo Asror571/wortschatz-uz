@@ -1,0 +1,33 @@
+# Telegram bot-code login
+
+The reference site uses a Telegram bot and six-digit code. Wortschatz implements its own UI and protocol; no reference-site accounts, code, testimonials or private APIs are copied. Google sign-in remains available.
+
+## Account preservation
+
+The existing `custom:telegram` identity identifier is retained. Telegram's official OIDC `sub` is opaque and Supabase does not retain its numeric Telegram ID. Never infer a binding from a username or name. Existing users first enroll through `/login` while signed into their verified account: open **Bot orqali kodli kirishni ulash**, open the private bot from that browser, then enter the bot code. The database binds the proved bot identity to the existing OIDC subject only after both proofs succeed. `telegram_bridge_ready` blocks the provider switch until every old Telegram identity is mapped. Google identities, user UUIDs, learner roles and vocabulary are unchanged.
+
+New users receive a stable numeric Telegram subject. The same Supabase provider ID supports existing Android binaries without adding a second authentication system or storing app sessions in the bot.
+
+## Security
+
+- HTTP-only, Secure, SameSite=Lax browser binding; exact Supabase callback allowlist; S256 PKCE; OIDC state and nonce preserved.
+- 256-bit browser/transaction/authorization secrets. Two-minute six-digit code, five attempts, 30-second resend cooldown, ten-minute transaction and 60-second authorization code.
+- PostgreSQL row locks make approval and redemption single use. OTP plaintext is never stored or logged. Telegram retries re-send a deterministic HMAC-derived code for the same update.
+- Webhook secret validation precedes parsing. Only private, non-bot messages whose sender equals the chat ID are accepted. Group messages and foreign senders are ignored.
+- Tables/RPCs are inaccessible to anon/authenticated roles. Server-only service role accesses state. No fake email addresses or password reset links are used.
+- ID tokens use RS256, server-only signing keys, configured issuer/audience, five-minute lifetime and original nonce. Only public keys are served by JWKS.
+- Login errors return to the login screen rather than silently showing the dashboard.
+
+## Run and activate
+
+1. Run `npm run check` and `npx supabase migration up --local`. All schema changes are in `202611240026_telegram_bot_login.sql`.
+2. Generate ignored server-only keys with `node scripts/deploy/generate-bot-code-keys.mjs`. Supply the bot token and **existing** Telegram OIDC client secret through approved server-side credential entry. Never commit or send them through chat.
+3. Apply the same migration to cloud, provision server-only environment values on Vercel, and deploy the protected endpoints/UI. Keep the existing official Telegram provider unchanged during enrollment.
+4. Configure the bot webhook using `node --env-file=.env.production.local --env-file=.env.telegram-code.local scripts/deploy/configure-bot-code.mjs --webhook`. It refuses an unexpected project, bot or pre-existing foreign webhook, and does not drop pending updates.
+5. Enroll existing users using their own signed-in browser and private bot. Read-only preflight: the same command without flags.
+6. After enrollment succeeds, use `--enable` to change only the provider endpoints. Existing OIDC credentials are retained, enabling `--rollback` to official Telegram without credential replacement.
+7. Verify real web login and Android browser → bot → code → native callback → the original user UUID. An iOS simulator artifact exists; physical iPhone/TestFlight requires the owner's Apple signing setup and remains a separate runtime check.
+
+## Current verification boundary
+
+Local migration and security tests have passed. The new bridge is not yet activated in production. Do not describe the bot-code flow as live until cloud setup, private-bot enrollment and a real end-to-end login finish. Existing Google and official Telegram OAuth remain the live methods until that switch.

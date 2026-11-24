@@ -8,6 +8,8 @@ import { useJourney } from "@/lib/navigation/store";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { Shell } from "./shell";
+import { AuthFrame, TelegramMark } from "./auth-frame";
+import { Icon } from "@/components/design/icon";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 export function Login({
@@ -15,11 +17,13 @@ export function Login({
   telegram,
   failed,
   connected,
+  botCodeEnabled = false,
 }: {
   google: boolean;
   telegram: boolean;
   failed: boolean;
   connected: { google: boolean; telegram: boolean };
+  botCodeEnabled?: boolean;
 }) {
   const t = useTranslations("Auth");
   const { catalog } = useLearning();
@@ -48,79 +52,46 @@ export function Login({
       setBusy(false);
     }
   }
+  async function enrollBot() {
+    setBusy(true); setError(false);
+    try {
+      const r = await fetch("/auth/telegram/enroll", { method: "POST" });
+      if (!r.ok) throw new Error("enroll");
+      const raw: unknown = await r.json();
+      window.location.assign(z.object({ url: z.url() }).parse(raw).url);
+    } catch { setError(true); setBusy(false); }
+  }
+  const signedIn = !!catalog?.user || connected.google || connected.telegram;
   return (
-    <Shell>
-      <section className="surface mx-auto max-w-[560px] p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-        <h1 className="text-3xl font-bold">
-          {catalog?.user ? t("accountTitle") : t("title")}
-        </h1>
-        <p className="mt-4 leading-7 text-slate-600">
-          {catalog?.user ? t("signedIn") : t("description")}
-        </p>
-        {error ? (
-          <p
-            role="alert"
-            className="mt-5 rounded-xl border border-red-300 bg-red-50 p-4 text-red-800"
-          >
-            {t("error")}
-          </p>
-        ) : null}
-        <div className="mt-7 grid gap-3">
-          {catalog?.user ? (
-            <>
-              <p className="text-sm leading-6 text-slate-600">{t("sameAccount")}</p>
-              <Button disabled={busy || !google || connected.google} onClick={() => void start("google", "link")}>{t(connected.google ? "googleConnected" : "linkGoogle")}</Button>
-              <Button variant="outline" disabled={busy || !telegram || connected.telegram} onClick={() => void start("telegram", "link")}>{t(connected.telegram ? "telegramConnected" : "linkTelegram")}</Button>
-              <p className="text-sm leading-6 text-slate-600">{t("linkHint")}</p>
-              <Link
-                href="/auth/complete"
-                className="inline-flex items-center justify-center rounded-xl border border-border bg-white p-3 font-semibold"
-              >
-                {t("merge")}
-              </Link>
-              <Button
-                variant="outline"
-                disabled={busy}
-                onClick={() => void logout()}
-              >
-                {t("logout")}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                disabled={busy || !google}
-                onClick={() => void start("google")}
-              >
-                {t("google")}
-              </Button>
-              <Button
-                variant="outline"
-                disabled={busy || !telegram}
-                onClick={() => void start("telegram")}
-              >
-                {t("telegram")}
-              </Button>
-              
-              {!google && !telegram ? (
-                <p className="text-sm leading-6 text-slate-600">
-                  {t("providersUnavailable")}
-                </p>
-              ) : null}
-              <Link
-                href="/study"
-                className="inline-flex items-center justify-center rounded-xl border border-border p-3 font-semibold text-primary"
-              >
-                {t("guest")}
-              </Link>
-              <p className="text-sm leading-6 text-slate-600">
-                {t("guestDetail")}
-              </p>
-            </>
-          )}
-        </div>
-      </section>
-    </Shell>
+    <AuthFrame>
+      <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#edf3ec] px-3 py-2 text-xs font-semibold text-[#375a35]"><Icon name={signedIn ? "check" : "user"} className="size-4" />{t(signedIn ? "accountReady" : "welcomeLabel")}</span>
+      <h1 className="text-[28px] leading-tight font-bold tracking-tight sm:text-3xl">{t(signedIn ? "accountTitle" : "title")}</h1>
+      <p className="mt-3 leading-7 text-slate-600">{t(signedIn ? "signedIn" : "description")}</p>
+      {error ? <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800">{t("error")}</p> : null}
+      <div className="mt-7 grid gap-3" aria-busy={busy}>
+        {signedIn ? <>
+          <Button variant="outline" className="min-h-14 justify-start gap-3 rounded-xl" disabled={busy || !google || connected.google} onClick={() => void start("google", "link")}><span aria-hidden="true" className="grid size-7 place-items-center rounded-full border border-slate-200 bg-white font-bold text-slate-700">G</span>{t(connected.google ? "googleConnected" : "linkGoogle")}{connected.google ? <Icon name="check" className="ml-auto size-5 text-emerald-700" /> : null}</Button>
+          <Button variant="outline" className="min-h-14 justify-start gap-3 rounded-xl" disabled={busy || !telegram || connected.telegram} onClick={() => void start("telegram", "link")}><TelegramMark />{t(connected.telegram ? "telegramConnected" : "linkTelegram")}{connected.telegram ? <Icon name="check" className="ml-auto size-5 text-emerald-700" /> : null}</Button>
+          <p className="mt-1 text-sm leading-6 text-slate-600">{t("linkHint")}</p>
+          {botCodeEnabled && connected.telegram ? <Button variant="outline" disabled={busy} onClick={() => void enrollBot()} className="min-h-13 gap-2 rounded-xl"><TelegramMark />{t("enableBotCode")}</Button> : null}
+          <Link href="/" className="mt-3 flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#12638b] px-4 font-semibold text-white">{t("goHome")}<Icon name="arrow" /></Link>
+          <Link href="/auth/complete" className="flex min-h-12 items-center justify-center rounded-xl px-4 text-sm font-semibold text-[#12638b] hover:bg-slate-100">{t("merge")}</Link>
+          <button disabled={busy} onClick={() => void logout()} className="min-h-12 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 disabled:opacity-50">{t("logout")}</button>
+        </> : <>
+          <Button className="min-h-14 gap-3 rounded-xl bg-[#12638b] text-base hover:bg-[#0e5072]" disabled={busy || !telegram} onClick={() => void start("telegram")}><TelegramMark />{t("telegram")}</Button>
+          <p className="text-center text-xs leading-6 text-slate-500">{t("telegramHint")}</p>
+          <div aria-hidden="true" className="my-2 flex items-center gap-4 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("or")}<span className="h-px flex-1 bg-slate-200" /></div>
+          <Button variant="outline" className="min-h-14 gap-3 rounded-xl text-base" disabled={busy || !google} onClick={() => void start("google")}><span aria-hidden="true" className="text-xl font-bold text-slate-700">G</span>{t("google")}</Button>
+          {!google && !telegram ? <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">{t("providersUnavailable")}</p> : null}
+          {busy ? <p role="status" className="text-center text-sm text-slate-600">{t("openingLogin")}</p> : null}
+          <div className="mt-6 rounded-2xl border border-[#e0e5e3] bg-white p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold"><Icon name="cards" />{t("tryFirst")}</div>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{t("guestDetail")}</p>
+            <Link href="/study" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#12638b]">{t("guest")}<Icon name="arrow" className="size-4" /></Link>
+          </div>
+        </>}
+      </div>
+    </AuthFrame>
   );
 }
 export function AuthComplete() {

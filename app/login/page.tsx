@@ -2,6 +2,7 @@ import { Login } from "@/components/learning/auth";
 import { createClient } from "@/lib/supabase/server";
 import { connectedProviders } from "@/lib/auth/social";
 import { enabledProviders } from "@/lib/auth/providers";
+import { serverEnv } from "@/lib/env/server";
 export default async function Page({
   searchParams,
 }: {
@@ -15,6 +16,7 @@ export default async function Page({
       {...enabledProviders()}
       connected={connectedProviders(data.user?.identities ?? [])}
       failed={!!params.error}
+      botCodeEnabled={serverEnv.TELEGRAM_CODE_ENABLED === "true"}
     />
   );
 }
