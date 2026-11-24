@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { connectedProviders } from "@/lib/auth/social";
 import { enabledProviders } from "@/lib/auth/providers";
 import { serverEnv } from "@/lib/env/server";
+import { createAdmin } from "@/lib/supabase/admin";
 export default async function Page({
   searchParams,
 }: {
@@ -11,12 +12,20 @@ export default async function Page({
   const params = await searchParams;
   const client = await createClient();
   const { data } = await client.auth.getUser();
+  const botCodeEnabled = serverEnv.TELEGRAM_CODE_ENABLED === "true";
+  const subject = data.user?.identities?.find(i => i.provider === "custom:telegram")?.identity_data?.sub;
+  let botCodeLinked = false;
+  if (botCodeEnabled && typeof subject === "string") {
+    const result = await createAdmin().from("telegram_login_principals").select("subject").eq("subject", subject).maybeSingle();
+    botCodeLinked = !result.error && !!result.data;
+  }
   return (
     <Login
       {...enabledProviders()}
       connected={connectedProviders(data.user?.identities ?? [])}
       failed={!!params.error}
-      botCodeEnabled={serverEnv.TELEGRAM_CODE_ENABLED === "true"}
+      botCodeEnabled={botCodeEnabled}
+      botCodeLinked={botCodeLinked}
     />
   );
 }

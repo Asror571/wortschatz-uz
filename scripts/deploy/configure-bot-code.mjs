@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { execFileSync } from 'node:child_process';
 const origin = 'https://wortschatz-uz-asror571s-projects.vercel.app';
 if (process.env.APP_URL !== origin || process.env.NEXT_PUBLIC_SUPABASE_URL !== 'https://lwikngnabxriabjrcnlv.supabase.co') throw new Error('Unexpected cloud target');
 const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession:false, autoRefreshToken:false } });
@@ -11,8 +12,12 @@ if (process.argv.includes('--webhook')) {
   const token = process.env.TELEGRAM_BOT_TOKEN, secret = process.env.TELEGRAM_WEBHOOK_SECRET;
   if (!token || !secret) throw new Error('Server-only bot credentials missing');
   async function api(method, payload = {}) {
-    const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
-    const data = await r.json(); if (!r.ok || !data.ok) throw new Error(`Telegram ${method} failed (credentials not logged)`); return data.result;
+    // Pass the official API URL through stdin rather than exposing a bot token in process arguments.
+    const config = `url = ${JSON.stringify(`https://api.telegram.org/bot${token}/${method}`)}\nheader = "Content-Type: application/json"\ndata-binary = ${JSON.stringify(JSON.stringify(payload))}\n`;
+    let data;
+    try { data=JSON.parse(execFileSync('curl',['--silent','--show-error','--fail','--max-time','20','--config','-'],{input:config,encoding:'utf8',stdio:['pipe','pipe','pipe']})); }
+    catch { throw new Error(`Telegram ${method} connection failed (credentials not logged)`); }
+    if (!data.ok) throw new Error(`Telegram ${method} failed (credentials not logged)`); return data.result;
   }
   const me = await api('getMe'); if (me.username !== 'authasrorbot' || String(me.id) !== '9219136813') throw new Error('Wrong bot');
   const old = await api('getWebhookInfo'); const url = `${origin}/auth/telegram/webhook`;

@@ -173,7 +173,8 @@
     "restartLogin": "Yangi kirish so‘rovi",
     "back": "Orqaga",
     "botPrivacy": "Telefon raqamingiz so‘ralmaydi. Kod bir marta ishlaydi; uni hech kimga yubormang.",
-    "enableBotCode": "Bot orqali kodli kirishni ulash"
+    "enableBotCode": "Bot orqali kodli kirishni ulash",
+    "botCodeConnected": "Bot orqali kodli kirish ulangan"
   },
   "Study": {
     "eyebrow": "O‘Z SUR’ATINGIZDA O‘RGANING",
