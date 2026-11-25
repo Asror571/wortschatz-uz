@@ -1,0 +1,10 @@
+import { beforeEach, expect, it, vi } from "vitest";
+const f=vi.hoisted(()=>({allowed:true,signOut:vi.fn()}));
+vi.mock("../lib/auth/http",()=>({sameOrigin:(r:Request)=>r.headers.get("origin")==="https://app.example",rateLimit:async()=>f.allowed,jsonError:(error:string,status:number)=>Response.json({error},{status})}));
+vi.mock("../lib/supabase/server",()=>({createClient:async()=>({auth:{signOut:f.signOut}})}));
+import { POST } from "../app/auth/logout/route";
+beforeEach(()=>{vi.clearAllMocks();f.allowed=true;f.signOut.mockResolvedValue({error:null});});
+const request=(origin="https://app.example")=>new Request("https://app.example/auth/logout",{method:"POST",headers:{origin}});
+it("logs out this browser without revoking the mobile session",async()=>{expect((await POST(request())).status).toBe(200);expect(f.signOut).toHaveBeenCalledWith({scope:"local"});});
+it("rejects forged origins and excessive requests",async()=>{expect((await POST(request("https://evil.example"))).status).toBe(403);f.allowed=false;expect((await POST(request())).status).toBe(429);expect(f.signOut).not.toHaveBeenCalled();});
+it("does not claim success if the auth service is unavailable",async()=>{f.signOut.mockRejectedValue(new Error("network"));expect((await POST(request())).status).toBe(503);});
