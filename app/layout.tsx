@@ -7,11 +7,11 @@ import { getTranslations } from "next-intl/server";
 import "./globals.css";
 import { ClientStateProvider } from "@/components/learning/query-provider";
 import { LearningProvider } from "@/components/learning/provider";
-const mona = localFont({
-  src: "./fonts/WortSans.woff2",
-  variable: "--font-mona",
+const uiFont = localFont({
+  src: "./fonts/NotoSans-UI.woff2",
+  variable: "--font-ui",
   display: "swap",
-  weight: "200 800",
+  weight: "100 900",
 });
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");
@@ -33,7 +33,7 @@ export default async function RootLayout({
         jar.get("wortschatz_effects")?.value === "off" ? "off" : "on"
       }
     >
-      <body className={mona.variable}>
+      <body className={uiFont.variable}>
         <NextIntlClientProvider>
           <ClientStateProvider>
             <LearningProvider>

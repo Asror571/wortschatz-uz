@@ -1,10 +1,10 @@
 # PROJECT_NOTES — Wortschatz
 
-## Joriy bosqich — A, 2026-11-25
-- Qisqa audit va Telegram Saved Messages → Today guruhidagi 11 UI skrinshot tahlili tugadi.
-- A faqat hujjatlar: mahsulot kodi, DB va provider sozlamalari o‘zgarmadi.
-- Bazaviy holat: 327 test/36 fayl, lint, TypeScript va web build o‘tgan; auth dalillari `auth-supported-release.md`da.
-- Keyingi ish B; foydalanuvchi tasdig‘igacha boshlanmaydi. Har bosqich oldidan shu to‘rt qator yangilanadi.
+## Joriy bosqich — B tugadi, C tasdig‘i kutilmoqda
+- Umumiy rang/spacing/type tokenlari, web va RN komponentlari, Noto Sans glyphlari tayyor.
+- Canonical: 333 test; 56 kontrast tekshiruvi; lint/strict TS, web build va Android/iOS/web JS export o‘tdi.
+- 360px, light/dark, klaviatura, modal fokus va bottom sheet mahalliy brauzerda tekshirildi.
+- Hozir yangi APK yoki production deploy yo‘q. C ekranlar migratsiyasi uchun alohida tasdiq kerak.
 
 ## Stek va ish joylari
 Next.js16.4 App Router, React19, strict TypeScript, Tailwind4, next-intl, Supabase Auth/Postgres/Storage/RLS; Zustand/React Query; Vitest/Playwright. Mobil: Expo58, RN0.88, Expo Router, AsyncStorage va SecureStore. Mavjud stek saqlanadi; hozir papkalar ko‘chirilmaydi.

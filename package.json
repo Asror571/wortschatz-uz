@@ -14,7 +14,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:seed": "node scripts/seed.mjs",
-    "check": "npm run lint && npm run typecheck && npm test",
+    "check": "npm run design:check && npm run lint && npm run typecheck && npm test",
     "import:vocab": "python3 scripts/import_vocab/pipeline.py",
     "test:import": "python3 -m unittest discover -s tests/python -v",
     "local:configure": "node scripts/configure-local.mjs",
@@ -29,7 +29,11 @@
     "content:prepare-topics": "python3 scripts/import_topics/prepare.py",
     "test:topics": "python3 -m unittest discover -s tests/python -p test_topics.py -v",
     "content:load-topics": "node --env-file=.env.local scripts/load-owner-topics.mjs --owner-approved-internal",
-    "content:qc": "node --env-file=.env.local --import tsx scripts/quality/content-report.ts"
+    "content:qc": "node --env-file=.env.local --import tsx scripts/quality/content-report.ts",
+    "design:generate": "node scripts/design/generate-tokens.mjs",
+    "design:check": "node scripts/design/generate-tokens.mjs --check",
+    "design:report": "node --import tsx scripts/design/check-contrast.ts",
+    "prebuild": "npm run design:check"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.0",
