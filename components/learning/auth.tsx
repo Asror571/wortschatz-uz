@@ -8,6 +8,7 @@ import { useJourney } from "@/lib/navigation/store";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { Shell } from "./shell";
+import { EmailAuth } from "./email-auth";
 import { AuthFrame, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
 import { useLearning } from "./provider";
@@ -84,6 +85,7 @@ export function Login({
           <p className="text-center text-xs leading-6 text-slate-500">{t("telegramHint")}</p>
           <div aria-hidden="true" className="my-2 flex items-center gap-4 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />{t("or")}<span className="h-px flex-1 bg-slate-200" /></div>
           <Button variant="outline" className="min-h-14 gap-3 rounded-xl text-base" disabled={busy || !google} onClick={() => void start("google")}><span aria-hidden="true" className="text-xl font-bold text-slate-700">G</span>{t("google")}</Button>
+          <EmailAuth />
           {!google && !telegram ? <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">{t("providersUnavailable")}</p> : null}
           {busy ? <p role="status" className="text-center text-sm text-slate-600">{t("openingLogin")}</p> : null}
           <div className="mt-6 rounded-2xl border border-[#e0e5e3] bg-white p-5">

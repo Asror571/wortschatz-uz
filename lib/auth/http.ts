@@ -31,13 +31,14 @@ export async function rateLimit(
   request: Request,
   scope: string,
   limit = 20,
+  globalLimit = 300,
 ): Promise<boolean> {
   const admin = createAdmin();
   const ip =
     request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ??
     "shared";
   for (const [key, max] of [
-    [`global:${scope}`, 300],
+    [`global:${scope}`, globalLimit],
     [`${scope}:${createHash("sha256").update(ip).digest("hex")}`, limit],
   ] as const) {
     const { data, error } = await admin.rpc("consume_rate_limit", {

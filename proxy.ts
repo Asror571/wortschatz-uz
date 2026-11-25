@@ -1,3 +1,4 @@
+import { serverEnv } from "./lib/env/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "./lib/env/public";
@@ -7,6 +8,7 @@ export async function proxy(request: NextRequest) {
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
     publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
+      cookieOptions: { httpOnly: true, secure: new URL(serverEnv.APP_URL ?? "http://localhost:3000").protocol === "https:", sameSite: "lax", path: "/" },
       cookies: {
         getAll() {
           return request.cookies.getAll();

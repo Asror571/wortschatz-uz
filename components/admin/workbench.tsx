@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { AdminNav } from "./tools-common";
 import { BulkReview } from "./bulk-review";
-import { createClient } from "@/lib/supabase/client";
 import {
   actionSchema,
   editSchema,
@@ -98,11 +97,11 @@ export function ContentWorkbench() {
     setLogging(true);
     setAuthError(false);
     try {
-      const { error } = await createClient().auth.signInWithPassword({
-        email: email.trim(),
-        password,
+      const response = await fetch("/auth/email", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ intent: "login", email: email.trim(), password }),
       });
-      if (error) throw error;
+      if (!response.ok) throw new Error("auth");
       setPassword("");
       await reload();
     } catch {
@@ -176,7 +175,7 @@ export function ContentWorkbench() {
               onClick={() => {
                 invalidate();
                 setWorkspace(null);
-                void createClient().auth.signOut().then(reload);
+                void fetch("/auth/logout", { method: "POST" }).then((response) => { if (!response.ok) throw new Error("logout"); return reload(); }).catch(() => setAuthError(true));
               }}
             >
               {t("signOut")}

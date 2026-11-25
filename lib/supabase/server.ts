@@ -1,3 +1,4 @@
+import { serverEnv } from "@/lib/env/server";
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
@@ -8,6 +9,7 @@ export async function createClient() {
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
     publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
+      cookieOptions: { httpOnly: true, secure: new URL(serverEnv.APP_URL ?? "http://localhost:3000").protocol === "https:", sameSite: "lax", path: "/" },
       cookies: {
         getAll() {
           return store.getAll();
