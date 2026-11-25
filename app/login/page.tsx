@@ -22,6 +22,7 @@ export default async function Page({
   return (
     <Login
       {...enabledProviders()}
+      email={serverEnv.AUTH_EMAIL_ENABLED === "true"}
       connected={connectedProviders(data.user?.identities ?? [])}
       failed={!!params.error}
       botCodeEnabled={botCodeEnabled}

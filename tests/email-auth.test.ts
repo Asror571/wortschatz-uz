@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { emailCredentials, readAuthJson } from "../lib/auth/email";
-const f = vi.hoisted(() => ({ allowed: true, user: null as { id: string } | null, signIn: vi.fn(), signUp: vi.fn(), rate: vi.fn() }));
+const f = vi.hoisted(() => ({ emailEnabled: true, allowed: true, user: null as { id: string } | null, signIn: vi.fn(), signUp: vi.fn(), rate: vi.fn() }));
+vi.mock("../lib/env/server", () => ({ serverEnv: { get AUTH_EMAIL_ENABLED() { return f.emailEnabled ? "true" : "false"; } } }));
 vi.mock("../lib/auth/http", () => ({
   sameOrigin: (r: Request) => r.headers.get("origin") === "https://app.example",
   appOrigin: () => "https://app.example",
@@ -15,7 +16,7 @@ const credentials = { intent: "login", email: "user@example.com", password: "  k
 function request(body: unknown = credentials, origin = "https://app.example") {
   return new Request("https://app.example/auth/email", { method: "POST", headers: { origin, "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
-beforeEach(() => { vi.clearAllMocks(); f.allowed = true; f.user = null; f.signIn.mockResolvedValue({ data: { session: { access_token: "must-not-leak" } }, error: null }); f.signUp.mockResolvedValue({ data: { session: null }, error: null }); });
+beforeEach(() => { vi.clearAllMocks(); f.emailEnabled = true; f.allowed = true; f.user = null; f.signIn.mockResolvedValue({ data: { session: { access_token: "must-not-leak" } }, error: null }); f.signUp.mockResolvedValue({ data: { session: null }, error: null }); });
 describe("email server boundary", () => {
   it("rejects cross-origin requests without authenticating", async () => { expect((await POST(request(credentials, "https://evil.example"))).status).toBe(403); expect(f.signIn).not.toHaveBeenCalled(); });
   it("limits requests before parsing or authenticating", async () => { f.allowed = false; expect((await POST(request())).status).toBe(429); expect(f.signIn).not.toHaveBeenCalled(); });
@@ -29,3 +30,5 @@ describe("email server boundary", () => {
   it("rejects non-JSON bodies", async () => { await expect(readAuthJson(new Request("https://app.example",{method:"POST",body:"email=user@example.com"}))).rejects.toThrow(); });
   it("requires a registration password but permits existing short login passwords", () => { expect(emailCredentials.safeParse({...credentials,password:"old"}).success).toBe(true); expect(emailCredentials.safeParse({...credentials,intent:"register",password:"old"}).success).toBe(false); });
 });
+
+it("does not offer registration without a configured email service", async () => { f.emailEnabled = false; expect((await POST(request({...credentials,intent:"register"}))).status).toBe(503); expect(f.signUp).not.toHaveBeenCalled(); });

@@ -23,7 +23,7 @@ export function EmailAuth() {
       });
       if (!response.ok) { setMessage(response.status === 429 ? "emailRate" : response.status >= 500 ? "emailUnavailable" : "emailError"); return; }
       setPassword("");
-      if (intent === "login") window.location.assign("/auth/complete");
+      if (intent === "login") window.location.assign(new URL("/auth/complete", window.location.origin).href);
       else setMessage("emailConfirmation");
     } catch { setMessage("emailUnavailable"); }
     finally { setBusy(false); }

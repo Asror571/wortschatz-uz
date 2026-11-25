@@ -1,3 +1,4 @@
+import { serverEnv } from "@/lib/env/server";
 import { createHash } from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
 import { appOrigin, jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
@@ -12,6 +13,7 @@ export async function POST(request: Request) {
     const parsed = emailCredentials.safeParse(raw);
     if (!parsed.success) return jsonError("invalid", 400);
     const { email, password, intent } = parsed.data;
+    if (intent === "register" && serverEnv.AUTH_EMAIL_ENABLED !== "true") return jsonError("unavailable", 503);
     const account = createHash("sha256").update(email.toLowerCase()).digest("hex");
     if (!(await rateLimit(request, `email-account:${account}`, 5, 5))) return jsonError("rateLimit", 429);
     const client = await createClient();

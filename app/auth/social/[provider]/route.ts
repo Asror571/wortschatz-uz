@@ -1,3 +1,4 @@
+import { readAuthJson } from "@/lib/auth/email";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -11,10 +12,11 @@ export async function POST(request: Request, context: { params: Promise<{ provid
   if (!provider.success) return jsonError("provider", 404);
   if (!enabledProviders()[provider.data]) return jsonError("unavailable", 503);
   try {
-    const body: unknown = await request.json();
+    if (!(await rateLimit(request, "social-auth"))) return jsonError("rateLimit", 429);
+    let body: unknown;
+    try { body = await readAuthJson(request); } catch { return jsonError("invalid", 400); }
     const parsed = z.object({ intent: socialIntentSchema }).strict().safeParse(body);
     if (!parsed.success) return jsonError("invalid", 400);
-    if (!(await rateLimit(request, "social-auth"))) return jsonError("rateLimit", 429);
     const client = await createClient();
     const { data: { user }, error: userError } = await client.auth.getUser();
     if (parsed.data.intent === "link" && (userError || !user)) return jsonError("unauthorized", 401);

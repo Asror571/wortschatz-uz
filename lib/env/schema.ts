@@ -19,6 +19,7 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
         .regex(/^[A-Za-z0-9_]{5,32}$/)
         .optional(),
       APP_URL: z.url().optional(),
+      AUTH_EMAIL_ENABLED: z.enum(["true", "false"]).optional(),
       AUTH_GOOGLE_ENABLED: z.enum(["true", "false"]).optional(),
       AUTH_TELEGRAM_ENABLED: z.enum(["true", "false"]).optional(),
       TELEGRAM_CODE_ENABLED: z.enum(["true", "false"]).optional(),
@@ -58,6 +59,7 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       TELEGRAM_BOT_TOKEN: input.TELEGRAM_BOT_TOKEN || undefined,
       TELEGRAM_BOT_USERNAME: input.TELEGRAM_BOT_USERNAME || undefined,
       APP_URL: input.APP_URL || undefined,
+      AUTH_EMAIL_ENABLED: input.AUTH_EMAIL_ENABLED || undefined,
       AUTH_GOOGLE_ENABLED: input.AUTH_GOOGLE_ENABLED || undefined,
       AUTH_TELEGRAM_ENABLED: input.AUTH_TELEGRAM_ENABLED || undefined,
       TELEGRAM_CODE_ENABLED: input.TELEGRAM_CODE_ENABLED || undefined,
