@@ -1,3 +1,5 @@
+> Historical A1 report. This slice was subsequently promoted with learner email registration disabled by owner decision. Current evidence: `auth-supported-release.md`.
+
 # A1 — Web email auth and server cookie boundary
 
 ## Built

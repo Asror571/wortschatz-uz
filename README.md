@@ -403,3 +403,10 @@ Open `/admin` for the source/review workbench. Local development provides a read
 ## Admin tools (E2)
 
 CSV preview/private intake: `/admin/import`; source-backed category/rule management: `/admin/resources`; admin-only aggregates: `/admin/stats`. Lesson batch approval is in `/admin` and never publishes. Intake is a separate needs_review/internal_only queue, not an automatic canonical vocabulary loader. [E2 verification and remaining work](docs/admin-phase-e2-verification.md).
+
+
+### Current learner authentication (2026-11-25)
+
+Google and @authasrorbot six-digit login share Supabase identities across web and native. Link an additional provider from the existing signed-in account; no automatic cross-account merge is performed. Web sessions use HttpOnly cookies; native sessions use SecureStore. Ordinary logout affects the current session. Guest progress merge remains available.
+
+SMTP is not configured: learner email UI/registration is off by default (`AUTH_EMAIL_ENABLED=false`). Keep it off until SMTP, confirmation and recovery are verified. Admin password login still uses `/auth/email` with login intent and retains normal server role checks. No Apple/SMS provider is advertised. See `docs/auth-supported-release.md` for runtime evidence and remaining native test limits.

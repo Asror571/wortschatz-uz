@@ -1,0 +1,31 @@
+{
+  "android": {
+    "version": "0.1.3",
+    "versionCode": 5,
+    "buildId": "1f54a98f-8bcd-44cf-aa0a-b3cb8fbad655",
+    "sha256": "1ab03c3d558d8772e67e4345fac8cbf20b2c0fe96f5c66c6d0e66fb83bbba56d",
+    "sameSigningCertificateAs012": true,
+    "nativeTelegramLogin": "passed",
+    "coldRestart": "passed",
+    "webLogoutPreservesNativeSession": "passed",
+    "nativeGoogleFinalLogin": "not tested; owner chose Telegram for now"
+  },
+  "ios": {
+    "version": "0.1.3",
+    "buildId": "132f680c-9d1a-49b1-8f74-41eb27a8cdbd",
+    "target": "iPhoneSimulator",
+    "build": "finished",
+    "physicalIPhone": "not verified; Apple signing/runtime unavailable"
+  },
+  "web": {
+    "deployment": "dpl_CdWuDhUP9uvvL2oJq95kedVatyMA",
+    "source": "4cfa939ad4bb21a0e83ef06b47f37fae82a27419",
+    "google": "passed",
+    "telegramBotCode": "passed"
+  },
+  "tests": {
+    "passed": 327,
+    "files": 36
+  },
+  "productionEmailRegistration": false
+}
