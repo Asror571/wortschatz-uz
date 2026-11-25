@@ -16,6 +16,7 @@ import { learningInsights, categoryWords } from "@/lib/learning/insights";
 import { HomeSearch } from "@/components/learning/home-search";
 export function StudyHub() {
   const t = useTranslations("Nav");
+  const screen = useTranslations("Screens");
   const { catalog, status, states, now } = useLearning();
   const { ids } = useSaved();
   const localProfile = useOnboarding((s) => s.profile);
@@ -69,9 +70,6 @@ export function StudyHub() {
         </span>
         <Icon name="arrow" className="size-6 shrink-0" />
       </Link>
-      <div className="mt-5">
-        <HomeSearch />
-      </div>
       <section
         aria-label={t("learningPaths")}
         data-testid="study-selectors"
@@ -97,6 +95,21 @@ export function StudyHub() {
           );
         })}
       </section>
+      <Link href="/words" className="surface next-action mt-5">
+        <span className="path-icon">
+          <Icon name="search" />
+        </span>
+        <span className="flex-1">
+          <strong className="block">{screen("dictionary")}</strong>
+          <span className="mt-2 block text-sm text-[var(--ds-muted)]">
+            {screen("dictionaryDetail")}
+          </span>
+        </span>
+        <Icon name="chevron" />
+      </Link>
+      <div className="mt-5">
+        <HomeSearch />
+      </div>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <HubCard
           href="/study/review"

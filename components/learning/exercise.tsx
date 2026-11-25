@@ -69,7 +69,9 @@ export function Exercise({
         <p className="mb-4 text-center text-sm leading-6 text-slate-500">
           {t("flashcardHint")}
         </p>
-        <WordCard word={word} translation={flipped} />
+        <div key={flipped ? "back" : "front"} className="flash-reveal">
+          <WordCard word={word} translation={flipped} />
+        </div>
         <p className="mt-4 text-center text-xs leading-5 text-slate-600">
           {t("swipeHint")}
         </p>
@@ -79,7 +81,7 @@ export function Exercise({
           </Button>
         ) : (
           <div
-            className="mt-5 grid grid-cols-2 gap-3"
+            className="session-actions mt-5 grid grid-cols-2 gap-3"
             aria-label={t("ratingTitle")}
           >
             {(["again", "hard", "good", "easy"] as const).map((rating) => (

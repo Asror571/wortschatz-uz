@@ -1,4 +1,5 @@
 "use client";
+import { readRecords, recordKey, saveBest } from "@/lib/games/records";
 import { useEffect, useRef, useState } from "react";
 import { preloadNextAudio } from "@/lib/audio/client-cache";
 import Link from "next/link";
@@ -358,6 +359,28 @@ export function Study({
       }
     }
   }, [introductory, stage, attempts.length]);
+  const gradedAttempts = firstAttempts(attempts);
+  const success = gradedAttempts.filter((a) => a.result.correct).length;
+  useEffect(() => {
+    if (stage !== "done" || selectedMode === "auto" || !gradedAttempts.length)
+      return;
+    try {
+      const key = recordKey(catalog?.user?.id ?? "guest");
+      const records = readRecords(localStorage.getItem(key));
+      localStorage.setItem(
+        key,
+        JSON.stringify(
+          saveBest(records, selectedMode, {
+            correct: success,
+            total: gradedAttempts.length,
+          }),
+        ),
+      );
+      window.dispatchEvent(new Event("game-record"));
+    } catch {
+      /* A record is optional; restricted storage never blocks study. */
+    }
+  }, [stage, selectedMode, success, gradedAttempts.length, catalog?.user?.id]);
   if (!catalog || status !== "ready")
     return (
       <Shell>
@@ -477,8 +500,6 @@ export function Study({
     }
     begin(rest);
   }
-  const gradedAttempts = firstAttempts(attempts);
-  const success = gradedAttempts.filter((a) => a.result.correct).length;
   const difficult = [
     ...new Map(
       attempts.filter((a) => !a.result.correct).map((a) => [a.word.id, a.word]),

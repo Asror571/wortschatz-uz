@@ -290,10 +290,10 @@ test("study selectors stay separate from the five-tab review navigation", async 
   }
   const nav = page.getByRole("navigation", { name: "Asosiy navigatsiya" });
   await expect(nav.getByRole("link")).toHaveCount(5);
-  await nav.getByRole("link", { name: "Takrorlash", exact: true }).click();
-  await expect(page).toHaveURL(/\/study\/review$/);
+  await nav.getByRole("link", { name: "O‘yinlar", exact: true }).click();
+  await expect(page).toHaveURL(/\/games$/);
   await expect(
-    nav.getByRole("link", { name: "Takrorlash", exact: true }),
+    nav.getByRole("link", { name: "O‘yinlar", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await expect(
     nav.getByRole("link", { name: "O‘rganish", exact: true }),

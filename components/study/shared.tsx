@@ -18,7 +18,7 @@ import {
   sessionHref,
   collectionHref,
 } from "@/lib/navigation/core";
-import { ProgressRing } from "@/components/learning/progress-ring";
+import { ProgressBar } from "@/components/ui/primitives";
 export function useFilterURL() {
   const path = usePathname(),
     params = useSearchParams();
@@ -163,12 +163,12 @@ export function HubCard({
           </span>
         ) : null}
       </span>
-      <span className="shrink-0 [&>div]:size-16 [&_span]:text-base sm:[&>div]:size-24 sm:[&_span]:text-xl">
-        {total > 0 ? (
-          <ProgressRing value={seen} max={total} label={title} />
-        ) : null}
-      </span>
       <Icon name="chevron" className="size-4 shrink-0 text-primary" />
+      {total > 0 ? (
+        <div className="basis-full">
+          <ProgressBar value={seen} total={total} label={title} />
+        </div>
+      ) : null}
     </Link>
   );
 }

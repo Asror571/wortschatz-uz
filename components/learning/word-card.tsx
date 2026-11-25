@@ -4,9 +4,9 @@ import type { Word } from "@/lib/learning/schema";
 import { WordPicture } from "./word-picture";
 import { AudioPlayer } from "@/components/audio/player";
 const articles = {
-  der: { symbol: "■", className: "text-blue-800" },
-  die: { symbol: "▲", className: "text-red-800" },
-  das: { symbol: "●", className: "text-green-800" },
+  der: { symbol: "■", className: "text-[var(--ds-der)]" },
+  die: { symbol: "▲", className: "text-[var(--ds-die)]" },
+  das: { symbol: "●", className: "text-[var(--ds-das)]" },
 } as const;
 export function GermanWord({ word }: { word: Word }) {
   const article = word.article ? articles[word.article] : null;

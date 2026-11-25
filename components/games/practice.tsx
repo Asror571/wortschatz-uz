@@ -1,4 +1,5 @@
 "use client";
+import { GameBest } from "./record";
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -30,6 +31,7 @@ const icons: Record<PracticeMode, IconName> = {
 };
 export function PracticeHub() {
   const t = useTranslations("Games");
+  const screen = useTranslations("Screens");
   const { catalog, status, states } = useLearning();
   const [stage, setStage] = useState("all");
   const [mode, setMode] = useState<PracticeMode | null>(null);
@@ -85,6 +87,85 @@ export function PracticeHub() {
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
             {t("intro")}
           </p>
+          <section
+            className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            aria-label={screen("gamesTitle")}
+          >
+            {(
+              [
+                {
+                  key: "article",
+                  icon: "cards",
+                  href: "/articles",
+                  ready: words.some((w) => w.article && !w.pl_only),
+                },
+                {
+                  key: "matching",
+                  icon: "grid",
+                  href: "/study/session?mode=matching&practice=1&start=1",
+                  ready: words.length >= 6,
+                },
+                {
+                  key: "listening",
+                  icon: "headphones",
+                  href: "/study/session?mode=listening&practice=1&start=1",
+                  ready: words.some((w) => w.audio_word_url),
+                },
+                {
+                  key: "typing",
+                  icon: "book",
+                  href: "/study/session?mode=typing&practice=1&start=1",
+                  ready: words.length > 0,
+                },
+                {
+                  key: "quiz",
+                  icon: "spark",
+                  href: "/study/session?mode=multiple_choice_de_uz&practice=1&start=1",
+                  ready: words.length >= 4,
+                },
+              ] as const
+            ).map((game) => (
+              <article
+                key={game.key}
+                className="surface flex flex-col gap-4 p-5"
+              >
+                <span className="path-icon">
+                  <Icon name={game.icon} />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-[var(--ds-muted)]">
+                    {screen("level")}
+                  </p>
+                  <h2 className="mt-2 text-xl font-bold">{screen(game.key)}</h2>
+                  <p className="mt-2 text-sm leading-6 text-[var(--ds-muted)]">
+                    {screen(`${game.key}Detail`)}
+                  </p>
+                </div>
+                <GameBest
+                  mode={
+                    game.key === "quiz" ? "multiple_choice_de_uz" : game.key
+                  }
+                />
+                {game.ready ? (
+                  <Link className="primary-link mt-auto" href={game.href}>
+                    {screen("start")}
+                    <Icon name="arrow" />
+                  </Link>
+                ) : (
+                  <>
+                    <Button className="mt-auto" disabled>
+                      {screen("start")}
+                    </Button>
+                    <p className="text-xs leading-5 text-[var(--ds-muted)]">
+                      {screen(
+                        game.key === "listening" ? "audioPending" : "needWords",
+                      )}
+                    </p>
+                  </>
+                )}
+              </article>
+            ))}
+          </section>
           <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)] p-5">
             <p className="flex items-center gap-2 text-sm font-bold text-primary">
               <Icon name="spark" className="size-4" />

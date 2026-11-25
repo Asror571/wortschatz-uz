@@ -1,10 +1,11 @@
 # PROJECT_NOTES — Wortschatz
 
-## Joriy bosqich — B tugadi, C tasdig‘i kutilmoqda
-- Umumiy rang/spacing/type tokenlari, web va RN komponentlari, Noto Sans glyphlari tayyor.
-- Canonical: 333 test; 56 kontrast tekshiruvi; lint/strict TS, web build va Android/iOS/web JS export o‘tdi.
-- 360px, light/dark, klaviatura, modal fokus va bottom sheet mahalliy brauzerda tekshirildi.
-- Hozir yangi APK yoki production deploy yo‘q. C ekranlar migratsiyasi uchun alohida tasdiq kerak.
+## Joriy bosqich — C tugadi, D tasdig‘i kutilmoqda
+- Home/Study/Flashcard/Games/Profile web va RN;5 tab, eski lug‘at/review yo‘llari saqlandi.
+- Haqiqiy mahalliy rekordlar; qisqa native mashqlar SRS/XP’dan alohida. Gaplash faqat D kutish holati.
+- Canonical335 unit; release300 passed/1 old skipped;14 brauzer sinovi passed;native lint/TS va Android/iOS/web JS export o‘tdi.
+- Ekranlar: `SCREENS_C.md`; yangi binary/deploy F’da, fizik iOS hali tekshirilmagan.
+- D uchun alohida tasdiq kutiladi; audio katalogi/provider/auth/kontent nashri o‘zgarmadi.
 
 ## Stek va ish joylari
 Next.js16.4 App Router, React19, strict TypeScript, Tailwind4, next-intl, Supabase Auth/Postgres/Storage/RLS; Zustand/React Query; Vitest/Playwright. Mobil: Expo58, RN0.88, Expo Router, AsyncStorage va SecureStore. Mavjud stek saqlanadi; hozir papkalar ko‘chirilmaydi.
