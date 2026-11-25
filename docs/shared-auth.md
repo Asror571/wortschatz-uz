@@ -55,3 +55,39 @@ Final source verification: 256 canonical tests passed; isolated web 225 passed p
 Both native builds finished. Android: artifacts/mobile/Wortschatz-Sinov-0.1.2.apk, SHA-256 0b3fae54442511b1234a1ca5280368c045a5b6883a2af22cf54e41320910fcd1. Its signing certificate matched the installed 0.1.1 binary, all 15 picture hashes were present, and scans found zero actual server-secret values or Google client-secret patterns in the packaged JS. adb install -r succeeded without data clearing; installed 0.1.2/versionCode4 was verified. The existing saved-session CTA was still visible. Native login showed an enabled Google button and disabled Telegram; Google launched the Chrome auth browser. Chrome first-run onboarding appeared, so no Chrome terms or device Google credentials were entered. Back cancelled cleanly to the app, with the Google button usable again and no error. A real native Google session and cross-client UUID comparison remain unverified and need the owner's Google sign-in on their device. Browser-launch/cancellation is not an end-to-end native login claim.
 
 Screenshots: docs/screenshots/android-012-google-login.png and android-google-browser-first-run.png. iOS simulator artifact: artifacts/mobile/Wortschatz-iOS-Simulator-0.1.2.app. Info.plist verified version0.1.2, bundleuz.wortschatz.internal, iPhoneSimulator only. Its packaged JS matched zero actual server-secret values and zero Google client-secret patterns. This is not a physical-device IPA or TestFlight release; the owner has no Apple Developer membership. No iPhone runtime check was possible on Ubuntu.
+
+
+## Telegram OIDC provider prepared
+
+Owner switched @authasrorbot to OpenID Connect using Telegram's native UI after approving provider conversion and secret transfer to Supabase. Client ID9219136813 was read from BotFather's visible OIDC settings; its new OIDC secret was entered only into Supabase's custom-provider UI, not saved in source or local env. Supabase provider custom:telegram now exists and is enabled. Admin API verified exact client ID, issuerhttps://oauth.telegram.org, scopesopenid/profile, email_optionaltrue, PKCEtrue and nonce checks enabled. Public provider settings were re-applied idempotently and no user identities, user roles or learning content were changed.
+
+Blocked remaining step: BotFather must persist the exact redirect URI https://lwikngnabxriabjrcnlv.supabase.co/auth/v1/callback. Direct BotFather web UI allowed typing a URL, but reload did not retain it; Telegram's native mini-app save control is unavailable through current iframe automation. Do not claim callback registration completed. AUTH_TELEGRAM_ENABLED stays false in production until callback registration and a real OAuth/link test succeed. Google remains enabled. Native0.1.2 reads provider availability at runtime and does not require a new binary solely to turn on the configured Telegram provider.
+
+
+## Actual production Telegram attempt
+
+Owner requested activation and real testing. AUTH_TELEGRAM_ENABLED was set true and deployment dpl_9J14iNonnhmMqS5mgzMHNjGkiYHg (source6ddb76ab0ace0f9291129e08b10ef348b2f3e1ae) became READY. In the existing Google-authenticated browser, the Telegram link button became enabled and the linkIdentity flow reached oauth.telegram.org/auth. Telegram returned plain `redirect_uri required`. The actual authorization URL was verified to contain the exact expected redirect_uri and client_id; a minimal documented public-parameter request returned the same error. This establishes a provider-side authorization failure, not successful Telegram authentication. No Telegram identity was linked and no successful Telegram session is claimed. Error proof: docs/screenshots/telegram-redirect-error.png.
+
+The production gate was restored to false to avoid exposing a known failing flow. Restoration deployment: dpl_CEkqKJKV3oyyUuD65P3VvtWKwa2i. Google stays enabled. The underlying Telegram redirect registration/authorization problem remains unresolved; do not bypass it with legacy synthetic-email users, copied sessions, nonce disabling or unverified JWTs.
+
+
+## Telegram domain attempt — 2026-11-24
+
+Used the authorized BotFather chat “Set domain” operation with the exact approved Supabase callback. BotFather replied “Success! Domain updated.” This does not establish OIDC redirect registration: both the official Supabase-generated authorization request and a browser request to Telegram’s documented authorization endpoint still returned literal `redirect_uri required`. The custom provider was not recreated, secrets were not rotated, and production Telegram remains disabled. Mini-app iframe navigation still fails in the browser-control adapter despite resolving a visible bot link; standalone editing cannot persist the host-native Save control. No Telegram session or linked identity was established. Proof: docs/screenshots/telegram-redirect-error-nov24.png. Real native login and matching cross-client UUID remain unverified.
+
+
+## Callback accepted and Telegram activation — 2026-11-24
+
+After the owner entered the exact callback in BotFather, Telegram's documented authorization endpoint returned a real login page instead of `redirect_uri required`. No visible Save control was present, so do not instruct the owner to find one. Both a minimal public request and Supabase's generated OIDC/PKCE URL reached that page. Production deployment dpl_CPHNPGjAVyS4YszrrV7MjwVYih1X (source 6ddb76ab0ace0f9291129e08b10ef348b2f3e1ae) is READY with AUTH_TELEGRAM_ENABLED=true. Existing Google-authenticated web account offered “Telegram hisobini ulash”; that actual linkIdentity flow reached Telegram's phone confirmation QR. Owner confirmation is pending; no linked Telegram identity or finished login is claimed. Screenshots: docs/screenshots/telegram-authorization-ready.png and telegram-link-confirmation.png.
+
+Android installed 0.1.2 reads the live flag and now shows an enabled Telegram button. Clicking it launched the system Chrome auth browser, which reached first-run Chrome onboarding. This is a launch/cancel test, not completed native OAuth. Back returned without consenting to Chrome terms, clearing data, or replacing accounts. Screenshot: docs/screenshots/android-telegram-enabled.png. Web/native final sessions and matching user UUID still require completed real login. iPhone runtime remains untested on Ubuntu.
+
+
+## Real Telegram identity link confirmed — 2026-11-24
+
+After the owner completed Telegram confirmation in the fresh web flow, Supabase admin getUserById verified that the original Google account now has exactly two identities: google and custom:telegram. Account count remains one; no second user was created. The authenticated /login UI visibly shows both disabled “Google ulangan” and “Telegram ulangan” controls. Evidence: docs/screenshots/google-telegram-linked.png. This confirms real web account linking. A standalone native login returning the same UUID and iPhone runtime remain unverified; do not conflate web linking with completed native OAuth.
+
+
+## Bot-code Android runtime verification — 2026-11-25
+
+The current provider is the server-side bot-code OIDC bridge documented in `telegram-bot-code.md`; earlier official-Telegram device-approval failures above are historical. Real bot-code login from installed Android 0.1.2/versionCode4 completed through the system browser and returned to the native profile. The original UUID was retained and account count stayed one. Both linked-provider labels appeared. Reopening retained the session; local sign-out worked. An incorrect six-digit code was rejected before the successful fresh flow. No native session was copied from the web browser. Evidence: `docs/screenshots/android-bot-login-confirmed.png`. Google web login passed today. Native Google final sign-in and physical iPhone remain unverified.
