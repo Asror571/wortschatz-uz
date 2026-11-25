@@ -6,6 +6,10 @@ export async function GET(request: Request) {
   try {
     if (!(await rateLimit(request, "callback", 30))) throw new Error("rate");
     const params = new URL(request.url).searchParams;
+    if (params.has("error")) {
+      const value = params.get("error_code") ?? "provider_error";
+      console.warn("social_auth_callback", { code: /^[a-z_]{1,80}$/.test(value) ? value : "provider_error" });
+    }
     if (params.has("error") || params.getAll("code").length !== 1) throw new Error("callback");
     const code = params.get("code");
     if (!code) throw new Error("code");

@@ -11,7 +11,7 @@ New users receive a stable numeric Telegram subject. The same Supabase provider 
 ## Security
 
 - HTTP-only, Secure, SameSite=Lax browser binding; exact Supabase callback allowlist; S256 PKCE; OIDC state and nonce preserved.
-- 256-bit browser/transaction/authorization secrets. Two-minute six-digit code, five attempts, 30-second resend cooldown, ten-minute transaction and 60-second authorization code.
+- 256-bit browser/transaction/authorization secrets. Two-minute six-digit code, five attempts, 30-second resend cooldown, four-minute OAuth window (ten minutes for initial enrollment) and 60-second authorization code.
 - PostgreSQL row locks make approval and redemption single use. OTP plaintext is never stored or logged. Telegram retries re-send a deterministic HMAC-derived code for the same update.
 - Webhook secret validation precedes parsing. Only private, non-bot messages whose sender equals the chat ID are accepted. Group messages and foreign senders are ignored.
 - Tables/RPCs are inaccessible to anon/authenticated roles. Server-only service role accesses state. No fake email addresses or password reset links are used.
@@ -30,4 +30,6 @@ New users receive a stable numeric Telegram subject. The same Supabase provider 
 
 ## Current verification boundary
 
-Local migration and security tests have passed. The new bridge is not yet activated in production. Do not describe the bot-code flow as live until cloud setup, private-bot enrollment and a real end-to-end login finish. Existing Google and official Telegram OAuth remain the live methods until that switch.
+The migration is applied locally and in cloud with a recorded migration version. The owner enrolled through a real private-bot code. The provider was switched without changing its client credentials. Real web bot-code login reached /auth/complete; the authorization grant was redeemed, the original Google/Telegram user UUID was retained, and account count remained one. Google web login was re-tested successfully on 2026-11-25. Android real return-to-app verification is in progress; physical iPhone remains unverified.
+
+Observed upstream Supabase state expiration rejects a delayed old flow. New OAuth transactions now expire locally after four minutes and the UI shows remaining time, before the upstream state expires. Expired/cooldown/locked bot requests receive a safe explanatory message rather than silence.

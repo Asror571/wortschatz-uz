@@ -25,7 +25,10 @@ export async function POST(request: Request) {
     const code = deliveryCode(cfg.pepper, id, user, update_id);
     const issued = await admin.rpc("issue_telegram_login_code", { p_id: id, p_telegram_id: user, p_name: message.from.first_name, p_update: update_id, p_hash: codeDigest(cfg.pepper, id, code) });
     if (issued.error) return new Response(null, { status: 503 });
-    if (issued.data !== true) return Response.json({ ok: true });
+    if (issued.data !== true) {
+      const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: "Yangi kod hozir berilmadi. Kirish oynasiga qayting va oxirgi kodingizni tekshiring. So‘rov eskirgan yoki urinishlar tugagan bo‘lsa, kirishni qaytadan boshlang.", protect_content: true }) });
+      return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+    }
     const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: `Wortschatz kirish kodi: ${code}\n\nKod 2 daqiqa amal qiladi va faqat kirishni boshlagan oynada ishlaydi. Uni hech kimga bermang. Yangi kod uchun saytga qaytib, botni qayta oching.`, protect_content: true }) });
     if (!sent.ok) return new Response(null, { status: 503 });
     return Response.json({ ok: true }, { headers: noStore });

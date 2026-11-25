@@ -39,7 +39,7 @@ export async function browserTransaction() {
   const { data, error } = await createAdmin().from("telegram_login_transactions").select("id,browser_hash,expires_at,approved_at").eq("id", id).maybeSingle();
   const parsed = transactionSchema.safeParse(data);
   if (error || !parsed.success || parsed.data.approved_at || Date.parse(parsed.data.expires_at) <= Date.now() || !constantEqual(parsed.data.browser_hash, digest(browser))) return null;
-  return { id, browser };
+  return { id, browser, expiresAt: parsed.data.expires_at };
 }
 export function signingKeys() {
   const privateKey = createPrivateKey(botConfig().privateKey);

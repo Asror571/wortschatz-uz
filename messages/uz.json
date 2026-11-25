@@ -169,12 +169,13 @@
     "newCode": "Botdan yangi kod olish",
     "codeError": "Kod noto‘g‘ri, eskirgan yoki urinishlar tugagan. Botdan yangi kod oling; kerak bo‘lsa kirishni qayta boshlang.",
     "codeExpiredTitle": "Kirishni qayta boshlaymiz",
-    "codeExpired": "Bu kirish so‘rovining muddati tugagan yoki u boshqa oynada boshlangan. Xavfsizlik uchun yangi so‘rov oching.",
-    "restartLogin": "Yangi kirish so‘rovi",
+    "codeExpired": "Bu kirish so‘rovining muddati tugagan yoki u boshqa oynada boshlangan. Ilovadan kirayotgan bo‘lsangiz, bu brauzer oynasini yoping va ilovada kirishni qayta boshlang.",
+    "restartLogin": "Web orqali qayta boshlash",
     "back": "Orqaga",
     "botPrivacy": "Telefon raqamingiz so‘ralmaydi. Kod bir marta ishlaydi; uni hech kimga yubormang.",
     "enableBotCode": "Bot orqali kodli kirishni ulash",
-    "botCodeConnected": "Bot orqali kodli kirish ulangan"
+    "botCodeConnected": "Bot orqali kodli kirish ulangan",
+    "loginWindowTime": "Kirish oynasi yana {time} amal qiladi."
   },
   "Study": {
     "eyebrow": "O‘Z SUR’ATINGIZDA O‘RGANING",

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
@@ -7,12 +7,19 @@ import { AuthFrame, TelegramMark } from "./auth-frame";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/design/icon";
 
-export function TelegramCode({ botUrl, username }: { botUrl: string | null; username: string }) {
+export function TelegramCode({ botUrl, username, expiresAt }: { botUrl: string | null; username: string; expiresAt: string | null }) {
   const t = useTranslations("Auth");
   const [stage, setStage] = useState<"start" | "code">("start");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  useEffect(() => {
+    if (!expiresAt) return;
+    const update = () => setRemaining(Math.max(0, Math.ceil((Date.parse(expiresAt) - Date.now()) / 1000)));
+    const first = setTimeout(update, 0), timer = setInterval(update, 1000);
+    return () => { clearTimeout(first); clearInterval(timer); };
+  }, [expiresAt]);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!/^\d{6}$/.test(code) || busy) return;
     setBusy(true); setFailed(false);
@@ -24,7 +31,7 @@ export function TelegramCode({ botUrl, username }: { botUrl: string | null; user
     } catch { setFailed(true); setBusy(false); }
   }
   return <AuthFrame>
-    {!botUrl ? <>
+    {!botUrl || remaining === 0 ? <>
       <h1 className="text-3xl font-bold tracking-tight">{t("codeExpiredTitle")}</h1><p role="alert" className="mt-4 leading-7 text-slate-600">{t("codeExpired")}</p>
       <Link href="/login" className="mt-7 flex min-h-12 items-center justify-center rounded-xl bg-[#12638b] px-5 font-semibold text-white">{t("restartLogin")}</Link>
     </> : <>
@@ -32,6 +39,7 @@ export function TelegramCode({ botUrl, username }: { botUrl: string | null; user
       <span className="mb-5 grid size-12 place-items-center rounded-2xl bg-[#e5f3fa] text-[#12638b]"><TelegramMark /></span>
       <h1 className="text-[28px] leading-tight font-bold tracking-tight sm:text-3xl">{t(stage === "start" ? "botTitle" : "codeTitle")}</h1>
       <p className="mt-3 leading-7 text-slate-600">{t(stage === "start" ? "botDescription" : "codeDescription", { username })}</p>
+      {remaining !== null ? <p className="mt-3 text-xs font-medium tabular-nums text-slate-500">{t("loginWindowTime", { time: `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}` })}</p> : null}
       {stage === "start" ? <>
         <ol className="mt-7 grid gap-5 rounded-2xl border border-[#e0e5e3] bg-white p-5">
           {(["botStep1", "botStep2", "botStep3"] as const).map((key, i) => <li key={key} className="flex gap-3 text-sm leading-6"><span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#eef4ef] text-xs font-bold">{i + 1}</span><span>{t(key, { username })}</span></li>)}

@@ -4,6 +4,8 @@ import { z } from "zod";
 export const botCodeSchema = z.string().regex(/^\d{6}$/);
 export const opaqueSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 export const transactionSeconds = 600;
+// Finish before the upstream Supabase OAuth state expires; enrollment has no upstream state.
+export const oauthWindowSeconds = 240;
 export const codeSeconds = 120;
 export function opaque() { return randomBytes(32).toString("base64url"); }
 export function digest(value: string) { return createHash("sha256").update(value).digest("hex"); }
