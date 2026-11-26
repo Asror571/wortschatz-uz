@@ -19,7 +19,10 @@ describe("environment validation", () => {
       }),
     ).not.toHaveProperty("SUPABASE_SERVICE_ROLE_KEY"));
   it("allows absent future server integrations but rejects malformed supplied keys", () => {
-    expect(parseServerEnv({})).toEqual({});
+    expect(parseServerEnv({})).toEqual({
+      SPEAK_ENABLED: "false",
+      AI_ENABLED: "false",
+    });
     expect(() => parseServerEnv({ TELEGRAM_BOT_TOKEN: "bad" })).toThrow();
   });
 });
@@ -42,5 +45,11 @@ it("fails startup for partially enabled authentication", () => {
 
 it("requires complete server configuration before enabling Telegram OIDC", () => {
   expect(() => parseServerEnv({ AUTH_TELEGRAM_ENABLED: "true" })).toThrow();
-  expect(parseServerEnv({ AUTH_TELEGRAM_ENABLED: "true", APP_URL: "https://app.example", SUPABASE_SERVICE_ROLE_KEY: "test-server-key-long-enough" }).AUTH_TELEGRAM_ENABLED).toBe("true");
+  expect(
+    parseServerEnv({
+      AUTH_TELEGRAM_ENABLED: "true",
+      APP_URL: "https://app.example",
+      SUPABASE_SERVICE_ROLE_KEY: "test-server-key-long-enough",
+    }).AUTH_TELEGRAM_ENABLED,
+  ).toBe("true");
 });

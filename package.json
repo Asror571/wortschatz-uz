@@ -33,7 +33,9 @@
     "design:generate": "node scripts/design/generate-tokens.mjs",
     "design:check": "node scripts/design/generate-tokens.mjs --check",
     "design:report": "node --import tsx scripts/design/check-contrast.ts",
-    "prebuild": "npm run design:check"
+    "prebuild": "npm run design:check",
+    "test:speak": "npx --yes node@24 --env-file=.env.local ./node_modules/@playwright/test/cli.js test -c playwright.speak.config.ts",
+    "speak:cleanup": "node --env-file=.env.local scripts/speak/cleanup.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.0",
@@ -50,7 +52,9 @@
     "server-only": "0.0.1",
     "tailwind-merge": "3.7.0",
     "zod": "4.6.7",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.0",
+    "livekit-client": "^2.25.0",
+    "livekit-server-sdk": "^2.20.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

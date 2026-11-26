@@ -1,4 +1,5 @@
 "use client";
+import { AiWaitlist } from "./ai-waitlist";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
@@ -128,6 +129,9 @@ export function StudyHub() {
           seen={savedProgress.mastered}
           total={savedProgress.total}
         />
+      </div>
+      <div className="mt-5">
+        <AiWaitlist compact />
       </div>
       {favorites.length ? (
         <section className="mt-7">

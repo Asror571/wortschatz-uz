@@ -1,11 +1,11 @@
 # PROJECT_NOTES — Wortschatz
 
-## Joriy bosqich — C tugadi, D tasdig‘i kutilmoqda
-- Home/Study/Flashcard/Games/Profile web va RN;5 tab, eski lug‘at/review yo‘llari saqlandi.
-- Haqiqiy mahalliy rekordlar; qisqa native mashqlar SRS/XP’dan alohida. Gaplash faqat D kutish holati.
-- Canonical335 unit; release300 passed/1 old skipped;14 brauzer sinovi passed;native lint/TS va Android/iOS/web JS export o‘tdi.
-- Ekranlar: `SCREENS_C.md`; yangi binary/deploy F’da, fizik iOS hali tekshirilmagan.
-- D uchun alohida tasdiq kutiladi; audio katalogi/provider/auth/kontent nashri o‘zgarmadi.
+## Joriy bosqich — D tugadi, E tasdig‘i kutilmoqda
+- Speak/AI waitlist kodi va027 migratsiya tayyor; faqat local bazaga qo‘llandi.
+- Ikki izolyatsiyalangan sessiyada haqiqiy WebRTC test audio; mikrofon/auth/18+/origin/report/block/network/expiry va waitlist sinovlari o‘tdi.
+- Canonical345 unit; release310 passed/1 old skipped;3 audio E2E +12 learner regression; web build va native lint/TS/JS export tekshirildi.
+- Cloud defaultfalse; WSS+15s persistent cleanup worker va signed native/haqiqiy qurilma tekshiruvi F’da. Tafsilot: `SPEAK_D.md`.
+- E’da kod/CI/i18n/monitoring va Expo fingerprint→minimatch build-tool zanjiridagi4 moderate advisory tekshiriladi; Expo downgrade qilinmadi.
 
 ## Stek va ish joylari
 Next.js16.4 App Router, React19, strict TypeScript, Tailwind4, next-intl, Supabase Auth/Postgres/Storage/RLS; Zustand/React Query; Vitest/Playwright. Mobil: Expo58, RN0.88, Expo Router, AsyncStorage va SecureStore. Mavjud stek saqlanadi; hozir papkalar ko‘chirilmaydi.
