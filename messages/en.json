@@ -117,7 +117,7 @@
     "google": "Google",
     "telegram": "Telegram",
     "guest": "Start as guest",
-    "guestDetail": "Lektion 1 is open in guest mode. Progress is stored on this device.",
+    "guestDetail": "Practise with available public collections as a guest. Progress stays on this device.",
     "providersUnavailable": "Google and Telegram are still being configured. You can continue as a guest for now.",
     "error": "Failed to merge login or progress. Please try again.",
     "accountTitle": "My account",
