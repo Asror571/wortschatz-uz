@@ -98,7 +98,7 @@ export function ProgressOverview() {
           <section className="dark-hero rounded-3xl p-5">
             <Icon name="repeat" className="mb-4 size-6 text-[#dbe8ad]" />
             <h2 className="text-lg font-extrabold">{t("nextTitle")}</h2>
-            <p className="mt-3 text-sm leading-6 text-[var(--border)]">
+            <p className="mt-3 text-sm leading-6 text-[var(--ds-onHeroMuted)]">
               {t(
                 info.due.length
                   ? "dueNow"

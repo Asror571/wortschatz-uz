@@ -1,7 +1,8 @@
 "use client";
+import { track } from "@/lib/observability/client";
 import { AiWaitlist } from "./ai-waitlist";
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Shell } from "@/components/learning/shell";
 import { useLearning } from "@/components/learning/provider";
@@ -32,6 +33,18 @@ function SpeakBody() {
   const status = call.data?.status;
   const active = status?.state === "matched",
     waiting = status?.state === "waiting";
+  const tracked = useRef<string | null>(null);
+  const sessionId = active ? status.session_id : null;
+  useEffect(() => {
+    if (
+      sessionId &&
+      call.transport === "connected" &&
+      tracked.current !== sessionId
+    ) {
+      tracked.current = sessionId;
+      track("speak_connected");
+    }
+  }, [sessionId, call.transport]);
   const elapsed = waiting
     ? Math.max(0, Math.floor((call.now - Date.parse(status.queued_at)) / 1000))
     : 0;

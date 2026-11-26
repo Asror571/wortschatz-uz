@@ -1,4 +1,5 @@
 "use client";
+import { Language } from "@/components/preferences/language";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Shell } from "@/components/learning/shell";
@@ -44,6 +45,7 @@ export function ProfileHome() {
           ))}
         </div>
       </Card>
+      <Language />
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {[
           {

@@ -1,3 +1,7 @@
-import { jsonError } from "@/lib/auth/http";
-/** Legacy widget is retired: use the shared OIDC flow, never synthetic email accounts. */
-export function POST() { return jsonError("legacy_auth_retired", 410); }
+import { jsonError, sameOrigin } from "@/lib/auth/http";
+/** Legacy widget remains retired. Reject cross-origin requests before returning its tombstone. */
+export function POST(request: Request) {
+  return sameOrigin(request)
+    ? jsonError("legacy_auth_retired", 410)
+    : jsonError("origin", 403);
+}

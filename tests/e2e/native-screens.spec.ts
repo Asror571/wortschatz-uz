@@ -100,3 +100,29 @@ test("native matching solves six unique source-backed pairs", async ({
     page.getByText("6 / 6 ta to‘g‘ri", { exact: true }),
   ).toBeVisible();
 });
+
+test("native interface language updates tabs and survives a cold web reload", async ({
+  page,
+}) => {
+  await page.goto(origin + "/profile");
+  await page.getByRole("radio", { name: "English", exact: true }).click();
+  await expect(
+    page.getByRole("tab", { name: "Study", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("tab", { name: "Study", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("radio", { name: "English", exact: true }),
+  ).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("radio", { name: "Русский", exact: true }).click();
+  await expect(
+    page.getByRole("tab", { name: "Учиться", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

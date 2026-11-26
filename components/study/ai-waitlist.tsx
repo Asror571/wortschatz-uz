@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/observability/client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -36,6 +37,7 @@ export function AiWaitlist({ compact = false }: { compact?: boolean }) {
           ? { action: "unwaitlist" }
           : { action: "waitlist", consent: true },
       );
+      if (!joined && next.waitlisted) track("waitlist_joined");
       setJoined(next.waitlisted);
     } catch {
       setError(true);

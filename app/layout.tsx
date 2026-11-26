@@ -1,9 +1,10 @@
+import { PageMetrics } from "@/components/preferences/metrics";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import "./globals.css";
 import { ClientStateProvider } from "@/components/learning/query-provider";
 import { LearningProvider } from "@/components/learning/provider";
@@ -23,11 +24,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const jar = await cookies();
+  const locale = await getLocale();
   const theme =
     jar.get("wortschatz_theme")?.value === "dark" ? "dark" : "light";
   return (
     <html
-      lang="uz"
+      lang={locale}
       data-theme={theme}
       data-effects={
         jar.get("wortschatz_effects")?.value === "off" ? "off" : "on"
@@ -37,7 +39,10 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <ClientStateProvider>
             <LearningProvider>
-              <Experience>{children}</Experience>
+              <Experience>
+                <PageMetrics />
+                {children}
+              </Experience>
             </LearningProvider>
           </ClientStateProvider>
         </NextIntlClientProvider>

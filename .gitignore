@@ -28,3 +28,5 @@ artifacts/quality/
 
 # Private internal Android build artifacts.
 artifacts/mobile/
+
+.cache/

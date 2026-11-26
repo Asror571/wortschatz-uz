@@ -1364,5 +1364,20 @@
     "topic": "Tanishuvdan boshlang",
     "promptsHint": "Manbadagi tanishuv savollarini qo‘llang yoki bilgan so‘zlaringiz bilan o‘zingizni tanishtiring.",
     "back": "O‘rganishga qaytish"
+  },
+  "Locale": {
+    "label": "Interfeys tili",
+    "detail": "Til shu qurilmada saqlanadi. Nemischa so‘zlar va o‘zbekcha tarjimalar o‘zgarmaydi.",
+    "saveError": "Tilni saqlab bo‘lmadi. Qayta urinib ko‘ring."
+  },
+  "Diagnostics": {
+    "label": "Ixtiyoriy diagnostika",
+    "detail": "Anonim foydalanish sanog‘i va tozalangan xato hisobotlariga roziman. Javoblar, ism, email, tokenlar va audio yuborilmaydi.",
+    "restart": "Xato monitoringi o‘zgarishi keyingi ochilishda qo‘llanadi."
+  },
+  "Error": {
+    "title": "Biror narsa xato ketdi",
+    "detail": "Progressingiz saqlanadi. Sahifani qayta ochib ko‘ring.",
+    "retry": "Qayta urinish"
   }
 }

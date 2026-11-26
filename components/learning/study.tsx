@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/observability/client";
 import { readRecords, recordKey, saveBest } from "@/lib/games/records";
 import { useEffect, useRef, useState } from "react";
 import { preloadNextAudio } from "@/lib/audio/client-cache";
@@ -178,7 +179,10 @@ export function Study({
   const matches =
     word && mode === "matching" ? matchingSet(word, matchPool) : [];
   function begin(queue: Word[], initial = false, forcedMode?: ExerciseMode) {
-    if (initial) setInitialSize(queue.length);
+    if (initial) {
+      setInitialSize(queue.length);
+      track("study_start");
+    }
     setRemaining(queue);
     setFeedback(null);
     setError(null);
@@ -226,8 +230,7 @@ export function Study({
       (!resume &&
         (
           performance.getEntriesByType("navigation")[0] as
-            | PerformanceNavigationTiming
-            | undefined
+            PerformanceNavigationTiming | undefined
         )?.type !== "reload") ||
       restored.current ||
       !catalog ||
@@ -351,6 +354,7 @@ export function Study({
     }
   });
   useEffect(() => {
+    if (stage === "done" && attempts.length) track("study_complete");
     if (introductory && stage === "done" && attempts.length) {
       try {
         useOnboarding.getState().completeLesson();
@@ -427,6 +431,7 @@ export function Study({
               catalog.settings.typing_mode,
             )
           : await save(target, event);
+      track("answer_submitted");
       setAttempts((previous) => [...previous, { word: target, result }]);
       setRetry(null);
       if (exerciseMode === "matching" && result.correct) {

@@ -348,11 +348,6 @@ export function Dashboard() {
                   {t("streak", { count: streak })}
                 </p>
               </div>
-              <ProgressRing
-                value={daily.new_words}
-                max={goal}
-                label={learn("dailyGoal")}
-              />
             </div>
             <ul className="mt-5 space-y-4">
               {[

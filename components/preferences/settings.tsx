@@ -1,4 +1,6 @@
 "use client";
+import { Diagnostics } from "./diagnostics";
+import { Language } from "./language";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useLearning } from "@/components/learning/provider";
@@ -62,6 +64,8 @@ export function Settings() {
       <p className="mt-4 text-base leading-7 text-slate-600">
         {t(catalog.user ? "accountScope" : "guestScope")}
       </p>
+      <Language />
+      <Diagnostics />
       <label
         className="mt-6 block text-base font-semibold"
         htmlFor="settings-search"

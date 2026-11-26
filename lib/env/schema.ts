@@ -29,6 +29,8 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       TELEGRAM_BRIDGE_CLIENT_SECRET: z.string().min(32).optional(),
       TELEGRAM_BRIDGE_PRIVATE_KEY: z.string().min(100).optional(),
       LOCAL_PILOT_ENABLED: z.enum(["true", "false"]).optional(),
+      SENTRY_DSN: z.url().optional(),
+      SENTRY_AUTH_TOKEN: z.string().min(20).optional(),
       SPEAK_ENABLED: z.enum(["true", "false"]).default("false"),
       AI_ENABLED: z.literal("false").default("false"),
       LIVEKIT_URL: z
@@ -129,6 +131,8 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       TELEGRAM_BRIDGE_PRIVATE_KEY:
         input.TELEGRAM_BRIDGE_PRIVATE_KEY || undefined,
       LOCAL_PILOT_ENABLED: input.LOCAL_PILOT_ENABLED || undefined,
+      SENTRY_DSN: input.SENTRY_DSN || undefined,
+      SENTRY_AUTH_TOKEN: input.SENTRY_AUTH_TOKEN || undefined,
       SPEAK_ENABLED: input.SPEAK_ENABLED || "false",
       AI_ENABLED: input.AI_ENABLED || "false",
       LIVEKIT_URL: input.LIVEKIT_URL || undefined,
