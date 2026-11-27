@@ -131,3 +131,26 @@ test("a word detail opens only its own source flashcard as ungraded practice", a
     await page.evaluate(() => localStorage.getItem("nemischa.guest.v1")),
   ).toBeNull();
 });
+
+test("first free-practice answer never claims a repeated attempt or scheduled review", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto(`/study/session?mode=typing&start=1&size=5&practice=1`);
+  await page.getByTestId("preview-next").click();
+  await page
+    .getByLabel("Nemischa javobingiz")
+    .fill(`${noun.article} ${noun.lemma}`);
+  await page.getByRole("button", { name: "Tekshirish", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "To‘g‘ri!", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Javobni to‘g‘ri topdingiz. Bu erkin mashq: XP va takrorlash jadvali o‘zgarmadi.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Mustahkamlash: bu qo‘shimcha urinish/),
+  ).toHaveCount(0);
+});

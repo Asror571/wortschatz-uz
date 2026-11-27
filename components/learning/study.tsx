@@ -883,7 +883,8 @@ export function Study({
               {stage === "intro" ? t("newWord") : t(`modes.${mode}`)}
             </span>
           </div>
-          {attempts.some((a) => a.word.id === word.id) ? (
+          {attempts.filter((a) => a.word.id === word.id).length >
+          (stage === "feedback" ? 1 : 0) ? (
             <p className="mb-4 rounded-xl bg-[var(--surface-blue)] p-4 text-xs leading-5 text-primary">
               {t("repairNote")}
             </p>
@@ -964,7 +965,13 @@ export function Study({
                 )}
               </h2>
               <p className="mt-4 text-sm leading-6 text-slate-500">
-                {t(feedback.correct ? "correctReason" : "repairReason")}
+                {t(
+                  feedback.correct
+                    ? ungraded
+                      ? "practiceCorrectReason"
+                      : "correctReason"
+                    : "repairReason",
+                )}
               </p>
               {assistedFeedback ? (
                 <p className="mt-3 text-sm text-slate-600">

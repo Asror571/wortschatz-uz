@@ -29,6 +29,13 @@ export function StudyHub() {
         <LoadingOrEmpty />
       </Shell>
     );
+  if (!catalog.words.length)
+    return (
+      <Shell>
+        <h1 className="mb-6 text-3xl font-bold">{t("hubTitle")}</h1>
+        <LoadingOrEmpty empty />
+      </Shell>
+    );
   const favorites =
     catalog.learning_profile?.topic_ids ?? localProfile?.topic_ids ?? [];
   const savedProgress = collectionProgress(
