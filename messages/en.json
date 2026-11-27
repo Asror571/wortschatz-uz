@@ -109,7 +109,9 @@
     "reviewNav": "Duplicate",
     "reviewBadge": "— {count} word ready",
     "gamesNav": "Games",
-    "speakNav": "Speak"
+    "speakNav": "Speak",
+    "emptyAccountDetail": "No vocabulary is available to your account yet. Internal trial vocabulary needs separate access. Contact the administrator, then check again after access is granted.",
+    "emptyGuestDetail": "No guest vocabulary is available yet. Sign in to your account; internal trial vocabulary needs separate access. Signing in alone does not unlock every lesson."
   },
   "Auth": {
     "title": "Continue learning",
@@ -327,7 +329,8 @@
     "recallRound": "Step 2: Unaided recall",
     "recallRoundHint": "Now remember these words without options. This reinforcement exercise does not recalculate the grade and XP.",
     "recallRoundStart": "Unaided recall",
-    "letterHelp": "Help from letters"
+    "letterHelp": "Help from letters",
+    "practiceCorrectReason": "Correct answer. This is free practice: XP and your review schedule are unchanged."
   },
   "Articles": {
     "title": "Feel the article.\nRemember.",

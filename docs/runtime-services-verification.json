@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-27",
+  "webCommit": "385a4b952f34c6e68bc4a775416b5e4f6a280876",
+  "deployment": "dpl_4PKqLp8dWCCXeXyzdC7D3kyKKwct",
+  "unitPassed": 318,
+  "unitSkipped": 1,
+  "browserPassed": 16,
+  "cloudMedia": {
+    "environment": "local disposable database and actual LiveKit Cloud",
+    "passed": 2,
+    "failed": 1,
+    "failure": "automatic media recovery after offline did not recover within 30 seconds",
+    "peaks": [0.13140565156936646, 0.10467658191919327]
+  },
+  "productionCleanup": {
+    "scheduledClosed": true,
+    "cloudRoomAbsent": true,
+    "elapsedMs": 19970
+  },
+  "lighthouse": {
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 60,
+    "intentionalNoindex": true
+  },
+  "androidBuild": "db638480-2c5a-43ed-81a6-a5e3bf086424",
+  "iosSimulatorBuild": "9d3fb42c-1616-4511-b79a-153e964f475b",
+  "remaining": [
+    "media network recovery",
+    "fresh 0.1.5 mobile auth verification",
+    "90+ performance",
+    "physical iPhone needs Apple membership"
+  ]
+}

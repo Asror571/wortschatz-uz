@@ -39,6 +39,13 @@ export function CollectionBrowser({
         <LoadingOrEmpty />
       </Shell>
     );
+  if (!catalog.words.length)
+    return (
+      <Shell>
+        <h1 className="mb-6 text-3xl font-bold">{t(kind)}</h1>
+        <LoadingOrEmpty empty />
+      </Shell>
+    );
   const base = catalog.categories
     .filter((c) => c.type === (kind === "categories" ? "topic" : "lesson"))
     .map((c) => ({ category: c, words: categoryWords(c, catalog) }))

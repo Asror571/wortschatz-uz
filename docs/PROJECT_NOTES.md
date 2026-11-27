@@ -9,13 +9,17 @@
 - Speak WSS+cleanup, Sentry DSN va Apple signing hali kerak; to‘liq acceptance criteria bajarildi deb aytilmaydi.
 - Tafsilot: `RELEASE_F.md`, `release-f-verification.json`.
 
-## Davomiy tekshiruv — runtime xizmatlari
+## Davomiy tekshiruv — runtime xizmatlari (2026-11-27)
 
-- LiveKit Build va Sentry bepul hisoblari user tasdig‘i bilan ochildi; legal shartlar va faqat Vercel/Vault uchun credential uzatish tasdiqlandi.
-- LiveKit yozuvsiz, auto-room-create o‘chiq; prod secretlar repodan tashqarida va Vercel production’da. Speak hali false.
-- 029/030 cleanup worker migratsiyalari tayyor; 4 DB sinov va local pg_cron/pg_net o‘tdi. Cloud schedule/Vault hali ulanmoqda.
-- Android0.1.4 emulatorga in-place o‘rnatildi; eski sessiya va sync tiklandi, yangi Telegram login tekshiruvi davom etmoqda.
-- Lighthouse baseline mobile: performance86/accessibility100/best-practices100/SEO60 (noindex). Headerning katalogga bog‘liq render kechikishi tuzatilmoqda.
+- LiveKit Build va Sentry bepul hisoblari user tasdig‘i bilan ochildi. Secretlar faqat Vercel server/Vault va repodan tashqaridagi himoyalangan faylda; mobilga faqat ochiq DSN.
+- Production 385a4b9: dpl_4PKqLp8dWCCXeXyzdC7D3kyKKwct READY; Speak=true, AI=false. LiveKit yozuvsiz, auto-room-create o‘chiq.
+- Cloud029/030 qo‘llandi; Vault-backed 15 soniyali cron faol. Haqiqiy synthetic cloud session + LiveKit room avtomatik 20 soniyada yopildi; test identifikatorlari olib tashlandi.
+- Sentry SDK sinov eventi 34e3a67a8e2e47dfbdf98b3b9342d169 dashboard’da ko‘rildi: asl xabar/extra o‘rniga Application error. Keyin org IP saqlashni bloklash/default scrubber yoqildi. Replay/tracing/AI/source-upload yoqilmadi.
+- 318 unit +1 mavjud skip,16 mobil brauzer testi,lint/TS/build va GitHub CI muvaffaqiyatli. Web PR#2 merge qilindi.
+- Alohida local disposable Supabase + haqiqiy LiveKit Cloud bilan 2/3 audio E2E o‘tdi: ikki tomonlama tone, mute, report/block, waitlist, permission/origin/age gate. Tarmoq uzilgandan keyingi avtomatik media tiklanishi 30s chegarada o‘tmadi — ochiq regression, to‘liq acceptance hali bajarilmadi. Birinchi default fake-device o‘lchovi jim edi; WAV tone bilan haqiqiy nonzero peak tasdiqlandi.
+- Mobile0.1.5 Android/code7 va iOS simulator/build1 FINISHED; fizik iPhone/TestFlight emas. EAS preview DSN kiritilgan; oldingi0.1.4 emulator sessiya tiklash/sync o‘tdi, yangi0.1.5 fresh Telegram auth hali tasdiqlanmagan.
+- Lighthouse yangi o‘lchov:87/100/100/60; FCP/LCP1.4s, TBT340ms. SEO noindex qasddan. 90+ hali bajarilmadi.
+- Release dalillari: docs/runtime-services-verification.json. Keyingi ish: tarmoqdan qaytganda media recovery,0.1.5 qurilma auth,performance90+.
 
 ## Stek va ish joylari
 

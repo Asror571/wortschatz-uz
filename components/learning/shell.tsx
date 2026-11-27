@@ -179,7 +179,7 @@ export function Shell({
 }
 export function LoadingOrEmpty({ empty = false }: { empty?: boolean }) {
   const t = useTranslations("Learn");
-  const { status, refresh } = useLearning();
+  const { status, refresh, catalog } = useLearning();
   if (status === "loading")
     return (
       <section role="status" aria-busy="true" className="surface p-6 sm:p-8">
@@ -202,9 +202,20 @@ export function LoadingOrEmpty({ empty = false }: { empty?: boolean }) {
         {t(empty ? "emptyTitle" : "unavailableTitle")}
       </h2>
       <p className="mt-3 text-sm leading-6 text-slate-600">
-        {t(empty ? "emptyDetail" : "unavailableDetail")}
+        {t(
+          empty
+            ? catalog?.user
+              ? "emptyAccountDetail"
+              : "emptyGuestDetail"
+            : "unavailableDetail",
+        )}
       </p>
-      {status === "unavailable" ? (
+      {empty && !catalog?.user ? (
+        <Link className="primary-link mt-5" href="/login">
+          {t("login")}
+        </Link>
+      ) : null}
+      {status === "unavailable" || empty ? (
         <Button className="mt-5" onClick={() => void refresh()}>
           {t("retry")}
         </Button>

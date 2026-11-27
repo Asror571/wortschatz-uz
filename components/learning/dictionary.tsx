@@ -70,6 +70,13 @@ export function Dictionary() {
           .toLocaleLowerCase("de")
           .includes(search)),
   );
+  if (status === "ready" && catalog && !catalog.words.length)
+    return (
+      <Shell>
+        <h1 className="mb-6 text-3xl font-bold">{t("title")}</h1>
+        <LoadingOrEmpty empty />
+      </Shell>
+    );
   return (
     <Shell>
       <p className="eyebrow">{t("eyebrow")}</p>
