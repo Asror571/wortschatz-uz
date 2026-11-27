@@ -1,18 +1,20 @@
 @import "tailwindcss";
+@import "./design-tokens.css";
+@import "./design-system.css";
 :root {
-  --background: #f7fbfe;
-  --foreground: #1a1b1c;
-  --primary: #0064eb;
-  --primary-hover: #0056ce;
-  --primary-foreground: #fff;
-  --border: #dbe7f0;
-  --surface-blue: #eff6fc;
-  --accent-blue: #d6f0fc;
-  --text-secondary: #475569;
-  --ink-blue: #084e78;
-  --header-blue: #17658c;
-  --radius: 1rem;
-  --radius-card: 28px;
+  --background: var(--ds-bg);
+  --foreground: var(--ds-ink);
+  --primary: var(--ds-blue);
+  --primary-hover: var(--ds-blueHover);
+  --primary-foreground: var(--ds-onBlue);
+  --border: var(--ds-border);
+  --surface-blue: var(--ds-pale);
+  --accent-blue: var(--ds-pale);
+  --text-secondary: var(--ds-muted);
+  --ink-blue: var(--ds-blue);
+  --header-blue: var(--ds-blue);
+  --radius: var(--ds-radius-control);
+  --radius-card: var(--ds-radius-card);
   --radius-pill: 9999px;
   --space-1: 4px;
   --space-2: 8px;
@@ -37,7 +39,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-mona), Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui), Arial, Helvetica, sans-serif;
   margin: 0;
   -webkit-font-smoothing: antialiased;
 }
@@ -46,7 +48,7 @@ a {
   min-height: 44px;
 }
 *:focus-visible {
-  outline: 3px solid #0064eb;
+  outline: 3px solid var(--ds-focus);
   outline-offset: 4px;
 }
 input,
@@ -245,24 +247,24 @@ summary {
   --motion-micro: 180ms;
   --motion-page: 240ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --surface: #fff;
+  --surface: var(--ds-surface);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --banner-blue: #123b56;
   --warm-text: #ffd0a1;
-  --background: #101923;
-  --foreground: #f0f5fa;
-  --surface: #192735;
-  --primary: #81b9ff;
-  --primary-hover: #a0cbff;
-  --primary-foreground: #102238;
-  --border: #3b5064;
-  --surface-blue: #21364b;
-  --accent-blue: #29475f;
-  --text-secondary: #c0ccda;
-  --ink-blue: #b6dcff;
-  --header-blue: #123b56;
+  --background: var(--ds-bg);
+  --foreground: var(--ds-ink);
+  --surface: var(--ds-surface);
+  --primary: var(--ds-blue);
+  --primary-hover: var(--ds-blueHover);
+  --primary-foreground: var(--ds-onBlue);
+  --border: var(--ds-border);
+  --surface-blue: var(--ds-pale);
+  --accent-blue: var(--ds-pale);
+  --text-secondary: var(--ds-muted);
+  --ink-blue: var(--ds-blue);
+  --header-blue: var(--ds-blue);
   --shadow-action: none;
   --shadow-card: 0 12px 36px rgb(0 0 0 / 0.15);
 }
@@ -344,3 +346,19 @@ summary {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Shared screen layout: one primary task, quiet surfaces, thumb-sized actions. */
+.wisdom-header { background: var(--ds-hero); box-shadow: none; }
+.app-sky { background: var(--ds-bg); }
+.course-hero { background: linear-gradient(135deg,var(--ds-surface),var(--ds-pale)); }
+.dark-hero { background: var(--ds-hero); color: var(--ds-onHero); }
+.primary-link { border-radius: var(--ds-radius-control); color: var(--ds-onBlue); }
+.surface,.word-face { background: var(--ds-surface); border-radius: var(--ds-radius-card); }
+.path-icon { display:flex; width:48px; height:48px; flex-shrink:0; align-items:center; justify-content:center; border-radius:16px; background:var(--ds-pale); color:var(--ds-blue); }
+.next-action { display:flex; gap:16px; align-items:center; padding:20px; min-height:96px; }
+.daily-focus { display:flex; gap:16px; align-items:center; padding:20px; border:1px solid var(--ds-border); border-radius:24px; background:var(--ds-surface); }
+.flash-reveal { animation:card-reveal var(--ds-motion) ease-out; }
+@keyframes card-reveal { from { opacity:.65; transform:translateY(6px) rotateX(6deg); } to { opacity:1; transform:none; } }
+@media(min-width:640px) { .daily-focus {flex-direction:column;text-align:center;} }
+@media(max-width:639px) { .session-actions {position:sticky;bottom:8px;background:var(--ds-surface);padding:12px;border-radius:24px;border:1px solid var(--ds-border);z-index:10;} }
+@media(prefers-reduced-motion:reduce) { .flash-reveal {animation:none;} }

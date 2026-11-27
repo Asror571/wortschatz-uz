@@ -7,8 +7,6 @@ import { ProgressRing } from "./progress-ring";
 import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
-import { GermanWord } from "./word-card";
-import { WordPicture } from "./word-picture";
 import { Icon, type IconName } from "@/components/design/icon";
 import {
   learningInsights,
@@ -17,9 +15,9 @@ import {
 } from "@/lib/learning/insights";
 import { buildQueue, tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
-import { visualFor } from "@/lib/learning/visuals";
 export function Dashboard() {
   const t = useTranslations("Home");
+  const screen = useTranslations("Screens");
   const learn = useTranslations("Learn");
   const { catalog, status, states, daily, now, events } = useLearning();
   const onboardingProfile = useOnboarding((state) => state.profile);
@@ -51,7 +49,6 @@ export function Dashboard() {
     ? catalog.active_days
     : events.map((e) => tashkentDay(new Date(e.created_at)));
   const streak = currentStreak(activeDays, new Date(now));
-  const preview = words.find((w) => visualFor(w));
   const recentLessons = lessons.filter((c) =>
     categoryWords(c, catalog!).some((w) => states[w.id]),
   );
@@ -118,10 +115,10 @@ export function Dashboard() {
                     !words.length
                       ? "contentPendingHero"
                       : insights.due.length
-                      ? "reviewHero"
-                      : planned.length
-                        ? "learnHero"
-                        : "restHero",
+                        ? "reviewHero"
+                        : planned.length
+                          ? "learnHero"
+                          : "restHero",
                     { count: planned.length },
                   )}
                 </h2>
@@ -130,10 +127,10 @@ export function Dashboard() {
                     !words.length
                       ? "contentPendingDetail"
                       : insights.due.length
-                      ? "reviewDetail"
-                      : planned.length
-                        ? "learnDetail"
-                        : "restDetail",
+                        ? "reviewDetail"
+                        : planned.length
+                          ? "learnDetail"
+                          : "restDetail",
                     { count: insights.due.length },
                   )}
                 </p>
@@ -169,18 +166,23 @@ export function Dashboard() {
                   </div>
                 )}
               </div>
-              {preview ? (
-                <Link
-                  href="/words"
-                  className="relative flex items-center gap-3 rounded-[24px] border border-[var(--border)] bg-white p-3 shadow-[5px_5px_0_var(--surface-blue)] sm:block sm:rotate-3"
-                >
-                  <div className="w-28 shrink-0 sm:w-auto"><WordPicture word={preview} /></div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-extrabold sm:mt-3 sm:text-center"><GermanWord word={preview} /></p>
-                    <p className="mt-1 text-xs text-slate-500 sm:text-center">{preview.translation_uz}</p>
-                  </div>
-                </Link>
-              ) : null}
+              <div className="daily-focus">
+                <ProgressRing
+                  value={daily.new_words}
+                  max={goal}
+                  label={learn("dailyGoal")}
+                />
+                <div>
+                  <p className="text-sm font-bold">{screen("dailyTitle")}</p>
+                  <p className="mt-2 text-sm text-[var(--ds-muted)]">
+                    {screen("dailyCount", { count: daily.new_words, goal })}
+                  </p>
+                  <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--ds-notice)]">
+                    <Icon name="flame" className="size-4" />
+                    {t("streak", { count: streak })}
+                  </p>
+                </div>
+              </div>
             </div>
             <div className="mt-6 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-4 text-[10px] font-semibold text-[var(--text-secondary)] sm:text-xs">
               {(["meet", "recall", "repeat"] as const).map((key, i) => (
@@ -192,6 +194,41 @@ export function Dashboard() {
                 </p>
               ))}
             </div>
+          </section>
+          <section
+            className="grid gap-4 sm:grid-cols-2"
+            aria-label={screen("reviewTitle")}
+          >
+            <Link href="/study/review" className="surface next-action">
+              <span className="path-icon">
+                <Icon name="repeat" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <strong className="block">{screen("reviewTitle")}</strong>
+                <span className="mt-2 block text-sm text-[var(--ds-muted)]">
+                  {screen(
+                    insights.due.length ? "reviewDetail" : "reviewEmpty",
+                    { count: insights.due.length },
+                  )}
+                </span>
+              </span>
+              <Icon name="chevron" />
+            </Link>
+            <Link
+              href="/study/session?mode=multiple_choice_de_uz&practice=1&start=1&size=5"
+              className="surface next-action"
+            >
+              <span className="path-icon">
+                <Icon name="spark" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <strong className="block">{screen("challengeTitle")}</strong>
+                <span className="mt-2 block text-sm text-[var(--ds-muted)]">
+                  {screen("challengeDetail")}
+                </span>
+              </span>
+              <Icon name="chevron" />
+            </Link>
           </section>
           <section
             aria-label={learn("today")}
@@ -311,11 +348,6 @@ export function Dashboard() {
                   {t("streak", { count: streak })}
                 </p>
               </div>
-              <ProgressRing
-                value={daily.new_words}
-                max={goal}
-                label={learn("dailyGoal")}
-              />
             </div>
             <ul className="mt-5 space-y-4">
               {[

@@ -9,8 +9,8 @@ import { Icon, type IconName } from "@/components/design/icon";
 const navigation: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "home", icon: "home" },
   { href: "/study", label: "studyNav", icon: "cards" },
-  { href: "/study/review", label: "reviewNav", icon: "repeat" },
-  { href: "/words", label: "dictionary", icon: "book" },
+  { href: "/games", label: "gamesNav", icon: "grid" },
+  { href: "/speak", label: "speakNav", icon: "chat" },
   { href: "/profile", label: "profileNav", icon: "user" },
 ];
 export function Shell({
@@ -43,13 +43,13 @@ export function Shell({
         aria-current={active === href ? "page" : undefined}
         className={
           mobile
-            ? `flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold ${active === href ? "bg-[var(--surface-blue)] text-primary" : "text-slate-600"}`
+            ? `flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold ${active === href ? "bg-[var(--surface-blue)] text-primary" : "text-[var(--ds-muted)]"}`
             : `flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium ${active === href ? "bg-white text-[var(--ink-blue)]" : "text-white hover:bg-white/15"}`
         }
       >
         <span className="relative">
           <Icon name={icon} className={mobile ? "size-5" : "size-4"} />
-          {href === "/study/review" && due > 0 ? (
+          {href === "/" && due > 0 ? (
             <span
               aria-hidden="true"
               className="absolute -top-2 left-3 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white"
@@ -60,7 +60,7 @@ export function Shell({
         </span>
         <span>
           {t(label)}
-          {href === "/study/review" && due > 0 ? (
+          {href === "/" && due > 0 ? (
             <span className="sr-only">{t("reviewBadge", { count: due })}</span>
           ) : null}
         </span>
@@ -169,7 +169,7 @@ export function Shell({
       {!immersive ? (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-border bg-white/95 px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-border bg-[var(--ds-surface)] px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden"
         >
           {links(true)}
         </nav>

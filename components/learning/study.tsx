@@ -1,4 +1,6 @@
 "use client";
+import { track } from "@/lib/observability/client";
+import { readRecords, recordKey, saveBest } from "@/lib/games/records";
 import { useEffect, useRef, useState } from "react";
 import { preloadNextAudio } from "@/lib/audio/client-cache";
 import Link from "next/link";
@@ -177,7 +179,10 @@ export function Study({
   const matches =
     word && mode === "matching" ? matchingSet(word, matchPool) : [];
   function begin(queue: Word[], initial = false, forcedMode?: ExerciseMode) {
-    if (initial) setInitialSize(queue.length);
+    if (initial) {
+      setInitialSize(queue.length);
+      track("study_start");
+    }
     setRemaining(queue);
     setFeedback(null);
     setError(null);
@@ -225,8 +230,7 @@ export function Study({
       (!resume &&
         (
           performance.getEntriesByType("navigation")[0] as
-            | PerformanceNavigationTiming
-            | undefined
+            PerformanceNavigationTiming | undefined
         )?.type !== "reload") ||
       restored.current ||
       !catalog ||
@@ -350,6 +354,7 @@ export function Study({
     }
   });
   useEffect(() => {
+    if (stage === "done" && attempts.length) track("study_complete");
     if (introductory && stage === "done" && attempts.length) {
       try {
         useOnboarding.getState().completeLesson();
@@ -358,6 +363,28 @@ export function Study({
       }
     }
   }, [introductory, stage, attempts.length]);
+  const gradedAttempts = firstAttempts(attempts);
+  const success = gradedAttempts.filter((a) => a.result.correct).length;
+  useEffect(() => {
+    if (stage !== "done" || selectedMode === "auto" || !gradedAttempts.length)
+      return;
+    try {
+      const key = recordKey(catalog?.user?.id ?? "guest");
+      const records = readRecords(localStorage.getItem(key));
+      localStorage.setItem(
+        key,
+        JSON.stringify(
+          saveBest(records, selectedMode, {
+            correct: success,
+            total: gradedAttempts.length,
+          }),
+        ),
+      );
+      window.dispatchEvent(new Event("game-record"));
+    } catch {
+      /* A record is optional; restricted storage never blocks study. */
+    }
+  }, [stage, selectedMode, success, gradedAttempts.length, catalog?.user?.id]);
   if (!catalog || status !== "ready")
     return (
       <Shell>
@@ -404,6 +431,7 @@ export function Study({
               catalog.settings.typing_mode,
             )
           : await save(target, event);
+      track("answer_submitted");
       setAttempts((previous) => [...previous, { word: target, result }]);
       setRetry(null);
       if (exerciseMode === "matching" && result.correct) {
@@ -477,8 +505,6 @@ export function Study({
     }
     begin(rest);
   }
-  const gradedAttempts = firstAttempts(attempts);
-  const success = gradedAttempts.filter((a) => a.result.correct).length;
   const difficult = [
     ...new Map(
       attempts.filter((a) => !a.result.correct).map((a) => [a.word.id, a.word]),
