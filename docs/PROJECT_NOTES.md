@@ -9,6 +9,14 @@
 - Speak WSS+cleanup, Sentry DSN va Apple signing hali kerak; to‘liq acceptance criteria bajarildi deb aytilmaydi.
 - Tafsilot: `RELEASE_F.md`, `release-f-verification.json`.
 
+## Davomiy tekshiruv — runtime xizmatlari
+
+- LiveKit Build va Sentry bepul hisoblari user tasdig‘i bilan ochildi; legal shartlar va faqat Vercel/Vault uchun credential uzatish tasdiqlandi.
+- LiveKit yozuvsiz, auto-room-create o‘chiq; prod secretlar repodan tashqarida va Vercel production’da. Speak hali false.
+- 029/030 cleanup worker migratsiyalari tayyor; 4 DB sinov va local pg_cron/pg_net o‘tdi. Cloud schedule/Vault hali ulanmoqda.
+- Android0.1.4 emulatorga in-place o‘rnatildi; eski sessiya va sync tiklandi, yangi Telegram login tekshiruvi davom etmoqda.
+- Lighthouse baseline mobile: performance86/accessibility100/best-practices100/SEO60 (noindex). Headerning katalogga bog‘liq render kechikishi tuzatilmoqda.
+
 ## Stek va ish joylari
 
 Next.js16.4 App Router, React19, strict TypeScript, Tailwind4, next-intl, Supabase Auth/Postgres/Storage/RLS; Zustand/React Query; Vitest/Playwright. Mobil: Expo58, RN0.88, Expo Router, AsyncStorage va SecureStore. Mavjud stek saqlanadi; hozir papkalar ko‘chirilmaydi.

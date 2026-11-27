@@ -70,37 +70,41 @@ export function Dashboard() {
       active: activeDays.includes(tashkentDay(date)),
     };
   });
+  const intro = (
+    <header className="mb-6 relative pr-14">
+      <Link
+        href="/words"
+        aria-label={learn("dictionary")}
+        className="absolute right-0 top-0 flex size-11 items-center justify-center rounded-full border border-border bg-white text-primary"
+      >
+        <Icon name="search" className="size-5" />
+      </Link>
+      <p className="eyebrow">{t("learningHome")}</p>
+      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+        {t("warmWelcome")}
+      </h1>
+      <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
+        {t(
+          canResume
+            ? "resumeWelcome"
+            : insights.due.length
+              ? "dueWelcome"
+              : "smallWelcome",
+          { count: insights.due.length },
+        )}
+      </p>
+    </header>
+  );
   if (!catalog || status !== "ready")
     return (
       <Shell>
+        {intro}
         <LoadingOrEmpty />
       </Shell>
     );
   return (
     <Shell>
-      <header className="mb-6 relative pr-14">
-        <Link
-          href="/words"
-          aria-label={learn("dictionary")}
-          className="absolute right-0 top-0 flex size-11 items-center justify-center rounded-full border border-border bg-white text-primary"
-        >
-          <Icon name="search" className="size-5" />
-        </Link>
-        <p className="eyebrow">{t("learningHome")}</p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-          {t("warmWelcome")}
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-          {t(
-            canResume
-              ? "resumeWelcome"
-              : insights.due.length
-                ? "dueWelcome"
-                : "smallWelcome",
-            { count: insights.due.length },
-          )}
-        </p>
-      </header>
+      {intro}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
         <div className="min-w-0 space-y-7">
           <section className="course-hero relative overflow-hidden rounded-[28px] p-5 sm:p-8">
