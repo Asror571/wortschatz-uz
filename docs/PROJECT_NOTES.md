@@ -2,7 +2,7 @@
 
 ## Joriy bosqich — F release bajarildi; tashqi bog‘liqliklar qolgan
 
-- Production web READY:67d8b4a, GitHub main bilan bir xil kod. Web va native private GitHub CI muvaffaqiyatli.
+- Production web READY:65b23a4, GitHub main bilan bir xil kod. Web va native private GitHub CI muvaffaqiyatli.
 - Cloud027/028 qo‘llandi;8 yangi jadvalda RLS, server-only RPC. Kontent/litsenziya/foydalanuvchi natijalari o‘zgarmadi.
 - Android0.1.4/code6 APK imzosi tekshirildi; iOS0.1.4 simulator build tayyor. Haqiqiy iPhone/TestFlight emas.
 - Jonli web sahifalari/OAuth-start/consent API tekshirildi; yangi0.1.4 physical auth/audio hali tasdiqlanmagan.

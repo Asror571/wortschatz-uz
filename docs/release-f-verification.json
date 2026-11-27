@@ -3,11 +3,11 @@
   "date": "2026-11-27",
   "web": {
     "url": "https://wortschatz-uz-asror571s-projects.vercel.app",
-    "deployment": "dpl_J9dwspAiwWBvdvSgZfC8C8B7T5TK",
+    "deployment": "dpl_APrkj6NrEgok5NtxUoAnPXXTHtYG",
     "state": "READY",
-    "commit": "67d8b4ad67aa6d39de6540c788dbe84f0e680b9a",
+    "commit": "65b23a4850e29b2284237034490c20e5001ce4c1",
     "mainMerge": "c3f9f7ecd23f2df50afd9d661ea15fff2d10e1f4",
-    "ci": "https://github.com/Asror571/wortschatz-uz/actions/runs/45795982582",
+    "ci": "https://github.com/Asror571/wortschatz-uz/actions/runs/45922712378",
     "ciResult": "success",
     "smoke": {
       "origin": "https://wortschatz-uz-asror571s-projects.vercel.app",
@@ -76,13 +76,23 @@
         "secure": true
       }
     },
-    "recentErrorFatalLogGroups": 0
+    "recentErrorFatalLogGroups": 0,
+    "initialCommit": "67d8b4ad67aa6d39de6540c788dbe84f0e680b9a",
+    "drawerHotfix": {
+      "localRepeatPassed": 10,
+      "localNavigationLocaleSuitePassed": 15,
+      "productionFirstRunPassed": 2,
+      "productionFirstRunNetworkChanged": 1,
+      "productionIsolatedRetryPassed": 1,
+      "issue": "Escape dismissal and history-back race after saving a word",
+      "fix": "React dialog key handler and direct URL word removal preserving filters"
+    }
   },
   "native": {
     "repository": "https://github.com/Asror571/wortschatz-mobile",
     "private": true,
     "commit": "6fe2585bf050d4b1869c365438c6b033b94d41a1",
-    "ci": "https://github.com/Asror571/wortschatz-mobile/actions/runs/45796170555",
+    "ci": "https://github.com/Asror571/wortschatz-mobile/actions/runs/45922394551",
     "ciResult": "success",
     "android": {
       "build": "1817b96f-c7af-4202-83bf-c2cb50aa9c98",

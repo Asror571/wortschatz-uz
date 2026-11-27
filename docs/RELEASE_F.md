@@ -1,6 +1,6 @@
 # F release — 2026-11-27
 
-Web is READY at https://wortschatz-uz-asror571s-projects.vercel.app. Deployed source is 67d8b4a, merged through PR #1 into main (c3f9f7e). Both private GitHub repositories have passing CI: web run45795982582 and mobile run45796170555. Source and results are recorded in release-f-verification.json.
+Web is READY at https://wortschatz-uz-asror571s-projects.vercel.app. Initial source67d8b4a was followed by the verified drawer hotfix65b23a4, now deployed, merged through PR #1 into main (c3f9f7e). Both private GitHub repositories have passing CI: web run45922712378 and mobile run45922394551. Source and results are recorded in release-f-verification.json.
 
 ## Cloud and web verification
 
@@ -23,3 +23,7 @@ Local owner artifacts: /home/asrorbek/.codex/artifacts/wortschatz-0.1.4/ (APK an
 ## Remaining external release requirements
 
 Speak remains disabled pending production WSS and a persistent cleanup worker. No new LiveKit account/payment was created. Sentry integration is prepared but no DSN/external delivery is configured. Physical iPhone/TestFlight needs Apple Developer signing; membership was previously reported unavailable. These acceptance criteria are not claimed complete. Existing0.1.3 auth evidence is historical and is not relabelled0.1.4 evidence.
+
+## Post-release drawer regression
+
+A main-branch rerun exposed an intermittent Escape dismissal failure after saving a word. The dialog now handles Escape directly in React, and dictionary dismissal removes the word URL parameter without an asynchronous history-back race. Search filters stay intact. The final fix passed10 repeated local cases and all15 navigation/locale tests; its GitHub CI passed. On production, two cases passed, one navigation was interrupted by ERR_NETWORK_CHANGED, and the isolated rerun passed. No retry allowance or weaker assertion was introduced. The current deployment is dpl_APrkj6NrEgok5NtxUoAnPXXTHtYG (65b23a4).
