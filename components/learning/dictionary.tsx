@@ -1,5 +1,5 @@
 "use client";
-import { useDeferredValue, useState, useRef } from "react";
+import { useDeferredValue, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
@@ -18,7 +18,6 @@ export function Dictionary() {
   const t = useTranslations("Dictionary");
   const nav = useTranslations("Nav");
   const { params, update } = useFilterURL();
-  const opened = useRef(false);
   const { catalog, states, status } = useLearning();
   const query = params.get("q") ?? "";
   const setQuery = (value: string) => update({ q: value });
@@ -36,20 +35,11 @@ export function Dictionary() {
     setTopic = (value: string) => update({ topic: value });
   const expanded = params.get("word");
   function setExpanded(value: string | null) {
-    if (value) {
-      opened.current = true;
-      update({ word: value }, true);
-    } else if (expanded && opened.current) {
-      opened.current = false;
-      window.history.back();
-    } else update({ word: null });
+    update({ word: value }, value !== null);
   }
   const [limit, setLimit] = useState(30);
   const view = (params.get("collection") ?? "all") as
-    | "all"
-    | "visual"
-    | "supplemental"
-    | "owner";
+    "all" | "visual" | "supplemental" | "owner";
   const setView = (value: string) => update({ collection: value });
   const showFilters = params.get("filters") === "1";
   const filterCount =

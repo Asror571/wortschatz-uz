@@ -318,20 +318,16 @@ export function WordDrawer({
       document.body.style.overflow = overflow;
     };
   }, []);
-  useEffect(() => {
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && ref.current?.open) {
-        event.preventDefault();
-        dismiss();
-      }
-    };
-    document.addEventListener("keydown", escape, true);
-    return () => document.removeEventListener("keydown", escape, true);
-  }, [dismiss]);
   return (
     <dialog
       ref={ref}
       aria-label={`${t("wordDetail")}: ${word.lemma}`}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dismiss();
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         dismiss();
