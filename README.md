@@ -414,3 +414,7 @@ See [Speak verification and run commands](docs/SPEAK_D.md). The new migration wa
 ## E verification
 
 Node 24; Uzbek/Russian/English UI; optional aggregate diagnostics; CI and Sentry integration prepared. See [E details](docs/POLISH_E.md). External monitoring and signed mobile builds remain release work.
+
+## F release
+
+Web production and Android0.1.4 APK are available; iOS0.1.4 is simulator-only. See [release evidence and remaining requirements](docs/RELEASE_F.md).

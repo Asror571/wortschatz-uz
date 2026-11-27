@@ -1,13 +1,13 @@
 # PROJECT_NOTES — Wortschatz
 
-## Joriy bosqich — E tugadi, F tasdig‘i kutilmoqda
+## Joriy bosqich — F release bajarildi; tashqi bog‘liqliklar qolgan
 
-- Web/native uz/ru/en interfeys, qurilmada saqlanadigan til, default-off diagnostika va agregat analytics tayyor; kontent/review/license qoidalari saqlandi.
-- Release314 unit passed/1 old skipped; to‘liq browser84 passed/2 timeout/3 optional native skipped, ikki timeout alohida qayta sinovda2 passed.
-- Web production build/lint/TS, native lint/TS va Android/iOS/web JS export o‘tdi; production dependency audit ikkala loyihada0.
-- CI/hooklar va Sentry integratsiya tayyor, ammo GitHub CI ishga tushirilmagan va Sentry DSN ulanmagan. Native monitoring faqat JS xatolari.
-- 028 agregat metrics migratsiya faqat lokal bazada; cloud, push, deploy va signed mobil build F’da. Speak WSS+cleanup worker va Apple signing bog‘liqliklari saqlanadi.
-- Tafsilot va tekshiruv: `POLISH_E.md`, `polish-e-verification.json`.
+- Production web READY:67d8b4a, GitHub main bilan bir xil kod. Web va native private GitHub CI muvaffaqiyatli.
+- Cloud027/028 qo‘llandi;8 yangi jadvalda RLS, server-only RPC. Kontent/litsenziya/foydalanuvchi natijalari o‘zgarmadi.
+- Android0.1.4/code6 APK imzosi tekshirildi; iOS0.1.4 simulator build tayyor. Haqiqiy iPhone/TestFlight emas.
+- Jonli web sahifalari/OAuth-start/consent API tekshirildi; yangi0.1.4 physical auth/audio hali tasdiqlanmagan.
+- Speak WSS+cleanup, Sentry DSN va Apple signing hali kerak; to‘liq acceptance criteria bajarildi deb aytilmaydi.
+- Tafsilot: `RELEASE_F.md`, `release-f-verification.json`.
 
 ## Stek va ish joylari
 
