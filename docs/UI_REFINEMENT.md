@@ -61,3 +61,12 @@ Build/lint/typecheck/unit tests; exercise/navigation regression; responsive chec
 ## Remaining issues
 
 Content access is unchanged: the production internal_only corpus is unavailable to ordinary learners. Audio assets,cloud media reconnection and physical iPhone signing remain separate existing work. This UI task does not claim those dependencies are complete. Administrative screens inherit tokens; a dedicated content-admin workflow redesign was not part of this pass.
+
+## Final verification
+
+- Build,lint,strict TypeScript and2496 locale checks passed;318 unit tests passed,one existing skip.
+  -47 distinct browser scenarios verified across runs:41 existing exercise/access/navigation/localization scenarios and6 new width/theme cases. The combined run was interrupted after the first41 cases; the6 new cases were completed separately. The removed duplicate goal-label assertion failed once,was replaced by the accessible progress-value assertion and passed on isolated rerun.
+- New Axe cases cover7 key routes ×3 widths ×2 themes,with an explicit assertion that each requested theme is active. No horizontal overflow or WCAG A/AA violations remained in those checks.
+  -56 light/dark token contrast checks passed;4 visual baseline cases regenerated8 screenshots for intentional styling changes.
+- Running local real-content screens were inspected; temporary viewport overrides were reset. Artifacts: /home/asrorbek/.codex/artifacts/ui-polish/.
+- Reviewed diff: no route,API,authentication,SRS or vocabulary modifications; no new package dependency.
