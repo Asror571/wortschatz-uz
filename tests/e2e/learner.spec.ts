@@ -43,8 +43,12 @@ test("empty published content is honest and mobile layout does not overflow", as
   await expect(
     page.getByRole("heading", { name: "Darslar hali ochilmagan" }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "O‘rganishga tayyorlanamiz" })).toBeVisible();
-  await expect(page.getByText("Bugungi reja bajarildi", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "O‘rganishga tayyorlanamiz" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Bugungi reja bajarildi", { exact: true }),
+  ).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Davom etish" })).toHaveCount(0);
   expect(
     await page.evaluate(
@@ -111,7 +115,9 @@ test("a returning guest completes ten source words and retains progress after re
   ).toBe(10);
   await page.reload();
   await page.goto("/");
-  await expect(page.getByText("10 / 10", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("progressbar", { name: "Kunlik maqsad", exact: true }),
+  ).toHaveAttribute("aria-valuenow", "10");
   expect(
     await page.evaluate(
       () =>

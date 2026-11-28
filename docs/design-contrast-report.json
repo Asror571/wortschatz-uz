@@ -4,31 +4,31 @@
     {
       "theme": "light",
       "role": "ink/bg",
-      "ratio": 15.55,
+      "ratio": 13.46,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "ink/surface",
-      "ratio": 16.27,
+      "ratio": 14.43,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "muted/bg",
-      "ratio": 6.04,
+      "ratio": 5.88,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "muted/surface",
-      "ratio": 6.32,
+      "ratio": 6.31,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "blue/bg",
-      "ratio": 6.41,
+      "ratio": 6.25,
       "minimum": 4.5
     },
     {
@@ -40,19 +40,19 @@
     {
       "theme": "light",
       "role": "accent/bg",
-      "ratio": 6.79,
+      "ratio": 5.44,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "accent/surface",
-      "ratio": 7.1,
+      "ratio": 5.83,
       "minimum": 4.5
     },
     {
       "theme": "light",
       "role": "green/bg",
-      "ratio": 5.24,
+      "ratio": 5.12,
       "minimum": 4.5
     },
     {
@@ -64,7 +64,7 @@
     {
       "theme": "light",
       "role": "red/bg",
-      "ratio": 6.01,
+      "ratio": 5.86,
       "minimum": 4.5
     },
     {
@@ -76,7 +76,7 @@
     {
       "theme": "light",
       "role": "notice/bg",
-      "ratio": 6.78,
+      "ratio": 6.61,
       "minimum": 4.5
     },
     {
@@ -88,7 +88,7 @@
     {
       "theme": "light",
       "role": "der/bg",
-      "ratio": 6.41,
+      "ratio": 6.25,
       "minimum": 4.5
     },
     {
@@ -100,7 +100,7 @@
     {
       "theme": "light",
       "role": "die/bg",
-      "ratio": 6.01,
+      "ratio": 5.86,
       "minimum": 4.5
     },
     {
@@ -112,7 +112,7 @@
     {
       "theme": "light",
       "role": "das/bg",
-      "ratio": 5.24,
+      "ratio": 5.12,
       "minimum": 4.5
     },
     {
@@ -142,7 +142,7 @@
     {
       "theme": "light",
       "role": "accent",
-      "ratio": 7.1,
+      "ratio": 5.83,
       "minimum": 4.5
     },
     {
@@ -208,13 +208,13 @@
     {
       "theme": "dark",
       "role": "accent/bg",
-      "ratio": 10.14,
+      "ratio": 12.07,
       "minimum": 4.5
     },
     {
       "theme": "dark",
       "role": "accent/surface",
-      "ratio": 8.65,
+      "ratio": 10.29,
       "minimum": 4.5
     },
     {
@@ -310,7 +310,7 @@
     {
       "theme": "dark",
       "role": "accent",
-      "ratio": 9.18,
+      "ratio": 11.03,
       "minimum": 4.5
     },
     {
