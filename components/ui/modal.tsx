@@ -1,6 +1,13 @@
 "use client";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { Button } from "./button";
+import { Icon } from "@/components/design/icon";
 export function Modal({
   open,
   onOpenChange,
@@ -9,6 +16,7 @@ export function Modal({
   closeLabel,
   children,
   sheet = false,
+  initialFocusRef,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -17,14 +25,31 @@ export function Modal({
   closeLabel: string;
   children: ReactNode;
   sheet?: boolean;
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const returnFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const dialog = ref.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
-    else if (!open && dialog?.open) dialog.close();
-  }, [open]);
+    if (open && dialog && !dialog.open) {
+      returnFocus.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      dialog.showModal();
+      initialFocusRef?.current?.focus();
+    } else if (!open && dialog?.open) {
+      dialog.close();
+      if (returnFocus.current?.isConnected) returnFocus.current.focus();
+    }
+    return () => {
+      // Strict Mode replays effects while the dialog is still mounted. Closing
+      // it there emits a stale close event that can dismiss the reopened modal.
+      if (dialog && !dialog.isConnected && returnFocus.current?.isConnected)
+        returnFocus.current.focus();
+    };
+  }, [open, initialFocusRef]);
   return (
     <dialog
       ref={ref}
@@ -84,7 +109,7 @@ export function Modal({
             aria-label={closeLabel}
             onClick={() => onOpenChange(false)}
           >
-            ×
+            <Icon name="close" className="size-4" />
           </Button>
         </header>
         {description ? (

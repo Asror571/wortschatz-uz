@@ -78,3 +78,16 @@ Content access is unchanged: the production internal_only corpus is unavailable 
 - On360×640,the main learning action stays above bottom navigation,including the internal pilot notice. The previous real-browser check showed the bottom of the action covered by navigation; revised spacing was visually verified.
 - A resumable session now uses its remaining queue count in the home heading and session summary,instead of advertising a new ten-word batch. The continuation link and stored session are preserved.
 - Regression coverage checks short-phone action geometry and an actual five-word practice session resumed with four words remaining. Screenshot: /home/asrorbek/.codex/artifacts/ui-focus/home-360x640.jpg.
+
+## Collection clarity and exit dialog — 2026-11-28
+
+- Mobile collection headers retain the back action while removing duplicate breadcrumbs; descriptions use the full line instead of a narrow column. Desktop breadcrumbs remain.
+- Level choices reflect available published collections. A previously bookmarked unavailable level remains visible when selected,so its empty state can be cleared normally; URL/filter behavior is preserved.
+- Search has one accessible clear action,returns focus to the field,and announces the filtered collection count. Native WebKit cancellation is hidden to prevent duplicate clear icons.
+- Collection cards use quieter40px ordinals and consistent focus transitions.
+- Session exit now reuses the shared Modal and Button components. It has a programmatic title/description,explicit safe initial focus,keyboard containment and focus restoration. The shared close glyph uses the existing icon set.
+- Effect cleanup respects React Strict Mode rather than closing a mounted dialog during an effect replay. Initial refocus and return focus are covered by the actual browser test.
+- Targeted regressions: collection clear/count/legacy level URL and exit dialog keyboard/WCAG checks at360/768/1280 passed. Manual mobile search verified with real local trial content. Screenshot: /home/asrorbek/.codex/artifacts/ui-clarity/category-search-360.jpg.
+
+- Exit copy distinguishes free practice from graded review,so it does not imply XP/SRS writes in an ungraded session.
+- Verification:318 unit tests passed (one existing skip);35 browser scenarios passed,including the dialog at three widths. The final copy/focus cases were rerun separately and both passed. Lint,strict TypeScript,locale checks and production build passed.

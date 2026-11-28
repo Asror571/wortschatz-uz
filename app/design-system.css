@@ -517,3 +517,21 @@ body:has(dialog[open]) {
     font-size: var(--ds-type-small);
   }
 }
+
+.collection-card {
+  transition:
+    border-color var(--ds-motion) ease,
+    box-shadow var(--ds-motion) ease;
+}
+.collection-card:focus-visible {
+  border-color: var(--ds-focus);
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-card {
+    transition: none;
+  }
+}
+#collection-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

@@ -19,6 +19,8 @@ import {
   collectionHref,
 } from "@/lib/navigation/core";
 import { ProgressBar } from "@/components/ui/primitives";
+import { Modal } from "@/components/ui/modal";
+import { Button } from "@/components/ui/button";
 export function useFilterURL() {
   const path = usePathname(),
     params = useSearchParams();
@@ -83,7 +85,7 @@ export function CollectionHeader({
     <>
       <nav
         aria-label={t("breadcrumb")}
-        className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-600"
+        className="mb-5 hidden flex-wrap items-center gap-2 text-sm text-slate-600 sm:flex"
       >
         <Link href={rootHref} className="inline-flex items-center">
           {t(rootHref === "/study" ? "study" : "home")}
@@ -110,9 +112,6 @@ export function CollectionHeader({
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="break-words text-3xl font-bold">{title}</h1>
-          {detail ? (
-            <p className="mt-2 text-base leading-7 text-slate-600">{detail}</p>
-          ) : null}
         </div>
         <Link
           href="/words"
@@ -122,6 +121,11 @@ export function CollectionHeader({
           <Icon name="search" />
         </Link>
       </div>
+      {detail ? (
+        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 sm:ml-14">
+          {detail}
+        </p>
+      ) : null}
     </>
   );
 }
@@ -372,40 +376,38 @@ export function ExitPrompt({
   href,
   pending,
   onClose,
+  practiceOnly = false,
 }: {
   href: string;
   pending: boolean;
   onClose: () => void;
+  practiceOnly?: boolean;
 }) {
   const t = useTranslations("Nav");
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
+  const continueRef = useRef<HTMLButtonElement>(null);
   return (
-    <dialog
-      ref={ref}
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
+    <Modal
+      open
+      initialFocusRef={continueRef}
+      title={t("exitSession")}
+      description={t(
+        pending
+          ? "exitPending"
+          : practiceOnly
+            ? "exitPractice"
+            : "progressSaved",
+      )}
+      closeLabel={t("cancel")}
+      onOpenChange={(open) => {
+        if (!open) onClose();
       }}
-      className="m-auto w-[calc(100%-32px)] max-w-md rounded-3xl border border-border bg-white p-6 text-foreground backdrop:bg-slate-950/40"
     >
-      <h2 className="text-xl font-bold">{t("exitSession")}</h2>
-      <p className="mt-3 text-base leading-7 text-slate-600">
-        {t(pending ? "exitPending" : "progressSaved")}
-      </p>
-      <button autoFocus onClick={onClose} className="primary-link mt-6 w-full">
+      <Button ref={continueRef} onClick={onClose} className="w-full">
         {t("keepLearning")}
-      </button>
-      <Link
-        href={href}
-        className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border text-sm font-semibold text-primary"
-      >
-        {t("exit")}
-      </Link>
-    </dialog>
+      </Button>
+      <Button asChild variant="outline" className="w-full">
+        <Link href={href}>{t("exit")}</Link>
+      </Button>
+    </Modal>
   );
 }

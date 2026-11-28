@@ -865,7 +865,10 @@
     "wordMastered": "Mastered",
     "wordLearning": "Studying",
     "nextDue": "Next iteration: {date}",
-    "recallCard": "Card reinforcement"
+    "recallCard": "Card reinforcement",
+    "clearCollectionSearch": "Clear collection search",
+    "collectionResults": "{count} collections found",
+    "exitPractice": "This is free practice: XP and your review schedule do not change. You can continue from this point later."
   },
   "Settings": {
     "title": "Settings",

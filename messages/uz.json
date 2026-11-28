@@ -865,7 +865,10 @@
     "wordMastered": "O‘zlashtirilgan",
     "wordLearning": "O‘rganilmoqda",
     "nextDue": "Keyingi takrorlash: {date}",
-    "recallCard": "Kartochka bilan mustahkamlash"
+    "recallCard": "Kartochka bilan mustahkamlash",
+    "clearCollectionSearch": "To‘plam qidiruvini tozalash",
+    "collectionResults": "{count} ta to‘plam topildi",
+    "exitPractice": "Bu erkin mashq: XP va takrorlash jadvali o‘zgarmaydi. Qolgan joydan keyin davom etishingiz mumkin."
   },
   "Settings": {
     "title": "Sozlamalar",
