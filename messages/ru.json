@@ -865,7 +865,10 @@
     "wordMastered": "Освоено",
     "wordLearning": "Изучаю",
     "nextDue": "Следующая итерация: {date}",
-    "recallCard": "Укрепление карты"
+    "recallCard": "Укрепление карты",
+    "clearCollectionSearch": "Очистить поиск подборок",
+    "collectionResults": "Найдено подборок: {count}",
+    "exitPractice": "Это свободная практика: XP и расписание повторений не меняются. Позже можно продолжить с того же места."
   },
   "Settings": {
     "title": "Настройки",

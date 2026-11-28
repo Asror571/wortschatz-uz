@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import source from "../fixtures/lesson1.json" with { type: "json" };
 import { answerSource } from "../helpers/study";
 const ids = [
@@ -348,4 +349,81 @@ test("short-phone home keeps the main learning action above the bottom navigatio
   expect(box).not.toBeNull();
   expect(navigation).not.toBeNull();
   expect(box!.y + box!.height).toBeLessThanOrEqual(navigation!.y);
+});
+
+test("collection search clears without losing focus and unavailable levels do not mislead", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/categories?q=Oila&level=A1");
+  await expect(
+    page.getByText("1 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  const levels = page.getByRole("group", { name: "Daraja bo‘yicha filtrlash" });
+  await expect(
+    levels.getByRole("button", { name: "B2", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "To‘plam qidiruvini tozalash", exact: true })
+    .click();
+  await expect(page.getByRole("searchbox")).toHaveValue("");
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await expect(
+    page.getByText("2 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  await page.goto("/study/categories?level=B2");
+  await expect(
+    levels.getByRole("button", { name: "B2", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByText("0 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Filtrlarni tozalash", exact: true })
+    .click();
+  await expect(
+    page.getByText("2 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+});
+
+test("session exit dialog is named, keyboard contained and returns focus", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/session?mode=typing&practice=1&start=1&size=5");
+  const trigger = page.getByRole("button", {
+    name: "Mashg‘ulotdan chiqish",
+    exact: true,
+  });
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", {
+      name: "Mashg‘ulotdan chiqamizmi?",
+      exact: true,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleDescription(
+      /Bu erkin mashq: XP va takrorlash jadvali o‘zgarmaydi/,
+    );
+    await expect(
+      dialog.getByRole("button", { name: "Mashg‘ulotga qaytish", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("link", { name: "Chiqish", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: "Bekor qilish", exact: true }),
+    ).toBeFocused();
+    const result = await new AxeBuilder({ page })
+      .include("dialog[open]")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(result.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
 });

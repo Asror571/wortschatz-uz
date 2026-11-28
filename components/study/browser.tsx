@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
@@ -21,6 +21,7 @@ export function CollectionBrowser({
   kind: "categories" | "lessons";
 }) {
   const t = useTranslations("Nav");
+  const searchRef = useRef<HTMLInputElement>(null);
   const { catalog, status, states } = useLearning();
   const { params, href, update } = useFilterURL();
   const q = params.get("q") ?? "",
@@ -89,13 +90,28 @@ export function CollectionBrowser({
             className="absolute top-4 left-4 size-5 text-primary"
           />
           <input
+            ref={searchRef}
             id="collection-search"
+            aria-describedby="collection-result-count"
             type="search"
             value={q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder={t("collectionSearch")}
-            className="min-h-13 w-full rounded-full border border-border bg-white py-3 pr-4 pl-12 text-base"
+            className={`min-h-13 w-full rounded-full border border-border bg-white py-3 pl-12 text-base ${q ? "pr-12" : "pr-4"}`}
           />
+          {q ? (
+            <button
+              type="button"
+              aria-label={t("clearCollectionSearch")}
+              className="absolute inset-y-0 right-1 flex size-12 items-center justify-center text-[var(--ds-muted)]"
+              onClick={() => {
+                update({ q: null });
+                searchRef.current?.focus();
+              }}
+            >
+              <Icon name="close" className="size-4" />
+            </button>
+          ) : null}
         </div>
         <button
           aria-pressed={selecting}
@@ -110,19 +126,37 @@ export function CollectionBrowser({
       <div
         role="group"
         aria-label={t("levelFilter")}
-        className="mt-4 flex gap-2 overflow-x-auto pb-2"
+        className="mt-4 flex flex-wrap gap-2"
       >
-        {["all", "A1", "A2", "B1", "B2"].map((value) => (
-          <button
-            key={value}
-            aria-pressed={level === value}
-            onClick={() => update({ level: value })}
-            className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold ${level === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
-          >
-            {value === "all" ? t("all") : value}
-          </button>
-        ))}
+        {["all", "A1", "A2", "B1", "B2"]
+          .filter(
+            (value) =>
+              value === "all" ||
+              value === level ||
+              base.some(({ category, words }) =>
+                collectionLevel(category.id, words).startsWith(value),
+              ),
+          )
+          .map((value) => (
+            <button
+              key={value}
+              aria-pressed={level === value}
+              onClick={() => update({ level: value })}
+              className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold ${level === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
+            >
+              {value === "all" ? t("all") : value}
+            </button>
+          ))}
       </div>
+      <p
+        id="collection-result-count"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="mt-4 text-sm text-[var(--ds-muted)]"
+      >
+        {t("collectionResults", { count: filtered.length })}
+      </p>
       <div
         className={`mt-5 ${kind === "lessons" ? "mx-auto max-w-3xl space-y-4" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}`}
       >
@@ -181,7 +215,7 @@ export function CollectionBrowser({
               role="checkbox"
               aria-checked={selected.includes(c.id)}
               onClick={() => toggle(c.id)}
-              className={`surface w-full p-5 text-left ${selected.includes(c.id) ? "border-primary" : ""}`}
+              className={`collection-card surface w-full p-5 text-left ${selected.includes(c.id) ? "border-primary" : ""}`}
             >
               {content}
             </button>
@@ -189,7 +223,7 @@ export function CollectionBrowser({
             <Link
               key={c.id}
               href={collectionHref(c) + "?from=" + encodeURIComponent(href)}
-              className="surface lesson-tile block p-5"
+              className="collection-card surface lesson-tile block p-5"
             >
               {content}
             </Link>

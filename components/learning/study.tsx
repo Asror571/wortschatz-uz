@@ -1024,6 +1024,7 @@ export function Study({
       ) : null}
       {exitOpen ? (
         <ExitPrompt
+          practiceOnly={ungraded}
           href={returnHref}
           pending={busy || !!retry}
           onClose={() => setExitOpen(false)}
