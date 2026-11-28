@@ -43,6 +43,8 @@ export function Dashboard() {
         Math.max(0, 100 - (daily.reviews - daily.new_words)),
       ).slice(0, 10)
     : [];
+  const missionCount =
+    canResume && draft ? draft.remaining.length : planned.length;
   const studyHref = `/study/session?start=1${recommended ? `&category=${recommended.id}` : ""}`;
   const lessons = catalog?.categories.filter((c) => c.type === "lesson") ?? [];
   const activeDays = catalog?.user
@@ -71,7 +73,7 @@ export function Dashboard() {
     };
   });
   const intro = (
-    <header className="mb-6 relative pr-14">
+    <header className="home-intro mb-6 relative pr-14">
       <Link
         href="/words"
         aria-label={learn("dictionary")}
@@ -83,7 +85,7 @@ export function Dashboard() {
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
         {t("warmWelcome")}
       </h1>
-      <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
+      <p className="mt-3 hidden max-w-2xl text-base leading-7 text-slate-600 sm:block">
         {t(
           canResume
             ? "resumeWelcome"
@@ -92,6 +94,9 @@ export function Dashboard() {
               : "smallWelcome",
           { count: insights.due.length },
         )}
+      </p>
+      <p className="mt-2 text-sm leading-6 text-[var(--ds-muted)] sm:hidden">
+        {t("mobileWelcome")}
       </p>
     </header>
   );
@@ -107,10 +112,10 @@ export function Dashboard() {
       {intro}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
         <div className="min-w-0 space-y-7">
-          <section className="course-hero relative overflow-hidden rounded-[var(--ds-radius-card)] p-5 sm:p-8">
+          <section className="home-mission course-hero relative overflow-hidden rounded-[var(--ds-radius-card)] p-5 sm:p-8">
             <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_180px]">
               <div>
-                <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-primary">
+                <span className="home-mission-label mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-primary">
                   <Icon name="flag" className="size-3.5" />
                   {t("mission")}
                 </span>
@@ -118,28 +123,34 @@ export function Dashboard() {
                   {t(
                     !words.length
                       ? "contentPendingHero"
-                      : insights.due.length
-                        ? "reviewHero"
-                        : planned.length
-                          ? "learnHero"
-                          : "restHero",
-                    { count: planned.length },
+                      : canResume
+                        ? "resumeHero"
+                        : insights.due.length
+                          ? "reviewHero"
+                          : planned.length
+                            ? "learnHero"
+                            : "restHero",
+                    {
+                      count: missionCount,
+                    },
                   )}
                 </h2>
-                <p className="mt-4 max-w-md text-sm leading-6 text-[var(--text-secondary)]">
+                <p className="home-mission-copy mt-4 max-w-md text-sm leading-6 text-[var(--text-secondary)]">
                   {t(
                     !words.length
                       ? "contentPendingDetail"
-                      : insights.due.length
-                        ? "reviewDetail"
-                        : planned.length
-                          ? "learnDetail"
-                          : "restDetail",
+                      : canResume
+                        ? "resumeWelcome"
+                        : insights.due.length
+                          ? "reviewDetail"
+                          : planned.length
+                            ? "learnDetail"
+                            : "restDetail",
                     { count: insights.due.length },
                   )}
                 </p>
                 {words.length ? (
-                  <div className="mt-6">
+                  <div className="home-mission-action mt-6">
                     <Link
                       href={
                         canResume && draft
@@ -161,11 +172,13 @@ export function Dashboard() {
                     </Link>
                     <p className="mt-3 flex items-center gap-2 text-[11px] font-medium text-[var(--text-secondary)]">
                       <Icon name="clock" className="size-3.5" />
-                      {t("sessionMeta", { count: planned.length })}
+                      {t("sessionMeta", {
+                        count: missionCount,
+                      })}
                     </p>
                   </div>
                 ) : (
-                  <div className="mt-6">
+                  <div className="home-mission-action mt-6">
                     <LoadingOrEmpty empty={status === "ready"} />
                   </div>
                 )}

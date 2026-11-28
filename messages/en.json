@@ -599,7 +599,9 @@
     "quickSearchHint": "Search in German or Uzbek. You can continue learning later.",
     "topicShortcut": "By topics",
     "contentPendingHero": "Preparing to learn",
-    "contentPendingDetail": "Validating words. Once your published content is ready, your first session will open here."
+    "contentPendingDetail": "Validating words. Once your published content is ready, your first session will open here.",
+    "mobileWelcome": "One small step today.",
+    "resumeHero": "{count} words left"
   },
   "Lesson": {
     "notFound": "Lesson not found",

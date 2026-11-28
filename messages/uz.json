@@ -599,7 +599,9 @@
     "quickSearchHint": "Nemischa yoki o‘zbekcha qidiring. O‘rganishni keyin ham davom ettirishingiz mumkin.",
     "topicShortcut": "Mavzular bo‘yicha",
     "contentPendingHero": "O‘rganishga tayyorlanamiz",
-    "contentPendingDetail": "So‘zlar tekshiruvdan o‘tyapti. Nashr qilingan kontent tayyor bo‘lgach, birinchi mashg‘ulotingiz shu yerda ochiladi."
+    "contentPendingDetail": "So‘zlar tekshiruvdan o‘tyapti. Nashr qilingan kontent tayyor bo‘lgach, birinchi mashg‘ulotingiz shu yerda ochiladi.",
+    "mobileWelcome": "Bugun ham bir kichik qadam.",
+    "resumeHero": "Qolgan {count} ta so‘z"
   },
   "Lesson": {
     "notFound": "Dars topilmadi",
