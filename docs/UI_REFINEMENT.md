@@ -70,3 +70,11 @@ Content access is unchanged: the production internal_only corpus is unavailable 
   -56 light/dark token contrast checks passed;4 visual baseline cases regenerated8 screenshots for intentional styling changes.
 - Running local real-content screens were inspected; temporary viewport overrides were reset. Artifacts: /home/asrorbek/.codex/artifacts/ui-polish/.
 - Reviewed diff: no route,API,authentication,SRS or vocabulary modifications; no new package dependency.
+
+## Mobile learning focus — 2026-11-28
+
+- Replaced repeated mobile introduction copy with a short translated welcome, keeping the detailed introduction at larger widths.
+- Compact mission typography/spacing and56px mobile progress ring use the existing type/space foundation; no smaller tap targets were introduced.
+- On360×640,the main learning action stays above bottom navigation,including the internal pilot notice. The previous real-browser check showed the bottom of the action covered by navigation; revised spacing was visually verified.
+- A resumable session now uses its remaining queue count in the home heading and session summary,instead of advertising a new ten-word batch. The continuation link and stored session are preserved.
+- Regression coverage checks short-phone action geometry and an actual five-word practice session resumed with four words remaining. Screenshot: /home/asrorbek/.codex/artifacts/ui-focus/home-360x640.jpg.

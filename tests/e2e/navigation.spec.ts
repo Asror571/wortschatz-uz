@@ -5,7 +5,7 @@ const ids = [
   "40000000-0000-4000-8000-000000000001",
   "40000000-0000-4000-8000-000000000002",
 ];
-async function ready(page: Page) {
+async function ready(page: Page, internalPilot = false) {
   await page.route("**/api/learn/catalog", (route) =>
     route.fulfill({
       json: {
@@ -24,7 +24,13 @@ async function ready(page: Page) {
           sort_order: i,
         })),
         states: [],
-        user: null,
+        internal_pilot: internalPilot,
+        user: internalPilot
+          ? {
+              id: "40000000-0000-4000-8000-000000000099",
+              display_name: "Sinov",
+            }
+          : null,
         settings: {
           daily_goal: 10,
           typing_mode: "lenient",
@@ -298,4 +304,48 @@ test("study selectors stay separate from the five-tab review navigation", async 
   await expect(
     nav.getByRole("link", { name: "O‘rganish", exact: true }),
   ).not.toHaveAttribute("aria-current");
+});
+
+test("home resume card reports its actual remaining words and preserves the session", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/session?mode=typing&practice=1&start=1&size=5");
+  await page.getByTestId("preview-next").click();
+  await answerSource(page, source[0]);
+  await page.getByRole("button", { name: "Keyingi so‘z", exact: true }).click();
+  await expect(page.locator(".word-face h2")).toContainText(source[1].lemma);
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Qolgan 4 ta so‘z", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("4 ta so‘z · o‘z sur’atingizda", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "10 ta yangi so‘z bilan tanishing",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Davom etish", exact: true }).click();
+  await expect(page.locator(".word-face h2")).toContainText(source[1].lemma);
+});
+
+test("short-phone home keeps the main learning action above the bottom navigation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await ready(page, true);
+  await page.goto("/");
+  const action = page.getByRole("link", { name: "Davom etish", exact: true });
+  await expect(action).toBeVisible();
+  const box = await action.boundingBox();
+  const navigation = await page
+    .getByRole("navigation", { name: "Asosiy navigatsiya" })
+    .last()
+    .boundingBox();
+  expect(box).not.toBeNull();
+  expect(navigation).not.toBeNull();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(navigation!.y);
 });

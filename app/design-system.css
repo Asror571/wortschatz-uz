@@ -479,3 +479,41 @@ body:has(dialog[open]) {
   min-height: 56px;
   padding: 16px 24px;
 }
+
+/* Keep the next learning action reachable on short phones. */
+@media (max-width: 639px) {
+  .home-intro {
+    margin-bottom: var(--ds-space-4);
+  }
+  .home-intro .eyebrow {
+    font-size: var(--ds-type-caption);
+  }
+  .home-mission {
+    padding: var(--ds-space-4);
+  }
+  .home-mission-label {
+    margin-bottom: var(--ds-space-3);
+  }
+  .home-mission-copy {
+    margin-top: var(--ds-space-2);
+  }
+  .home-mission-action {
+    margin-top: var(--ds-space-3);
+  }
+  .home-mission h2 {
+    font-size: var(--ds-type-subheading);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .home-mission .daily-focus {
+    padding: var(--ds-space-3);
+    min-width: 0;
+  }
+  .home-mission .daily-focus [role="progressbar"] {
+    width: 56px;
+    height: 56px;
+  }
+  .home-mission .daily-focus [role="progressbar"] > span {
+    font-size: var(--ds-type-small);
+  }
+}
