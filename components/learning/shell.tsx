@@ -44,7 +44,7 @@ export function Shell({
         className={
           mobile
             ? `flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold ${active === href ? "bg-[var(--surface-blue)] text-primary" : "text-[var(--ds-muted)]"}`
-            : `flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium ${active === href ? "bg-white text-[var(--ink-blue)]" : "text-white hover:bg-white/15"}`
+            : `flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium ${active === href ? "bg-[var(--ds-pale)] text-primary" : "text-[var(--ds-muted)] hover:bg-[var(--ds-bg)]"}`
         }
       >
         <span className="relative">
@@ -77,13 +77,13 @@ export function Shell({
       </a>
       <header className="wisdom-header">
         <div
-          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 ${immersive ? "min-h-16" : "min-h-20 lg:min-h-24"}`}
+          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 ${immersive ? "min-h-16" : "min-h-18"}`}
         >
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-white sm:text-xl"
+            className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[var(--ds-ink)] sm:text-xl"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-white/15">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-[var(--ds-pale)] text-primary">
               <Icon name="book" className="size-6" />
             </span>
             {t("name")}
@@ -91,23 +91,23 @@ export function Shell({
           {!immersive ? (
             <nav
               aria-label={t("navigation")}
-              className="hidden items-center rounded-full border border-white/20 bg-white/10 p-1 lg:flex"
+              className="hidden items-center rounded-full border border-transparent bg-[var(--ds-bg)] p-1 lg:flex"
             >
               {links(false)}
             </nav>
           ) : (
-            <span className="hidden text-sm font-medium text-white sm:block">
+            <span className="hidden text-sm font-medium text-[var(--ds-muted)] sm:block">
               {t("studyNav")}
             </span>
           )}
           <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-full border border-white/30 px-3 py-2 text-xs font-semibold text-white sm:inline">
+            <span className="hidden rounded-full border border-border px-3 py-2 text-xs font-semibold text-[var(--ds-muted)] sm:inline">
               {packLevels || "DE / UZ"}
             </span>
             <Link
               href="/profile"
               aria-label={catalog?.user ? t("account") : t("login")}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-primary px-3 text-sm font-semibold text-white sm:px-5"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-[var(--ds-surface)] px-3 text-sm font-semibold text-[var(--ds-ink)] sm:px-5"
             >
               <Icon name="user" className="size-4" />
               <span className="hidden sm:inline">
@@ -169,7 +169,7 @@ export function Shell({
       {!immersive ? (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-border bg-[var(--ds-surface)] px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-border bg-[var(--ds-surface)] px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden"
         >
           {links(true)}
         </nav>

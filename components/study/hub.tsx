@@ -81,7 +81,7 @@ export function StudyHub() {
       <section
         aria-label={t("learningPaths")}
         data-testid="study-selectors"
-        className="mt-7 grid gap-4 xl:grid-cols-3"
+        className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
       >
         {(["categories", "lessons", "articles"] as const).map((key, i) => {
           const progress = collectionProgress(pools[key], states);

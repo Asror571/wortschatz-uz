@@ -150,13 +150,13 @@ export function PracticeHub() {
                     }
                   />
                   {game.ready ? (
-                    <Link className="primary-link mt-auto" href={game.href}>
+                    <Link className="secondary-link mt-auto" href={game.href}>
                       {screen("start")}
                       <Icon name="arrow" />
                     </Link>
                   ) : (
                     <>
-                      <Button className="mt-auto" disabled>
+                      <Button variant="outline" className="mt-auto" disabled>
                         {screen("start")}
                       </Button>
                       <p className="text-xs leading-5 text-[var(--ds-muted)]">

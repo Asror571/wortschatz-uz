@@ -107,7 +107,7 @@ export function Dashboard() {
       {intro}
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
         <div className="min-w-0 space-y-7">
-          <section className="course-hero relative overflow-hidden rounded-[28px] p-5 sm:p-8">
+          <section className="course-hero relative overflow-hidden rounded-[var(--ds-radius-card)] p-5 sm:p-8">
             <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_180px]">
               <div>
                 <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-primary">
@@ -341,18 +341,6 @@ export function Dashboard() {
               <h2 className="text-sm font-extrabold">{t("dailyPlan")}</h2>
               <Icon name="target" className="size-4 text-primary" />
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-2xl font-bold">
-                  {daily.new_words} / {goal}
-                </p>
-                <p className="mt-2 text-xs text-slate-600">{t("newWords")}</p>
-                <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-[var(--warm-text)]">
-                  <Icon name="flame" className="size-4" />
-                  {t("streak", { count: streak })}
-                </p>
-              </div>
-            </div>
             <ul className="mt-5 space-y-4">
               {[
                 {
@@ -428,7 +416,7 @@ export function Dashboard() {
               {t("rhythmHint")}
             </p>
           </section>
-          <section className="rounded-[24px] bg-[var(--banner-blue)] p-5 text-white">
+          <section className="rounded-[var(--ds-radius-card)] bg-[var(--banner-blue)] p-5 text-white">
             <Icon name="repeat" className="mb-4 size-6 text-[#dbe9ab]" />
             <h2 className="text-lg font-extrabold">
               {t(insights.difficult.length ? "repairTitle" : "coachTitle")}
