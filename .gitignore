@@ -29,4 +29,5 @@ artifacts/quality/
 # Private internal Android build artifacts.
 artifacts/mobile/
 
+# Local UI translation cache (never runtime input).
 .cache/

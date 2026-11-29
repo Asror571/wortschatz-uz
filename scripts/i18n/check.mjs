@@ -10,7 +10,7 @@ function flatten(value, prefix = "") {
   );
 }
 let count = 0;
-for (const folder of ["messages"]) {
+for (const folder of ["messages", "mobile/src/data"]) {
   const source = flatten(
     JSON.parse(readFileSync(new URL(folder + "/uz.json", root), "utf8")),
   );

@@ -1,0 +1,22 @@
+name: Internal UI copy polish
+jobs:
+  android_polish:
+    type: repack
+    environment: preview
+    env:
+      EAS_NO_VCS: "1"
+    params:
+      build_id: 2ceffa92-89c4-4c75-8efb-6b1eab391d4e
+      profile: internal
+      js_bundle_only: true
+      message: Accurate saved-session label; source and native modules unchanged
+  ios_polish:
+    type: repack
+    environment: preview
+    env:
+      EAS_NO_VCS: "1"
+    params:
+      build_id: 29cd8bd0-5a7b-42be-9bb2-9e173af03fa6
+      profile: ios-simulator
+      js_bundle_only: true
+      message: Accurate saved-session label; simulator only

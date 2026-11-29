@@ -39,7 +39,10 @@ export function Dictionary() {
   }
   const [limit, setLimit] = useState(30);
   const view = (params.get("collection") ?? "all") as
-    "all" | "visual" | "supplemental" | "owner";
+    | "all"
+    | "visual"
+    | "supplemental"
+    | "owner";
   const setView = (value: string) => update({ collection: value });
   const showFilters = params.get("filters") === "1";
   const filterCount =
@@ -70,13 +73,6 @@ export function Dictionary() {
           .toLocaleLowerCase("de")
           .includes(search)),
   );
-  if (status === "ready" && catalog && !catalog.words.length)
-    return (
-      <Shell>
-        <h1 className="mb-6 text-3xl font-bold">{t("title")}</h1>
-        <LoadingOrEmpty empty />
-      </Shell>
-    );
   return (
     <Shell>
       <p className="eyebrow">{t("eyebrow")}</p>
