@@ -44,6 +44,21 @@ async function ready(page: Page, internalPilot = false) {
     }),
   );
 }
+test("intro redirect and refresh render cards without runtime timing errors", async ({
+  page,
+}) => {
+  await ready(page);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/study?intro=1");
+  await expect(page).toHaveURL(/\/study\/session\?intro=1/);
+  await expect(page.locator(".word-face h2")).toBeVisible();
+  await page.getByTestId("preview-next").click();
+  const secondWord = await page.locator(".word-face h2").innerText();
+  await page.reload();
+  await expect(page.locator(".word-face h2")).toHaveText(secondWord);
+  expect(errors).toEqual([]);
+});
 test("hub drilldown starts five words, resumes feedback without duplicate reviews and returns to the collection", async ({
   page,
 }) => {
