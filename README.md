@@ -418,3 +418,7 @@ Node 24; Uzbek/Russian/English UI; optional aggregate diagnostics; CI and Sentry
 ## F release
 
 Web production and Android0.1.4 APK are available; iOS0.1.4 is simulator-only. See [release evidence and remaining requirements](docs/RELEASE_F.md).
+
+### Next.js development timing compatibility
+
+Next 16.4.6 bundles a React development timing bug that can pass a negative or nonfinite end timestamp to `Performance.measure` ([upstream issue](https://github.com/react/react/issues/37561)). `postinstall` and `npm run dev` run `scripts/compat/flight-timing.mjs`: it validates and guards only the two errored/aborted timing branches in each of the eight development Flight bundles. Valid timings and production bundles are unchanged. The patch is idempotent and rejects unexpected bundle shapes or a different Next version; review/remove it when upgrading Next to a release with the upstream fix. Regression coverage checks native invalid timing values and the study intro redirect/refresh flow.
