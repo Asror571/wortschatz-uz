@@ -118,7 +118,10 @@
   },
   "database": {
     "project": "lwikngnabxriabjrcnlv",
-    "applied": ["202611250027", "202611260028"],
+    "applied": [
+      "202611250027",
+      "202611260028"
+    ],
     "newTables": 8,
     "newTablesWithoutRLS": 0,
     "anonymousMetricExecute": false,

@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Wortschatz Sinov",
+    "slug": "wortschatz-internal",
+    "version": "0.1.4",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.wortschatz.internal"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0064eb",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "uz.wortschatz.internal",
+      "blockedPermissions": [
+        "android.permission.CAMERA",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "./plugins/audio-only.cjs",
+      "expo-router",
+      "expo-secure-store",
+      "expo-web-browser",
+      "@livekit/react-native-expo-plugin",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": false,
+          "microphonePermission": "Nemis tilida jonli suhbat uchun mikrofon kerak."
+        }
+      ]
+    ],
+    "scheme": "wortschatz",
+    "extra": {
+      "internalOnly": true,
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c14a1af9-b9b3-45d5-9971-6f788978d4e6"
+      }
+    },
+    "owner": "asror_nazar"
+  }
+}

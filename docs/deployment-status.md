@@ -26,3 +26,8 @@ Production environment material is stored only in ignored .env.production.local 
 ## Subsequent owner-authorized native stage
 
 On 2026-11-20 the owner authorized the mobile cloud/APK stage. Existing internal content was appended to the cloud with original word IDs and review/license states: 1056 words, 57 categories and 10 rules. Anonymous visibility is still zero. The initial zero-word deployment observations above remain the historical deployment baseline. See mobile-cloud-apk.md for migration and build evidence.
+
+
+## Google auth activation — 2026-11-21
+
+Current production deployment dpl_DE8bBm5PA6EFp2zuPw2aSW23E4Wh, source 4f010ca6cc43618734d750c823d2d0ad7eff9b00, is READY at the existing alias. AUTH_GOOGLE_ENABLED=true; AUTH_TELEGRAM_ENABLED=false. Google OAuth client was created and stored only in Supabase after owner approval; actual user email/profile consent was separately approved, and real web login/session reload succeeded. Supabase manual linking and the exact native callback are enabled. No RLS, source licenses, content visibility or user roles were changed. Details and limits: shared-auth.md.

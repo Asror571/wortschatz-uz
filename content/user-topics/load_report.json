@@ -1,0 +1,10 @@
+{
+  "source_sha256": "7a3c0cdce8b7d4762d3b2756fefbb104f43ef70bc78a003f67b0dad2de23857a",
+  "source_entries": 301,
+  "published_internal_entries": 301,
+  "topics": 30,
+  "scope": "internal_only",
+  "teacher_reviewed": false,
+  "source_text_changed": false,
+  "idempotent": true
+}

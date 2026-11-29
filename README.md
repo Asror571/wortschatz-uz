@@ -60,12 +60,12 @@ Vocabulary defaults to `license_status=internal_only`; future vocabulary seed/im
 
 Roles:
 
-| Role     | Permissions                                                                                                           |
-| -------- | --------------------------------------------------------------------------------------------------------------------- |
-| learner  | Published content, own profile name/settings, read own SRS/logs, submit answers through validated routes, own reports |
-| editor   | Review all content, draft/edit words and proposals, handle reports, upload audio                                      |
-| reviewer | Review content, approve words, handle reports, read audit                                                             |
-| admin    | Publish, manage metadata/rules/content, read profiles and audit                                                       |
+| Role | Permissions |
+| --- | --- |
+| learner | Published content, own profile name/settings, read own SRS/logs, submit answers through validated routes, own reports |
+| editor | Review all content, draft/edit words and proposals, handle reports, upload audio |
+| reviewer | Review content, approve words, handle reports, read audit |
+| admin | Publish, manage metadata/rules/content, read profiles and audit |
 
 Content edits invalidate previous approval. Reviewers cannot publish; editors cannot approve. Only trusted SQL/service operations can assign roles, provider IDs, XP/statistics and badges. The learner client cannot grant itself XP/badges. P2 implements server-validated review submission and atomic derived daily totals; P5 extends progress and awards. Raw client correctness flags are not accepted. Neither staff nor learners can mutate the audit log. Deleting an Auth account cascades private learning data. Initial admin promotion is a trusted database operation after a real account is created:
 
@@ -118,13 +118,13 @@ CI runs the 14 parser/QC tests without the private PDF and skips only the privat
 
 Outputs under `artifacts/import/` (overridable with `--output`):
 
-| File                | Purpose                                                                                              |
-| ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `words_import.csv`  | 739 vocabulary candidates, including five duplicates linked to the first structural lemma occurrence |
-| `excluded_rows.csv` | Two grammatical article-list rows, not imported as vocabulary                                        |
-| `qc_report.md`      | Counts, per-page/per-lesson reconciliation, and the first 50 examples for every QC flag              |
-| `source_rows.json`  | All 741 source rows with raw cells and every word's PDF coordinates                                  |
-| `summary.json`      | Machine-readable counts and `database_loaded: false`                                                 |
+| File | Purpose |
+| --- | --- |
+| `words_import.csv` | 739 vocabulary candidates, including five duplicates linked to the first structural lemma occurrence |
+| `excluded_rows.csv` | Two grammatical article-list rows, not imported as vocabulary |
+| `qc_report.md` | Counts, per-page/per-lesson reconciliation, and the first 50 examples for every QC flag |
+| `source_rows.json` | All 741 source rows with raw cells and every word's PDF coordinates |
+| `summary.json` | Machine-readable counts and `database_loaded: false` |
 
 The source PDF claims 782 entries but has **741 physical content rows**, verified against horizontal table geometry: 753 row bands minus 12 lesson headings. Thus the 782-entry acceptance criterion remains unresolved; no missing content is invented. There are 739 vocabulary candidates, 734 first lemma occurrences, and two excluded grammatical rows. The five duplicates are retained for review, never silently merged or discarded. Deduplication is exact after structural metadata removal; case, spelling, article choice and sense are not normalized.
 
@@ -345,6 +345,7 @@ Manual flashcards support horizontal touch/pen gestures: the first reveals the m
 
 Mixed-learning validation: lint and strict type checking, 128 unit tests, 37 mobile browser scenarios, the real Auth/API/Postgres integration flow and production build passed. The new regressions cover a ten-item mixed session with exactly ten stored first attempts, preview without progress writes, and touch flashcards with reveal-before-grade behavior.
 
+
 ## Onboarding and supplied topic intake
 
 Open http://localhost:3001/onboarding. A new learner can use Home → Continue → Quick start to open five words, or answer three questions and choose up to three future topic interests. There is no signup wall. Purpose/level are preferences; the UI explains that the current first lesson uses available A1 content. The post-lesson account suggestion preserves existing progress.
@@ -369,6 +370,7 @@ Adding a second source may provide the same pictured noun again. Picture-choice 
 
 Topic-learning validation: 137 unit tests, 46 mobile browser scenarios, 14 actual pgTAP/RLS assertions, two parser tests and three real browser/Auth/API/database flows passed, plus lint, strict types and production build. The real topic flow compares all 301 displayed source entries and category order to the intake file, learns ten words and checks exact persisted word IDs. Responsive checks across 360/390/768/1280px cover topic listing, source collection filtering and lesson detail without overflow or browser errors.
 
+
 ## Study navigation milestone (2026-11-17)
 
 The current UI uses five destinations: Home, Yodlash, Mashq, Lug‘at and Profil. Start at `/study`, then choose `/study/categories`, `/study/lessons` or `/study/articles`. Each collection opens a source-word detail page and starts five new words in one tap. Select several categories/lessons to build one deduplicated session. `/study/review` contains due words; `/study/my-words` contains saved/difficult words. Legacy query-based study links redirect to `/study/session`.
@@ -378,6 +380,7 @@ Library filters are collapsed by default and stored in the URL together with sea
 Migration `202611170009_saved_words.sql` adds private saved words with own-user RLS. Account favorites persist in Postgres; guest favorites stay local and join the existing account merge flow. On an existing local database, apply pending migrations with `npx supabase migration up --local`; do not reset a populated database merely to apply this change. Current development instance runs with `npm run dev -- --port 3001` at http://localhost:3001/study.
 
 Assumption: use actual source lesson/category mappings and retain Leitner scheduling in this milestone. New lesson dialogs/goals, article sub-rule collections, custom decks, additional languages, SM-2/FSRS migration, media generation and retention systems remain listed in `docs/implementation-plan.md`; they are not implied by the new navigation. Audio generation remains paused by the owner.
+
 
 ## Phase 2 reliability and polish
 
@@ -401,6 +404,7 @@ Open `/admin` for the source/review workbench. Local development provides a read
 
 CSV preview/private intake: `/admin/import`; source-backed category/rule management: `/admin/resources`; admin-only aggregates: `/admin/stats`. Lesson batch approval is in `/admin` and never publishes. Intake is a separate needs_review/internal_only queue, not an automatic canonical vocabulary loader. [E2 verification and remaining work](docs/admin-phase-e2-verification.md).
 
+
 ### Current learner authentication (2026-11-25)
 
 Google and @authasrorbot six-digit login share Supabase identities across web and native. Link an additional provider from the existing signed-in account; no automatic cross-account merge is performed. Web sessions use HttpOnly cookies; native sessions use SecureStore. Ordinary logout affects the current session. Guest progress merge remains available.
@@ -409,7 +413,7 @@ SMTP is not configured: learner email UI/registration is off by default (`AUTH_E
 
 ### D: Speak (local verified; production disabled)
 
-See [Speak verification and run commands](docs/SPEAK_D.md). The new migration was tested locally. Enable only after configuring server-only LiveKit credentials, WSS and a persistent15s cleanup worker. `AI_ENABLED=false`; waitlist persists consent but does not send email/push. `npm run test:speak` needs local Supabase and LiveKit and uses Node24. New native modules require a fresh native binary at stage F.
+See [Speak verification and run commands](docs/SPEAK_D.md). LiveKit cloud/WSS, persistent cleanup scheduling and a new signed native build remain stage F gates. AI stays disabled; the consent-based waitlist does not yet send email/push.
 
 ## E verification
 
@@ -418,7 +422,3 @@ Node 24; Uzbek/Russian/English UI; optional aggregate diagnostics; CI and Sentry
 ## F release
 
 Web production and Android0.1.4 APK are available; iOS0.1.4 is simulator-only. See [release evidence and remaining requirements](docs/RELEASE_F.md).
-
-### Next.js development timing compatibility
-
-Next 16.4.6 bundles a React development timing bug that can pass a negative or nonfinite end timestamp to `Performance.measure` ([upstream issue](https://github.com/react/react/issues/37561)). `postinstall` and `npm run dev` run `scripts/compat/flight-timing.mjs`: it validates and guards only the two errored/aborted timing branches in each of the eight development Flight bundles. Valid timings and production bundles are unchanged. The patch is idempotent and rejects unexpected bundle shapes or a different Next version; review/remove it when upgrading Next to a release with the upstream fix. Regression coverage checks native invalid timing values and the study intro redirect/refresh flow.

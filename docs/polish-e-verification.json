@@ -12,7 +12,11 @@
   "native": {
     "lint": "passed without warnings",
     "typecheck": "passed",
-    "javascriptExport": ["android", "ios", "web"],
+    "javascriptExport": [
+      "android",
+      "ios",
+      "web"
+    ],
     "sharedHashes": "verified",
     "signedBuild": "not performed"
   },

@@ -34,22 +34,25 @@
     "design:check": "node scripts/design/generate-tokens.mjs --check",
     "design:report": "node --import tsx scripts/design/check-contrast.ts",
     "prebuild": "npm run design:check",
-    "test:speak": "npx --yes node@24 --env-file=.env.local ./node_modules/@playwright/test/cli.js test -c playwright.speak.config.ts",
     "speak:cleanup": "node --env-file=.env.local scripts/speak/cleanup.mjs",
-    "prepare": "husky",
-    "format": "node scripts/quality/format.mjs --write",
+    "test:speak": "npx --yes node@24 --env-file=.env.local ./node_modules/@playwright/test/cli.js test -c playwright.speak.config.ts",
     "format:check": "node scripts/quality/format.mjs",
+    "format": "node scripts/quality/format.mjs --write",
     "locales:check": "node scripts/i18n/check.mjs",
+    "prepare": "husky",
     "postinstall": "node scripts/compat/flight-timing.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.0",
+    "@sentry/nextjs": "^11.18.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.0",
     "@tanstack/react-query": "^5.108.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "framer-motion": "^14.14.0",
+    "livekit-client": "^2.25.0",
+    "livekit-server-sdk": "^2.20.1",
     "next": "16.4.6",
     "next-intl": "4.15.1",
     "react": "19.3.1",
@@ -57,10 +60,7 @@
     "server-only": "0.0.1",
     "tailwind-merge": "3.7.0",
     "zod": "4.6.7",
-    "zustand": "^5.1.0",
-    "livekit-client": "^2.25.0",
-    "livekit-server-sdk": "^2.20.1",
-    "@sentry/nextjs": "^11.18.0"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -72,21 +72,21 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.1",
     "supabase": "3.1.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "vitest": "5.1.0",
-    "prettier": "^3.10.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.4.0"
+    "vitest": "5.1.0"
   },
   "type": "module",
   "optionalDependencies": {
     "@rolldown/binding-linux-x64-gnu": "1.2.19"
   },
   "engines": {
-    "node": "24.x"
+    "node": ">=24"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
