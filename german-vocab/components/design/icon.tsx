@@ -18,7 +18,16 @@ export type IconName =
   | "user"
   | "repeat"
   | "chart"
-  | "flag";
+  | "flag"
+  | "sound"
+  | "bell"
+  | "moon"
+  | "sun"
+  | "zap"
+  | "external"
+  | "folder"
+  | "sprout";
+
 const paths: Record<IconName, string> = {
   chat: "M21 11a8 8 0 0 1-8 8H8l-5 3V11a9 9 0 0 1 18 0Z",
   headphones:
@@ -42,6 +51,15 @@ const paths: Record<IconName, string> = {
   user: "M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2M16 5a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
   repeat:
     "m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3",
+  sound:
+    "M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14",
+  bell: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
+  moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z",
+  sun: "M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  external: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3",
+  folder: "M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z",
+  sprout: "M7 20h10M12 20v-8M6.3 8.7a6 6 0 0 1 8.4-5.7 6 6 0 0 1-5.7 8.4 6 6 0 0 1-2.7-2.7Z",
 };
 export function Icon({
   name,

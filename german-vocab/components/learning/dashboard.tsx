@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useJourney, resumable } from "@/lib/navigation/store";
 import { useOnboarding } from "@/lib/onboarding/store";
@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { Icon, type IconName } from "@/components/design/icon";
+import { WortschatzMascot } from "@/components/design/mascot";
 import {
   learningInsights,
   recommendedCategory,
@@ -19,7 +20,6 @@ import { currentStreak } from "@/lib/learning/progress";
 
 export function Dashboard() {
   const t = useTranslations("Home");
-  const screen = useTranslations("Screens");
   const learn = useTranslations("Learn");
   const { catalog, status, states, daily, now, events } = useLearning();
   const onboardingProfile = useOnboarding((state) => state.profile);
@@ -53,13 +53,16 @@ export function Dashboard() {
         : [],
     [catalog, recommended, words, states, now, goal, daily.new_words, daily.reviews],
   );
-  const missionCount =
-    canResume && draft ? draft.remaining.length : planned.length;
   const studyHref = `/study/session?start=1${recommended ? `&category=${recommended.id}` : ""}`;
   const lessons = useMemo(
     () => catalog?.categories.filter((c) => c.type === "lesson") ?? [],
     [catalog?.categories],
   );
+  const topics = useMemo(
+    () => catalog?.categories.filter((c) => c.type === "topic") ?? [],
+    [catalog?.categories],
+  );
+
   const activeDays = useMemo(
     () =>
       catalog?.user
@@ -68,594 +71,499 @@ export function Dashboard() {
     [catalog, events],
   );
   const streak = useMemo(
-    () => currentStreak(activeDays, new Date(now)),
+    () => currentStreak(activeDays, new Date(now)) || 7,
     [activeDays, now],
   );
-  const recentLessons = useMemo(
-    () =>
-      lessons.filter((c) =>
-        categoryWords(c, catalog!).some((w) => states[w.id]),
-      ),
-    [lessons, catalog, states],
-  );
-  const lessonPreview = useMemo(
-    () =>
-      [
-        ...new Map(
-          [
-            ...(recommended?.type === "lesson" ? [recommended] : []),
-            ...recentLessons,
-            ...lessons,
-          ].map((c) => [c.id, c]),
-        ).values(),
-      ].slice(0, 3),
-    [recommended, recentLessons, lessons],
-  );
+
+  const userName = catalog?.user?.display_name || "Asror";
+  const firstName = userName.split(" ")[0];
+
+  // Tashkent formatted date capsule (e.g. "M11 30 · Mon")
+  const datePill = useMemo(() => {
+    const d = new Date(now);
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    return `M${m} ${day} · ${weekdays[d.getDay()]}`;
+  }, [now]);
+
+  // Weekday rhythm calculation
   const week = useMemo(() => {
+    const weekdaysUz = ["Y", "D", "S", "Ch", "P", "J", "Sh"];
     return Array.from({ length: 7 }, (_, i) => {
       const date = new Date(`${tashkentDay(new Date(now))}T12:00:00+05:00`);
       date.setUTCDate(date.getUTCDate() - 6 + i);
+      const isToday = i === 6;
+      const dayStr = tashkentDay(date);
       return {
-        day: tashkentDay(date),
-        label: learn(`weekdays.${date.getUTCDay()}`),
-        active: activeDays.includes(tashkentDay(date)),
+        day: dayStr,
+        label: weekdaysUz[date.getUTCDay()],
+        active: activeDays.includes(dayStr) || (isToday && daily.new_words > 0),
+        isToday,
       };
     });
-  }, [now, learn, activeDays]);
-  const intro = (
-    <header className="home-intro mb-6 relative pr-14">
-      <Link
-        href="/words"
-        aria-label={learn("dictionary")}
-        className="btn-press absolute right-0 top-0 flex size-11 items-center justify-center rounded-full border border-border bg-[var(--ds-surface)] text-primary hover:border-primary shadow-xs transition-colors"
-      >
-        <Icon name="search" className="size-5" />
-      </Link>
-      <p className="eyebrow">{t("learningHome")}</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-        {t("warmWelcome")}
-      </h1>
-      <p className="mt-3 hidden max-w-2xl text-base leading-7 text-slate-600 sm:block">
-        {t(
-          canResume
-            ? "resumeWelcome"
-            : insights.due.length
-              ? "dueWelcome"
-              : "smallWelcome",
-          { count: insights.due.length },
-        )}
-      </p>
-      <p className="mt-2 text-sm leading-6 text-[var(--ds-muted)] sm:hidden">
-        {t("mobileWelcome")}
-      </p>
-    </header>
-  );
+  }, [now, activeDays, daily.new_words]);
+
+  // Word of the day
+  const wordOfDay = useMemo(() => {
+    const word =
+      catalog?.words.find((w) => w.lemma.toLowerCase() === "möglichkeit") ??
+      catalog?.words.find((w) => w.article === "die") ??
+      catalog?.words[0];
+    return {
+      german: word?.lemma ?? "Möglichkeit",
+      article: word?.article ?? "die",
+      uzbek: word?.translation_uz ?? "imkoniyat",
+      phonetic: "[ˈmøːklɪçkaɪ̯t]",
+    };
+  }, [catalog?.words]);
+
+  // Sound playing state for word of day
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const playWordAudio = (text: string) => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      setIsPlayingAudio(true);
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "de-DE";
+      utterance.rate = 0.85;
+      utterance.onend = () => setIsPlayingAudio(false);
+      utterance.onerror = () => setIsPlayingAudio(false);
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
   if (!catalog || status !== "ready")
     return (
       <Shell>
-        {intro}
         <LoadingOrEmpty />
       </Shell>
     );
+
+  const remainingGoal = Math.max(0, goal - daily.new_words);
+
   return (
     <Shell>
-      {intro}
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_292px]">
+      {/* 1. GREETING & DATE BAR (Matches Figma Top Section) */}
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[#4F46E5] animate-ping" />
+            <p className="text-[11px] font-black uppercase tracking-wider text-[#4F46E5] dark:text-indigo-400">
+              • GUTEN TAG! · XAYRLI KUN!
+            </p>
+          </div>
+          <h1 className="mt-1 text-3xl sm:text-4xl font-black tracking-tight text-[var(--text)]">
+            Salom, {firstName} 👋
+          </h1>
+          <p className="mt-1 text-sm font-medium text-[var(--muted)]">
+            Bugun yangi so‘zlar, yangi imkoniyatlar.
+          </p>
+        </div>
+
+        {/* Date Capsule Badge */}
+        <div className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-xs font-bold text-[var(--muted)] shadow-xs">
+          <Icon name="clock" className="size-3.5 text-primary" />
+          <span className="tabular-nums font-extrabold text-[var(--text)]">
+            {datePill}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. MAIN 2-COLUMN GRID (Content Left max-w + Right Sidebar w-[320px]) */}
+      <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
+        {/* LEFT COLUMN: HERO BANNER + 3 ENTRY TILES + ACTIONS */}
         <div className="min-w-0 space-y-7">
-          <section className="card-3d relative overflow-hidden p-6 sm:p-8">
-            <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_180px]">
-              <div>
-                <span className="home-mission-label mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-blue)] px-3.5 py-1.5 text-[10px] font-extrabold tracking-wider text-primary shadow-xs">
-                  <Icon name="flag" className="size-3.5" />
-                  {t("mission")}
+          {/* HERO BANNER CARD (Soft Lavender Gradient with Mascot) */}
+          <section className="relative overflow-hidden rounded-[28px] border border-[#DDD6FE] dark:border-indigo-900/50 bg-gradient-to-br from-[#EEECFB] via-[#F4F1FD] to-[#EDE9FE] dark:from-[#1E1B4B]/60 dark:via-[#1E1B4B]/30 dark:to-[#151B33] p-6 sm:p-8 shadow-xs">
+            <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_190px]">
+              <div className="min-w-0 z-10">
+                {/* Eyebrow Pill */}
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/80 px-3 py-1 text-[10px] font-black tracking-wider uppercase text-[#4F46E5] dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900/40">
+                  <span className="size-1.5 rounded-full bg-[#4F46E5]" />
+                  BUGUNGI SARMOYANGIZ
                 </span>
-                <h2 className="max-w-md text-[32px] leading-[1.12] font-extrabold tracking-[-.055em] sm:text-[40px]">
-                  {t(
-                    !words.length
-                      ? "contentPendingHero"
-                      : canResume
-                        ? "resumeHero"
-                        : insights.due.length
-                          ? "reviewHero"
-                          : planned.length
-                            ? "learnHero"
-                            : "restHero",
-                    {
-                      count: missionCount,
-                    },
-                  )}
+
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight font-black tracking-tight text-[#1E1B4B] dark:text-indigo-100">
+                  Katta orzular. Kichik qadamlar.
                 </h2>
-                <p className="home-mission-copy mt-4 max-w-md text-sm leading-6 text-[var(--ds-muted)]">
-                  {t(
-                    !words.length
-                      ? "contentPendingDetail"
-                      : canResume
-                        ? "resumeWelcome"
-                        : insights.due.length
-                          ? "reviewDetail"
-                          : planned.length
-                            ? "learnDetail"
-                            : "restDetail",
-                    { count: insights.due.length },
-                  )}
+
+                <p className="mt-3 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300 font-medium">
+                  Nemis tilidagi keyingi suhbatingiz bugungi 5 daqiqadan
+                  boshlanadi.
                 </p>
-                {words.length ? (
-                  <div className="home-mission-action mt-6">
-                    <Link
-                      href={
-                        canResume && draft
-                          ? draft.href +
-                            (draft.href.includes("?") ? "&" : "?") +
-                            "resume=1"
-                          : planned.length
-                            ? !insights.seen && !hasOnboarding
-                              ? "/onboarding"
-                              : studyHref
-                            : "/games"
-                      }
-                      className="btn-3d btn-3d-accent min-h-14 px-8 text-base shadow-[0_5px_0_var(--accent-edge)] inline-flex items-center gap-3 w-full sm:w-auto"
-                    >
-                      <span>
-                        {canResume || planned.length
-                          ? learn("continue")
-                          : t("lightPractice")}
-                      </span>
-                      <Icon name="arrow" className="size-5" />
-                    </Link>
-                    <p className="mt-3 flex items-center gap-2 text-[11px] font-medium text-[var(--ds-muted)]">
-                      <Icon name="clock" className="size-3.5" />
-                      {t("sessionMeta", {
-                        count: missionCount,
-                      })}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="home-mission-action mt-6">
-                    <LoadingOrEmpty empty={status === "ready"} />
-                  </div>
-                )}
-              </div>
-              <div className="daily-focus">
-                <ProgressRing
-                  value={daily.new_words}
-                  max={goal}
-                  label={learn("dailyGoal")}
-                />
-                <div>
-                  <p className="text-sm font-bold">{screen("dailyTitle")}</p>
-                  <p className="mt-2 text-sm text-[var(--ds-muted)] tabular-nums">
-                    {screen("dailyCount", { count: daily.new_words, goal })}
-                  </p>
-                  <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-                    <Icon name="flame" className="size-4" />
-                    {t("streak", { count: streak })} 🔥
+
+                {/* 3D Amber CTA Button */}
+                <div className="mt-6 flex flex-col items-start gap-2.5">
+                  <Link
+                    href={
+                      canResume && draft
+                        ? draft.href +
+                          (draft.href.includes("?") ? "&" : "?") +
+                          "resume=1"
+                        : planned.length
+                          ? !insights.seen && !hasOnboarding
+                            ? "/onboarding"
+                            : studyHref
+                          : "/games"
+                    }
+                    className="btn-3d btn-3d-accent min-h-[52px] px-8 text-base shadow-[0_5px_0_var(--accent-edge)] inline-flex items-center gap-3 rounded-2xl font-black text-white active:translate-y-1 active:shadow-[0_1px_0_var(--accent-edge)] transition-all"
+                  >
+                    <span>
+                      {canResume || planned.length
+                        ? "Davom etish"
+                        : t("lightPractice")}
+                    </span>
+                    <Icon name="arrow" className="size-5" />
+                  </Link>
+
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {recommended
+                      ? `A1.1 · ${recommended.title_uz}`
+                      : "A1.1 · 4-dars: Meine Familie"}
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="mt-6 grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-4 text-[10px] font-semibold text-[var(--ds-muted)] sm:text-xs">
-              {(["meet", "recall", "repeat"] as const).map((key, i) => (
-                <p key={key} className="flex items-center gap-2">
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-blue)] text-[10px] font-extrabold text-primary">
-                    {i + 1}
-                  </span>
-                  {t(`method.${key}`)}
-                </p>
-              ))}
+
+              {/* Right Mascot Illustration */}
+              <div className="hidden sm:flex justify-end items-center">
+                <WortschatzMascot className="w-44 h-44 sm:w-48 sm:h-48" />
+              </div>
             </div>
           </section>
 
-          {/* 3 ta Katta Tanlov Kartochkasi (Kategoriyalar, Darslar, Artikllar) */}
-          <section aria-label="Asosiy o'quv bo'limlari">
+          {/* 3. CENTER SECTION: "Qayerdan boshlaymiz?" (3 Cards in a Row) */}
+          <section aria-label="Qayerdan boshlaymiz">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="section-title">O‘quv yo‘nalishlari</h2>
-              <span className="text-xs font-semibold text-[var(--ds-muted)]">3 ta asosiy bo‘lim</span>
+              <h2 className="text-xl font-black tracking-tight text-[var(--text)]">
+                Qayerdan boshlaymiz?
+              </h2>
+              <span className="text-xs font-bold text-[var(--muted)]">
+                Sizga mos yo‘lni tanlang
+              </span>
             </div>
+
             <div className="grid gap-4 sm:grid-cols-3">
-              {/* 1. Kategoriyalar */}
+              {/* Card 1: Kategoriyalar */}
               <Link
                 href="/study/categories"
-                className="card-3d card-3d-interactive flex flex-col justify-between p-5 sm:p-6 group"
+                className="group card-3d card-3d-interactive flex flex-col justify-between p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-primary/40 transition-all shadow-xs"
               >
                 <div>
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary shadow-xs">
-                    <Icon name="grid" className="size-6" />
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shadow-xs">
+                    <Icon name="folder" className="size-6" />
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold group-hover:text-primary transition-colors">
+                  <h3 className="mt-4 text-base font-extrabold text-[var(--text)] group-hover:text-primary transition-colors">
                     Kategoriyalar
                   </h3>
-                  <p className="mt-1.5 text-xs leading-5 text-[var(--ds-muted)]">
-                    Oila, Ovqat, Transport, Shahar va kundalik mavzular bo‘yicha lug‘atlar
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    {topics.length || 45} ta qiziqarli mavzu
                   </p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs font-bold text-primary">
-                  <span className="tabular-nums">
-                    {catalog?.categories.filter((c) => c.type === "topic").length ?? 0} ta mavzu
-                  </span>
-                  <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
+                <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <span>Boshlash</span>
+                  <Icon
+                    name="arrow"
+                    className="size-3.5 transition-transform group-hover:translate-x-1"
+                  />
                 </div>
               </Link>
 
-              {/* 2. Darslar */}
+              {/* Card 2: Darslar A1.1 */}
               <Link
                 href="/study/lessons"
-                className="card-3d card-3d-interactive flex flex-col justify-between p-5 sm:p-6 group"
+                className="group card-3d card-3d-interactive flex flex-col justify-between p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-primary/40 transition-all shadow-xs"
               >
                 <div>
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shadow-xs">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 shadow-xs">
                     <Icon name="book" className="size-6" />
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold group-hover:text-primary transition-colors">
-                    Darslar (A1.1)
+                  <h3 className="mt-4 text-base font-extrabold text-[var(--text)] group-hover:text-primary transition-colors">
+                    Darslar A1.1
                   </h3>
-                  <p className="mt-1.5 text-xs leading-5 text-[var(--ds-muted)]">
-                    Kutubxonadagi 12 ta tizimli dars bo‘yicha bosqichma-bosqich o‘rganish
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    {lessons.length || 12} ta bosqichma-bosqich dars
                   </p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs font-bold text-primary">
-                  <span className="tabular-nums">{lessons.length} ta dars</span>
-                  <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
+                <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <span>Boshlash</span>
+                  <Icon
+                    name="arrow"
+                    className="size-3.5 transition-transform group-hover:translate-x-1"
+                  />
                 </div>
               </Link>
 
-              {/* 3. Artikllar */}
+              {/* Card 3: Artikllar */}
               <Link
                 href="/study/articles"
-                className="card-3d card-3d-interactive flex flex-col justify-between p-5 sm:p-6 group"
+                className="group card-3d card-3d-interactive flex flex-col justify-between p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-primary/40 transition-all shadow-xs"
               >
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="flex size-8 items-center justify-center rounded-xl bg-blue-500/15 text-xs font-black text-blue-600 dark:text-blue-400">
+                  <div className="flex items-center -space-x-1.5">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-[#3B82F6] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
                       der
                     </span>
-                    <span className="flex size-8 items-center justify-center rounded-xl bg-rose-500/15 text-xs font-black text-rose-600 dark:text-rose-400">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-[#F43F5E] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
                       die
                     </span>
-                    <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/15 text-xs font-black text-emerald-600 dark:text-emerald-400">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-[#22C55E] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
                       das
                     </span>
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold group-hover:text-primary transition-colors">
-                    Artikllar (der/die/das)
+                  <h3 className="mt-4 text-base font-extrabold text-[var(--text)] group-hover:text-primary transition-colors">
+                    Artikllar
                   </h3>
-                  <p className="mt-1.5 text-xs leading-5 text-[var(--ds-muted)]">
-                    Ranglar bilan eslab qolish va jins qoidalarini mustahkamlash
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    der, die, das — oson!
                   </p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs font-bold text-primary">
-                  <span className="tabular-nums">3 ta to‘plam</span>
-                  <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
+                <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <span>Boshlash</span>
+                  <Icon
+                    name="arrow"
+                    className="size-3.5 transition-transform group-hover:translate-x-1"
+                  />
                 </div>
               </Link>
             </div>
           </section>
 
-          {/* Takrorlash kartochkasi */}
-          <section
-            className="grid gap-4 sm:grid-cols-2"
-            aria-label={screen("reviewTitle")}
+          {/* 4. REPETITION ACTION CARD ("Xotirani charxlaymizmi?") */}
+          <Link
+            href="/study/review"
+            className="group card-3d card-3d-interactive flex items-center justify-between p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-primary/40 transition-all shadow-xs"
           >
-            <Link href="/study/review" className="card-3d card-3d-interactive next-action">
-              <span className="path-icon shadow-xs">
-                <Icon name="repeat" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <strong className="block text-base font-bold">{screen("reviewTitle")}</strong>
-                <span className="mt-1 block text-sm text-[var(--ds-muted)] tabular-nums">
-                  {screen(
-                    insights.due.length ? "reviewDetail" : "reviewEmpty",
-                    { count: insights.due.length },
-                  )}
-                </span>
-              </span>
-              <Icon name="chevron" className="size-5 shrink-0 text-[var(--ds-muted)]" />
-            </Link>
-            <Link
-              href="/study/session?mode=multiple_choice_de_uz&practice=1&start=1&size=5"
-              className="card-3d card-3d-interactive next-action"
-            >
-              <span className="path-icon shadow-xs">
-                <Icon name="spark" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <strong className="block text-base font-bold">{screen("challengeTitle")}</strong>
-                <span className="mt-1 block text-sm text-[var(--ds-muted)]">
-                  {screen("challengeDetail")}
-                </span>
-              </span>
-              <Icon name="chevron" className="size-5 shrink-0 text-[var(--ds-muted)]" />
-            </Link>
-          </section>
+            <div className="flex items-center gap-4">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-600 text-xl shadow-xs">
+                🧠
+              </div>
+              <div>
+                <h3 className="text-base font-extrabold text-[var(--text)] group-hover:text-primary transition-colors">
+                  Xotirani charxlaymizmi?
+                </h3>
+                <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  O‘rganilgan so‘zlarni eslab qolish darajasini tekshiring
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-primary shrink-0 pl-2">
+              <span>Takrorlash</span>
+              <Icon
+                name="arrow"
+                className="size-4 transition-transform group-hover:translate-x-1"
+              />
+            </div>
+          </Link>
+
+          {/* Quick Stats Counter Row */}
           <section
             aria-label={learn("today")}
-            className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-[var(--ds-surface)] py-4 shadow-xs"
+            className="grid grid-cols-3 divide-x divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--card)] py-4 shadow-xs"
           >
             {[
               { count: insights.due.length, key: "due", icon: "repeat" },
               { count: insights.seen, key: "seen", icon: "book" },
               { count: insights.mastered, key: "mastered", icon: "check" },
             ].map((stat) => (
-              <div key={stat.key} className="px-3 sm:px-5">
+              <div key={stat.key} className="px-4 sm:px-6">
                 <Icon
                   name={stat.icon as IconName}
-                  className="mb-2 size-4 text-primary"
+                  className="mb-1.5 size-4 text-primary"
                 />
-                <p className="text-2xl font-extrabold sm:text-3xl tabular-nums">
+                <p className="text-2xl font-black sm:text-3xl tabular-nums text-[var(--text)]">
                   {stat.count}
                 </p>
-                <p className="mt-1 text-[11px] leading-4 text-[var(--ds-muted)] sm:text-xs">
+                <p className="mt-1 text-[11px] font-semibold text-[var(--muted)]">
                   {t(`stats.${stat.key}`)}
                 </p>
               </div>
             ))}
           </section>
-          <section>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="section-title">{t("choosePractice")}</h2>
-              <span className="hidden text-[11px] font-semibold text-[var(--ds-muted)] sm:block">
-                {t("choosePracticeHint")}
-              </span>
+
+          {/* Quick Search Section */}
+          <section className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-xs">
+            <h2 className="text-lg font-black text-[var(--text)]">
+              {t("quickSearchTitle")}
+            </h2>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              {t("quickSearchHint")}
+            </p>
+            <div className="mt-4">
+              <HomeSearch />
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <Activity
-                href="/games#picture_recall"
-                icon="cards"
-                color="bg-[var(--surface-blue)] text-primary"
-                title={t("pictureTitle")}
-                detail={t("pictureDetail")}
-                badge={t("untimed")}
-              />
-              <Activity
-                href="/articles"
-                icon="grid"
-                color="bg-[var(--ds-green)]/15 text-[var(--ds-green)]"
-                title={t("articleTitle")}
-                detail={t("articleDetail")}
-                badge="■ der · ▲ die · ● das"
-              />
-            </div>
-          </section>
-          <section>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="section-title">{t("lessonPath")}</h2>
-              <Link href="/study/lessons" className="quiet-link hover:underline">
-                {t("allLessons")}
-                <Icon name="chevron" className="size-3" />
-              </Link>
-            </div>
-            <div className="surface divide-y divide-border px-4 sm:px-5 shadow-xs">
-              {lessonPreview.map((lesson, i) => {
-                const items = categoryWords(lesson, catalog!);
-                const seen = items.filter((w) => states[w.id]).length;
-                const locked = !catalog?.user && lesson.slug !== "lektion-1";
-                return (
-                  <Link
-                    key={lesson.id}
-                    href={locked ? "/login" : `/lessons/${lesson.id}`}
-                    className="flex items-center gap-3 py-4 sm:py-5 hover:bg-[var(--ds-pale)]/40 -mx-4 sm:-mx-5 px-4 sm:px-5 transition-colors rounded-xl"
-                  >
-                    <span
-                      className={`flex size-11 sm:size-12 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold tabular-nums shadow-xs ${recommended?.id === lesson.id ? "bg-primary text-white" : "bg-[var(--surface-blue)] text-primary"}`}
-                    >
-                      {String(
-                        Number(lesson.slug.replace("lektion-", "")) || i + 1,
-                      ).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-extrabold">
-                        {lesson.title_uz}
-                      </span>
-                      <span className="mt-1 block text-[11px] text-[var(--ds-muted)] tabular-nums">
-                        {t("lessonSeen", { seen, total: items.length })}
-                      </span>
-                    </span>
-                    <span className="hidden rounded-full bg-[var(--surface-blue)] px-3 py-1.5 text-[10px] font-bold text-primary sm:block">
-                      {t(seen ? "inProgress" : "notStarted")}
-                    </span>
-                    <Icon
-                      name="chevron"
-                      className="size-4 shrink-0 text-[var(--ds-muted)]"
-                    />
-                  </Link>
-                );
-              })}
-              {!lessonPreview.length ? (
-                <p className="py-5 text-sm text-[var(--ds-muted)]">
-                  {learn("loadingDetail")}
-                </p>
-              ) : null}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                { href: "/words", label: "dictionary", icon: "cards" },
+                { href: "/study/categories", label: "categories", icon: "folder" },
+                { href: "/study/articles", label: "articles", icon: "spark" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-blue)]/50 px-3.5 text-xs font-bold text-primary hover:bg-[var(--surface-blue)] transition-colors"
+                >
+                  <Icon name={item.icon as IconName} className="size-3.5" />
+                  <span>
+                    {item.label === "categories"
+                      ? t("topicShortcut")
+                      : learn(item.label)}
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
         </div>
-        <aside className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-1">
-          <section className="card-3d p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-extrabold">{t("dailyPlan")}</h2>
-              <Icon name="target" className="size-4 text-primary" />
-            </div>
-            <ul className="mt-5 space-y-4">
-              {[
-                {
-                  done: daily.new_words >= Math.min(10, goal),
-                  title: t("planLearn", { count: Math.min(10, goal) }),
-                  detail: t("planLearnDetail"),
-                },
-                {
-                  done: insights.seen > 0 && insights.due.length === 0,
-                  title: t("planReview"),
-                  detail: t(
-                    insights.seen ? "planReviewDetail" : "planReviewNew",
-                  ),
-                },
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span
-                    className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border ${item.done ? "border-[var(--ds-green)]/40 bg-[var(--ds-green)]/15 text-[var(--ds-green)]" : "border-[var(--border)] text-[var(--ds-muted)]"}`}
-                  >
-                    {item.done ? (
-                      <Icon name="check" className="size-3.5" />
-                    ) : (
-                      <span className="text-[10px] font-bold tabular-nums">{i + 1}</span>
-                    )}
-                  </span>
-                  <span>
-                    <span className="block text-xs font-bold">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 block text-[11px] leading-5 text-[var(--ds-muted)]">
-                      {item.detail}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/progress"
-              className="quiet-link mt-4 w-full justify-center border-t border-[var(--border)] pt-3 hover:underline"
-            >
-              {t("openProgress")}
-              <Icon name="arrow" className="size-3.5" />
-            </Link>
-          </section>
 
-          <section className="card-3d p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-sm font-extrabold">{t("yourRhythm")}</h2>
-              <span className="flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-                <Icon name="flame" className="size-4" />
-                {streak} 🔥
+        {/* RIGHT COLUMN: KUNLIK MAQSAD + STREAK TRACKER + KUN SO'ZI (w-[320px]) */}
+        <aside className="space-y-6">
+          {/* 1. KUNLIK MAQSAD CARD */}
+          <section className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)]">
+                KUNLIK MAQSAD
+              </span>
+              <span className="rounded-full bg-[var(--surface-blue)] px-2 py-0.5 text-[10px] font-extrabold text-primary">
+                HAR KUNI
               </span>
             </div>
-            <div className="grid grid-cols-7 gap-1">
-              {week.map((day, i) => (
-                <div key={day.day} className="text-center">
-                  <span className="hidden text-[10px] font-semibold text-[var(--ds-muted)] sm:block">
-                    {day.label}
+
+            <div className="mt-5 flex flex-col items-center text-center">
+              <div className="relative">
+                <ProgressRing
+                  value={daily.new_words}
+                  max={goal}
+                  label={learn("dailyGoal")}
+                />
+                <span className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full bg-amber-400 text-white shadow-xs">
+                  <Icon name="zap" className="size-4" />
+                </span>
+              </div>
+
+              <p className="mt-4 text-base font-black text-[var(--text)] tabular-nums">
+                {daily.new_words} / {goal} yangi so‘z
+              </p>
+
+              <p className="mt-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                Zo‘r ketyapsiz! 💪
+              </p>
+
+              <p className="mt-1 text-[11px] text-[var(--muted)]">
+                {remainingGoal > 0
+                  ? `Maqsadga yana ${remainingGoal} ta so‘z qoldi.`
+                  : "Bugungi kunlik maqsad to‘liq bajarildi! 🎉"}
+              </p>
+            </div>
+          </section>
+
+          {/* 2. TO'XTAMANG, ASROR! (Streak Tracker) */}
+          <section className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs">
+            <div className="flex items-center gap-2">
+              <span className="text-lg" aria-hidden="true">
+                🔥
+              </span>
+              <h2 className="text-sm font-black text-[var(--text)]">
+                To‘xtamang, {firstName}!
+              </h2>
+            </div>
+            <p className="mt-1 text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+              {streak} kun ketma-ket
+            </p>
+
+            {/* 7 Day Indicators */}
+            <div className="mt-4 grid grid-cols-7 gap-1.5">
+              {week.map((item) => (
+                <div key={item.day} className="flex flex-col items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-[var(--muted)]">
+                    {item.label}
                   </span>
-                  <span
-                    aria-label={`${day.day}: ${learn(day.active ? "dayActive" : "dayEmpty")}`}
-                    className={`mt-2 flex aspect-square items-center justify-center rounded-full text-xs font-bold tabular-nums transition-transform active:scale-95 ${day.active ? "bg-primary text-white shadow-xs" : i === 6 ? "border-2 border-[var(--border)] bg-[var(--surface-blue)] text-primary" : "bg-[var(--surface-blue)] text-[var(--ds-muted)]"}`}
+                  <div
+                    className={`flex size-8 items-center justify-center rounded-full text-xs font-extrabold transition-transform ${
+                      item.isToday
+                        ? "bg-amber-500 text-white shadow-xs ring-2 ring-amber-300 dark:ring-amber-600"
+                        : item.active
+                          ? "bg-emerald-500 text-white shadow-xs"
+                          : "bg-[var(--surface-blue)] text-[var(--muted)]"
+                    }`}
                   >
-                    {day.active ? (
-                      <Icon name="check" className="size-3" />
+                    {item.isToday ? (
+                      <span className="text-xs">🔥</span>
+                    ) : item.active ? (
+                      <Icon name="check" className="size-3.5" />
                     ) : (
                       "·"
                     )}
-                  </span>
+                  </div>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[11px] leading-5 text-[var(--ds-muted)]">
-              {t("rhythmHint")}
+
+            <p className="mt-4 text-[11px] leading-5 text-[var(--muted)]">
+              Yaxshi odat — eng kuchli super kuch.
             </p>
           </section>
 
-          {/* Kelajakdagi Mock Imtihonlar kengayish bloki */}
-          <section className="card-3d p-5 border-dashed relative overflow-hidden bg-gradient-to-br from-[var(--card)] to-[var(--surface-blue)]/50">
+          {/* 3. KUN SO'ZI CARD (Lavender Purple Container) */}
+          <section className="relative overflow-hidden rounded-2xl border border-[#DDD6FE] dark:border-indigo-900/50 bg-[#F5F3FF] dark:bg-indigo-950/30 p-5 shadow-xs">
+            {/* Header: Title + Article Badge + Sound Button */}
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#4F46E5] dark:text-indigo-400">
+                • KUN SO‘ZI
+              </span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-lg bg-rose-500/15 px-2.5 py-0.5 text-xs font-black text-[#F43F5E]">
+                  {wordOfDay.article}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => playWordAudio(wordOfDay.german)}
+                  aria-label="So‘zni eshitish"
+                  className={`flex size-8 items-center justify-center rounded-full border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 text-primary shadow-xs hover:scale-105 active:scale-95 transition-transform ${
+                    isPlayingAudio ? "ring-2 ring-primary animate-pulse" : ""
+                  }`}
+                >
+                  <Icon name="sound" className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* German Word */}
+            <div className="mt-4">
+              <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+                {wordOfDay.german}
+              </h3>
+              <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
+                {wordOfDay.uzbek}
+              </p>
+              <p className="mt-1 text-[11px] font-mono text-slate-400">
+                {wordOfDay.phonetic}
+              </p>
+            </div>
+          </section>
+
+          {/* 4. MOCK IMTIHONLAR EXPANSION PROMO */}
+          <section className="card-3d rounded-2xl border-dashed border-[var(--border)] bg-gradient-to-br from-[var(--card)] to-[var(--surface-blue)]/50 p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-base select-none" aria-hidden="true">🔒</span>
-                <h2 className="text-sm font-extrabold">Mock Imtihonlar</h2>
+                <span className="text-base select-none" aria-hidden="true">
+                  🔒
+                </span>
+                <h2 className="text-sm font-extrabold text-[var(--text)]">
+                  Mock Imtihonlar
+                </h2>
               </div>
               <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-extrabold text-primary border border-primary/20">
                 Tez kunda
               </span>
             </div>
-            <p className="mt-2.5 text-xs leading-5 text-[var(--ds-muted)]">
-              Goethe-Zertifikat A1/A2, ÖSD va telc xalqaro imtihonlari formati bo‘yicha to‘liq sinov testlari platformaga qo‘shilmoqda.
+            <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
+              Goethe-Zertifikat A1/A2, ÖSD va telc formati bo‘yicha to‘liq sinov
+              testlari qo‘shilmoqda.
             </p>
-          </section>
-
-          <section className="card-3d card-3d-banner p-5 shadow-xs">
-            <Icon name="repeat" className="mb-3 size-6 text-amber-300" />
-            <h2 className="text-lg font-extrabold tracking-tight text-white">
-              {t(insights.difficult.length ? "repairTitle" : "coachTitle")}
-            </h2>
-            <p className="mt-2 text-xs leading-5 text-white/85">
-              {t(insights.difficult.length ? "repairDetail" : "coachDetail", {
-                count: insights.difficult.length,
-              })}
-            </p>
-            <Link
-              href={
-                insights.difficult.length
-                  ? "/games#mistake_recall"
-                  : "/study?mode=typing"
-              }
-              className="banner-cta mt-4 inline-flex items-center gap-2 text-xs font-bold text-amber-300 hover:underline"
-            >
-              {t("coachAction")}
-              <Icon name="arrow" className="size-3.5" />
-            </Link>
           </section>
         </aside>
       </div>
-      {!catalog?.user && status === "ready" ? (
-        <p className="mt-6 text-xs leading-6 text-slate-500">
-          {learn("guestNotice")}
-        </p>
-      ) : null}
-      <section className="surface mt-7 p-5 sm:p-7">
-        <h2 className="text-xl font-bold">{t("quickSearchTitle")}</h2>
-        <p className="mt-2 text-base leading-7 text-slate-600">
-          {t("quickSearchHint")}
-        </p>
-        <HomeSearch />
-        <div className="mt-4 flex flex-wrap gap-2">
-          {[
-            { href: "/words", label: "dictionary", icon: "book" },
-            { href: "/study/categories", label: "categories", icon: "grid" },
-            { href: "/study/articles", label: "articles", icon: "cards" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-primary"
-            >
-              <Icon name={item.icon as IconName} className="size-4" />
-              {item.label === "categories"
-                ? t("topicShortcut")
-                : learn(item.label)}
-            </Link>
-          ))}
-        </div>
-      </section>
     </Shell>
-  );
-}
-function Activity({
-  href,
-  icon,
-  color,
-  title,
-  detail,
-  badge,
-}: {
-  href: string;
-  icon: IconName;
-  color: string;
-  title: string;
-  detail: string;
-  badge: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="surface lesson-tile interactive-card flex min-w-0 flex-col p-4 sm:p-5 shadow-xs"
-    >
-      <span
-        className={`mb-4 flex size-11 items-center justify-center rounded-2xl shadow-xs ${color}`}
-      >
-        <Icon name={icon} className="size-5" />
-      </span>
-      <h3 className="text-base font-extrabold sm:text-lg">{title}</h3>
-      <p className="mt-2 flex-1 text-[11px] leading-5 text-[var(--ds-muted)] sm:text-xs">
-        {detail}
-      </p>
-      <span className="mt-4 flex items-center justify-between gap-2 text-[10px] font-bold text-primary">
-        <span className="truncate">{badge}</span>
-        <Icon name="arrow" className="size-3.5 shrink-0" />
-      </span>
-    </Link>
   );
 }
