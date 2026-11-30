@@ -4,14 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useLearning } from "@/components/learning/provider";
-import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
+import { Shell } from "@/components/learning/shell";
 import { GermanWord, WordCard } from "@/components/learning/word-card";
 import { WordPicture } from "@/components/learning/word-picture";
 import { Exercise } from "@/components/learning/exercise";
 import { Button } from "@/components/ui/button";
-import { Icon, type IconName } from "@/components/design/icon";
+import { Icon } from "@/components/design/icon";
 import {
-  practiceModes,
   practiceWords,
   pictureOptions,
   pairDeck,
@@ -22,18 +21,10 @@ import {
 import { german, shuffled } from "@/lib/learning/exercises";
 import { checkTyping } from "@/lib/typing/check";
 import type { Word } from "@/lib/learning/schema";
-const icons: Record<PracticeMode, IconName> = {
-  picture_choice: "search",
-  picture_recall: "book",
-  memory_pairs: "cards",
-  word_builder: "grid",
-  mistake_recall: "repeat",
-};
+
 export function PracticeHub() {
   const t = useTranslations("Games");
-  const screen = useTranslations("Screens");
-  const { catalog, status, states } = useLearning();
-  const [stage, setStage] = useState("all");
+  const { catalog, states } = useLearning();
   const [mode, setMode] = useState<PracticeMode | null>(null);
   const [deck, setDeck] = useState<Word[]>([]);
   const [seed, setSeed] = useState(0);
@@ -79,217 +70,263 @@ export function PracticeHub() {
           />
         </div>
       ) : (
-        <>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            {t("title")}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-            {t("intro")}
-          </p>
-          {stage === "all" ? (
-            <section
-              className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-              aria-label={screen("gamesTitle")}
-            >
-              {(
-                [
-                  {
-                    key: "article",
-                    icon: "cards",
-                    href: "/articles",
-                    ready: words.some((w) => w.article && !w.pl_only),
-                  },
-                  {
-                    key: "matching",
-                    icon: "grid",
-                    href: "/study/session?mode=matching&practice=1&start=1",
-                    ready: words.length >= 6,
-                  },
-                  {
-                    key: "listening",
-                    icon: "headphones",
-                    href: "/study/session?mode=listening&practice=1&start=1",
-                    ready: words.some((w) => w.audio_word_url),
-                  },
-                  {
-                    key: "typing",
-                    icon: "book",
-                    href: "/study/session?mode=typing&practice=1&start=1",
-                    ready: words.length > 0,
-                  },
-                  {
-                    key: "quiz",
-                    icon: "spark",
-                    href: "/study/session?mode=multiple_choice_de_uz&practice=1&start=1",
-                    ready: words.length >= 4,
-                  },
-                ] as const
-              ).map((game) => (
-                <article
-                  key={game.key}
-                  className="card-3d card-3d-interactive flex flex-col gap-4 p-6"
-                >
-                  <span className="path-icon shadow-xs">
-                    <Icon name={game.icon} />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-[var(--ds-muted)]">
-                      {screen("level")}
-                    </p>
-                    <h2 className="mt-2 text-xl font-bold tracking-tight">
-                      {screen(game.key)}
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-[var(--ds-muted)]">
-                      {screen(`${game.key}Detail`)}
-                    </p>
-                  </div>
-                  <GameBest
-                    mode={
-                      game.key === "quiz" ? "multiple_choice_de_uz" : game.key
-                    }
-                  />
-                  {game.ready ? (
-                    <Link className="btn-3d btn-3d-primary mt-auto text-sm font-bold min-h-12 w-full" href={game.href}>
-                      {screen("start")}
-                      <Icon name="arrow" />
-                    </Link>
-                  ) : (
-                    <>
-                      <Button variant="outline" className="mt-auto" disabled>
-                        {screen("start")}
-                      </Button>
-                      <p className="text-xs leading-5 text-[var(--ds-muted)]">
-                        {screen(
-                          game.key === "listening"
-                            ? "audioPending"
-                            : "needWords",
-                        )}
-                      </p>
-                    </>
-                  )}
-                </article>
-              ))}
-            </section>
-          ) : null}
-          <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)] p-5">
-            <p className="flex items-center gap-2 text-sm font-bold text-primary">
-              <Icon name="spark" className="size-4" />
-              {t("routeTitle")}
-            </p>
-            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-              {t("routeDetail")}
-            </p>
-          </div>
-          <div
-            role="group"
-            aria-label={t("filterLabel")}
-            className="mt-6 flex flex-wrap gap-2"
-          >
-            {["all", "recognition", "recall", "repair"].map((value) => (
-              <button
-                key={value}
-                aria-pressed={stage === value}
-                className={`min-h-11 rounded-full border px-4 text-xs font-bold ${stage === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
-                onClick={() => setStage(value)}
-              >
-                {t(`stages.${value}`)}
-              </button>
-            ))}
-          </div>
-          {status !== "ready" ? (
-            <div className="mt-6">
-              <LoadingOrEmpty />
+        <div className="space-y-8">
+          {/* HEADER */}
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-primary animate-ping" />
+              <p className="text-[11px] font-black uppercase tracking-wider text-primary">
+                • O‘YINLAR LABORATORIYASI · GAMES LAB
+              </p>
             </div>
-          ) : (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {practiceModes
-                .filter(
-                  (value) =>
-                    stage === "all" ||
-                    (stage === "recognition"
-                      ? ["picture_choice", "memory_pairs"].includes(value)
-                      : stage === "recall"
-                        ? ["picture_recall", "word_builder"].includes(value)
-                        : value === "mistake_recall"),
-                )
-                .map((value, index) => {
-                  const count = practiceWords(value, words, states).length;
-                  const available =
-                    value === "picture_choice" || value === "memory_pairs"
-                      ? count >= 4
-                      : count > 0;
-                  return (
-                    <article
-                      id={value}
-                      key={value}
-                      className="surface scroll-mt-6 flex flex-col p-5"
-                    >
-                      <div className="mb-5 flex items-center justify-between">
-                        <span className="flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
-                          <Icon name={icons[value]} className="size-6" />
-                        </span>
-                        <span className="text-[10px] font-bold tracking-wider text-slate-500">
-                          0{index + 1}
-                        </span>
-                      </div>
-                      <h2 className="text-lg font-bold">
-                        {t(`names.${value}`)}
-                      </h2>
-                      <p className="mt-2 text-xs leading-5 text-slate-500">
-                        {t(`instructions.${value}`)}
-                      </p>
-                      <div className="mt-4 rounded-xl bg-[var(--surface-blue)] p-3">
-                        <p className="text-[10px] font-bold tracking-wide text-primary">
-                          {t("purpose")}
-                        </p>
-                        <p className="pb-3 text-xs leading-5 text-slate-600">
-                          {t(`benefits.${value}`)}
-                        </p>
-                      </div>
-                      <Button
-                        className="mt-5 w-full"
-                        disabled={!available}
-                        onClick={() => start(value)}
-                      >
-                        {t("start")}
-                      </Button>
-                      {!available ? (
-                        <p className="mt-3 text-xs leading-5 text-slate-500">
-                          {t(
-                            value === "mistake_recall"
-                              ? "noMistakes"
-                              : "needImages",
-                          )}
-                        </p>
-                      ) : null}
-                    </article>
-                  );
-                })}
-              <Link
-                href="/articles"
-                className="surface flex flex-col justify-center bg-[#f4f0e8] p-6"
-              >
-                <div className="mb-5 flex gap-3 text-xl">
-                  <span className="text-blue-800">■</span>
-                  <span className="text-red-800">▲</span>
-                  <span className="text-green-800">●</span>
+            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-[var(--text)]">
+              O‘yinlar orqali o‘rganish
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+              Zerikarli yodlashni unuting! Nemis tili so‘zlari va artikllarini
+              gamifikatsiyalashgan interaktiv o‘yinlar bilan oson va tez o‘zlashtiring.
+            </p>
+          </div>
+
+          {/* TEZKOR ARTIKLLAR 3D BANNER (From Figma Part 3.4 & 3.5) */}
+          <section className="card-3d relative overflow-hidden rounded-[28px] border-2 border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-r from-indigo-50/80 via-white to-purple-50/80 dark:from-indigo-950/40 dark:via-[#151B33] dark:to-purple-950/30 p-6 sm:p-7 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center -space-x-1">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[#3B82F6] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                      der
+                    </span>
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[#F43F5E] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                      die
+                    </span>
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[#22C55E] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                      das
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-400">
+                    Ommabop rejim
+                  </span>
                 </div>
-                <h2 className="text-lg font-bold">{t("articleTitle")}</h2>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {t("articleDetail")}
+
+                <h2 className="text-xl sm:text-2xl font-black text-[var(--text)]">
+                  Tezkor artikllar o‘yini
+                </h2>
+                <p className="max-w-xl text-xs sm:text-sm text-[var(--muted)] leading-5">
+                  So‘zning artiklini 3 soniya ichida to‘g‘ri toping! Combo to‘plang
+                  va der/die/das artikllarini adashtirmasdan yodda saqlang.
                 </p>
-                <span className="mt-5 flex items-center gap-3 text-sm font-bold text-primary">
-                  {t("openArticles")}
+              </div>
+
+              <div className="shrink-0">
+                <Link
+                  href="/articles"
+                  className="btn-3d btn-3d-accent min-h-[48px] px-6 text-sm font-black text-white shadow-[0_4px_0_var(--accent-edge)] inline-flex items-center gap-2"
+                >
+                  <span>O‘ynash</span>
                   <Icon name="arrow" className="size-4" />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* 4 CORE GAMES FROM FIGMA BRIEF PART 3.5 */}
+          <section aria-label="Asosiy o‘yinlar">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-xl font-black tracking-tight text-[var(--text)]">
+                Laboratoriya o‘yinlari
+              </h2>
+              <span className="text-xs font-bold text-[var(--muted)]">
+                4 ta maxsus format
+              </span>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {/* Game 1: Rasmni taning */}
+              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xl shadow-xs">
+                      🖼️
+                    </span>
+                    <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-black text-primary">
+                      Vizual xotira
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                    Rasmni taning
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    Suratga qarab, unga mos to‘g‘ri nemischa so‘z va artiklini
+                    variantlar orasidan tanlang.
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <GameBest mode="picture_choice" />
+                  <button
+                    type="button"
+                    onClick={() => start("picture_choice")}
+                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                  >
+                    <span>Boshlash</span>
+                    <Icon name="arrow" className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+
+              {/* Game 2: Xotira juftliklari */}
+              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-primary text-xl shadow-xs">
+                      🧩
+                    </span>
+                    <span className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-black text-primary">
+                      4×4 Match
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                    Xotira juftliklari
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    Kartalarni ochib, nemischa so‘z va uning o‘zbekcha tarjimasi
+                    juftliklarini imkon qadar kam urinishda toping.
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <GameBest mode="memory_pairs" />
+                  <button
+                    type="button"
+                    onClick={() => start("memory_pairs")}
+                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                  >
+                    <span>Boshlash</span>
+                    <Icon name="arrow" className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+
+              {/* Game 3: Yozib topish */}
+              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 text-xl shadow-xs">
+                      ✍️
+                    </span>
+                    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black text-emerald-600">
+                      Orfografiya
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                    Yozib topish
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    O‘zbekcha ma’nosi beriladi — nemischa so‘zni artikli bilan klaviaturadan
+                    to‘g‘ri yozib kiritish kerak (ä, ö, ü, ß qo‘llab-quvvatlanadi).
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <GameBest mode="word_builder" />
+                  <button
+                    type="button"
+                    onClick={() => start("word_builder")}
+                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                  >
+                    <span>Boshlash</span>
+                    <Icon name="arrow" className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+
+              {/* Game 4: Xatolar ustaxonasi */}
+              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 text-xl shadow-xs">
+                      🛠️
+                    </span>
+                    <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[10px] font-black text-rose-600">
+                      SRS Qayta ishlash
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                    Xatolar ustaxonasi
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    Avvalgi dars va o‘yinlarda xato qilingan so‘zlarni qayta ishlab,
+                    xotirada 100% mustahkamlash navbati.
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <GameBest mode="mistake_recall" />
+                  <button
+                    type="button"
+                    onClick={() => start("mistake_recall")}
+                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                  >
+                    <span>Boshlash</span>
+                    <Icon name="arrow" className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          {/* EXTRA SESSION MODES */}
+          <section className="pt-2">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[var(--muted)] mb-3">
+              Qo‘shimcha mashq turlari
+            </h3>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Link
+                href="/study/session?mode=listening&practice=1&start=1"
+                className="card-3d p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center gap-3 hover:border-primary/40 transition-colors"
+              >
+                <span className="flex size-10 items-center justify-center rounded-lg bg-[var(--surface-blue)] text-primary">
+                  <Icon name="headphones" className="size-5" />
                 </span>
+                <div>
+                  <h4 className="text-xs font-black text-[var(--text)]">Tinglab tushunish</h4>
+                  <p className="text-[11px] text-[var(--muted)]">Hören mashqlari</p>
+                </div>
+              </Link>
+
+              <Link
+                href="/study/session?mode=multiple_choice_de_uz&practice=1&start=1"
+                className="card-3d p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center gap-3 hover:border-primary/40 transition-colors"
+              >
+                <span className="flex size-10 items-center justify-center rounded-lg bg-[var(--surface-blue)] text-primary">
+                  <Icon name="spark" className="size-5" />
+                </span>
+                <div>
+                  <h4 className="text-xs font-black text-[var(--text)]">Klassik viktorina</h4>
+                  <p className="text-[11px] text-[var(--muted)]">4 ta variantli test</p>
+                </div>
+              </Link>
+
+              <Link
+                href="/mock-exams"
+                className="card-3d p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center gap-3 hover:border-primary/40 transition-colors"
+              >
+                <span className="flex size-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600">
+                  <Icon name="crown" className="size-5" />
+                </span>
+                <div>
+                  <h4 className="text-xs font-black text-[var(--text)]">Mock Imtihonlar</h4>
+                  <p className="text-[11px] text-[var(--muted)]">Goethe / ÖSD / telc</p>
+                </div>
               </Link>
             </div>
-          )}
-          <p className="mt-6 text-xs leading-6 text-slate-500">
-            {t("honestNote")}
-          </p>
-        </>
+          </section>
+        </div>
       )}
     </Shell>
   );

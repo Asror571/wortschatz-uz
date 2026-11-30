@@ -119,19 +119,21 @@ export function Dictionary() {
           <Link
             key={card.href}
             href={card.href}
-            className="surface interactive-card group flex min-h-32 items-center gap-4 rounded-2xl p-5 sm:flex-col sm:items-start sm:p-6"
+            className="card-3d card-3d-interactive group flex min-h-32 items-center gap-4 rounded-2xl p-5 border border-[var(--border)] bg-[var(--card)] shadow-xs sm:flex-col sm:items-start sm:p-6"
           >
             <span
-              className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${card.tone}`}
+              className={`flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${card.tone}`}
             >
               <Icon name={card.icon} className="size-6" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg font-bold">{t(card.title)}</span>
-              <span className="mt-2 block text-sm leading-6 text-[var(--ds-muted)]">
+              <span className="block text-lg font-black text-[var(--text)] tracking-tight">
+                {t(card.title)}
+              </span>
+              <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">
                 {t(card.detail)}
               </span>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary tabular-nums">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary tabular-nums">
                 {status === "ready"
                   ? t(
                       card.title === "categoryCard"
@@ -140,20 +142,20 @@ export function Dictionary() {
                       { count: card.count },
                     )
                   : "…"}
-                <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <Icon name="arrow" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </span>
           </Link>
         ))}
       </section>
-      <div className="surface mt-7 p-4 sm:p-5">
+      <div className="card-3d mt-7 p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
         <label htmlFor="word-search" className="sr-only">
           {t("search")}
         </label>
         <div className="relative">
           <Icon
             name="search"
-            className="absolute top-4 left-4 size-5 text-slate-400"
+            className="absolute top-4 left-4 size-5 text-primary"
           />
           <input
             id="word-search"
@@ -164,8 +166,81 @@ export function Dictionary() {
               setLimit(30);
             }}
             placeholder={t("searchPlaceholder")}
-            className="min-h-13 w-full rounded-xl border border-border bg-[var(--surface-blue)] py-3 pr-4 pl-12 text-base"
+            className="min-h-13 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/50 py-3 pr-12 pl-12 text-base text-[var(--text)] focus:border-primary focus:outline-none transition-colors"
           />
+          {query ? (
+            <button
+              type="button"
+              aria-label="Tozalash"
+              onClick={() => {
+                setQuery("");
+                setLimit(30);
+              }}
+              className="absolute top-3.5 right-4 text-[var(--muted)] hover:text-[var(--text)]"
+            >
+              <Icon name="close" className="size-5" />
+            </button>
+          ) : null}
+        </div>
+
+        {/* QUICK ARTICLE FILTER CHIPS (Figma Part 3.6) */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("all");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "all"
+                ? "bg-primary text-white shadow-xs"
+                : "bg-[var(--surface-blue)] text-[var(--muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            Barchasi
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("der");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "der"
+                ? "bg-[#3B82F6] text-white shadow-xs"
+                : "bg-blue-500/10 text-[#3B82F6] hover:bg-blue-500/20"
+            }`}
+          >
+            ■ der
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("die");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "die"
+                ? "bg-[#F43F5E] text-white shadow-xs"
+                : "bg-rose-500/10 text-[#F43F5E] hover:bg-rose-500/20"
+            }`}
+          >
+            ▲ die
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("das");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "das"
+                ? "bg-[#22C55E] text-white shadow-xs"
+                : "bg-emerald-500/10 text-[#22C55E] hover:bg-emerald-500/20"
+            }`}
+          >
+            ● das
+          </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button

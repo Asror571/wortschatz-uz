@@ -19,12 +19,14 @@ const navigation: {
   { href: "/study", label: "studyNav", icon: "book" },
   { href: "/games", label: "gamesNav", icon: "grid", badgeDot: true },
   { href: "/words", label: "dictionary", icon: "cards" },
+  { href: "/mock-exams", label: "mockNav", icon: "crown" },
   { href: "/profile", label: "profileNav", icon: "user" },
 ];
 
 function isTabActive(href: string, path: string): boolean {
   if (href === "/") return path === "/";
   if (href === "/words") return path.startsWith("/words");
+  if (href === "/mock-exams") return path.startsWith("/mock-exams");
   if (href === "/study")
     return (
       (path.startsWith("/study") && !path.startsWith("/study/review")) ||

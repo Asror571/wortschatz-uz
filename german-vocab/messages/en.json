@@ -110,6 +110,7 @@
     "reviewBadge": "— {count} word ready",
     "gamesNav": "Games",
     "speakNav": "Speak",
+    "mockNav": "Mock Exams",
     "emptyAccountDetail": "No vocabulary is available to your account yet. Internal trial vocabulary needs separate access. Contact the administrator, then check again after access is granted.",
     "emptyGuestDetail": "No guest vocabulary is available yet. Sign in to your account; internal trial vocabulary needs separate access. Signing in alone does not unlock every lesson."
   },

@@ -21,8 +21,7 @@ export function StudyHub() {
   const { catalog, status, states, now } = useLearning();
   const { ids } = useSaved();
   const localProfile = useOnboarding((s) => s.profile);
-  const draft = useJourney((s) => s.draft),
-    last = useJourney((s) => s.lastMode);
+  const draft = useJourney((s) => s.draft);
   if (!catalog || status !== "ready")
     return (
       <Shell>
@@ -55,53 +54,142 @@ export function StudyHub() {
   };
   return (
     <Shell>
-      <p className="eyebrow">{t("study")}</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t("hubTitle")}</h1>
-      <p className="mt-3 text-base leading-7 text-[var(--ds-muted)]">
-        {t("hubDetail")}
-      </p>
+      <div>
+        <div className="flex items-center gap-2">
+          <span className="size-2 rounded-full bg-primary animate-ping" />
+          <p className="text-[11px] font-black uppercase tracking-wider text-primary">
+            • O‘RGANISH MARKAZI · A1.1
+          </p>
+        </div>
+        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-[var(--text)]">
+          {t("hubTitle")}
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+          {t("hubDetail")}
+        </p>
+      </div>
+
+      {/* BIG AMBER 3D CTA (Figma Part 3.1 & 3.2) */}
       <Link
         href={
           active && draft
             ? draft.href + (draft.href.includes("?") ? "&" : "?") + "resume=1"
             : sessionHref(emptySelection, { start: "1" })
         }
-        className="card-3d bg-[var(--primary)] text-white shadow-[0_5px_0_var(--primary-edge)] mt-6 flex items-center justify-between gap-4 p-6 sm:p-7 group cursor-pointer transition-transform active:translate-y-1"
+        className="card-3d relative overflow-hidden rounded-[24px] bg-gradient-to-r from-amber-500 via-amber-500 to-yellow-500 text-amber-950 shadow-[0_6px_0_#B45309] mt-6 flex items-center justify-between gap-4 p-6 sm:p-7 group cursor-pointer transition-transform active:translate-y-1"
       >
-        <span>
-          <span className="block text-xl font-bold tracking-tight">{t("continue")}</span>
-          <span className="mt-2 block text-base leading-7 text-white/90 tabular-nums">
+        <div className="z-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/40 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-950">
+            ⚡ TAVSIYA ETILGAN MASHG‘ULOT
+          </span>
+          <span className="block text-2xl font-black tracking-tight text-white drop-shadow-xs mt-2">
+            {t("continue")}
+          </span>
+          <span className="mt-1 block text-sm font-bold text-amber-100 tabular-nums">
             {t(active ? "resumeDetail" : "continueDetail", {
               count: draft?.remaining.length ?? 0,
             })}
           </span>
-        </span>
-        <Icon name="arrow" className="size-6 shrink-0 transition-transform group-hover:translate-x-1" />
+        </div>
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-white shadow-xs backdrop-blur-xs group-hover:scale-105 transition-transform">
+          <Icon name="arrow" className="size-7" />
+        </div>
       </Link>
+
+      {/* 3 CORE SELECTORS (Kategoriyalar / Darslar / Artikllar) */}
       <section
         aria-label={t("learningPaths")}
         data-testid="study-selectors"
-        className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+        className="mt-8 grid gap-4 sm:grid-cols-3"
       >
-        {(["categories", "lessons", "articles"] as const).map((key, i) => {
-          const progress = collectionProgress(pools[key], states);
-          return (
-            <HubCard
-              key={key}
-              href={`/study/${key}`}
-              title={t(key)}
-              detail={t(`${key}Detail`)}
-              icon={(["grid", "book", "cards"] as const)[i]}
-              seen={progress.mastered}
-              total={progress.total}
-              selected={last === key}
-              badge={t("masteryCount", {
-                count: progress.mastered,
-                total: progress.total,
-              })}
-            />
-          );
-        })}
+        {/* Card 1: Kategoriyalar */}
+        <Link
+          href="/study/categories"
+          className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs hover:border-primary/40 transition-all"
+        >
+          <div>
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shadow-xs">
+              <Icon name="folder" className="size-6" />
+            </div>
+            <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+              Kategoriyalar
+            </h3>
+            <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+              45 ta kundalik hayot mavzulari: Oila, Ovqat, Transport, Uy...
+            </p>
+          </div>
+          <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <span className="text-xs font-bold text-[var(--muted)]">
+              {pools.categories.length} ta so‘z
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-black text-primary">
+              <span>Ochish</span>
+              <Icon name="arrow" className="size-3.5" />
+            </span>
+          </div>
+        </Link>
+
+        {/* Card 2: Darslar A1.1 */}
+        <Link
+          href="/study/lessons"
+          className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs hover:border-primary/40 transition-all"
+        >
+          <div>
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 shadow-xs">
+              <Icon name="book" className="size-6" />
+            </div>
+            <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+              Darslar A1.1
+            </h3>
+            <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+              12 ta bosqichma-bosqich tizimli darslar yo‘li.
+            </p>
+          </div>
+          <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <span className="text-xs font-bold text-[var(--muted)]">
+              12 dars
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-black text-primary">
+              <span>Ochish</span>
+              <Icon name="arrow" className="size-3.5" />
+            </span>
+          </div>
+        </Link>
+
+        {/* Card 3: Artikllar */}
+        <Link
+          href="/study/articles"
+          className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs hover:border-primary/40 transition-all"
+        >
+          <div>
+            <div className="flex items-center -space-x-1.5 size-12">
+              <span className="flex size-7 items-center justify-center rounded-full bg-[#3B82F6] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
+                der
+              </span>
+              <span className="flex size-7 items-center justify-center rounded-full bg-[#F43F5E] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
+                die
+              </span>
+              <span className="flex size-7 items-center justify-center rounded-full bg-[#22C55E] text-[10px] font-black text-white ring-2 ring-[var(--card)]">
+                das
+              </span>
+            </div>
+            <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+              Artikllar
+            </h3>
+            <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+              der, die, das — qoidalar va mashq to‘plamlari.
+            </p>
+          </div>
+          <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <span className="text-xs font-bold text-[var(--muted)]">
+              {pools.articles.length} ta ot so‘z
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-black text-primary">
+              <span>Ochish</span>
+              <Icon name="arrow" className="size-3.5" />
+            </span>
+          </div>
+        </Link>
       </section>
       <Link href="/words" className="card-3d card-3d-interactive next-action mt-5">
         <span className="path-icon">
