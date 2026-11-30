@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
@@ -42,6 +42,15 @@ function isTabActive(href: string, path: string): boolean {
   return path.startsWith(href);
 }
 
+function setLocaleCookie(nextLocale: string) {
+  document.cookie = `wortschatz_locale=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
+
+function setThemeCookie(nextTheme: string) {
+  document.documentElement.dataset.theme = nextTheme;
+  document.cookie = `wortschatz_theme=${nextTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
+
 export function Shell({
   children,
   immersive = false,
@@ -51,8 +60,16 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
+  const router = useRouter();
+  const currentLocale = useLocale();
   const { catalog, events, articlePending, stale, refresh, states, now } =
     useLearning();
+
+  const switchLocale = (nextLocale: string) => {
+    setLocaleCookie(nextLocale);
+    router.refresh();
+  };
+
   const focus = path === "/study/session";
 
   // Streak calculation
@@ -87,8 +104,7 @@ export function Shell({
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    document.cookie = `wortschatz_theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    setThemeCookie(next);
     setTheme(next);
   };
 
@@ -127,6 +143,12 @@ export function Shell({
       return {
         title: "O‘yinlar",
         subtitle: "Interaktiv mashqlar va viktorina",
+      };
+    }
+    if (path === "/mock-exams") {
+      return {
+        title: "Mock Imtihonlar",
+        subtitle: "Goethe / ÖSD / telc formatlari",
       };
     }
     if (path.startsWith("/profile") || path === "/progress") {
@@ -220,10 +242,15 @@ export function Shell({
                 );
               })}
 
-              {/* Locked Mock Imtihonlar Expansion in Menu */}
-              <div
-                className="flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-semibold text-[var(--muted)] opacity-70 cursor-not-allowed select-none"
-                title="Goethe / ÖSD / telc Mock Imtihonlari — Tez kunda"
+              {/* Mock Imtihonlar Expansion in Menu */}
+              <Link
+                href="/mock-exams"
+                className={`flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  path === "/mock-exams"
+                    ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 font-bold"
+                    : "text-[var(--muted)] hover:bg-[var(--surface-blue)]/50 hover:text-[var(--text)]"
+                }`}
+                title="Goethe / ÖSD / telc Mock Imtihonlari"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-sm select-none" aria-hidden="true">
@@ -234,7 +261,7 @@ export function Shell({
                 <span className="text-[10px] font-black uppercase tracking-wider rounded-md bg-[var(--surface-blue)] px-1.5 py-0.5 text-primary">
                   Tez kunda
                 </span>
-              </div>
+              </Link>
             </nav>
           </div>
 
@@ -338,6 +365,24 @@ export function Shell({
                 <span className="text-amber-500">⚡</span>
                 <span>{xp.toLocaleString()} XP</span>
               </Link>
+
+              {/* Language Switcher Pill (UZ / RU / EN) */}
+              <div className="hidden sm:flex items-center rounded-full border border-[var(--border)] bg-[var(--card)] p-0.5 text-[10px] font-black shadow-xs">
+                {(["uz", "ru", "en"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => switchLocale(code)}
+                    className={`rounded-full px-2 py-0.5 uppercase transition-all ${
+                      currentLocale === code
+                        ? "bg-[#4F46E5] text-white shadow-xs"
+                        : "text-[var(--muted)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
 
               {/* Theme Toggle Button */}
               <button
