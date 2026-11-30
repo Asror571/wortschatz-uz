@@ -1,6 +1,7 @@
 export type Box = 1 | 2 | 3 | 4 | 5;
 export type SrsState = {
   box: Box;
+  sm2?: { ease: number; interval: number; repetitions: number } | null;
   due_at: string;
   correct_streak: number;
   lapses: number;

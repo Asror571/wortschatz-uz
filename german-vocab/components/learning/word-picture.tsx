@@ -19,7 +19,15 @@ export function WordPicture({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const src = visualFor(word);
-  if (!src) return null;
+  if (!src)
+    return !concealLabel && !compact && word.visual_note_uz ? (
+      <aside
+        className="rounded-xl border border-border bg-blue-50 p-4 text-sm text-foreground"
+        aria-label={t("visualNote")}
+      >
+        {word.visual_note_uz}
+      </aside>
+    ) : null;
   return (
     <div
       aria-busy={!ready && !failed}

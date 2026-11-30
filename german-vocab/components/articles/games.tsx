@@ -18,6 +18,13 @@ import {
   SPRINT_MS,
 } from "@/lib/articles/core";
 import {
+  playSuccessChime,
+  playErrorBoop,
+  playTactileClick,
+  triggerHaptic,
+} from "@/lib/ui/feedback";
+import { fireConfetti } from "@/lib/ui/confetti";
+import {
   gameSchema,
   type GameMode,
   type ArticleGame,
@@ -205,6 +212,12 @@ export function ArticleGames() {
         throw new Error("save");
       const correct = result.correct ?? false;
       const score = articleScore(game.correct_streak, correct, game.mode);
+      if (correct) {
+        playSuccessChime();
+        if (score.streak >= 2) fireConfetti(1200);
+      } else {
+        playErrorBoop();
+      }
       const next: ArticleGame =
         "game" in result && result.game
           ? result.game
@@ -458,13 +471,20 @@ export function ArticleGames() {
                 void refresh();
               }}
               aria-label={t("exit")}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-white text-slate-500"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-[var(--ds-surface)] text-[var(--ds-muted)] shadow-xs transition-colors hover:border-primary"
             >
               <Icon name="close" />
             </Link>
-            <span className="text-xs font-semibold text-primary">
-              {t("roundCorrect", { count: game.correct_count })}
-            </span>
+            <div className="flex items-center gap-2">
+              {game.correct_streak >= 2 ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-black text-amber-600 dark:text-amber-400 tabular-nums shadow-xs">
+                  ⚡ {game.correct_streak}x COMBO!
+                </span>
+              ) : null}
+              <span className="text-xs font-bold text-primary tabular-nums">
+                {t("roundCorrect", { count: game.correct_count })}
+              </span>
+            </div>
           </div>
           <progress
             className="mb-5 h-2 w-full"
@@ -615,20 +635,27 @@ export function ArticleGames() {
                     : "chooseArticle",
                 )}
               </p>
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
                 {(["der", "die", "das"] as const).map((article) => (
                   <div key={article} className="min-w-0">
                     <button
                       aria-label={article}
-                      className={`w-full rounded-2xl border-2 px-2 py-4 text-lg font-bold disabled:opacity-50 ${ARTICLE_STYLE[article].button} ${game.mode === "article_baskets" ? "min-h-28 border-t-4 shadow-[0_4px_0_var(--surface-blue)]" : "min-h-16"}`}
+                      className={`w-full rounded-2xl px-2 py-4 text-xl font-black ${ARTICLE_STYLE[article].button} ${game.mode === "article_baskets" ? "min-h-24" : "min-h-16"} cursor-pointer select-none`}
                       disabled={busy || revealing || error || expired}
-                      onClick={() => void answer(article)}
+                      onClick={() => {
+                        playTactileClick();
+                        triggerHaptic();
+                        void answer(article);
+                      }}
                     >
-                      <ArticleBadge article={article} />
+                      <span className="flex items-center justify-center gap-2">
+                        <span aria-hidden="true">{ARTICLE_STYLE[article].symbol}</span>
+                        <span>{article.toUpperCase()}</span>
+                      </span>
                       {game.mode === "article_baskets" ? (
                         <Icon
                           name="grid"
-                          className="mx-auto mt-3 size-5 opacity-60"
+                          className="mx-auto mt-2 size-5 opacity-70"
                         />
                       ) : null}
                     </button>

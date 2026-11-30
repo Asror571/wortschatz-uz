@@ -1,0 +1,21 @@
+{
+  "audited_on": "2026-11-19",
+  "basis": "local internal pilot snapshot; read-only DB totals checked separately",
+  "published_words": 710,
+  "all_internal_only": true,
+  "teacher_reviewed": false,
+  "audio_words": 0,
+  "example_de_words": 0,
+  "example_pair_words": 0,
+  "image_assets": 15,
+  "words_with_exact_image": 29,
+  "sources": {
+    "Blitz_A1.1_Wortschatz_DE-UZ.pdf": 393,
+    "owner_provided_topics_v1": 301,
+    "Wiktionary (Deutsch–Usbekisch)": 16
+  },
+  "category_types": {
+    "lesson": 12,
+    "topic": 45
+  }
+}

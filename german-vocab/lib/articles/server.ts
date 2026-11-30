@@ -171,8 +171,10 @@ export async function persistArticle(
   event: ArticleEvent,
   sessionId: string | null,
   guestMerge = false,
+  visibility: (id: string) => Promise<boolean> = canReadWord,
+  nativeImport = false,
 ) {
-  if (!(await canReadWord(event.word_id)))
+  if (!(await visibility(event.word_id)))
     return { status: "unavailable" as const };
   const admin = createAdmin();
   const { data: rawWord, error: wordError } = await admin
@@ -188,7 +190,7 @@ export async function persistArticle(
     word.pos !== "noun" ||
     !word.article ||
     word.pl_only ||
-    (guestMerge && word.lektion !== 1)
+    (guestMerge && !nativeImport && word.lektion !== 1)
   )
     return { status: "invalid" as const };
   const { data: rawRules, error: rulesError } = await admin
@@ -287,7 +289,9 @@ export async function persistArticle(
       correct,
       event.mode,
     );
-    const { data, error } = await admin.rpc("commit_article_answer", {
+    const { data, error } = nativeImport && !guestMerge && !sessionId
+      ? await admin.rpc("commit_native_article_answer", {p_user_id:userId,p_word_id:word.id,p_event_id:event.id,p_correct:correct,p_response_ms:event.response_ms,p_at:now.toISOString(),p_expected_revision:previous?.revision??-1,p_state:state})
+      : await admin.rpc("commit_article_answer", {
       p_user_id: userId,
       p_session_id: sessionId,
       p_session_revision: game?.revision ?? 0,

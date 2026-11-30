@@ -1,0 +1,136 @@
+{
+  "phase": "F",
+  "date": "2026-11-27",
+  "web": {
+    "url": "https://wortschatz-uz-asror571s-projects.vercel.app",
+    "deployment": "dpl_APrkj6NrEgok5NtxUoAnPXXTHtYG",
+    "state": "READY",
+    "commit": "65b23a4850e29b2284237034490c20e5001ce4c1",
+    "mainMerge": "c3f9f7ecd23f2df50afd9d661ea15fff2d10e1f4",
+    "ci": "https://github.com/Asror571/wortschatz-uz/actions/runs/45922712378",
+    "ciResult": "success",
+    "smoke": {
+      "origin": "https://wortschatz-uz-asror571s-projects.vercel.app",
+      "results": [
+        {
+          "path": "/",
+          "status": 200
+        },
+        {
+          "path": "/study",
+          "status": 200
+        },
+        {
+          "path": "/words",
+          "status": 200
+        },
+        {
+          "path": "/games",
+          "status": 200
+        },
+        {
+          "path": "/profile",
+          "status": 200
+        },
+        {
+          "path": "/login",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/providers",
+          "status": 200
+        },
+        {
+          "path": "/api/learn/catalog",
+          "status": 200
+        },
+        {
+          "path": "/api/admin/content",
+          "status": 403
+        },
+        {
+          "path": "/auth/social/google",
+          "status": 403
+        },
+        {
+          "path": "/auth/social/google",
+          "status": 200
+        },
+        {
+          "path": "/api/metrics",
+          "status": 403
+        },
+        {
+          "path": "/api/metrics",
+          "status": 204
+        }
+      ],
+      "providers": {
+        "google": true,
+        "telegram": true
+      },
+      "anonymousWords": 0,
+      "oauth": {
+        "expectedHost": true,
+        "httpOnly": true,
+        "secure": true
+      }
+    },
+    "recentErrorFatalLogGroups": 0,
+    "initialCommit": "67d8b4ad67aa6d39de6540c788dbe84f0e680b9a",
+    "drawerHotfix": {
+      "localRepeatPassed": 10,
+      "localNavigationLocaleSuitePassed": 15,
+      "productionFirstRunPassed": 2,
+      "productionFirstRunNetworkChanged": 1,
+      "productionIsolatedRetryPassed": 1,
+      "issue": "Escape dismissal and history-back race after saving a word",
+      "fix": "React dialog key handler and direct URL word removal preserving filters"
+    }
+  },
+  "native": {
+    "repository": "https://github.com/Asror571/wortschatz-mobile",
+    "private": true,
+    "commit": "6fe2585bf050d4b1869c365438c6b033b94d41a1",
+    "ci": "https://github.com/Asror571/wortschatz-mobile/actions/runs/45922394551",
+    "ciResult": "success",
+    "android": {
+      "build": "1817b96f-c7af-4202-83bf-c2cb50aa9c98",
+      "status": "FINISHED",
+      "version": "0.1.4",
+      "versionCode": 6,
+      "sha256": "0ca9e1239315416148841ed070d3650b08f4cfef5845a8bc4211f96cd186663b",
+      "signatureVerified": true,
+      "microphone": true,
+      "camera": false,
+      "overlay": false
+    },
+    "ios": {
+      "build": "c0237eb3-0b5c-4ab0-a7d8-e71f090fcd04",
+      "status": "FINISHED",
+      "version": "0.1.4",
+      "buildNumber": "1",
+      "platform": "iphonesimulator",
+      "cameraDescription": false
+    },
+    "configuredServerSecretMatches": 0,
+    "freshPhysicalDeviceAuth": "not tested"
+  },
+  "database": {
+    "project": "lwikngnabxriabjrcnlv",
+    "applied": [
+      "202611250027",
+      "202611260028"
+    ],
+    "newTables": 8,
+    "newTablesWithoutRLS": 0,
+    "anonymousMetricExecute": false,
+    "authenticatedSpeakExecute": false
+  },
+  "remaining": [
+    "Physical iPhone/TestFlight needs Apple Developer signing",
+    "Live Speak stays disabled until production WSS and persistent cleanup are configured",
+    "Sentry external delivery needs configured DSN",
+    "Fresh installed 0.1.4 device auth/audio is not established by binary checks"
+  ]
+}

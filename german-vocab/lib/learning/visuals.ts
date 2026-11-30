@@ -18,8 +18,14 @@ const visuals: Record<string, { asset: string; article: Word["article"] }> = {
   Handy: { asset: "phone", article: "das" },
 };
 export function visualFor(
-  word: Pick<Word, "lemma" | "article" | "pos">,
+  word: Pick<Word, "lemma" | "article" | "pos"> &
+    Partial<Pick<Word, "image_url">>,
 ): string | null {
+  if (
+    word.image_url &&
+    /^\/vocabulary\/[a-zA-Z0-9/_-]+\.(png|webp|jpg)$/.test(word.image_url)
+  )
+    return word.image_url;
   const value = visuals[word.lemma];
   return word.pos === "noun" && value && value.article === word.article
     ? `/vocabulary/${value.asset}.png`

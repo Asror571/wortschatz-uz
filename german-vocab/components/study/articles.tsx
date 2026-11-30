@@ -34,14 +34,18 @@ export function ArticleCollections() {
           return (
             <div
               key={article}
-              className={["text-blue-800", "text-red-800", "text-green-800"][i]}
+              className={[
+                "text-blue-600 dark:text-blue-400",
+                "text-rose-600 dark:text-rose-400",
+                "text-emerald-600 dark:text-emerald-400",
+              ][i]}
             >
               <HubCard
                 href={`/study/articles/${article}`}
                 title={`${["■", "▲", "●"][i]} ${article.toUpperCase()}`}
                 detail={t("words", { count: words.length })}
                 icon="cards"
-                seen={p.seen}
+                seen={p.mastered}
                 total={p.total}
               />
             </div>
@@ -49,15 +53,15 @@ export function ArticleCollections() {
         })}
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <Link href="/articles" className="surface block p-6">
+        <Link href="/articles" className="surface interactive-card block rounded-2xl p-6">
           <h2 className="text-xl font-bold">{t("mixedArticles")}</h2>
-          <p className="mt-3 text-base leading-7 text-slate-600">
+          <p className="mt-3 text-sm leading-6 text-[var(--ds-muted)]">
             {t("mixedArticlesDetail")}
           </p>
         </Link>
-        <Link href="/articles#rules" className="surface block p-6">
+        <Link href="/articles#rules" className="surface interactive-card block rounded-2xl p-6">
           <h2 className="text-xl font-bold">{t("rules")}</h2>
-          <p className="mt-3 text-base leading-7 text-slate-600">
+          <p className="mt-3 text-sm leading-6 text-[var(--ds-muted)]">
             {t("rulesDetail")}
           </p>
         </Link>

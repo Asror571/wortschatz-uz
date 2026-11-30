@@ -44,7 +44,7 @@ export function ProgressRing({
       </svg>
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center text-xl font-bold text-foreground"
+        className="absolute inset-0 flex items-center justify-center text-xl font-extrabold tabular-nums tracking-tight text-foreground"
       >
         {Math.round(percent)}%
       </span>

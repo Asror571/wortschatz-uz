@@ -22,3 +22,12 @@ artifacts/sources/
 
 # Detailed local audit artifacts (compact summaries are in docs).
 artifacts/quality/
+
+# Local Vercel project linkage and pulled environment files.
+.vercel/
+
+# Private internal Android build artifacts.
+artifacts/mobile/
+
+# Local UI translation cache (never runtime input).
+.cache/

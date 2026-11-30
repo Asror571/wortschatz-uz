@@ -8,6 +8,7 @@ import {
   useCallback,
   useMemo,
 } from "react";
+import { usePathname } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePreferences } from "@/lib/preferences/store";
 import { useOnboarding } from "@/lib/onboarding/store";
@@ -67,6 +68,7 @@ type LearningContext = {
 const Context = createContext<LearningContext | null>(null);
 export function LearningProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
+  const staffRoute = usePathname().startsWith("/admin");
   const guestPreferences = usePreferences((s) => s.guest);
   const preferences = useOnboarding((state) => state.profile);
   const [now, setNow] = useState(() => Date.now());
@@ -77,6 +79,8 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
   const pending = useRef(false);
   const [stale, setStale] = useState(false);
   const refresh = useCallback(async () => {
+    // Reading the staff workspace must never enroll a learner or start a pilot session.
+    if (staffRoute) return;
     try {
       const next = await queryClient.fetchQuery({
         queryKey: ["learning-catalog"],
@@ -106,7 +110,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       setStale(true);
       setStatus((current) => (current === "ready" ? "ready" : "unavailable"));
     }
-  }, [queryClient]);
+  }, [queryClient, staffRoute]);
   useEffect(() => {
     void Promise.resolve().then(() => {
       try {

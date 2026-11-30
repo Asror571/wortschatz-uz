@@ -153,3 +153,15 @@ it("new word collections exclude every previously assessed word", () => {
   ).toEqual([words[1], words[2]]);
   expect(readSelection({ personal: "new" }).personal).toBe("new");
 });
+
+it("five tabs retain ownership of legacy dictionary and review routes", async () => {
+  const { activeTab } = await import("../lib/navigation/tabs");
+  expect(activeTab("/study/review")).toBe("/");
+  expect(activeTab("/study/lessons/1")).toBe("/study");
+  expect(activeTab("/study/articles/der")).toBe("/study");
+  expect(activeTab("/speak")).toBe("/speak");
+  expect(activeTab("/profile/settings")).toBe("/profile");
+  expect(activeTab("/games")).toBe("/games");
+  expect(activeTab("/articles")).toBe("/games");
+  expect(activeTab("/words/one")).toBe("/study");
+});

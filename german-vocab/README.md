@@ -145,7 +145,7 @@ P2 adds migration `202611160003_learner_core.sql`. For a running local stack, ap
 1. Set `APP_URL` to the exact browser origin, for example `http://localhost:3000`. The scheme, host and port must match, including localhost versus 127.0.0.1. Production must use HTTPS.
 2. Add the local/hosted `SUPABASE_SERVICE_ROLE_KEY` to `.env.local` **without** a `NEXT_PUBLIC_` prefix. Only server modules can import the privileged client. It is needed for transactional review commits, rate limits and Telegram account bootstrap.
 3. For Google, enable Google in Supabase Auth and configure its client ID/secret there. Configure Google’s authorized redirect URI as the Supabase project's `/auth/v1/callback`, and add `<APP_URL>/auth/callback` to Supabase Auth's redirect allowlist. Then set `AUTH_GOOGLE_ENABLED=true`.
-4. For Telegram, create/configure your bot in BotFather, register the application's domain for Login Widget, and set both `TELEGRAM_BOT_USERNAME` (without `@`) and `TELEGRAM_BOT_TOKEN`. The app verifies the widget HMAC server-side, requires a fresh payload (5 minutes), validates an HttpOnly state cookie, and consumes a single-use nonce before creating a Supabase session. HTTPS and the configured domain are required for a real browser login.
+4. Telegram uses Supabase custom OIDC provider `custom:telegram` (issuer `https://oauth.telegram.org`, scopes `openid profile`, PKCE, email optional). Create a bot and OIDC credentials in BotFather, register the Supabase callback, and enable manual identity linking. Add `wortschatz://auth/callback` to the exact redirect allowlist. Set `AUTH_TELEGRAM_ENABLED=true` only after provider configuration. Legacy widget endpoints return 410. See [shared account configuration](docs/shared-auth.md).
 5. Restart Next after environment changes. Startup rejects partially enabled provider configuration. Leaving both providers unconfigured preserves guest mode and displays the provider-unavailable state.
 
 Google uses Supabase PKCE code exchange. Telegram uses a server-created account with a non-routable synthetic email and immutable admin-set Telegram metadata, then an internally generated one-time magic-link token exchanged server-side. Existing synthetic email accounts are never adopted on a create conflict. No Telegram hash, bot token or service key is sent to client components. Only the public bot username and a one-time callback URL are returned for the official widget.
@@ -391,3 +391,34 @@ Current port: 3001 belongs to another local project. Run `APP_URL=http://localho
 `npm run test:e2e` now includes axe accessibility and visual comparisons. To intentionally update reviewed visual references: `npm run test:e2e -- tests/e2e/polish-visual.spec.ts --update-snapshots`, inspect results, then rerun without that flag. Root workflow `.github/workflows/wortschatz-quality.yml` runs checks/build/e2e on project changes. Raw local benchmark reports are under artifacts/quality; committed summaries are PERFORMANCE.md, ACCESSIBILITY.md and docs/phase2-performance.json. Optional font regeneration: install fonttools + brotli separately and run scripts/quality/subset-font.py; preserve OFL notices.
 
 Production readiness is not claimed: LCP target, full translations, content completeness, offline/PWA, admin, advanced retention and the unresolved picomatch advisory remain tracked. Audio generation stays paused.
+
+## Native profile and account stage (D)
+
+The Android/iOS prototype now includes a personal plan, minute goals, honest progress, missions/badges and SecureStore-backed native email authentication with explicit guest merge. See [verification and limits](docs/profile-phase-d-verification.md) and [native run instructions](mobile/README.md). Audio provider generation remains paused at the owner’s request.
+
+## Content workbench (E1)
+
+Open `/admin` for the source/review workbench. Local development provides a read-only vocabulary preview; editing needs an existing staff-role account. Proposals, approval and publication are separate audited actions. `npm run content:qc` produces a read-only [QC report](content/review/qc_report.md). See [E1 verification and remaining E2 work](docs/content-phase-e1-verification.md). No existing vocabulary was edited or publicly released; audio generation is paused.
+
+## Admin tools (E2)
+
+CSV preview/private intake: `/admin/import`; source-backed category/rule management: `/admin/resources`; admin-only aggregates: `/admin/stats`. Lesson batch approval is in `/admin` and never publishes. Intake is a separate needs_review/internal_only queue, not an automatic canonical vocabulary loader. [E2 verification and remaining work](docs/admin-phase-e2-verification.md).
+
+
+### Current learner authentication (2026-11-25)
+
+Google and @authasrorbot six-digit login share Supabase identities across web and native. Link an additional provider from the existing signed-in account; no automatic cross-account merge is performed. Web sessions use HttpOnly cookies; native sessions use SecureStore. Ordinary logout affects the current session. Guest progress merge remains available.
+
+SMTP is not configured: learner email UI/registration is off by default (`AUTH_EMAIL_ENABLED=false`). Keep it off until SMTP, confirmation and recovery are verified. Admin password login still uses `/auth/email` with login intent and retains normal server role checks. No Apple/SMS provider is advertised. See `docs/auth-supported-release.md` for runtime evidence and remaining native test limits.
+
+### D: Speak (local verified; production disabled)
+
+See [Speak verification and run commands](docs/SPEAK_D.md). LiveKit cloud/WSS, persistent cleanup scheduling and a new signed native build remain stage F gates. AI stays disabled; the consent-based waitlist does not yet send email/push.
+
+## E verification
+
+Node 24; Uzbek/Russian/English UI; optional aggregate diagnostics; CI and Sentry integration prepared. See [E details](docs/POLISH_E.md). External monitoring and signed mobile builds remain release work.
+
+## F release
+
+Web production and Android0.1.4 APK are available; iOS0.1.4 is simulator-only. See [release evidence and remaining requirements](docs/RELEASE_F.md).

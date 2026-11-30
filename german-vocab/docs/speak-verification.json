@@ -1,0 +1,29 @@
+{
+  "stage": "D",
+  "verified_at": "2026-11-26",
+  "environment": "loopback Supabase + LiveKit; no cloud deployment",
+  "database_tests": 7,
+  "token_schema_tests": 3,
+  "live_e2e_tests": 3,
+  "audio": {
+    "a": {
+      "live": true,
+      "peak": 1.0129326581954956
+    },
+    "b": {
+      "live": true,
+      "peak": 1.015883445739746
+    },
+    "source": "Chromium test audio, real SFU transport"
+  },
+  "native": "lint/typecheck/JS export only; no signed binary or physical device audio proof",
+  "ai": {
+    "enabled": false,
+    "waitlist": "consent/withdraw/reload verified",
+    "delivery": "not enabled"
+  },
+  "canonical_unit_passed": 345,
+  "release_unit_passed": 310,
+  "release_unit_skipped_existing": 1,
+  "learner_regression_e2e": 12
+}

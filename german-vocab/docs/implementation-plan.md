@@ -1,3 +1,5 @@
+> Active brief update (2026-11-19): follow [the product audit and staged upgrade plan](product-upgrade-2026-11-19.md). The remaining sections below are historical implementation tracking, not proof that the new brief is complete.
+
 # Active implementation plan — latest owner brief
 
 The 2026-11-17 expanded brief and supplied 30-topic list supersede earlier scope exclusions for Telegram reminders, optional league, referrals and retention features. Work remains staged; completed items are not claims that all v1 deliverables are finished.
@@ -33,3 +35,11 @@ After each milestone: lint, strict type checking, relevant unit/browser tests, a
 ## Navigation milestone delivered (2026-11-17)
 
 Five-tab shell and `/study` hub now lead to categories, source lessons, singular noun article sets, due reviews and saved/difficult source words. Collection details, multi-select union sessions, five-word starts, URL filters, word dialogs/deep links, safe parent return, scroll restoration and same-day browser draft resume are implemented. Saved-word RLS/API/guest transfer are included. Article sub-rule decks, authored lesson goals/dialogs/stars, custom decks and cross-device unfinished-session synchronization are subsequent work. Existing Leitner remains the scheduler until an explicit tested migration.
+
+## Content review milestone (E1, 2026-11-20)
+
+Source QA and the audited staff review workbench are implemented. See [E1 verification](content-phase-e1-verification.md). The full P6 admin scope remains open for CSV intake, taxonomy/rule CRUD, bulk review and account statistics. No source vocabulary was automatically corrected or publicly licensed/published.
+
+## E2 administrative milestone (2026-11-20)
+
+Private CSV intake (preview + explicit staging), versioned source-backed category/rule management, atomic lesson approval and actual admin aggregates are implemented. [Verification](admin-phase-e2-verification.md). Canonical promotion is not automatic; full public-content and release acceptance remains open.

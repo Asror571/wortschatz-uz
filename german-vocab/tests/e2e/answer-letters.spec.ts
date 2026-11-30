@@ -23,6 +23,9 @@ async function ready(page: import("@playwright/test").Page) {
   );
   await page.goto("/study/session?mode=typing&start=1&size=5");
   await page.getByTestId("preview-next").click();
+  await page
+    .getByRole("button", { name: "Harflardan yordam", exact: true })
+    .click();
 }
 test("typing shows exactly its source answer letters including article and space", async ({
   page,
@@ -71,4 +74,83 @@ test("letter button inserts at the caret and replaces the selected text", async 
     .click();
   await expect(input).toHaveValue(`x${char}z`);
   await expect(input).toBeFocused();
+});
+
+test("letter assistance is persisted and productive reinforcement cannot double-count a grade", async ({
+  page,
+}) => {
+  await ready(page);
+  await page
+    .getByLabel("Nemischa javobingiz")
+    .fill(`${noun.article} ${noun.lemma}`);
+  await page.getByRole("button", { name: "Tekshirish", exact: true }).click();
+  await expect(
+    page.getByText(
+      "Yordam bilan topildi. Keyingi safar yordamsiz eslab ko‘ramiz.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  const initial = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("nemischa.guest.v1") ?? "{}"),
+  );
+  expect(initial.events).toHaveLength(1);
+  expect(initial.events[0]).toMatchObject({
+    scheduler_version: "sm2-v1",
+    assisted: true,
+  });
+  await page.getByRole("button", { name: "Keyingi so‘z", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Yordamsiz eslab ko‘rish", exact: true })
+    .click();
+  await page
+    .getByLabel("Nemischa javobingiz")
+    .fill(`${noun.article} ${noun.lemma}`);
+  await page.getByRole("button", { name: "Tekshirish", exact: true }).click();
+  const next = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("nemischa.guest.v1") ?? "{}"),
+  );
+  expect(next.events).toEqual(initial.events);
+});
+test("a word detail opens only its own source flashcard as ungraded practice", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto(`/words/${noun.id}`);
+  await page
+    .getByRole("link", { name: "Kartochka bilan mustahkamlash", exact: true })
+    .click();
+  await expect(page).toHaveURL(new RegExp(`word=${noun.id}`));
+  await page.getByTestId("preview-next").click();
+  await page
+    .getByRole("button", { name: "Tarjimasini ko‘rish", exact: true })
+    .click();
+  for (const name of ["Qayta", "Qiyin", "Yaxshi", "Oson"])
+    await expect(page.getByRole("button", { name, exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Yaxshi", exact: true }).click();
+  expect(
+    await page.evaluate(() => localStorage.getItem("nemischa.guest.v1")),
+  ).toBeNull();
+});
+
+test("first free-practice answer never claims a repeated attempt or scheduled review", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto(`/study/session?mode=typing&start=1&size=5&practice=1`);
+  await page.getByTestId("preview-next").click();
+  await page
+    .getByLabel("Nemischa javobingiz")
+    .fill(`${noun.article} ${noun.lemma}`);
+  await page.getByRole("button", { name: "Tekshirish", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "To‘g‘ri!", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Javobni to‘g‘ri topdingiz. Bu erkin mashq: XP va takrorlash jadvali o‘zgarmadi.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Mustahkamlash: bu qo‘shimcha urinish/),
+  ).toHaveCount(0);
 });

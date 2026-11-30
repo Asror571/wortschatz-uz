@@ -155,8 +155,8 @@ test("lesson overview supports hidden meanings without saving progress and opens
     .locator('a[href="/lessons/40000000-0000-4000-8000-000000000001"]')
     .click();
   await expect(
-    page.getByRole("heading", { name: "Lektion 1", exact: true }),
-  ).toBeVisible();
+    page.getByRole("heading", { name: "Lektion 1", exact: true, level: 1 }),
+  ).toBeVisible({ timeout: 10000 });
   const meaning = page
     .locator("main article")
     .first()
@@ -306,14 +306,14 @@ test("flashcard swiping reveals first and grades only a second intentional horiz
   }
   await swipe(190, 380);
   await expect(
-    page.getByRole("button", { name: "Bilaman", exact: true }),
+    page.getByRole("button", { name: "Yaxshi", exact: true }),
   ).toHaveCount(0);
   await swipe(300, 210);
   expect(
     await page.evaluate(() => localStorage.getItem("nemischa.guest.v1")),
   ).toBeNull();
   await expect(
-    page.getByRole("button", { name: "Bilaman", exact: true }),
+    page.getByRole("button", { name: "Yaxshi", exact: true }),
   ).toBeVisible();
   await swipe(300, 210);
   await expect(

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { eventSchema, type ReviewEvent, type Word } from "./schema";
-import { review, type SrsState, tashkentDay } from "../srs";
+import { scheduleReview } from "../srs/sm2";
+import { type SrsState, tashkentDay } from "../srs";
 import { evaluate } from "./exercises";
 export const GUEST_KEY = "nemischa.guest.v1";
 export const guestSchema = z.object({
@@ -29,10 +30,11 @@ export function guestStates(
     const word = byId.get(event.word_id);
     if (!word || seen.has(event.id)) continue;
     seen.add(event.id);
-    states[word.id] = review(
+    states[word.id] = scheduleReview(
       states[word.id] ?? null,
       evaluate(word, event.mode, event.answer, event.typing_mode).correct,
       new Date(event.created_at),
+      event,
     );
   }
   return states;

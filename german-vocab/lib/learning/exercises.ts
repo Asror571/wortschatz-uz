@@ -113,7 +113,10 @@ export function evaluate(
   typingMode: TypingMode,
 ): AnswerResult {
   if (mode === "flashcard" || mode === "matching") {
-    const correct = answer === (mode === "flashcard" ? "known" : word.id);
+    const correct =
+      mode === "flashcard"
+        ? ["known", "hard", "good", "easy"].includes(answer)
+        : answer === word.id;
     return {
       correct,
       score: correct ? 1 : 0,

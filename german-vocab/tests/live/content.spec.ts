@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { visualFor } from "../../lib/learning/visuals";
@@ -200,6 +201,31 @@ test("actual local source content, Auth session, study and article writes work w
     await expect(
       page.getByText("Keyingi takrorlash ertaga.", { exact: true }),
     ).toBeVisible();
+    const updatedCatalog = catalogSchema.parse(
+      await page.evaluate(() =>
+        fetch("/api/learn/catalog").then((r) => r.json()),
+      ),
+    );
+    for (const word of catalog.words.slice(0, 5))
+      expect(
+        updatedCatalog.states.find((s) => s.word_id === word.id)?.sm2
+          ?.repetitions,
+      ).toBe(1);
+    const evidenceResponse = await fetch(
+      `${url}/rest/v1/review_log?user_id=eq.${ownTestUser}&select=scheduler_version,quality,assisted`,
+      { headers: privilegedHeaders },
+    );
+    expect(evidenceResponse.ok).toBe(true);
+    const ratingEvidence = z
+      .array(
+        z.object({
+          scheduler_version: z.literal("sm2-v1"),
+          quality: z.number().min(3).max(4),
+          assisted: z.literal(false),
+        }),
+      )
+      .parse(await evidenceResponse.json());
+    expect(ratingEvidence).toHaveLength(5);
     await page.goto("/articles");
     await page
       .getByRole("heading", { name: "Artikl Sprint", exact: true })

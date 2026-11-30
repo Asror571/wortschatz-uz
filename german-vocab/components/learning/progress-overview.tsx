@@ -51,25 +51,25 @@ export function ProgressOverview() {
             icon: "target",
           },
         ].map((item) => (
-          <section key={item.key} className="surface p-3 sm:p-5">
+          <section key={item.key} className="card-3d p-4 sm:p-6">
             <Icon
               name={item.icon as "book" | "check" | "target"}
               className="mb-4 size-5 text-primary"
             />
-            <p className="text-2xl font-extrabold sm:text-3xl">{item.value}</p>
+            <p className="text-2xl font-extrabold sm:text-3xl tabular-nums">{item.value}</p>
             <h2 className="mt-2 break-words text-[10px] font-bold sm:text-sm">
               {t(`stats.${item.key}`)}
             </h2>
-            <p className="mt-2 hidden text-xs leading-5 text-slate-500 sm:block">
+            <p className="mt-2 hidden text-xs leading-5 text-[var(--ds-muted)] sm:block">
               {t(`descriptions.${item.key}`)}
             </p>
           </section>
         ))}
       </div>
       <div className="mt-7 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <section className="surface p-5 sm:p-6">
+        <section className="card-3d p-5 sm:p-7">
           <h2 className="section-title">{t("memoryTitle")}</h2>
-          <p className="mt-2 text-xs leading-6 text-slate-500">
+          <p className="mt-2 text-xs leading-6 text-[var(--ds-muted)]">
             {t("memoryDetail")}
           </p>
           <div className="mt-6 space-y-5">
@@ -77,7 +77,7 @@ export function ProgressOverview() {
               <div key={i}>
                 <div className="mb-2 flex justify-between text-xs">
                   <span className="font-bold">{t(`boxes.${i + 1}`)}</span>
-                  <span className="text-slate-500">
+                  <span className="text-[var(--ds-muted)] tabular-nums">
                     {t("wordCount", { count })}
                   </span>
                 </div>
@@ -95,10 +95,10 @@ export function ProgressOverview() {
           </p>
         </section>
         <aside className="space-y-5">
-          <section className="dark-hero rounded-3xl p-5">
-            <Icon name="repeat" className="mb-4 size-6 text-[#dbe8ad]" />
+          <section className="card-3d card-3d-banner p-6">
+            <Icon name="repeat" className="mb-4 size-6 text-amber-300" />
             <h2 className="text-lg font-extrabold">{t("nextTitle")}</h2>
-            <p className="mt-3 text-sm leading-6 text-[var(--border)]">
+            <p className="mt-3 text-sm leading-6 text-white/80">
               {t(
                 info.due.length
                   ? "dueNow"
@@ -112,19 +112,19 @@ export function ProgressOverview() {
             </p>
             <Link
               href={info.due.length ? "/study" : "/games"}
-              className="mt-4 inline-flex items-center gap-3 text-xs font-extrabold text-[#e1edb6]"
+              className="btn-3d btn-3d-accent mt-5 text-xs font-black min-h-11 px-5"
             >
               {t(info.due.length ? "reviewNow" : "practice")}
               <Icon name="arrow" className="size-4" />
             </Link>
           </section>
-          <section className="surface p-5">
+          <section className="card-3d p-5 sm:p-6">
             <h2 className="text-sm font-extrabold">{t("milestones")}</h2>
             <ul className="mt-4 space-y-4">
               {milestones.map((m) => (
                 <li key={m.key} className="flex items-center gap-3">
                   <span
-                    className={`flex size-9 shrink-0 items-center justify-center rounded-full ${m.value >= m.target ? "bg-[#edf3df] text-[#4c672b]" : "bg-[var(--surface-blue)] text-slate-500"}`}
+                    className={`flex size-9 shrink-0 items-center justify-center rounded-full ${m.value >= m.target ? "bg-[var(--ds-green)]/15 text-[var(--ds-green)]" : "bg-[var(--surface-blue)] text-[var(--ds-muted)]"}`}
                   >
                     <Icon
                       name={m.value >= m.target ? "check" : "flag"}
@@ -134,7 +134,7 @@ export function ProgressOverview() {
                   <span className="flex-1 text-xs font-bold">
                     {t(`milestoneNames.${m.key}`)}
                   </span>
-                  <span className="text-[10px] text-slate-500">
+                  <span className="text-[10px] text-[var(--ds-muted)] tabular-nums">
                     {Math.min(m.value, m.target)}/{m.target}
                   </span>
                 </li>
@@ -147,18 +147,18 @@ export function ProgressOverview() {
         <section className="mt-7">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="section-title">{t("difficult")}</h2>
-            <Link href="/games#mistake_recall" className="quiet-link">
+            <Link href="/games#mistake_recall" className="quiet-link hover:underline">
               {t("repair")}
               <Icon name="arrow" className="size-4" />
             </Link>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {info.difficult.slice(0, 6).map((w) => (
-              <li key={w.id} className="surface p-4">
+              <li key={w.id} className="card-3d card-3d-interactive p-4">
                 <p className="font-extrabold">
                   <GermanWord word={w} />
                 </p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-[var(--ds-muted)]">
                   {w.translation_uz}
                 </p>
               </li>
@@ -169,10 +169,10 @@ export function ProgressOverview() {
       {!info.seen ? (
         <Link
           href="/study"
-          className="primary-link mt-7 w-full text-sm sm:w-auto"
+          className="btn-3d btn-3d-primary mt-7 w-full text-base sm:w-auto"
         >
           {t("start")}
-          <Icon name="arrow" className="size-4" />
+          <Icon name="arrow" className="size-5" />
         </Link>
       ) : null}
     </Shell>

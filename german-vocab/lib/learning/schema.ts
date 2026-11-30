@@ -13,6 +13,12 @@ export const wordSchema = z.object({
   translation_uz: z.string(),
   example_de: z.string().nullable(),
   example_uz: z.string().nullable(),
+  image_url: z
+    .string()
+    .regex(/^\/vocabulary\/[a-zA-Z0-9/_-]+\.(png|webp|jpg)$/)
+    .nullable()
+    .optional(),
+  visual_note_uz: z.string().nullable().optional(),
   audio_word_url: z.string().nullable(),
   audio_example_url: z.string().nullable(),
   lektion: z.number().int().min(1).max(12).nullable(),
@@ -26,6 +32,14 @@ export const wordSchema = z.object({
 });
 export type Word = z.infer<typeof wordSchema>;
 export const stateSchema = z.object({
+  sm2: z
+    .object({
+      ease: z.number().min(1.3).max(1000),
+      interval: z.number().int().min(0).max(3650),
+      repetitions: z.number().int().nonnegative(),
+    })
+    .nullable()
+    .optional(),
   word_id: z.uuid(),
   box: z.union([
     z.literal(1),
@@ -55,6 +69,8 @@ export const modes = [
 ] as const;
 export type ExerciseMode = (typeof modes)[number];
 export const eventSchema = z.object({
+  scheduler_version: z.literal("sm2-v1").optional(),
+  assisted: z.boolean().optional(),
   id: z.uuid(),
   word_id: z.uuid(),
   mode: z.enum(modes),

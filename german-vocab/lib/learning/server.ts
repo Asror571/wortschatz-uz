@@ -10,15 +10,18 @@ import {
   type ReviewEvent,
 } from "./schema";
 import { evaluate } from "./exercises";
-import { review, tashkentDay } from "../srs";
+import { scheduleReview, answerQuality } from "../srs/sm2";
+import { tashkentDay } from "../srs";
 export const WORD_COLUMNS =
-  "id,lemma,source,level,article,pos,plural,plural_notation,translation_uz,example_de,example_uz,audio_word_url,audio_example_url,lektion,separable,sg_only,pl_only,verb_forms,source_url,source_revision,source_license";
+  "image_url,visual_note_uz,id,lemma,source,level,article,pos,plural,plural_notation,translation_uz,example_de,example_uz,audio_word_url,audio_example_url,lektion,separable,sg_only,pl_only,verb_forms,source_url,source_revision,source_license";
 export async function persistReview(
   userId: string,
   event: ReviewEvent,
   guestMerge = false,
+  visibility: (id: string) => Promise<boolean> = canReadWord,
+  nativeImport = false,
 ) {
-  if (!(await canReadWord(event.word_id)))
+  if (!(await visibility(event.word_id)))
     return { status: "unpublished" as const };
   const admin = createAdmin();
   const { data: rawWord, error: wordError } = await admin
@@ -30,7 +33,7 @@ export async function persistReview(
   if (wordError) throw wordError;
   if (!rawWord) return { status: "unpublished" as const };
   const word = wordSchema.parse(rawWord);
-  if (guestMerge && word.lektion !== 1) return { status: "excluded" as const };
+  if (guestMerge && !nativeImport && word.lektion !== 1) return { status: "excluded" as const };
   const { data: rawProfile, error: profileError } = await admin
     .from("users")
     .select("settings")
@@ -87,7 +90,7 @@ export async function persistReview(
         return { status: "existing" as const, result };
     }
     const now = new Date();
-    const state = review(previous, result.correct, now);
+    const state = scheduleReview(previous, result.correct, now, event);
     const { data, error } = await admin.rpc("commit_word_review", {
       p_user_id: userId,
       p_word_id: word.id,
@@ -97,7 +100,18 @@ export async function persistReview(
       p_response_ms: event.response_ms,
       p_at: now.toISOString(),
       p_expected_revision: previous?.revision ?? -1,
-      p_state: state,
+      p_state: {
+        ...state,
+        ...(event.scheduler_version || previous?.sm2
+          ? {
+              evidence: {
+                scheduler_version: "sm2-v1",
+                assisted: event.assisted ?? false,
+                quality: answerQuality(result.correct, event),
+              },
+            }
+          : {}),
+      },
       p_origin: guestMerge ? "guest" : "account",
     });
     if (error) throw error;

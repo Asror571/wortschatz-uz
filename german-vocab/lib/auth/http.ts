@@ -15,12 +15,14 @@ export function sameOrigin(request: Request): boolean {
       target = new URL(request.url),
       canonical = new URL(appOrigin());
     const local = (url: URL) =>
-      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ||
+      url.hostname.startsWith("192.168.") ||
+      url.hostname.startsWith("10.") ||
+      url.hostname.startsWith("172.");
     return (
       local(source) &&
       local(target) &&
-      source.port === canonical.port &&
-      target.port === canonical.port &&
+      source.port === target.port &&
       source.protocol === canonical.protocol
     );
   } catch {
@@ -31,13 +33,14 @@ export async function rateLimit(
   request: Request,
   scope: string,
   limit = 20,
+  globalLimit = 300,
 ): Promise<boolean> {
   const admin = createAdmin();
   const ip =
     request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ??
     "shared";
   for (const [key, max] of [
-    [`global:${scope}`, 300],
+    [`global:${scope}`, globalLimit],
     [`${scope}:${createHash("sha256").update(ip).digest("hex")}`, limit],
   ] as const) {
     const { data, error } = await admin.rpc("consume_rate_limit", {

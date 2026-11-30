@@ -1,0 +1,35 @@
+{
+  "cli": {
+    "version": ">=16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_STAGE": "internal"
+      }
+    },
+    "internal": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_STAGE": "internal",
+        "EXPO_PUBLIC_APP_API_URL": "https://wortschatz-uz-asror571s-projects.vercel.app",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://lwikngnabxriabjrcnlv.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_BQPv4uH_Iy6bCfIMurCrxA_pq55tptz"
+      },
+      "environment": "preview",
+      "autoIncrement": true
+    },
+    "ios-simulator": {
+      "extends": "internal",
+      "ios": {
+        "simulator": true
+      }
+    }
+  }
+}

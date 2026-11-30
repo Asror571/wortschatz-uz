@@ -53,6 +53,10 @@ beforeAll(async () => {
  insert into public.user_article_state(user_id,word_id) values('${a}','${word}'),('${b}','${word}');
  insert into public.daily_stats(user_id) values('${a}'),('${b}');
  insert into storage.objects(bucket_id,name) values('vocabulary-audio','test.mp3'),('vocabulary-audio','unpublished.mp3');`);
+  await db.exec(await migration("202611190012_sm2.sql"));
+  await db.exec(await migration("202611190013_review_evidence.sql"));
+  await db.exec(await migration("202611200014_mobile_profile.sql"));
+  await db.exec(await migration("202611200015_native_article_bridge.sql"));
 });
 afterAll(() => db.close());
 it("runs metadata seed idempotently and defaults vocabulary to internal_only", async () => {
@@ -743,4 +747,95 @@ it("preferences update only the caller and preserve unrelated user data", async 
       "anon",
     ),
   ).rejects.toThrow();
+});
+
+it("SM-2 migration preserves existing dates and accepts nullable legacy state", async () => {
+  const result = await db.query<{ sm2: unknown; due_at: string }>(
+    `select sm2,due_at::text from public.user_word_state where user_id='${b}' and word_id='${word}'`,
+  );
+  expect(result.rows[0].sm2).toBeNull();
+  expect(result.rows[0].due_at).toBeTruthy();
+  await expect(
+    db.exec(
+      `update public.user_word_state set sm2='{"ease":0,"interval":6,"repetitions":2}' where user_id='${b}'`,
+    ),
+  ).rejects.toThrow();
+  await db.exec(
+    `update public.user_word_state set sm2='{"ease":2.5,"interval":6,"repetitions":2}' where user_id='${b}'`,
+  );
+  expect(
+    (
+      await db.query<{ sm2: { interval: number } }>(
+        `select sm2 from public.user_word_state where user_id='${b}'`,
+      )
+    ).rows[0].sm2.interval,
+  ).toBe(6);
+  await db.exec(
+    `update public.user_word_state set sm2=null where user_id='${b}'`,
+  );
+});
+
+it("word RPC atomically persists SM-2 and duplicate events cannot change it", async () => {
+  const state = (
+    await db.query<{ revision: number }>(
+      `select revision from public.user_word_state where user_id='${b}' and word_id='${word}'`,
+    )
+  ).rows[0];
+  const id = "a0000000-0000-4000-8000-000000000012";
+  const payload = JSON.stringify({
+    box: 2,
+    due_at: "2026-11-21T19:00:00Z",
+    correct_streak: 1,
+    lapses: 0,
+    first_seen_at: "2026-11-19T12:00:00Z",
+    mastered: false,
+    sm2: { ease: 2.5, interval: 1, repetitions: 1 },
+    evidence: { scheduler_version: "sm2-v1", assisted: false, quality: 4 },
+  });
+  const sql = `select public.commit_word_review('${b}','${word}','${id}','typing',true,1000,'2026-11-20T12:00:00Z',${state.revision},'${payload}'::jsonb,'account') as result`;
+  expect((await asUser(sql, b, "service_role")).rows[0]).toEqual({
+    result: "saved",
+  });
+  expect((await asUser(sql, b, "service_role")).rows[0]).toEqual({
+    result: "duplicate",
+  });
+  const saved = (
+    await db.query<{ revision: number; sm2: { interval: number } }>(
+      `select revision,sm2 from public.user_word_state where user_id='${b}' and word_id='${word}'`,
+    )
+  ).rows[0];
+  expect(saved.revision).toBe(state.revision + 1);
+  expect(saved.sm2.interval).toBe(1);
+});
+
+it("review evidence is durable while historical rows are not backfilled with invented quality", async () => {
+  const rows = (
+    await db.query<{
+      scheduler_version: string;
+      assisted: boolean;
+      quality: number;
+    }>(
+      `select scheduler_version,assisted,quality from public.review_log where client_event_id='a0000000-0000-4000-8000-000000000012'`,
+    )
+  ).rows;
+  expect(rows[0]).toEqual({
+    scheduler_version: "sm2-v1",
+    assisted: false,
+    quality: 4,
+  });
+});
+
+it('mobile profile RLS isolates accounts and minute goals reject unsupported values',async()=>{
+ await asUser(`insert into public.mobile_profiles(user_id,purpose,level,minutes_goal,completed_at) values('${a}','work','zero',15,now())`);
+ expect((await asUser(`select * from public.mobile_profiles`,b)).rows).toHaveLength(0);
+ await expect(asUser(`insert into public.mobile_profiles(user_id,purpose,level,minutes_goal,completed_at) values('${b}','work','A1',15,now())`,a)).rejects.toThrow();
+ await expect(asUser(`update public.mobile_profiles set minutes_goal=999 where user_id='${a}'`,a)).rejects.toThrow();
+ await asUser(`select public.set_mobile_word_goal(5)`,a);
+ expect((await db.query<{settings:{daily_goal:number}}>(`select settings from public.users where id='${a}'`)).rows[0].settings.daily_goal).toBe(5);
+});
+it('badge awarding is privileged, based on real records and idempotent',async()=>{
+ await expect(asUser(`select public.award_mobile_badges('${b}')`,a)).rejects.toThrow();
+ await asUser(`select public.award_mobile_badges('${b}')`,b,'service_role');await asUser(`select public.award_mobile_badges('${b}')`,b,'service_role');
+ const rows=await db.query<{slug:string}>(`select b.slug from public.user_badges u join public.badges b on b.id=u.badge_id where u.user_id='${b}'`);
+ expect(rows.rows.map(r=>r.slug)).toContain('mobile-first-answer');expect(rows.rows.map(r=>r.slug)).not.toContain('mobile-hundred-words');
 });

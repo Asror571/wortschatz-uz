@@ -1,11 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import source from "../fixtures/lesson1.json" with { type: "json" };
 import { answerSource } from "../helpers/study";
 const ids = [
   "40000000-0000-4000-8000-000000000001",
   "40000000-0000-4000-8000-000000000002",
 ];
-async function ready(page: Page) {
+async function ready(page: Page, internalPilot = false) {
   await page.route("**/api/learn/catalog", (route) =>
     route.fulfill({
       json: {
@@ -24,7 +25,13 @@ async function ready(page: Page) {
           sort_order: i,
         })),
         states: [],
-        user: null,
+        internal_pilot: internalPilot,
+        user: internalPilot
+          ? {
+              id: "40000000-0000-4000-8000-000000000099",
+              display_name: "Sinov",
+            }
+          : null,
         settings: {
           daily_goal: 10,
           typing_mode: "lenient",
@@ -37,6 +44,21 @@ async function ready(page: Page) {
     }),
   );
 }
+test("intro redirect and refresh render cards without runtime timing errors", async ({
+  page,
+}) => {
+  await ready(page);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/study?intro=1");
+  await expect(page).toHaveURL(/\/study\/session\?intro=1/);
+  await expect(page.locator(".word-face h2")).toBeVisible();
+  await page.getByTestId("preview-next").click();
+  const secondWord = await page.locator(".word-face h2").innerText();
+  await page.reload();
+  await expect(page.locator(".word-face h2")).toHaveText(secondWord);
+  expect(errors).toEqual([]);
+});
 test("hub drilldown starts five words, resumes feedback without duplicate reviews and returns to the collection", async ({
   page,
 }) => {
@@ -269,4 +291,154 @@ test("foreground catalog failure keeps current collection and offers retry", asy
     .getByRole("button", { name: "Qayta ulanish", exact: true })
     .click();
   await expect(page.getByText(/Aloqa uzildi/)).toHaveCount(0);
+});
+
+test("study selectors stay separate from the five-tab review navigation", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study");
+  await expect(
+    page.getByTestId("study-selectors").getByRole("link"),
+  ).toHaveCount(3);
+  for (const width of [360, 390, 430, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `Study width ${width}`,
+    ).toBe(true);
+  }
+  const nav = page.getByRole("navigation", { name: "Asosiy navigatsiya" });
+  await expect(nav.getByRole("link")).toHaveCount(5);
+  await nav.getByRole("link", { name: "O‘yinlar", exact: true }).click();
+  await expect(page).toHaveURL(/\/games$/);
+  await expect(
+    nav.getByRole("link", { name: "O‘yinlar", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(
+    nav.getByRole("link", { name: "O‘rganish", exact: true }),
+  ).not.toHaveAttribute("aria-current");
+});
+
+test("home resume card reports its actual remaining words and preserves the session", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/session?mode=typing&practice=1&start=1&size=5");
+  await page.getByTestId("preview-next").click();
+  await answerSource(page, source[0]);
+  await page.getByRole("button", { name: "Keyingi so‘z", exact: true }).click();
+  await expect(page.locator(".word-face h2")).toContainText(source[1].lemma);
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Qolgan 4 ta so‘z", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("4 ta so‘z · o‘z sur’atingizda", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "10 ta yangi so‘z bilan tanishing",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Davom etish", exact: true }).click();
+  await expect(page.locator(".word-face h2")).toContainText(source[1].lemma);
+});
+
+test("short-phone home keeps the main learning action above the bottom navigation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await ready(page, true);
+  await page.goto("/");
+  const action = page.getByRole("link", { name: "Davom etish", exact: true });
+  await expect(action).toBeVisible();
+  const box = await action.boundingBox();
+  const navigation = await page
+    .getByRole("navigation", { name: "Asosiy navigatsiya" })
+    .last()
+    .boundingBox();
+  expect(box).not.toBeNull();
+  expect(navigation).not.toBeNull();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(navigation!.y);
+});
+
+test("collection search clears without losing focus and unavailable levels do not mislead", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/categories?q=Oila&level=A1");
+  await expect(
+    page.getByText("1 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  const levels = page.getByRole("group", { name: "Daraja bo‘yicha filtrlash" });
+  await expect(
+    levels.getByRole("button", { name: "B2", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "To‘plam qidiruvini tozalash", exact: true })
+    .click();
+  await expect(page.getByRole("searchbox")).toHaveValue("");
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await expect(
+    page.getByText("2 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  await page.goto("/study/categories?level=B2");
+  await expect(
+    levels.getByRole("button", { name: "B2", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByText("0 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Filtrlarni tozalash", exact: true })
+    .click();
+  await expect(
+    page.getByText("2 ta to‘plam topildi", { exact: true }),
+  ).toBeVisible();
+});
+
+test("session exit dialog is named, keyboard contained and returns focus", async ({
+  page,
+}) => {
+  await ready(page);
+  await page.goto("/study/session?mode=typing&practice=1&start=1&size=5");
+  const trigger = page.getByRole("button", {
+    name: "Mashg‘ulotdan chiqish",
+    exact: true,
+  });
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", {
+      name: "Mashg‘ulotdan chiqamizmi?",
+      exact: true,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleDescription(
+      /Bu erkin mashq: XP va takrorlash jadvali o‘zgarmaydi/,
+    );
+    await expect(
+      dialog.getByRole("button", { name: "Mashg‘ulotga qaytish", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("link", { name: "Chiqish", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: "Bekor qilish", exact: true }),
+    ).toBeFocused();
+    const result = await new AxeBuilder({ page })
+      .include("dialog[open]")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(result.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
 });

@@ -18,7 +18,9 @@ import {
   sessionHref,
   collectionHref,
 } from "@/lib/navigation/core";
-import { ProgressRing } from "@/components/learning/progress-ring";
+import { ProgressBar } from "@/components/ui/primitives";
+import { Modal } from "@/components/ui/modal";
+import { Button } from "@/components/ui/button";
 export function useFilterURL() {
   const path = usePathname(),
     params = useSearchParams();
@@ -83,45 +85,47 @@ export function CollectionHeader({
     <>
       <nav
         aria-label={t("breadcrumb")}
-        className="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-600"
+        className="mb-5 hidden flex-wrap items-center gap-2 text-sm text-[var(--ds-muted)] sm:flex"
       >
-        <Link href={rootHref} className="inline-flex items-center">
+        <Link href={rootHref} className="inline-flex items-center hover:text-primary transition-colors">
           {t(rootHref === "/study" ? "study" : "home")}
         </Link>
         {parent !== rootHref ? (
           <>
             <Icon name="chevron" className="size-3" />
-            <Link href={parent} className="inline-flex items-center">
+            <Link href={parent} className="inline-flex items-center hover:text-primary transition-colors">
               {parentLabel ?? t("back")}
             </Link>
           </>
         ) : null}
         <Icon name="chevron" className="size-3" />
-        <span aria-current="page">{title}</span>
+        <span aria-current="page" className="font-semibold text-[var(--ds-ink)]">{title}</span>
       </nav>
       <div className="flex items-start gap-3">
         <Link
           href={parent}
           scroll={false}
           aria-label={t("backTo", { name: parentLabel ?? t("study") })}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-white text-primary"
+          className="btn-press flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--ds-surface)] text-primary hover:border-primary transition-all shadow-xs"
         >
           <Icon name="chevron" className="size-5 rotate-180" />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="break-words text-3xl font-bold">{title}</h1>
-          {detail ? (
-            <p className="mt-2 text-base leading-7 text-slate-600">{detail}</p>
-          ) : null}
+          <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
         </div>
         <Link
           href="/words"
           aria-label={t("search")}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-white text-primary"
+          className="btn-press flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--ds-surface)] text-primary hover:border-primary transition-all shadow-xs"
         >
           <Icon name="search" />
         </Link>
       </div>
+      {detail ? (
+        <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--ds-muted)] sm:ml-14">
+          {detail}
+        </p>
+      ) : null}
     </>
   );
 }
@@ -147,26 +151,28 @@ export function HubCard({
   return (
     <Link
       href={href}
-      className={`surface flex items-center gap-4 p-5 sm:p-6 ${selected ? "border-primary" : ""}`}
+      className={`card-3d card-3d-interactive flex flex-wrap items-center gap-4 p-5 sm:p-6 ${selected ? "border-primary ring-2 ring-primary/20" : ""}`}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary shadow-xs">
         <Icon name={icon} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-lg font-bold">{title}</span>
-        <span className="mt-2 block text-sm leading-6 text-slate-600">
+        <span className="block text-lg font-bold tracking-tight">{title}</span>
+        <span className="mt-1 block text-sm leading-6 text-[var(--ds-muted)]">
           {detail}
         </span>
         {badge ? (
-          <span className="mt-2 inline-block rounded-full bg-[var(--surface-blue)] px-3 py-1 text-xs font-bold text-primary">
+          <span className="mt-2 inline-block rounded-full bg-[var(--surface-blue)] px-3 py-1 text-xs font-bold text-primary tabular-nums">
             {badge}
           </span>
         ) : null}
       </span>
-      <span className="shrink-0 [&>div]:size-16 [&_span]:text-base sm:[&>div]:size-24 sm:[&_span]:text-xl">
-        <ProgressRing value={seen} max={Math.max(1, total)} label={title} />
-      </span>
       <Icon name="chevron" className="size-4 shrink-0 text-primary" />
+      {total > 0 ? (
+        <div className="basis-full mt-1">
+          <ProgressBar value={seen} total={total} label={title} />
+        </div>
+      ) : null}
     </Link>
   );
 }
@@ -202,7 +208,7 @@ export function StarButton({ word }: { word: Word }) {
         disabled={busy}
         aria-label={t(on ? "unsaveWord" : "saveWord", { word: word.lemma })}
         aria-pressed={on}
-        className={`flex size-11 items-center justify-center rounded-full border ${on ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-500"}`}
+        className={`btn-press flex size-11 items-center justify-center rounded-full border shadow-xs transition-colors ${on ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-[var(--ds-surface)] text-[var(--ds-muted)] hover:border-primary"}`}
         onClick={async () => {
           setBusy(true);
           setError(false);
@@ -316,20 +322,16 @@ export function WordDrawer({
       document.body.style.overflow = overflow;
     };
   }, []);
-  useEffect(() => {
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && ref.current?.open) {
-        event.preventDefault();
-        dismiss();
-      }
-    };
-    document.addEventListener("keydown", escape, true);
-    return () => document.removeEventListener("keydown", escape, true);
-  }, [dismiss]);
   return (
     <dialog
       ref={ref}
       aria-label={`${t("wordDetail")}: ${word.lemma}`}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dismiss();
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         dismiss();
@@ -374,40 +376,38 @@ export function ExitPrompt({
   href,
   pending,
   onClose,
+  practiceOnly = false,
 }: {
   href: string;
   pending: boolean;
   onClose: () => void;
+  practiceOnly?: boolean;
 }) {
   const t = useTranslations("Nav");
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
+  const continueRef = useRef<HTMLButtonElement>(null);
   return (
-    <dialog
-      ref={ref}
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
+    <Modal
+      open
+      initialFocusRef={continueRef}
+      title={t("exitSession")}
+      description={t(
+        pending
+          ? "exitPending"
+          : practiceOnly
+            ? "exitPractice"
+            : "progressSaved",
+      )}
+      closeLabel={t("cancel")}
+      onOpenChange={(open) => {
+        if (!open) onClose();
       }}
-      className="m-auto w-[calc(100%-32px)] max-w-md rounded-3xl border border-border bg-white p-6 text-foreground backdrop:bg-slate-950/40"
     >
-      <h2 className="text-xl font-bold">{t("exitSession")}</h2>
-      <p className="mt-3 text-base leading-7 text-slate-600">
-        {t(pending ? "exitPending" : "progressSaved")}
-      </p>
-      <button autoFocus onClick={onClose} className="primary-link mt-6 w-full">
+      <Button ref={continueRef} onClick={onClose} className="w-full">
         {t("keepLearning")}
-      </button>
-      <Link
-        href={href}
-        className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-border text-sm font-semibold text-primary"
-      >
-        {t("exit")}
-      </Link>
-    </dialog>
+      </Button>
+      <Button asChild variant="outline" className="w-full">
+        <Link href={href}>{t("exit")}</Link>
+      </Button>
+    </Modal>
   );
 }

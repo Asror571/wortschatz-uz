@@ -51,6 +51,9 @@ for (const width of [390, 1280])
       for (const path of ["/words", "/profile/settings"]) {
         await page.goto(path);
         await expect(page.locator("main h1")).toBeVisible();
+        // Wait for client catalog hydration before screenshot caret styles touch inputs.
+        if (path === "/words")
+          await expect(page.locator("main article").first()).toBeVisible();
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         await expect(page).toHaveScreenshot(
           `${path === "/words" ? "library" : "settings"}-${width}-${theme}.png`,

@@ -10,3 +10,5 @@
 - The study UI offers up to two additional retries after an error; leeches get a supportive notice. State remains due if those retries still fail.
 
 Server routes and guest replay call the same functions. SQL only provides transactional storage, optimistic revisions, idempotency and daily caps; it does not implement a second SRS algorithm.
+
+Word review events marked `sm2-v1` use `sm2.ts`; unversioned historical events retain this Leitner implementation. The migration is lazy: existing due dates are not rewritten; an early successful practice cannot advance retention. SM-2 maps recognition to quality 3, independent recall to 4, flashcard Easy to 5, assistance to 2 and failure to 1. New word state carries nullable `sm2` metadata; old article scheduling stays separate. See `docs/learning-phase-c-verification.md` for evidence/compatibility policy.

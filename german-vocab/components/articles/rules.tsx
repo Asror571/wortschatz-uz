@@ -4,18 +4,18 @@ import type { Article, ArticleRule } from "@/lib/articles/schema";
 export const ARTICLE_STYLE = {
   der: {
     symbol: "■",
-    text: "text-blue-800",
-    button: "border-blue-700 bg-blue-50 text-blue-900",
+    text: "text-[var(--der)]",
+    button: "btn-3d btn-3d-der",
   },
   die: {
     symbol: "▲",
-    text: "text-red-800",
-    button: "border-red-700 bg-red-50 text-red-900",
+    text: "text-[var(--die)]",
+    button: "btn-3d btn-3d-die",
   },
   das: {
     symbol: "●",
-    text: "text-green-800",
-    button: "border-green-700 bg-green-50 text-green-900",
+    text: "text-[var(--das)]",
+    button: "btn-3d btn-3d-das",
   },
 } as const;
 export function ArticleBadge({ article }: { article: Article }) {
@@ -30,7 +30,7 @@ export function ArticleBadge({ article }: { article: Article }) {
 export function RuleCard({ rule }: { rule: ArticleRule }) {
   const t = useTranslations("Articles");
   return (
-    <article className="rounded-xl border border-border bg-white p-5">
+    <article className="card-3d p-5 rounded-2xl">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-semibold">
           {rule.kind === "suffix" ? rule.pattern : t("semanticRule")}

@@ -148,3 +148,58 @@ it("cannot grade or reveal a published word hidden by caller RLS", async () => {
   expect(mocks.rpc).not.toHaveBeenCalled();
   expect(mocks.results).toHaveLength(1);
 });
+
+it("new assessments are scheduled on the server with SM-2, never from client intervals", async () => {
+  mocks.results = [word, { settings: {} }, null];
+  await persistReview("user", {
+    ...event,
+    scheduler_version: "sm2-v1",
+    answer: `${word.article} ${word.lemma}`,
+  });
+  expect(mocks.rpc).toHaveBeenCalledWith(
+    "commit_word_review",
+    expect.objectContaining({
+      p_state: expect.objectContaining({
+        sm2: { ease: 2.5, interval: 1, repetitions: 1 },
+      }),
+    }),
+  );
+});
+it("assisted correct typing is recorded but does not promote retention", async () => {
+  mocks.results = [word, { settings: {} }, null];
+  await persistReview("user", {
+    ...event,
+    scheduler_version: "sm2-v1",
+    assisted: true,
+    answer: `${word.article} ${word.lemma}`,
+  });
+  expect(mocks.rpc).toHaveBeenCalledWith(
+    "commit_word_review",
+    expect.objectContaining({
+      p_correct: true,
+      p_state: expect.objectContaining({
+        mastered: false,
+        lapses: 0,
+        sm2: expect.objectContaining({ interval: 0, repetitions: 0 }),
+      }),
+    }),
+  );
+});
+
+it("durably passes assisted rating evidence to the atomic review transaction", async () => {
+  mocks.results = [word, { settings: {} }, null];
+  await persistReview("user", {
+    ...event,
+    scheduler_version: "sm2-v1",
+    assisted: true,
+    answer: `${word.article} ${word.lemma}`,
+  });
+  expect(mocks.rpc).toHaveBeenCalledWith(
+    "commit_word_review",
+    expect.objectContaining({
+      p_state: expect.objectContaining({
+        evidence: { scheduler_version: "sm2-v1", assisted: true, quality: 2 },
+      }),
+    }),
+  );
+});

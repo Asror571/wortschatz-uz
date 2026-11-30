@@ -1,23 +1,32 @@
 import { Login } from "@/components/learning/auth";
+import { createClient } from "@/lib/supabase/server";
+import { connectedProviders } from "@/lib/auth/social";
+import { enabledProviders } from "@/lib/auth/providers";
 import { serverEnv } from "@/lib/env/server";
+import { createAdmin } from "@/lib/supabase/admin";
 export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
   const params = await searchParams;
+  const client = await createClient();
+  const { data } = await client.auth.getUser();
+  const botCodeEnabled = serverEnv.TELEGRAM_CODE_ENABLED === "true";
+  const subject = data.user?.identities?.find(i => i.provider === "custom:telegram")?.identity_data?.sub;
+  let botCodeLinked = false;
+  if (botCodeEnabled && typeof subject === "string") {
+    const result = await createAdmin().from("telegram_login_principals").select("subject").eq("subject", subject).maybeSingle();
+    botCodeLinked = !result.error && !!result.data;
+  }
   return (
     <Login
-      google={
-        serverEnv.AUTH_GOOGLE_ENABLED === "true" &&
-        !!serverEnv.SUPABASE_SERVICE_ROLE_KEY
-      }
-      telegram={
-        !!serverEnv.TELEGRAM_BOT_TOKEN &&
-        !!serverEnv.TELEGRAM_BOT_USERNAME &&
-        !!serverEnv.SUPABASE_SERVICE_ROLE_KEY
-      }
+      {...enabledProviders()}
+      email={serverEnv.AUTH_EMAIL_ENABLED === "true"}
+      connected={connectedProviders(data.user?.identities ?? [])}
       failed={!!params.error}
+      botCodeEnabled={botCodeEnabled}
+      botCodeLinked={botCodeLinked}
     />
   );
 }

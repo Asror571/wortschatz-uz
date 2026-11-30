@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/compat/flight-timing.mjs && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -14,7 +14,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:seed": "node scripts/seed.mjs",
-    "check": "npm run lint && npm run typecheck && npm test",
+    "check": "npm run design:check && npm run locales:check && npm run lint && npm run typecheck && npm test",
     "import:vocab": "python3 scripts/import_vocab/pipeline.py",
     "test:import": "python3 -m unittest discover -s tests/python -v",
     "local:configure": "node scripts/configure-local.mjs",
@@ -28,16 +28,31 @@
     "content:load-supplemental": "node --env-file=.env.local scripts/load-supplemental.mjs --owner-approved-internal",
     "content:prepare-topics": "python3 scripts/import_topics/prepare.py",
     "test:topics": "python3 -m unittest discover -s tests/python -p test_topics.py -v",
-    "content:load-topics": "node --env-file=.env.local scripts/load-owner-topics.mjs --owner-approved-internal"
+    "content:load-topics": "node --env-file=.env.local scripts/load-owner-topics.mjs --owner-approved-internal",
+    "content:qc": "node --env-file=.env.local --import tsx scripts/quality/content-report.ts",
+    "design:generate": "node scripts/design/generate-tokens.mjs",
+    "design:check": "node scripts/design/generate-tokens.mjs --check",
+    "design:report": "node --import tsx scripts/design/check-contrast.ts",
+    "prebuild": "npm run design:check",
+    "speak:cleanup": "node --env-file=.env.local scripts/speak/cleanup.mjs",
+    "test:speak": "npx --yes node@24 --env-file=.env.local ./node_modules/@playwright/test/cli.js test -c playwright.speak.config.ts",
+    "format:check": "node scripts/quality/format.mjs",
+    "format": "node scripts/quality/format.mjs --write",
+    "locales:check": "node scripts/i18n/check.mjs",
+    "prepare": "husky",
+    "postinstall": "node scripts/compat/flight-timing.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.5.0",
+    "@sentry/nextjs": "^11.18.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.0",
     "@tanstack/react-query": "^5.108.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "framer-motion": "^14.14.0",
+    "livekit-client": "^2.25.0",
+    "livekit-server-sdk": "^2.20.1",
     "next": "16.4.6",
     "next-intl": "4.15.1",
     "react": "19.3.1",
@@ -57,6 +72,9 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.1",
     "supabase": "3.1.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
@@ -66,5 +84,17 @@
   "type": "module",
   "optionalDependencies": {
     "@rolldown/binding-linux-x64-gnu": "1.2.19"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{md,yml,yaml,css,json}": [
+      "prettier --write"
+    ]
   }
 }

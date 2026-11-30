@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 export type IconName =
+  | "chat"
+  | "headphones"
   | "home"
   | "book"
   | "cards"
@@ -18,6 +20,9 @@ export type IconName =
   | "chart"
   | "flag";
 const paths: Record<IconName, string> = {
+  chat: "M21 11a8 8 0 0 1-8 8H8l-5 3V11a9 9 0 0 1 18 0Z",
+  headphones:
+    "M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Zm16 0h-3v8h3a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Z",
   chart: "M4 3v18h17M9 17v-4m5 4V9m5 8V5",
   flag: "M5 22V3m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0",
   home: "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z",
@@ -47,6 +52,8 @@ export function Icon({
   className?: string;
   style?: CSSProperties;
 }) {
+  const hasSize = /\b(size-|w-|h-)/.test(className);
+  const classes = hasSize ? className : `size-5 ${className}`.trim();
   return (
     <svg
       aria-hidden="true"
@@ -56,7 +63,7 @@ export function Icon({
       strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
+      className={classes}
       style={style}
     >
       <path d={paths[name]} />

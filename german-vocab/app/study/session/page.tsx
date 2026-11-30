@@ -19,6 +19,7 @@ export default async function Page({
   return (
     <Study
       key={JSON.stringify(p)}
+      wordId={p.word}
       category={
         selection.categoryIds.length === 1 ? selection.categoryIds[0] : null
       }

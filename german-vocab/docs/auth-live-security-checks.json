@@ -1,0 +1,16 @@
+{
+  "foreignOrigin": true,
+  "invalidIntent": true,
+  "oversizedBody": true,
+  "anonymousLink": true,
+  "forgedWebhook": true,
+  "unconfiguredSignup": true,
+  "googleStart": true,
+  "supabaseRedirect": true,
+  "httpOnly": true,
+  "secure": true,
+  "sameSite": true,
+  "issuer": true,
+  "pkce": true,
+  "publicJwksOnly": true
+}

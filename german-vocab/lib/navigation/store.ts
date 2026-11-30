@@ -32,6 +32,7 @@ export const draftSchema = z.object({
   selectedMode: z.enum([...modes, "auto"]),
   attempts: z.array(z.object({ id: z.uuid(), result })).max(100),
   feedback: result.nullable(),
+  assisted_feedback: z.boolean().optional(),
   shown: z.array(z.uuid()).max(100),
   retries: z.record(z.string(), z.number().int().min(0).max(2)),
   reinforced: z.array(z.uuid()),

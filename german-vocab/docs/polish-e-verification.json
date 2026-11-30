@@ -1,0 +1,56 @@
+{
+  "phase": "E",
+  "date": "2026-11-26",
+  "node": "24.22.3",
+  "web": {
+    "unitPassed": 314,
+    "unitSkipped": 1,
+    "productionBuild": "passed",
+    "localeChecks": 2490
+  },
+  "combinedLocaleChecks": 3282,
+  "native": {
+    "lint": "passed without warnings",
+    "typecheck": "passed",
+    "javascriptExport": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sharedHashes": "verified",
+    "signedBuild": "not performed"
+  },
+  "productionDependencyAudit": {
+    "web": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "native": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "metricsLocal": {
+    "withoutConsent": 403,
+    "withConsent": 204,
+    "increment": 1
+  },
+  "externalSentryDelivery": "not configured; integration only",
+  "githubCI": "configured, not run",
+  "pushDeploy": "not performed; F approval required",
+  "fullBrowserSuite": {
+    "passedFirstRun": 84,
+    "timeoutFirstRun": 2,
+    "optionalNativePreviewSkipped": 3,
+    "targetedRerunPassed": 2,
+    "note": "Both timeout tests passed on isolated rerun after concurrent build/export ended; first run is not claimed clean."
+  }
+}

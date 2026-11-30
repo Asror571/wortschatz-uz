@@ -1,0 +1,2 @@
+Web-only source checkout. Native app, native-only tests, original vocabulary files, private review reports, local credentials and data are excluded. The canonical development workspace remains unchanged. Production content must be configured in Supabase with its original review/license restrictions.
+Private-source topic fixtures and their dependent tests remain in the canonical development workspace, excluded from this web-only release.

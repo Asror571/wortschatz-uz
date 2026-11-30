@@ -19,6 +19,7 @@ export function AudioPlayer({
   const audio = useRef<HTMLAudioElement>(null);
   const autoPlayed = useRef<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const path = kind === "word" ? word.audio_word_url : word.audio_example_url;
   const play = useCallback(
@@ -33,6 +34,13 @@ export function AudioPlayer({
         player.src = src;
         player.playbackRate = slow ? 0.75 : speed;
         player.preservesPitch = true;
+        player.onplay = () => setPlaying(true);
+        player.onended = () => setPlaying(false);
+        player.onpause = () => setPlaying(false);
+        player.onerror = () => {
+          setPlaying(false);
+          setError(true);
+        };
         await player.play();
       } catch (cause) {
         if (
@@ -51,7 +59,10 @@ export function AudioPlayer({
   );
   useEffect(() => {
     const element = audio.current;
-    return () => element?.pause();
+    return () => {
+      element?.pause();
+      setPlaying(false);
+    };
   }, [path, word.id]);
   useEffect(() => {
     const key = `${word.id}:${kind}:${path}`;
@@ -69,11 +80,19 @@ export function AudioPlayer({
     >
       <audio ref={audio} preload="none" />
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" disabled={busy} onClick={() => void play()}>
-          {t(kind === "word" ? "normal" : "example")}
+        <Button variant="outline" className="btn-press" disabled={busy} onClick={() => void play()}>
+          {playing ? (
+            <span className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="wave-anim-1 inline-block w-1 rounded-full bg-primary" />
+              <span className="wave-anim-2 inline-block w-1 rounded-full bg-primary" />
+              <span className="wave-anim-3 inline-block w-1 rounded-full bg-primary" />
+            </span>
+          ) : null}
+          <span>{t(kind === "word" ? "normal" : "example")}</span>
         </Button>
         <Button
           variant="outline"
+          className="btn-press"
           disabled={busy}
           onClick={() => void play(true)}
         >

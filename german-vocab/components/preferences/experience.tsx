@@ -1,11 +1,13 @@
 "use client";
 import { useEffect } from "react";
+import { usePreferences } from "@/lib/preferences/store";
 import { MotionConfig } from "framer-motion";
 import { useLearning } from "@/components/learning/provider";
 export function Experience({ children }: { children: React.ReactNode }) {
   const { catalog } = useLearning();
-  const theme = catalog?.settings.theme;
-  const effects = catalog?.settings.effects;
+  const guest = usePreferences((state) => state.guest);
+  const theme = catalog?.settings.theme ?? guest?.theme;
+  const effects = catalog?.settings.effects ?? guest?.effects;
   useEffect(() => {
     if (!theme) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
