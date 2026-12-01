@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Text, View, Animated, PanResponder } from "react-native";
-import { Card, German, Picture, Action, useUI } from "./ui";
+import { Text, View, Animated, PanResponder, Pressable } from "react-native";
+import { Card, German, Picture, Action, Icon, useUI } from "./ui";
+import { playWordAudio } from "../lib/word-audio";
 import { useAppearance } from "../lib/appearance-provider";
 import { t } from "../lib/copy";
 import type { Word } from "../shared/learning/schema";
@@ -42,6 +43,27 @@ export function FlashRecall({
       <Card testID="flash-recall">
         <Text style={s.body}>{t("recallHint")}</Text>
         <German word={word} large />
+        <View style={{ alignItems: "center" }}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Talaffuzni tinglash"
+            onPress={() => void playWordAudio(word)}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 6,
+              backgroundColor: "#EFECFC",
+              paddingHorizontal: 14,
+              paddingVertical: 8,
+              borderRadius: 999,
+            }}
+          >
+            <Icon name="volume-high-outline" color="#6654C9" size={18} />
+            <Text style={{ fontSize: 13, fontWeight: "700", color: "#6654C9" }}>
+              Tinglash
+            </Text>
+          </Pressable>
+        </View>
         {revealed ? (
           <>
             <Picture word={word} />

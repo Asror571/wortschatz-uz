@@ -22,9 +22,42 @@ export function AudioPlayer({
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const path = kind === "word" ? word.audio_word_url : word.audio_example_url;
+  const fallbackText =
+    kind === "word"
+      ? `${word.article ? `${word.article} ` : ""}${word.lemma}`
+      : word.example_de;
+
+  const speakFallback = useCallback(
+    (slow = false) => {
+      if (
+        !fallbackText ||
+        typeof window === "undefined" ||
+        !("speechSynthesis" in window)
+      ) {
+        return false;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(fallbackText);
+      utterance.lang = "de-DE";
+      utterance.rate = slow ? 0.72 : speed;
+      utterance.onstart = () => setPlaying(true);
+      utterance.onend = () => setPlaying(false);
+      utterance.onerror = () => setPlaying(false);
+      window.speechSynthesis.speak(utterance);
+      return true;
+    },
+    [fallbackText, speed],
+  );
+
   const play = useCallback(
     async (slow = false, automatic = false) => {
-      if (!path) return;
+      if (!path) {
+        if (!automatic) {
+          const ok = speakFallback(slow);
+          if (!ok) setError(true);
+        }
+        return;
+      }
       setBusy(true);
       setError(false);
       try {
@@ -39,7 +72,7 @@ export function AudioPlayer({
         player.onpause = () => setPlaying(false);
         player.onerror = () => {
           setPlaying(false);
-          setError(true);
+          if (!speakFallback(slow)) setError(true);
         };
         await player.play();
       } catch (cause) {
@@ -49,13 +82,14 @@ export function AudioPlayer({
             cause instanceof DOMException &&
             cause.name === "NotAllowedError"
           )
-        )
-          setError(true);
+        ) {
+          if (!speakFallback(slow)) setError(true);
+        }
       } finally {
         setBusy(false);
       }
     },
-    [word, kind, path, speed],
+    [word, kind, path, speed, speakFallback],
   );
   useEffect(() => {
     const element = audio.current;
@@ -72,7 +106,7 @@ export function AudioPlayer({
     }
   }, [autoPlay, path, play, word.id, kind]);
 
-  if (!path) return null;
+  if (!path && !fallbackText) return null;
   return (
     <div
       role="group"
