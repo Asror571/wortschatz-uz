@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @import "./design-tokens.css";
 @import "./design-system.css";
-:root {
+:root,
+[data-theme="light"] {
   --primary: #4F46E5;
   --primary-edge: #3730A3;
-  --accent: #F59E0B;
-  --accent-edge: #B45309;
+  --accent: #F7B42C;
+  --accent-edge: #B97610;
   --success: #22C55E;
   --success-edge: #15803D;
   --danger: #F43F5E;
@@ -16,23 +17,33 @@
   --die-edge: #BE123C;
   --das: #22C55E;
   --das-edge: #15803D;
-  --bg: #F6F7FB;
+  --bg: #F7F8FC;
   --card: #FFFFFF;
-  --text: #0F172A;
-  --muted: #64748B;
+  --text: #24263B;
+  --muted: #686B7D;
+  --line: #E9EAF1;
+  --line-strong: #D6D8E4;
+  --soft: #F6F6FA;
+  --track: #EFEDF7;
+  --indigo: #6654C9;
+  --indigo-soft: #EFECFC;
+  --hero: #F0EDFC;
+  --hero-border: #E4DEF7;
+  --amber-soft: #FFF4DF;
+  --amber-text: #956014;
   --radius: 16px;
 
   --background: var(--bg);
   --foreground: var(--text);
   --primary-hover: #4338CA;
   --primary-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --surface-blue: #EEF2FF;
-  --accent-blue: #EEF2FF;
+  --border: var(--line);
+  --surface-blue: var(--indigo-soft);
+  --accent-blue: var(--indigo-soft);
   --text-secondary: var(--muted);
-  --ink-blue: var(--primary);
+  --ink-blue: var(--indigo);
   --header-blue: var(--primary);
-  --radius-card: 20px;
+  --radius-card: 24px;
   --radius-pill: 9999px;
   --space-1: 4px;
   --space-2: 8px;
@@ -41,23 +52,33 @@
   --space-6: 24px;
   --space-8: 32px;
   --shadow-action: 0 4px 0 var(--primary-edge);
-  --shadow-card: 0 4px 0 var(--border);
+  --shadow-card: 0 4px 0 var(--line);
 }
 
 [data-theme="dark"], :root[data-theme="dark"] {
   --bg: #0B1020;
   --card: #151B33;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
+  --text: #F0EFFB;
+  --muted: #ABB0C6;
+  --line: #29304C;
+  --line-strong: #3D4562;
+  --soft: #1D2440;
+  --track: #29304B;
+  --indigo: #B3A5FF;
+  --indigo-soft: #2B2552;
+  --hero: #231E41;
+  --hero-border: #3A315D;
+  --amber-soft: #3B2D1B;
+  --amber-text: #F5C36F;
   --background: var(--bg);
   --foreground: var(--text);
-  --border: #232C4B;
-  --surface-blue: #1A2242;
-  --primary: #6366F1;
-  --primary-edge: #4338CA;
-  --primary-hover: #4F46E5;
-  --accent: #FBBF24;
-  --accent-edge: #D97706;
+  --border: var(--line);
+  --surface-blue: var(--indigo-soft);
+  --primary: #4F46E5;
+  --primary-edge: #3730A3;
+  --primary-hover: #4338CA;
+  --accent: #F7B42C;
+  --accent-edge: #B97610;
   --der: #60A5FA;
   --der-edge: #2563EB;
   --die: #FB7185;
@@ -150,9 +171,24 @@ summary {
   color: var(--ink-blue);
 }
 .surface {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.brand-mark {
+  color: #fff;
+  letter-spacing: -4px;
+  background: #7868dc;
+  border-radius: 11px;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  padding-right: 4px;
+  font-size: 29px;
+  font-weight: 700;
+  display: flex;
+  box-shadow: 0 3px #5145a3;
 }
 .eyebrow {
   font-size: 11px;
@@ -744,4 +780,23 @@ summary {
 }
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+@keyframes confetti {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(550px) rotate(580deg);
+  }
+}
+.animate-confetti {
+  animation: 1.8s ease-out both confetti;
+}
+.animate-shake {
+  animation: 0.35s ease-in-out shake;
 }

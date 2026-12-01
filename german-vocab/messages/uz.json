@@ -426,8 +426,8 @@
   },
   "Dictionary": {
     "eyebrow": "SO‘ZLARINGIZ, BIR JOYDA",
-    "title": "Sizning lug‘atingiz",
-    "intro": "So‘zni qidiring, artikl va ko‘plik shaklini ko‘ring. Eslab qolish uchun darsdagi mashqlarga qayting.",
+    "title": "Har bir so‘z — yangi imkoniyat.",
+    "intro": "710+ so‘zli lug‘at · Nemischa yoki o‘zbekcha qidiring",
     "search": "So‘z qidirish",
     "searchPlaceholder": "Nemischa yoki o‘zbekcha qidiring…",
     "article": "Artikl bo‘yicha saralash",
@@ -755,8 +755,8 @@
   "Nav": {
     "home": "Bosh sahifa",
     "study": "Yodlash",
-    "hubTitle": "Nimani yodlaymiz?",
-    "hubDetail": "Yo‘lni tanlang, to‘plamni oching va o‘z sur’atingizda boshlang.",
+    "hubTitle": "Sizning kichik g‘alabalaringiz.",
+    "hubDetail": "A1.1 · 12 darsdan iborat katta sayohat",
     "continue": "Davom etish",
     "continueDetail": "Keyingi kichik mashg‘ulotni boshlang.",
     "resumeDetail": "Tugallanmagan mashg‘ulot · {count} ta kartochka qoldi.",

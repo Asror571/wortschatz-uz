@@ -1,18 +1,18 @@
 import { PageMetrics } from "@/components/preferences/metrics";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, getLocale } from "next-intl/server";
 import "./globals.css";
 import { ClientStateProvider } from "@/components/learning/query-provider";
 import { LearningProvider } from "@/components/learning/provider";
-const uiFont = localFont({
-  src: "./fonts/NotoSans-UI.woff2",
+const uiFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
   variable: "--font-ui",
   display: "swap",
-  weight: "100 900",
+  weight: ["400", "500", "600", "700"],
 });
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");

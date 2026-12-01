@@ -174,21 +174,21 @@ export function Dashboard() {
       <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
         {/* LEFT COLUMN: HERO BANNER + 3 ENTRY TILES + ACTIONS */}
         <div className="min-w-0 space-y-7">
-          {/* HERO BANNER CARD (Soft Lavender Gradient with Mascot) */}
-          <section className="relative overflow-hidden rounded-[28px] border border-[#DDD6FE] dark:border-indigo-900/50 bg-gradient-to-br from-[#EEECFB] via-[#F4F1FD] to-[#EDE9FE] dark:from-[#1E1B4B]/60 dark:via-[#1E1B4B]/30 dark:to-[#151B33] p-6 sm:p-8 shadow-xs">
-            <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_190px]">
+          {/* HERO BANNER CARD (Soft Lavender Surface with Mascot) */}
+          <section className="relative overflow-hidden rounded-[24px] border border-[var(--hero-border)] bg-[var(--hero)] p-6 sm:p-8">
+            <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_220px]">
               <div className="min-w-0 z-10">
                 {/* Eyebrow Pill */}
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/80 px-3 py-1 text-[10px] font-black tracking-wider uppercase text-[#4F46E5] dark:text-indigo-300 shadow-xs border border-indigo-100 dark:border-indigo-900/40">
-                  <span className="size-1.5 rounded-full bg-[#4F46E5]" />
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--card)] px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-[var(--indigo)] border border-[var(--hero-border)]">
+                  <span className="size-1.5 rounded-full bg-[var(--indigo)]" />
                   BUGUNGI SARMOYANGIZ
                 </span>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight font-black tracking-tight text-[#1E1B4B] dark:text-indigo-100">
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight font-bold tracking-tight text-[var(--text)]">
                   Katta orzular. Kichik qadamlar.
                 </h2>
 
-                <p className="mt-3 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-300 font-medium">
+                <p className="mt-3 max-w-md text-sm leading-6 text-[var(--muted)]">
                   Nemis tilidagi keyingi suhbatingiz bugungi 5 daqiqadan
                   boshlanadi.
                 </p>
@@ -207,17 +207,17 @@ export function Dashboard() {
                             : studyHref
                           : "/games"
                     }
-                    className="btn-3d btn-3d-accent min-h-[52px] px-8 text-base shadow-[0_5px_0_var(--accent-edge)] inline-flex items-center gap-3 rounded-2xl font-black text-white active:translate-y-1 active:shadow-[0_1px_0_var(--accent-edge)] transition-all"
+                    className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border-b-4 border-[#B97610] bg-[#F7B42C] px-7 py-3 text-sm font-bold text-[#352302] transition hover:brightness-105 active:translate-y-1 active:border-b-0"
                   >
                     <span>
                       {canResume || planned.length
                         ? "Davom etish"
                         : t("lightPractice")}
                     </span>
-                    <Icon name="arrow" className="size-5" />
+                    <Icon name="arrow" className="size-4.5" />
                   </Link>
 
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-[var(--muted)]">
                     {recommended
                       ? `A1.1 · ${recommended.title_uz}`
                       : "A1.1 · 4-dars: Meine Familie"}
@@ -227,7 +227,7 @@ export function Dashboard() {
 
               {/* Right Mascot Illustration */}
               <div className="hidden sm:flex justify-end items-center">
-                <WortschatzMascot className="w-44 h-44 sm:w-48 sm:h-48" />
+                <WortschatzMascot className="w-48 h-44 sm:w-52 sm:h-48" />
               </div>
             </div>
           </section>
@@ -479,12 +479,12 @@ export function Dashboard() {
                     {item.label}
                   </span>
                   <div
-                    className={`flex size-8 items-center justify-center rounded-full text-xs font-extrabold transition-transform ${
+                    className={`flex size-8 items-center justify-center rounded-full text-xs font-bold transition-transform ${
                       item.isToday
-                        ? "bg-amber-500 text-white shadow-xs ring-2 ring-amber-300 dark:ring-amber-600"
+                        ? "bg-[#F7B42C] text-white ring-2 ring-[#F7B42C]/30"
                         : item.active
-                          ? "bg-emerald-500 text-white shadow-xs"
-                          : "bg-[var(--surface-blue)] text-[var(--muted)]"
+                          ? "bg-[var(--amber-soft)] text-[var(--amber-text)]"
+                          : "bg-[var(--soft)] text-[var(--muted)]"
                     }`}
                   >
                     {item.isToday ? (
@@ -504,40 +504,38 @@ export function Dashboard() {
             </p>
           </section>
 
-          {/* 3. KUN SO'ZI CARD (Lavender Purple Container) */}
-          <section className="relative overflow-hidden rounded-2xl border border-[#DDD6FE] dark:border-indigo-900/50 bg-[#F5F3FF] dark:bg-indigo-950/30 p-5 shadow-xs">
-            {/* Header: Title + Article Badge + Sound Button */}
+          {/* 3. KUN SO'ZI CARD (Lavender Surface) */}
+          <section className="relative overflow-hidden rounded-[24px] border border-[var(--hero-border)] bg-[var(--hero)] p-5">
+            {/* Header: Title + Sound Button */}
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#4F46E5] dark:text-indigo-400">
-                • KUN SO‘ZI
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--indigo)]">
+                ✦ KUN SO‘ZI
               </span>
-              <div className="flex items-center gap-2">
-                <span className="rounded-lg bg-rose-500/15 px-2.5 py-0.5 text-xs font-black text-[#F43F5E]">
-                  {wordOfDay.article}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => playWordAudio(wordOfDay.german)}
-                  aria-label="So‘zni eshitish"
-                  className={`flex size-8 items-center justify-center rounded-full border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 text-primary shadow-xs hover:scale-105 active:scale-95 transition-transform ${
-                    isPlayingAudio ? "ring-2 ring-primary animate-pulse" : ""
-                  }`}
-                >
-                  <Icon name="sound" className="size-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => playWordAudio(wordOfDay.german)}
+                aria-label="Kun so‘zini tinglash"
+                className={`flex size-9 items-center justify-center rounded-full border border-[var(--hero-border)] bg-[var(--card)] text-[var(--indigo)] hover:scale-105 active:scale-95 transition-transform ${
+                  isPlayingAudio ? "ring-2 ring-[var(--indigo)] animate-pulse" : ""
+                }`}
+              >
+                <Icon name="sound" className="size-4" />
+              </button>
             </div>
 
             {/* German Word */}
-            <div className="mt-4">
-              <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+            <div className="mt-3">
+              <span className="inline-flex items-center justify-center rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700">
+                {wordOfDay.article}
+              </span>
+              <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text)]">
                 {wordOfDay.german}
               </h3>
-              <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm font-medium text-[var(--muted)]">
                 {wordOfDay.uzbek}
               </p>
-              <p className="mt-1 text-[11px] font-mono text-slate-400">
-                {wordOfDay.phonetic}
+              <p className="mt-2 text-xs italic text-[var(--muted)]">
+                „Jeder Tag ist eine neue Möglichkeit.“
               </p>
             </div>
           </section>

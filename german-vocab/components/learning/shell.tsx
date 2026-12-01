@@ -19,7 +19,6 @@ const navigation: {
   { href: "/study", label: "studyNav", icon: "book" },
   { href: "/games", label: "gamesNav", icon: "grid", badgeDot: true },
   { href: "/words", label: "dictionary", icon: "cards" },
-  { href: "/mock-exams", label: "mockNav", icon: "crown" },
   { href: "/profile", label: "profileNav", icon: "user" },
 ];
 
@@ -176,27 +175,25 @@ export function Shell({
         {t("skipContent")}
       </a>
 
-      {/* DESKTOP PERSISTENT SIDEBAR (w-[260px]) - Matches Figma Exactly */}
+      {/* DESKTOP PERSISTENT SIDEBAR (w-[228px]) - Matches Figma 1:1 */}
       {!immersive && (
-        <aside className="hidden lg:flex w-[260px] shrink-0 flex-col justify-between border-r border-[var(--border)] bg-[var(--card)] p-4 min-h-screen sticky top-0 z-30 select-none">
+        <aside className="hidden lg:flex w-[228px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] px-5 py-8 min-h-screen sticky top-0 z-30 select-none">
           <div className="flex flex-col">
             {/* Top Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-3 px-2 py-2 rounded-2xl hover:opacity-90 transition-opacity"
+              className="flex items-center gap-2.5 px-2 hover:opacity-90 transition-opacity"
             >
-              <div className="size-10 rounded-2xl bg-[#4F46E5] text-white flex items-center justify-center font-black text-lg shadow-[0_3px_0_#3730A3]">
-                W.
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-black tracking-tight text-[var(--text)]">
-                  wortschatz.uz
-                </span>
-              </div>
+              <span className="brand-mark" aria-hidden="true">
+                w<span className="text-[#ffca62]">.</span>
+              </span>
+              <span className="text-[19px] font-bold tracking-[-0.7px] text-[var(--text)]">
+                wortschatz<span className="text-[#7163df]">.uz</span>
+              </span>
             </Link>
 
             {/* Section Label */}
-            <div className="mt-7 mb-2 px-3 text-[11px] font-black uppercase tracking-wider text-[var(--muted)]">
+            <div className="mt-7 mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
               SIZNING SAYOHATINGIZ
             </div>
 
@@ -209,10 +206,10 @@ export function Shell({
                     key={href}
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between min-h-[46px] rounded-2xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                    className={`flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                       active
-                        ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 shadow-xs"
-                        : "text-[var(--muted)] hover:bg-[var(--surface-blue)]/50 hover:text-[var(--text)]"
+                        ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                        : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -243,73 +240,50 @@ export function Shell({
                   </Link>
                 );
               })}
-
-              {/* Mock Imtihonlar Expansion in Menu */}
-              <Link
-                href="/mock-exams"
-                className={`flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-semibold transition-colors ${
-                  path === "/mock-exams"
-                    ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400 font-bold"
-                    : "text-[var(--muted)] hover:bg-[var(--surface-blue)]/50 hover:text-[var(--text)]"
-                }`}
-                title="Goethe / ÖSD / telc Mock Imtihonlari"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-sm select-none" aria-hidden="true">
-                    🔒
-                  </span>
-                  <span>Mock imtihon</span>
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-wider rounded-md bg-[var(--surface-blue)] px-1.5 py-0.5 text-primary">
-                  Tez kunda
-                </span>
-              </Link>
             </nav>
           </div>
 
-          {/* Bottom Sidebar Widgets (Motivation Card + Link + User Profile) */}
-          <div className="flex flex-col gap-3 pt-4 border-t border-[var(--border)] mt-6">
-            {/* Motivation Card with Seedling Icon */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 shadow-xs">
-              <div className="flex items-start gap-2.5">
-                <div className="size-8 shrink-0 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <Icon name="sprout" className="size-4.5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] leading-4.5 text-[var(--muted)] font-medium">
-                    Har kuni biroz yaxshiroq. Kichik qadamlar katta natijalarga
-                    olib boradi.
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
-                    Siz uddalaysiz!
-                  </span>
-                </div>
-              </div>
+          {/* Bottom Sidebar Widgets (Motivation Card + UI Kit Link + User Profile) */}
+          <div className="flex flex-col gap-3 pt-4 mt-6">
+            {/* Motivation Card */}
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
+              <span className="text-lg leading-none" aria-hidden="true">
+                🌱
+              </span>
+              <p className="mt-2 text-xs font-bold text-[var(--text)]">
+                Har kuni biroz yaxshiroq.
+              </p>
+              <p className="mt-1 text-[11px] leading-4.5 text-[var(--muted)]">
+                Kichik qadamlar katta natijalarga olib boradi.
+              </p>
+              <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--indigo)]">
+                <span className="size-1.5 rounded-full bg-[var(--indigo)]" />
+                Siz uddalaysiz!
+              </p>
             </div>
 
             {/* UI Kit & Guide link */}
             <Link
-              href="/progress"
-              className="flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-primary transition-colors"
+              href="/dev/components"
+              className="flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
             >
-              <span>UI Kit & qo‘llanma</span>
+              <span>UI Kit &amp; qo‘llanma</span>
               <Icon name="external" className="size-3.5" />
             </Link>
 
             {/* User Profile Card at Bottom */}
             <Link
               href="/profile"
-              className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2.5 hover:bg-[var(--surface-blue)]/50 transition-colors shadow-xs"
+              className="flex items-center gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
-              <div className="size-10 rounded-full bg-gradient-to-tr from-amber-400 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">
-                {userName.charAt(0).toUpperCase()}
+              <div className="size-9 rounded-full bg-[#e6effb] flex items-center justify-center text-base shrink-0">
+                👨🏻‍💻
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-extrabold text-[var(--text)]">
+                <p className="truncate text-xs font-bold text-[var(--text)]">
                   {userName}
                 </p>
-                <p className="truncate text-[10px] font-medium text-[var(--muted)]">
+                <p className="truncate text-[11px] text-[var(--muted)]">
                   A1 · Boshlang‘ich
                 </p>
               </div>
@@ -339,12 +313,14 @@ export function Shell({
               {/* Mobile Brand */}
               <Link
                 href="/"
-                className="flex items-center gap-2 lg:hidden text-base font-extrabold text-[var(--text)]"
+                className="flex items-center gap-2 lg:hidden text-[17px] font-bold tracking-[-0.5px] text-[var(--text)]"
               >
-                <div className="size-8 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center font-black text-sm shadow-[0_2px_0_#3730A3]">
-                  W.
-                </div>
-                <span>wortschatz.uz</span>
+                <span className="brand-mark" aria-hidden="true">
+                  w<span className="text-[#ffca62]">.</span>
+                </span>
+                <span>
+                  wortschatz<span className="text-[#7163df]">.uz</span>
+                </span>
               </Link>
             </div>
 
@@ -353,7 +329,7 @@ export function Shell({
               {/* Streak Capsule */}
               <Link
                 href="/progress"
-                className="flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-500/10 px-3 py-1.5 text-xs font-extrabold text-amber-700 dark:text-amber-300 tabular-nums shadow-xs hover:opacity-90 transition-opacity"
+                className="flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-3 py-1.5 text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
               >
                 <span>🔥</span>
                 <span>{streak} kun</span>

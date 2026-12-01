@@ -73,18 +73,11 @@ export function PracticeHub() {
         <div className="space-y-8">
           {/* HEADER */}
           <div>
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-primary animate-ping" />
-              <p className="text-[11px] font-black uppercase tracking-wider text-primary">
-                • O‘YINLAR LABORATORIYASI · GAMES LAB
-              </p>
-            </div>
-            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-[var(--text)]">
-              O‘yinlar orqali o‘rganish
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-[var(--text)]">
+              O‘ynang. O‘rganing. Yodingizda qolsin.
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              Zerikarli yodlashni unuting! Nemis tili so‘zlari va artikllarini
-              gamifikatsiyalashgan interaktiv o‘yinlar bilan oson va tez o‘zlashtiring.
+              Besh daqiqa zavq — bir umrga bilim.
             </p>
           </div>
 

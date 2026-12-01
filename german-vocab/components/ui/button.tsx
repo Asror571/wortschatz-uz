@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { playTactileClick, triggerHaptic } from "@/lib/ui/feedback";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-2xl font-bold select-none transition-all duration-100 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--primary)]/40 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-2xl border-b-4 font-bold select-none transition duration-150 hover:brightness-105 active:translate-y-1 active:border-b-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--primary)]/40 disabled:cursor-not-allowed disabled:opacity-40",
   {
     variants: {
       size: {
@@ -14,22 +14,22 @@ const buttonVariants = cva(
         lg: "min-h-14 px-7 py-3.5 text-base",
       },
       variant: {
-        default: "btn-3d btn-3d-primary",
-        primary3d: "btn-3d btn-3d-primary",
-        accent3d: "btn-3d btn-3d-accent",
-        success3d: "btn-3d btn-3d-success",
-        danger3d: "btn-3d btn-3d-danger",
-        secondary3d: "btn-3d btn-3d-secondary",
-        der3d: "btn-3d btn-3d-der",
-        die3d: "btn-3d btn-3d-die",
-        das3d: "btn-3d btn-3d-das",
+        default: "bg-[#4F46E5] text-white border-[#3730A3]",
+        primary3d: "bg-[#4F46E5] text-white border-[#3730A3]",
+        accent3d: "bg-[#F7B42C] text-[#352302] border-[#B97610]",
+        success3d: "bg-[#22C55E] text-[#073f1c] border-[#15803D]",
+        danger3d: "bg-[#F43F5E] text-white border-[#BE123C]",
+        secondary3d: "bg-[var(--card)] text-[var(--text)] border-[var(--line)]",
+        der3d: "bg-[#3B82F6] text-white border-[#1D4ED8]",
+        die3d: "bg-[#F43F5E] text-white border-[#BE123C]",
+        das3d: "bg-[#22C55E] text-[#073f1c] border-[#15803D]",
         outline:
-          "border-2 border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:bg-[var(--surface-blue)] active:scale-[0.98]",
+          "border-2 border-b-4 border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:bg-[var(--soft)]",
         secondary:
-          "bg-[var(--surface-blue)] text-[var(--primary)] hover:opacity-90 active:scale-[0.98]",
-        danger: "btn-3d btn-3d-danger",
+          "border-b-0 bg-[var(--indigo-soft)] text-[var(--indigo)] hover:opacity-90",
+        danger: "bg-[#F43F5E] text-white border-[#BE123C]",
         ghost:
-          "bg-transparent text-[var(--primary)] hover:bg-[var(--surface-blue)] active:scale-[0.98]",
+          "bg-[var(--card)] text-[var(--text)] border-[var(--line)]",
       },
     },
     defaultVariants: { variant: "default", size: "md" },

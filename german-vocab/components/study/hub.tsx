@@ -55,18 +55,28 @@ export function StudyHub() {
   return (
     <Shell>
       <div>
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-primary animate-ping" />
-          <p className="text-[11px] font-black uppercase tracking-wider text-primary">
-            • O‘RGANISH MARKAZI · A1.1
-          </p>
-        </div>
-        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-[var(--text)]">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-[var(--text)]">
           {t("hubTitle")}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+        <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">
           {t("hubDetail")}
         </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <Link
+            href="/study/categories"
+            className="inline-flex min-h-10 items-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] transition-colors"
+          >
+            <span>📁</span>
+            <span>Kategoriyalar</span>
+          </Link>
+          <Link
+            href="/study/articles"
+            className="inline-flex min-h-10 items-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] transition-colors"
+          >
+            <span>🔵</span>
+            <span>Artikllar</span>
+          </Link>
+        </div>
       </div>
 
       {/* BIG AMBER 3D CTA (Figma Part 3.1 & 3.2) */}
