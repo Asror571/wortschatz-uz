@@ -309,20 +309,26 @@ export function Exercise({
     <section
       data-testid="exercise"
       data-mode={mode}
-      className="surface p-5 sm:p-8"
+      className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-8 shadow-sm"
     >
-      <h2 className="text-sm font-semibold text-slate-600">
-        {t(`prompt.${mode}`)}
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--indigo-soft)] px-3 py-1 text-xs font-extrabold text-[var(--indigo)]">
+          <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+          {t(`prompt.${mode}`)}
+        </span>
+        {mode === "multiple_choice_de_uz" ? (
+          <SpeakButton word={word} label="So‘zni tinglash" />
+        ) : null}
+      </div>
       {mode === "listening" ? (
-        <div className="mt-7">
+        <div className="mt-7 flex justify-center">
           <AudioButton word={word} />
         </div>
       ) : gap ? (
-        <p className="mt-6 break-words text-2xl leading-relaxed">
+        <p className="mt-6 break-words text-2xl sm:text-3xl font-bold leading-relaxed text-[var(--text)]">
           {gap.before}
           <span
-            className="mx-1 border-b-2 border-primary px-5"
+            className="mx-1.5 inline-block min-w-14 border-b-3 border-[#4F46E5] px-4 text-center text-[var(--indigo)]"
             aria-label={t("gap")}
           >
             …
@@ -330,7 +336,7 @@ export function Exercise({
           {gap.after}
         </p>
       ) : (
-        <p className="mt-6 break-words text-2xl leading-snug font-bold">
+        <p className="mt-6 break-words text-3xl sm:text-4xl leading-snug font-black tracking-tight text-[var(--text)]">
           {mode === "multiple_choice_de_uz" ? (
             <GermanWord word={word} />
           ) : (
@@ -340,10 +346,10 @@ export function Exercise({
       )}
       {mode === "multiple_choice_de_uz" || mode === "multiple_choice_uz_de" ? (
         <div className="mt-7 grid gap-3">
-          {choices.map((choice) => (
+          {choices.map((choice, idx) => (
             <button
               key={choice}
-              className="option-3d min-h-16 w-full p-4 text-left text-base font-bold flex items-center justify-between"
+              className="group min-h-14 w-full rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5 text-left text-base font-bold text-[var(--text)] flex items-center justify-between gap-3 transition hover:border-[#4F46E5] hover:bg-[var(--indigo-soft)] active:scale-[0.99] disabled:opacity-50"
               disabled={busy}
               onClick={() => {
                 playTactileClick();
@@ -351,22 +357,30 @@ export function Exercise({
                 onAnswer(choice);
               }}
             >
-              <span>
-                {mode === "multiple_choice_uz_de" &&
-                pool.some((w) => german(w) === choice) ? (
-                  <GermanWord word={pool.find((w) => german(w) === choice)!} />
-                ) : (
-                  choice
-                )}
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--card)] border border-[var(--line)] text-xs font-black text-[var(--indigo)] group-hover:border-[#4F46E5]">
+                  {String.fromCharCode(65 + idx)}
+                </span>
+                <span className="min-w-0 break-words">
+                  {mode === "multiple_choice_uz_de" &&
+                  pool.some((w) => german(w) === choice) ? (
+                    <GermanWord word={pool.find((w) => german(w) === choice)!} />
+                  ) : (
+                    choice
+                  )}
+                </span>
               </span>
-              <Icon name="arrow" className="size-4 opacity-40 shrink-0" />
+              <Icon
+                name="arrow"
+                className="size-4 shrink-0 text-[var(--muted)] group-hover:text-[var(--indigo)] transition-colors"
+              />
             </button>
           ))}
         </div>
       ) : mode === "scramble" ? (
         <div className="mt-7">
           <output
-            className="flex min-h-14 items-center rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-blue)] p-3 text-2xl font-black text-primary tracking-wide shadow-xs"
+            className="flex min-h-14 items-center rounded-2xl border border-[var(--line)] bg-[var(--indigo-soft)] px-4 py-3 text-2xl font-black text-[var(--indigo)] tracking-wide"
             aria-live="polite"
           >
             {picked.map((index) => letters[index]).join("") || "…"}
