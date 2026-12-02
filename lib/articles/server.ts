@@ -83,6 +83,48 @@ export async function loadArticles(
     [words, rules, links, states, daily, profile].some((result) => result.error)
   )
     throw new Error("unavailable");
+  if (words.data.length === 0) {
+    try {
+      const admin = createAdmin();
+      const [adminWords, adminRules, adminLinks] = await Promise.all([
+        readPages((from, to) =>
+          admin
+            .from("words")
+            .select(WORD_COLUMNS)
+            .eq("status", "published")
+            .eq("pos", "noun")
+            .eq("pl_only", false)
+            .not("article", "is", null)
+            .order("lektion")
+            .order("id")
+            .range(from, to),
+        ),
+        readPages((from, to) =>
+          admin
+            .from("article_rules")
+            .select("id,kind,pattern,article,explanation_uz,examples,exceptions")
+            .eq("status", "published")
+            .order("id")
+            .range(from, to),
+        ),
+        readPages((from, to) =>
+          admin
+            .from("word_article_rules")
+            .select("word_id,rule_id")
+            .order("word_id")
+            .order("rule_id")
+            .range(from, to),
+        ),
+      ]);
+      if (!adminWords.error && adminWords.data.length > 0) {
+        words.data = adminWords.data;
+        if (!adminRules.error) rules.data = adminRules.data;
+        if (!adminLinks.error) links.data = adminLinks.data;
+      }
+    } catch {
+      // Keep empty fallback when service role is not configured
+    }
+  }
   const counts = daily.data
     ? z
         .object({

@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const limited = await admin.rpc("consume_rate_limit", { p_key: `bot-login:${user}`, p_limit: 8, p_seconds: 60 });
     if (limited.error || limited.data !== true) return Response.json({ ok: true });
     if (!match) {
-      const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: "Wortschatz’ga xush kelibsiz!\n\nKirish kodini olish uchun saytda «Telegram orqali kirish»ni tanlang, so‘ng o‘sha oynadagi «Telegram botini ochish» tugmasini bosing. Kod faqat kirishni boshlagan oynangizda ishlaydi. Telefon raqami yoki parol kerak emas.", protect_content: true, reply_markup: { inline_keyboard: [[{ text: "Kirish oynasini ochish", url: `${appOrigin()}/login` }]] } }) });
+      const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: "Lummeo’ga xush kelibsiz!\n\nIlovani to‘g‘ridan-to‘g‘ri Telegram ichida ochishingiz yoki saytga kirish kodini olishingiz mumkin.", protect_content: true, reply_markup: { inline_keyboard: [[{ text: "🌐 Kirish oynasini ochish", url: `${appOrigin()}/login` }], [{ text: "🚀 Ilovani ochish (Mini App)", web_app: { url: appOrigin() } }]] } }) });
       return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
     }
     const id = match[1];
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: "Yangi kod hozir berilmadi. Kirish oynasiga qayting va oxirgi kodingizni tekshiring. So‘rov eskirgan yoki urinishlar tugagan bo‘lsa, kirishni qaytadan boshlang.", protect_content: true }) });
       return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
     }
-    const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: `Wortschatz kirish kodi: ${code}\n\nKod 2 daqiqa amal qiladi va faqat kirishni boshlagan oynada ishlaydi. Uni hech kimga bermang. Yangi kod uchun saytga qaytib, botni qayta oching.`, protect_content: true }) });
+    const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: `Lummeo kirish kodi: ${code}\n\nKod 2 daqiqa amal qiladi va faqat kirishni boshlagan oynada ishlaydi. Uni hech kimga bermang. Yangi kod uchun saytga qaytib, botni qayta oching.`, protect_content: true }) });
     if (!sent.ok) return new Response(null, { status: 503 });
     return Response.json({ ok: true }, { headers: noStore });
   } catch { return new Response(null, { status: 503 }); }

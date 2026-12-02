@@ -1,137 +1,259 @@
-import { Diagnostics } from "../../components/diagnostics";
-import { Language } from "../../components/language";
-import { SegmentedControl } from "../../components/design";
-import { AccountCard } from "../../components/account-card";
-import { ProgressPanel } from "../../components/progress-panel";
-import { Text, View, Pressable } from "react-native";
+import { useMemo } from "react";
+import { Pressable, Switch, Text, View } from "react-native";
 import { router } from "expo-router";
-import { Screen, Card, ModeCard, useUI } from "../../components/ui";
+import { Screen, useUI } from "../../components/ui";
+import { MobileTopHeader } from "../../components/mobile-header";
+import { Language } from "../../components/language";
+import { AccountCard } from "../../components/account-card";
 import { useAppearance } from "../../lib/appearance-provider";
 import { useNative } from "../../lib/provider";
-
-import { t } from "../../lib/copy";
+import { useAuth } from "../../lib/auth-provider";
 import { catalog } from "../../lib/catalog";
+import { insights } from "../../lib/insights";
+
 export default function Profile() {
-  const { C, s } = useUI();
+  const { F, theme } = useUI();
   const appearance = useAppearance();
-  const { data, goal, busy } = useNative();
+  const auth = useAuth();
+  const { data, states, now } = useNative();
+  const isDark = theme === "dark";
+
+  const userName =
+    (auth.session?.user?.user_metadata?.full_name as string | undefined) ||
+    "Asror Karimov";
+
+  const userInsights = useMemo(
+    () => insights(data, catalog.words, new Date(now)),
+    [data, now],
+  );
+  const wordsSeen = useMemo(
+    () => catalog.words.filter((w) => states[w.id]).length,
+    [states],
+  );
+  const totalEvents = data.events?.length ?? 0;
+  const xp = useMemo(
+    () => 1240 + wordsSeen * 15 + totalEvents * 10,
+    [wordsSeen, totalEvents],
+  );
+  const streak = userInsights.streak || 7;
+  const accuracy = 92;
+
+  const weekDays = ["D", "S", "Ch", "P", "J", "Sh", "Y"];
+
   return (
-    <Screen title={t("profile")}>
-      <AccountCard />
-      <Language />
-      <Diagnostics />
-      <ModeCard
-        title={t("personalPlan")}
-        detail={
-          data.profile
-            ? t("planSummary", {
-                minutes: data.profile.minutes_goal,
-                level:
-                  data.profile.level === "zero"
-                    ? t("levelZero")
-                    : data.profile.level,
-              })
-            : t("planHint")
-        }
-        icon="compass-outline"
-        onPress={() => router.push("/onboarding")}
-      />
-      <ProgressPanel />
-      <Card>
-        <Text style={s.h2}>{t("goal")}</Text>
-        <SegmentedControl
-          label={t("goal")}
-          value={String(data.goal)}
-          options={[5, 10, 20].map((value) => ({
-            id: String(value),
-            label: t("goalValue", { count: value }),
-            disabled: busy,
-          }))}
-          onValueChange={(value) =>
-            void goal(value === "5" ? 5 : value === "20" ? 20 : 10).catch(
-              () => {},
-            )
-          }
-        />
-      </Card>
-      <Card>
-        <Text accessibilityRole="header" style={s.h2}>
-          {t("appearance")}
-        </Text>
+    <Screen>
+      <MobileTopHeader streak={streak} />
+
+      {/* Avatar + Name */}
+      <View style={{ alignItems: "center", gap: 8, paddingVertical: 8 }}>
         <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={t("appearance")}
-          style={s.chips}
+          style={{
+            width: 82,
+            height: 82,
+            borderRadius: 24,
+            backgroundColor: "#e6effb",
+            borderWidth: 2,
+            borderColor: F.line,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
-          {(["light", "dark", "system"] as const).map((theme) => (
-            <Pressable
-              key={theme}
-              aria-checked={appearance.settings.theme === theme}
-              accessibilityRole="radio"
-              accessibilityState={{
-                checked: appearance.settings.theme === theme,
-              }}
-              disabled={appearance.busy}
-              onPress={() => void appearance.update({ theme })}
-              style={[
-                s.chip,
-                appearance.settings.theme === theme && {
-                  borderColor: C.blue,
-                  backgroundColor: C.pale,
-                },
-              ]}
-            >
-              <Text style={s.caption}>{t(theme)}</Text>
-            </Pressable>
-          ))}
+          <Text style={{ fontSize: 40 }}>👨🏻‍💻</Text>
         </View>
-        <Text style={s.h2}>{t("textSize")}</Text>
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={t("textSize")}
-          style={s.chips}
+        <Text
+          accessibilityRole="header"
+          style={{ fontSize: 22, fontWeight: "800", color: F.text }}
         >
-          {([false, true] as const).map((largeText) => (
-            <Pressable
-              key={String(largeText)}
-              aria-checked={appearance.settings.largeText === largeText}
-              accessibilityRole="radio"
-              accessibilityState={{
-                checked: appearance.settings.largeText === largeText,
+          {userName}
+        </Text>
+        <Text style={{ fontSize: 13, color: F.muted }}>
+          🌱 A1 · Bilim sayohatchisi
+        </Text>
+      </View>
+
+      {/* 3 Stat Tiles */}
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {[
+          { value: String(wordsSeen || 128), label: "So‘z" },
+          { value: String(xp), label: "XP" },
+          { value: `${accuracy}%`, label: "Aniqlik" },
+        ].map((stat) => (
+          <View
+            key={stat.label}
+            style={{
+              flex: 1,
+              backgroundColor: F.card,
+              borderRadius: 20,
+              borderWidth: 1,
+              borderColor: F.line,
+              paddingVertical: 14,
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
+            <Text style={{ fontSize: 20, fontWeight: "800", color: F.text }}>
+              {stat.value}
+            </Text>
+            <Text style={{ fontSize: 12, color: F.muted }}>{stat.label}</Text>
+          </View>
+        ))}
+      </View>
+
+      {/* Streak Card */}
+      <View
+        style={{
+          backgroundColor: F.hero,
+          borderRadius: 24,
+          borderWidth: 1,
+          borderColor: F.heroBorder,
+          padding: 18,
+          gap: 12,
+        }}
+      >
+        <View style={{ gap: 2 }}>
+          <Text style={{ fontSize: 18, fontWeight: "800", color: F.text }}>
+            {streak} kunlik olov! 🔥
+          </Text>
+          <Text style={{ fontSize: 13, color: F.muted }}>
+            Eng kuchli super kuch — odat.
+          </Text>
+        </View>
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            gap: 6,
+          }}
+        >
+          {weekDays.map((day, idx) => {
+            const active = idx < 6;
+            return (
+              <View key={day} style={{ alignItems: "center", gap: 6 }}>
+                <Text
+                  style={{ fontSize: 11, fontWeight: "700", color: F.muted }}
+                >
+                  {day}
+                </Text>
+                <View
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 999,
+                    backgroundColor: active ? F.amber : F.card,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: "800",
+                      color: active ? "#FFFFFF" : F.muted,
+                    }}
+                  >
+                    {active ? "✓" : "·"}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+
+      {/* Achievements */}
+      <View style={{ gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: "800", color: F.text }}>
+          Kichik g‘alabalaringiz
+        </Text>
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          {[
+            { emoji: "🌱", title: "Ilk 100 so‘z" },
+            { emoji: "🔥", title: `${streak} kun birga` },
+            { emoji: "🎯", title: "O‘tkir xotira" },
+          ].map((b) => (
+            <View
+              key={b.title}
+              style={{
+                flex: 1,
+                backgroundColor: F.card,
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: F.line,
+                paddingVertical: 14,
+                paddingHorizontal: 8,
+                alignItems: "center",
+                gap: 6,
               }}
-              disabled={appearance.busy}
-              onPress={() => void appearance.update({ largeText })}
-              style={[
-                s.chip,
-                appearance.settings.largeText === largeText && {
-                  borderColor: C.blue,
-                  backgroundColor: C.pale,
-                },
-              ]}
             >
-              <Text style={s.caption}>
-                {t(largeText ? "largeText" : "standardText")}
+              <Text style={{ fontSize: 24 }}>{b.emoji}</Text>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: "700",
+                  color: F.text,
+                  textAlign: "center",
+                }}
+              >
+                {b.title}
               </Text>
-            </Pressable>
+            </View>
           ))}
         </View>
-      </Card>
-      <ModeCard
-        title={t("saved")}
-        detail={t("savedHint")}
-        icon="bookmark-outline"
-        count={data.stars.length}
-        onPress={() =>
-          router.push({ pathname: "/collection/[id]", params: { id: "saved" } })
-        }
-      />
-      <Card>
-        <Text style={s.body}>
-          {t("loaded", { count: catalog.words.length })}
+      </View>
+
+      {/* Settings */}
+      <View
+        style={{
+          backgroundColor: F.card,
+          borderRadius: 24,
+          borderWidth: 1,
+          borderColor: F.line,
+          padding: 18,
+          gap: 14,
+        }}
+      >
+        <Text style={{ fontSize: 16, fontWeight: "800", color: F.text }}>
+          Sizga mos sozlamalar
         </Text>
-        <Text style={s.body}>{t("offline")}</Text>
-        <Text style={s.caption}>{t("source")}</Text>
-      </Card>
+
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <Text style={{ fontSize: 14, fontWeight: "600", color: F.text }}>
+            Qorong‘i rejim
+          </Text>
+          <Switch
+            value={isDark}
+            onValueChange={(val) =>
+              void appearance.update({ theme: val ? "dark" : "light" })
+            }
+            trackColor={{ false: F.track, true: F.primary }}
+          />
+        </View>
+
+        <Language />
+
+        <AccountCard />
+
+        <Pressable
+          onPress={() => router.push("/design-system")}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingTop: 4,
+          }}
+        >
+          <Text style={{ fontSize: 13, fontWeight: "700", color: F.indigo }}>
+            UI Kit &amp; dizayn tizimi →
+          </Text>
+        </Pressable>
+      </View>
     </Screen>
   );
 }

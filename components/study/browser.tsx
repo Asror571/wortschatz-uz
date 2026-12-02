@@ -97,13 +97,13 @@ export function CollectionBrowser({
             value={q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder={t("collectionSearch")}
-            className={`min-h-13 w-full rounded-full border border-border bg-white py-3 pl-12 text-base ${q ? "pr-12" : "pr-4"}`}
+            className={`min-h-13 w-full rounded-2xl border border-[var(--border)] bg-[var(--card)] py-3 pl-12 text-base text-[var(--text)] shadow-xs transition-colors focus:border-primary focus:outline-none ${q ? "pr-12" : "pr-4"}`}
           />
           {q ? (
             <button
               type="button"
               aria-label={t("clearCollectionSearch")}
-              className="absolute inset-y-0 right-1 flex size-12 items-center justify-center text-[var(--ds-muted)]"
+              className="absolute inset-y-0 right-1 flex size-12 items-center justify-center text-[var(--muted)]"
               onClick={() => {
                 update({ q: null });
                 searchRef.current?.focus();
@@ -118,7 +118,7 @@ export function CollectionBrowser({
           onClick={() =>
             update({ select: selecting ? null : "1", selected: null })
           }
-          className="min-h-11 rounded-full border border-border bg-white px-5 text-sm font-bold text-primary"
+          className="min-h-13 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 text-sm font-bold text-primary shadow-xs hover:border-primary/50 transition-colors"
         >
           {t(selecting ? "cancel" : "select")}
         </button>
@@ -142,7 +142,11 @@ export function CollectionBrowser({
               key={value}
               aria-pressed={level === value}
               onClick={() => update({ level: value })}
-              className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold ${level === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
+              className={`min-h-11 shrink-0 rounded-2xl border px-5 text-sm font-bold transition-all ${
+                level === value
+                  ? "border-primary bg-primary text-white shadow-[0_3px_0_var(--primary-edge)]"
+                  : "border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:border-primary/40"
+              }`}
             >
               {value === "all" ? t("all") : value}
             </button>
@@ -162,21 +166,46 @@ export function CollectionBrowser({
       >
         {filtered.map(({ category: c, words }, i) => {
           const progress = collectionProgress(words, states);
+          const isDone = progress.percent === 100;
+          const isInProgress = progress.percent > 0 && progress.percent < 100;
           const content = (
             <>
               <div className="flex items-center justify-between gap-3">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] font-bold text-primary">
-                  {kind === "lessons"
-                    ? String(c.sort_order).padStart(2, "0")
-                    : String(topicInfo(c.id)?.order ?? i + 1).padStart(2, "0")}
+                <span
+                  className={`flex size-12 items-center justify-center rounded-2xl font-black text-sm shadow-xs ${
+                    isDone
+                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                      : isInProgress
+                        ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-2 ring-amber-400/40"
+                        : "bg-[var(--surface-blue)] text-primary"
+                  }`}
+                >
+                  {isDone ? (
+                    <Icon name="check" className="size-6 text-emerald-600 dark:text-emerald-400" />
+                  ) : kind === "lessons" ? (
+                    String(c.sort_order).padStart(2, "0")
+                  ) : (
+                    String(topicInfo(c.id)?.order ?? i + 1).padStart(2, "0")
+                  )}
                 </span>
-                <span className="rounded-full border border-border px-3 py-1 text-xs font-bold text-slate-600">
-                  {collectionLevel(c.id, words)}
-                </span>
+                <div className="flex items-center gap-2">
+                  {isDone ? (
+                    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400">
+                      Tugallandi ✓
+                    </span>
+                  ) : isInProgress ? (
+                    <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-600 dark:text-amber-400">
+                      Jarayonda
+                    </span>
+                  ) : null}
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-blue)]/60 px-3 py-1 text-xs font-bold text-[var(--muted)]">
+                    {collectionLevel(c.id, words)}
+                  </span>
+                </div>
                 {selecting ? (
                   <span
                     aria-hidden="true"
-                    className={`flex size-7 items-center justify-center rounded-full border ${selected.includes(c.id) ? "border-primary bg-primary text-white" : "border-border"}`}
+                    className={`flex size-7 items-center justify-center rounded-full border ${selected.includes(c.id) ? "border-primary bg-primary text-white" : "border-[var(--border)]"}`}
                   >
                     {selected.includes(c.id) ? (
                       <Icon name="check" className="size-4" />
@@ -186,26 +215,34 @@ export function CollectionBrowser({
                   <Icon name="chevron" className="size-4 text-primary" />
                 )}
               </div>
-              <h2 className="mt-4 text-lg font-bold">{c.title_uz}</h2>
+              <h2 className="mt-4 text-lg font-black text-[var(--text)] tracking-tight">
+                {c.title_uz}
+              </h2>
               {topicInfo(c.id) ? (
-                <p lang="de" className="mt-1 text-sm text-slate-500">
+                <p lang="de" className="mt-1 text-xs font-semibold text-[var(--muted)]">
                   {topicInfo(c.id)?.title}
                 </p>
               ) : null}
-              <p className="mt-3 text-base text-slate-600">
+              <p className="mt-3 text-xs font-bold text-[var(--muted)]">
                 {t("words", { count: words.length })}
                 {kind === "lessons"
                   ? ` · ${t("minutes", { count: Math.max(1, Math.ceil(words.length / 2)) })}`
                   : ""}
               </p>
-              <progress
-                max={100}
-                value={progress.percent}
-                className="mt-4 h-2 w-full"
-                aria-label={t("seenProgress", { count: progress.percent })}
-              />
-              <p className="mt-2 text-sm text-slate-600">
-                {t("seenCount", { count: progress.seen, total: words.length })}
+              <div className="mt-4 w-full h-2 rounded-full bg-[var(--surface-blue)] overflow-hidden">
+                <div
+                  style={{ width: `${progress.percent}%` }}
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    isDone
+                      ? "bg-emerald-500"
+                      : isInProgress
+                        ? "bg-amber-500"
+                        : "bg-primary"
+                  }`}
+                />
+              </div>
+              <p className="mt-2 text-xs font-bold text-[var(--muted)] tabular-nums">
+                {t("seenCount", { count: progress.seen, total: words.length })} ({progress.percent}%)
               </p>
             </>
           );
@@ -215,7 +252,7 @@ export function CollectionBrowser({
               role="checkbox"
               aria-checked={selected.includes(c.id)}
               onClick={() => toggle(c.id)}
-              className={`collection-card surface w-full p-5 text-left ${selected.includes(c.id) ? "border-primary" : ""}`}
+              className={`collection-card card-3d card-3d-interactive w-full p-5 sm:p-6 text-left ${selected.includes(c.id) ? "border-primary ring-2 ring-primary/20" : ""}`}
             >
               {content}
             </button>
@@ -223,7 +260,7 @@ export function CollectionBrowser({
             <Link
               key={c.id}
               href={collectionHref(c) + "?from=" + encodeURIComponent(href)}
-              className="collection-card surface lesson-tile block p-5"
+              className="collection-card card-3d card-3d-interactive block p-5 sm:p-6"
             >
               {content}
             </Link>
@@ -231,13 +268,16 @@ export function CollectionBrowser({
         })}
       </div>
       {!filtered.length ? (
-        <section className="surface mt-5 p-6">
+        <section className="card-3d mt-6 p-8 text-center max-w-md mx-auto">
+          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
+            <Icon name="search" className="size-6" />
+          </div>
           <h2 className="text-lg font-bold">{t("noCollections")}</h2>
-          <p className="mt-3 text-base leading-7 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-[var(--ds-muted)]">
             {t("noCollectionsDetail")}
           </p>
           <button
-            className="primary-link mt-4"
+            className="btn-3d btn-3d-primary mt-5 text-sm font-bold min-h-11 px-5"
             onClick={() => update({ q: null, level: null })}
           >
             {t("clearFilters")}
@@ -245,8 +285,8 @@ export function CollectionBrowser({
         </section>
       ) : null}
       {selecting ? (
-        <div className="sticky bottom-20 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg lg:bottom-4">
-          <p className="text-sm font-bold">
+        <div className="sticky bottom-20 z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-[var(--ds-surface)] p-4 shadow-xl backdrop-blur-md lg:bottom-4">
+          <p className="text-sm font-bold tabular-nums">
             {t("selected", { count: validSelected.length })}
           </p>
           {validSelected.length ? (
@@ -255,12 +295,12 @@ export function CollectionBrowser({
                 { ...emptySelection, categoryIds: validSelected },
                 { start: "1" },
               )}
-              className="primary-link text-sm"
+              className="primary-link btn-press text-sm"
             >
               {t("start")}
             </Link>
           ) : (
-            <span className="text-sm text-slate-500">{t("selectHint")}</span>
+            <span className="text-sm text-[var(--ds-muted)]">{t("selectHint")}</span>
           )}
         </div>
       ) : null}

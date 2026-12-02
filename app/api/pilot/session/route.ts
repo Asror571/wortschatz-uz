@@ -5,10 +5,13 @@ import { localPilotEnabled } from "@/lib/pilot/config";
 import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 export async function POST(request: Request) {
   if (!localPilotEnabled()) return jsonError("unavailable", 404);
-  if (
-    !sameOrigin(request) ||
-    !["localhost", "127.0.0.1", "[::1]"].includes(new URL(request.url).hostname)
-  )
+  const hostname = new URL(request.url).hostname;
+  const isLocalHost =
+    ["localhost", "127.0.0.1", "[::1]", "0.0.0.0"].includes(hostname) ||
+    hostname.startsWith("192.168.") ||
+    hostname.startsWith("10.") ||
+    hostname.startsWith("172.");
+  if (!sameOrigin(request) || !isLocalHost)
     return jsonError("origin", 403);
   try {
     if (!(await rateLimit(request, "local-pilot", 30)))

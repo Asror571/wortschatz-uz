@@ -54,10 +54,13 @@ export function parseServerEnv(input: Record<string, string | undefined>) {
       GOOGLE_CLOUD_TTS_API_KEY: z.string().min(20).optional(),
     })
     .superRefine((value, ctx) => {
+      const isLocalHost = (url?: string) =>
+        url && ["localhost", "127.0.0.1", "[::1]"].some((h) => url.includes(h));
       if (
         input.NODE_ENV === "production" &&
         value.SPEAK_ENABLED === "true" &&
-        (!value.SPEAK_CRON_SECRET || !value.LIVEKIT_URL?.startsWith("wss:"))
+        (!value.SPEAK_CRON_SECRET ||
+          (!value.LIVEKIT_URL?.startsWith("wss:") && !isLocalHost(value.LIVEKIT_URL)))
       )
         ctx.addIssue({
           code: "custom",

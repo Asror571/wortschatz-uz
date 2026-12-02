@@ -13,6 +13,61 @@ import { AuthFrame, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
+function TelegramLoginWidget({
+  botUsername,
+  onSuccess,
+  onError,
+}: {
+  botUsername: string;
+  onSuccess: () => void;
+  onError: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !botUsername) return;
+
+    const w = window as unknown as Record<string, unknown>;
+    w.onTelegramWidgetAuth = async (user: Record<string, unknown>) => {
+      try {
+        const res = await fetch("/api/auth/telegram/widget", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(user),
+        });
+        if (!res.ok) throw new Error("widget_auth");
+        onSuccess();
+      } catch {
+        onError();
+      }
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://telegram.org/js/telegram-widget.js?22";
+    script.async = true;
+    script.setAttribute("data-telegram-login", botUsername.replace(/^@/, ""));
+    script.setAttribute("data-size", "large");
+    script.setAttribute("data-radius", "14");
+    script.setAttribute("data-request-access", "write");
+    script.setAttribute("data-onauth", "onTelegramWidgetAuth(user)");
+    el.innerHTML = "";
+    el.appendChild(script);
+
+    return () => {
+      delete w.onTelegramWidgetAuth;
+      el.innerHTML = "";
+    };
+  }, [botUsername, onSuccess, onError]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="flex min-h-12 items-center justify-center"
+    />
+  );
+}
+
 export function Login({
   google,
   telegram,
@@ -21,6 +76,7 @@ export function Login({
   connected,
   botCodeEnabled = false,
   botCodeLinked = false,
+  botUsername,
 }: {
   email?: boolean;
   google: boolean;
@@ -29,6 +85,7 @@ export function Login({
   connected: { google: boolean; telegram: boolean };
   botCodeEnabled?: boolean;
   botCodeLinked?: boolean;
+  botUsername?: string;
 }) {
   const t = useTranslations("Auth");
   const { catalog } = useLearning();
@@ -190,6 +247,15 @@ export function Login({
               <TelegramMark />
               {t("telegram")}
             </Button>
+            {botUsername ? (
+              <TelegramLoginWidget
+                botUsername={botUsername}
+                onSuccess={() => {
+                  window.location.reload();
+                }}
+                onError={() => setError(true)}
+              />
+            ) : null}
             <p className="text-center text-xs leading-6 text-[var(--ds-muted)]">
               {t("telegramHint")}
             </p>

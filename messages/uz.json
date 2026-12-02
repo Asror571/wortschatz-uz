@@ -1,6 +1,6 @@
 {
   "App": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "NEMIS TILI · O‘ZBEKCHA",
     "title": "Har kuni bir qadam.",
     "description": "Nemischa so‘zlarni artikli bilan o‘rganish uchun yangi makon.",
@@ -15,7 +15,7 @@
     "footer": "Oz-ozdan, muntazam o‘rganamiz."
   },
   "Learn": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "NEMIS TILI · A1.1",
     "headline": "Bugun nimani o‘rganamiz?",
     "greeting": "Salom, {name}!",
@@ -110,6 +110,7 @@
     "reviewBadge": " — {count} ta so‘z tayyor",
     "gamesNav": "O‘yinlar",
     "speakNav": "Gaplash",
+    "mockNav": "Mock imtihonlar",
     "emptyAccountDetail": "Hozir hisobingiz uchun o‘rganishga ochilgan so‘zlar yo‘q. Ichki sinov lug‘atlari alohida ruxsat talab qiladi. Kirgan bo‘lsangiz ham bu xabar chiqsa, administrator bilan bog‘laning. Ruxsat berilgach, qayta tekshiring.",
     "emptyGuestDetail": "Mehmonlar uchun ochilgan lug‘at hozircha yo‘q. Hisobingizga kiring; ichki sinov lug‘atlari uchun alohida ruxsat kerak. Kirishning o‘zi barcha darslarni ochmaydi."
   },
@@ -139,7 +140,7 @@
     "linkHint": "Ikkinchi kirish usulini shu hisob ichidan ulang. Boshqa hisobga ulangan usulni avtomatik ko‘chirmaymiz.",
     "googleConnected": "Google ulangan",
     "telegramConnected": "Telegram ulangan",
-    "brand": "Wortschatz",
+    "brand": "Lummeo",
     "skip": "Kirish formasiga o‘tish",
     "heroEyebrow": "NEMIS TILI · O‘ZBEKCHA YORDAM",
     "heroTitle": "Har kuni kichik qadam. Xotirada katta o‘zgarish.",
@@ -425,8 +426,8 @@
   },
   "Dictionary": {
     "eyebrow": "SO‘ZLARINGIZ, BIR JOYDA",
-    "title": "Sizning lug‘atingiz",
-    "intro": "So‘zni qidiring, artikl va ko‘plik shaklini ko‘ring. Eslab qolish uchun darsdagi mashqlarga qayting.",
+    "title": "Har bir so‘z — yangi imkoniyat.",
+    "intro": "710+ so‘zli lug‘at · Nemischa yoki o‘zbekcha qidiring",
     "search": "So‘z qidirish",
     "searchPlaceholder": "Nemischa yoki o‘zbekcha qidiring…",
     "article": "Artikl bo‘yicha saralash",
@@ -754,8 +755,8 @@
   "Nav": {
     "home": "Bosh sahifa",
     "study": "Yodlash",
-    "hubTitle": "Nimani yodlaymiz?",
-    "hubDetail": "Yo‘lni tanlang, to‘plamni oching va o‘z sur’atingizda boshlang.",
+    "hubTitle": "Sizning kichik g‘alabalaringiz.",
+    "hubDetail": "A1.1 · 12 darsdan iborat katta sayohat",
     "continue": "Davom etish",
     "continueDetail": "Keyingi kichik mashg‘ulotni boshlang.",
     "resumeDetail": "Tugallanmagan mashg‘ulot · {count} ta kartochka qoldi.",

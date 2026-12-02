@@ -1,0 +1,111 @@
+import "server-only";
+import { createAdmin } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+
+export interface TelegramProfile {
+  id: string;
+  first_name: string;
+  last_name?: string;
+  username?: string;
+  photo_url?: string;
+}
+
+export async function establishTelegramSession(profile: TelegramProfile) {
+  const admin = createAdmin();
+  const telegramId = Number(profile.id);
+  const displayName = [profile.first_name, profile.last_name]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+  const fallbackEmail = `tg_${profile.id}@telegram.wortschatz.uz`;
+
+  const existing = await admin
+    .from("users")
+    .select("id,email")
+    .eq("telegram_id", telegramId)
+    .maybeSingle();
+
+  if (existing.data?.id) {
+    const blockedCheck = await admin
+      .from("users")
+      .select("is_blocked")
+      .eq("id", existing.data.id)
+      .maybeSingle();
+    if (!blockedCheck.error && blockedCheck.data?.is_blocked) {
+      throw new Error("Account blocked");
+    }
+  }
+
+  let email = existing.data?.email || fallbackEmail;
+  let userId = existing.data?.id;
+
+  if (!userId) {
+    const created = await admin.auth.admin.createUser({
+      email: fallbackEmail,
+      email_confirm: true,
+      user_metadata: {
+        name: displayName,
+        full_name: displayName,
+        avatar_url: profile.photo_url ?? null,
+        username: profile.username ?? null,
+        telegram_id: telegramId,
+        auth_provider: "telegram",
+      },
+    });
+    if (created.error || !created.data.user) {
+      const list = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+      const found = list.data.users.find((u) => u.email === fallbackEmail);
+      if (!found) throw new Error("Unable to create Telegram user");
+      userId = found.id;
+      email = found.email ?? fallbackEmail;
+    } else {
+      userId = created.data.user.id;
+    }
+  }
+
+  const fullUpsert = await admin.from("users").upsert(
+    {
+      id: userId,
+      telegram_id: telegramId,
+      auth_provider: "telegram",
+      email,
+      display_name: displayName,
+      username: profile.username ?? null,
+      avatar_url: profile.photo_url ?? null,
+    },
+    { onConflict: "id" },
+  );
+
+  if (fullUpsert.error) {
+    await admin.from("users").upsert(
+      {
+        id: userId,
+        telegram_id: telegramId,
+        auth_provider: "telegram",
+        email,
+        display_name: displayName,
+      },
+      { onConflict: "id" },
+    );
+  }
+
+  const link = await admin.auth.admin.generateLink({
+    type: "magiclink",
+    email,
+  });
+  const tokenHash = link.data.properties?.hashed_token;
+  if (link.error || !tokenHash) {
+    throw new Error("Unable to issue session");
+  }
+
+  const client = await createClient();
+  const verified = await client.auth.verifyOtp({
+    token_hash: tokenHash,
+    type: "magiclink",
+  });
+  if (verified.error) {
+    throw new Error("Session verification failed");
+  }
+
+  return { userId, displayName, avatarUrl: profile.photo_url ?? null };
+}

@@ -1,4 +1,4 @@
-import { Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   Screen,
@@ -6,11 +6,13 @@ import {
   German,
   Picture,
   Action,
+  Icon,
   useUI,
 } from "../../components/ui";
 import { wordById } from "../../lib/catalog";
 import { useNative } from "../../lib/provider";
 import { t } from "../../lib/copy";
+import { playWordAudio } from "../../lib/word-audio";
 export default function WordDetail() {
   const { s } = useUI();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -27,6 +29,52 @@ export default function WordDetail() {
       {word ? (
         <Card>
           <German word={word} large />
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "center",
+              gap: 10,
+            }}
+          >
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Talaffuzni tinglash"
+              onPress={() => void playWordAudio(word)}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: "#EFECFC",
+                paddingHorizontal: 14,
+                paddingVertical: 10,
+                borderRadius: 14,
+              }}
+            >
+              <Icon name="volume-high-outline" color="#6654C9" size={18} />
+              <Text style={{ fontSize: 13, fontWeight: "700", color: "#6654C9" }}>
+                Tinglash
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Sekin tinglash"
+              onPress={() => void playWordAudio(word, { slow: true })}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: "#F6F6FA",
+                paddingHorizontal: 14,
+                paddingVertical: 10,
+                borderRadius: 14,
+              }}
+            >
+              <Icon name="speedometer-outline" color="#686B7D" size={18} />
+              <Text style={{ fontSize: 13, fontWeight: "700", color: "#686B7D" }}>
+                Sekin
+              </Text>
+            </Pressable>
+          </View>
           {word.plural ? (
             <Text style={[s.body, { textAlign: "center" }]}>
               {t(word.plural_notation ? "pluralSymbol" : "plural")}:{" "}

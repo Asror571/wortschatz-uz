@@ -13,6 +13,7 @@ import { GermanWord } from "./word-card";
 import { WordPicture } from "./word-picture";
 import { visualFor } from "@/lib/learning/visuals";
 import { Icon } from "@/components/design/icon";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { learningStatus } from "@/lib/srs";
 export function Dictionary() {
   const t = useTranslations("Dictionary");
@@ -94,7 +95,7 @@ export function Dictionary() {
               count:
                 catalog?.categories.filter((c) => c.type === "topic").length ??
                 0,
-              tone: "bg-blue-50 text-blue-700",
+              tone: "bg-[var(--surface-blue)] text-primary",
             },
             {
               href: "/study/new",
@@ -102,7 +103,7 @@ export function Dictionary() {
               title: "newCard",
               detail: "newCardDetail",
               count: catalog?.words.filter((w) => !states[w.id]).length ?? 0,
-              tone: "bg-emerald-50 text-emerald-800",
+              tone: "bg-[var(--ds-green)]/15 text-[var(--ds-green)]",
             },
             {
               href: "/study/my-words?tab=difficult",
@@ -112,26 +113,28 @@ export function Dictionary() {
               count:
                 catalog?.words.filter((w) => (states[w.id]?.lapses ?? 0) > 0)
                   .length ?? 0,
-              tone: "bg-orange-50 text-orange-800",
+              tone: "bg-[var(--ds-notice)]/15 text-[var(--ds-notice)]",
             },
           ] as const
         ).map((card) => (
           <Link
             key={card.href}
             href={card.href}
-            className="surface group flex min-h-32 items-center gap-4 p-5 transition-colors hover:border-primary sm:flex-col sm:items-start sm:p-6"
+            className="card-3d card-3d-interactive group flex min-h-32 items-center gap-4 rounded-2xl p-5 border border-[var(--border)] bg-[var(--card)] shadow-xs sm:flex-col sm:items-start sm:p-6"
           >
             <span
-              className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${card.tone}`}
+              className={`flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${card.tone}`}
             >
               <Icon name={card.icon} className="size-6" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg font-bold">{t(card.title)}</span>
-              <span className="mt-2 block text-base leading-6 text-slate-600">
+              <span className="block text-lg font-black text-[var(--text)] tracking-tight">
+                {t(card.title)}
+              </span>
+              <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">
                 {t(card.detail)}
               </span>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary tabular-nums">
                 {status === "ready"
                   ? t(
                       card.title === "categoryCard"
@@ -140,20 +143,20 @@ export function Dictionary() {
                       { count: card.count },
                     )
                   : "…"}
-                <Icon name="arrow" className="size-4" />
+                <Icon name="arrow" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </span>
           </Link>
         ))}
       </section>
-      <div className="surface mt-7 p-4 sm:p-5">
+      <div className="card-3d mt-7 p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
         <label htmlFor="word-search" className="sr-only">
           {t("search")}
         </label>
         <div className="relative">
           <Icon
             name="search"
-            className="absolute top-4 left-4 size-5 text-slate-400"
+            className="absolute top-4 left-4 size-5 text-primary"
           />
           <input
             id="word-search"
@@ -164,21 +167,94 @@ export function Dictionary() {
               setLimit(30);
             }}
             placeholder={t("searchPlaceholder")}
-            className="min-h-13 w-full rounded-xl border border-border bg-[var(--surface-blue)] py-3 pr-4 pl-12 text-base"
+            className="min-h-13 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/50 py-3 pr-12 pl-12 text-base text-[var(--text)] focus:border-primary focus:outline-none transition-colors"
           />
+          {query ? (
+            <button
+              type="button"
+              aria-label="Tozalash"
+              onClick={() => {
+                setQuery("");
+                setLimit(30);
+              }}
+              className="absolute top-3.5 right-4 text-[var(--muted)] hover:text-[var(--text)]"
+            >
+              <Icon name="close" className="size-5" />
+            </button>
+          ) : null}
+        </div>
+
+        {/* QUICK ARTICLE FILTER CHIPS (Figma Part 3.6) */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("all");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "all"
+                ? "bg-primary text-white shadow-xs"
+                : "bg-[var(--surface-blue)] text-[var(--muted)] hover:text-[var(--text)]"
+            }`}
+          >
+            Barchasi
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("der");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "der"
+                ? "bg-[#3B82F6] text-white shadow-xs"
+                : "bg-blue-500/10 text-[#3B82F6] hover:bg-blue-500/20"
+            }`}
+          >
+            ■ der
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("die");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "die"
+                ? "bg-[#F43F5E] text-white shadow-xs"
+                : "bg-rose-500/10 text-[#F43F5E] hover:bg-rose-500/20"
+            }`}
+          >
+            ▲ die
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setArticle("das");
+              setLimit(30);
+            }}
+            className={`min-h-9 px-3.5 rounded-full text-xs font-black transition-all ${
+              article === "das"
+                ? "bg-[#22C55E] text-white shadow-xs"
+                : "bg-emerald-500/10 text-[#22C55E] hover:bg-emerald-500/20"
+            }`}
+          >
+            ● das
+          </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button
             aria-expanded={showFilters}
             aria-controls="dictionary-filters"
             onClick={() => update({ filters: showFilters ? null : "1" })}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
+            className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-[var(--ds-surface)] px-4 text-sm font-semibold text-primary transition-colors hover:border-primary"
           >
             <Icon name="grid" className="size-4" />
             {nav("filters")}
-            {filterCount ? ` (${filterCount})` : ""}
+            {filterCount ? <span className="tabular-nums">({filterCount})</span> : ""}
           </button>
-          <span role="status" className="text-sm text-slate-600">
+          <span role="status" className="text-sm text-[var(--ds-muted)] tabular-nums">
             {t("results", { count: words.length })}
           </span>
           {filterCount ? (
@@ -192,7 +268,7 @@ export function Dictionary() {
                 });
                 setLimit(30);
               }}
-              className="min-h-11 text-sm font-semibold text-primary"
+              className="btn-press min-h-11 text-sm font-semibold text-primary hover:underline"
             >
               {nav("clearFilters")}
             </button>
@@ -204,7 +280,7 @@ export function Dictionary() {
             className="mt-3 border-t border-border pt-2"
           >
             {" "}
-            <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-slate-600">
+            <label className="mt-3 flex items-center gap-3 text-xs font-semibold text-[var(--ds-muted)]">
               {t("direction")}
               <select
                 value={direction}
@@ -212,7 +288,7 @@ export function Dictionary() {
                   setDirection(e.target.value as "de" | "uz" | "both");
                   setLimit(30);
                 }}
-                className="min-h-11 min-w-0 flex-1 rounded-full border border-border bg-white px-3"
+                className="min-h-11 min-w-0 flex-1 rounded-full border border-border bg-[var(--ds-surface)] px-3 text-sm"
               >
                 <option value="both">{t("bothDirections")}</option>
                 <option value="de">DE → UZ</option>
@@ -225,7 +301,7 @@ export function Dictionary() {
               </label>
               <select
                 id="article-filter"
-                className="min-h-11 min-w-0 w-full rounded-xl border border-border bg-white px-2 text-sm"
+                className="min-h-11 min-w-0 w-full rounded-xl border border-border bg-[var(--ds-surface)] px-2 text-sm"
                 value={article}
                 onChange={(e) => {
                   setArticle(e.target.value);
@@ -242,7 +318,7 @@ export function Dictionary() {
               </label>
               <select
                 id="lesson-filter"
-                className="min-h-11 min-w-0 w-full rounded-xl border border-border bg-white px-2 text-sm"
+                className="min-h-11 min-w-0 w-full rounded-xl border border-border bg-[var(--ds-surface)] px-2 text-sm"
                 value={lesson}
                 onChange={(e) => {
                   setLesson(e.target.value);
@@ -269,7 +345,7 @@ export function Dictionary() {
               </label>
               <select
                 id="topic-filter"
-                className="col-span-2 min-h-11 min-w-0 w-full rounded-xl border border-border bg-white px-3 text-sm"
+                className="col-span-2 min-h-11 min-w-0 w-full rounded-xl border border-border bg-[var(--ds-surface)] px-3 text-sm"
                 value={topic}
                 onChange={(e) => {
                   setTopic(e.target.value);
@@ -312,10 +388,10 @@ export function Dictionary() {
               setExpanded(null);
               setLimit(30);
             }}
-            className={`min-h-11 shrink-0 rounded-full border px-3 text-xs font-bold ${view === value ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-600"}`}
+            className={`btn-press min-h-11 shrink-0 rounded-full border px-3 text-xs font-bold transition-colors ${view === value ? "border-primary bg-[var(--surface-blue)] text-primary shadow-xs" : "border-border bg-[var(--ds-surface)] text-[var(--ds-muted)] hover:border-primary"}`}
           >
             {t(`collectionsNames.${value}`)}{" "}
-            <span className="ml-1">
+            <span className="ml-1 tabular-nums">
               {
                 (catalog?.words ?? []).filter(
                   (w) =>
@@ -336,10 +412,30 @@ export function Dictionary() {
           <LoadingOrEmpty />
         </div>
       ) : !words.length ? (
-        <div className="surface mt-6 p-8 text-center">
-          <Icon name="search" className="mx-auto mb-4 size-8 text-slate-400" />
+        <div className="surface mt-6 rounded-2xl p-8 text-center">
+          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
+            <Icon name="search" className="size-6" />
+          </div>
           <h2 className="text-lg font-bold">{t("empty")}</h2>
-          <p className="mt-2 text-sm text-slate-500">{t("emptyDetail")}</p>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ds-muted)]">{t("emptyDetail")}</p>
+          {filterCount || query ? (
+            <button
+              onClick={() => {
+                update({
+                  q: null,
+                  article: null,
+                  lesson: null,
+                  topic: null,
+                  lang: "both",
+                });
+                setLimit(30);
+              }}
+              className="btn-press mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-[var(--ds-surface)] px-4 text-sm font-semibold text-primary shadow-xs hover:border-primary"
+            >
+              <Icon name="close" className="size-4" />
+              {nav("clearFilters")}
+            </button>
+          ) : null}
         </div>
       ) : (
         <div
@@ -352,17 +448,17 @@ export function Dictionary() {
           {words.slice(0, limit).map((w) => (
             <article
               key={w.id}
-              className={`surface overflow-hidden ${view === "visual" && expanded === w.id ? "col-span-2 xl:col-span-3" : ""}`}
+              className={`surface interactive-card flex items-center gap-2 overflow-hidden rounded-2xl ${view === "visual" && expanded === w.id ? "col-span-2 xl:col-span-3" : ""}`}
             >
               <button
-                className={`flex w-full gap-3 text-left ${view === "visual" ? "flex-col p-3" : "items-center p-4 sm:p-5"}`}
+                className={`flex min-w-0 flex-1 gap-3 text-left ${view === "visual" ? "flex-col p-3" : "items-center p-4 sm:p-5"}`}
                 aria-expanded={expanded === w.id}
                 aria-haspopup="dialog"
                 onClick={() => setExpanded(expanded === w.id ? null : w.id)}
               >
                 {!visualFor(w) ? (
                   <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-lg ${w.article === "der" ? "bg-blue-50 text-blue-800" : w.article === "die" ? "bg-red-50 text-red-800" : w.article === "das" ? "bg-green-50 text-green-800" : "bg-[var(--surface-blue)] text-primary"}`}
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold ${w.article === "der" ? "bg-blue-500/15 text-blue-600 dark:text-blue-400" : w.article === "die" ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : w.article === "das" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-[var(--surface-blue)] text-primary"}`}
                     aria-hidden="true"
                   >
                     {w.article === "der" ? (
@@ -393,7 +489,7 @@ export function Dictionary() {
                   <span className="block break-words font-bold">
                     <GermanWord word={w} />
                   </span>
-                  <span className="mt-1 block break-words text-sm text-slate-500">
+                  <span className="mt-1 block break-words text-sm text-[var(--ds-muted)]">
                     {w.translation_uz}
                   </span>
                 </span>
@@ -404,14 +500,20 @@ export function Dictionary() {
                 </span>
                 <Icon
                   name="chevron"
-                  className={`size-4 shrink-0 text-slate-400 ${expanded === w.id ? "rotate-90" : ""}`}
+                  className={`size-4 shrink-0 text-[var(--ds-muted)] transition-transform duration-200 ${expanded === w.id ? "rotate-90 text-primary" : ""}`}
                 />
               </button>
+              <div className="pr-3 sm:pr-4 shrink-0">
+                <SpeakButton
+                  text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                  label={`${w.lemma} talaffuzini tinglash`}
+                />
+              </div>
             </article>
           ))}
           {words.length > limit ? (
             <button
-              className="min-h-12 w-full rounded-xl border border-border bg-white text-sm font-bold text-primary"
+              className="btn-press min-h-12 w-full rounded-xl border border-border bg-[var(--ds-surface)] text-sm font-bold text-primary shadow-xs transition-colors hover:border-primary"
               onClick={() => setLimit(limit + 30)}
             >
               {t("showMore")}

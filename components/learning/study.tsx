@@ -36,6 +36,8 @@ import {
 } from "@/lib/learning/session";
 import { useOnboarding } from "@/lib/onboarding/store";
 import { Icon } from "@/components/design/icon";
+import { playSuccessChime } from "@/lib/ui/feedback";
+import { fireConfetti } from "@/lib/ui/confetti";
 type Attempt = { word: Word; result: AnswerResult };
 export function Study({
   category,
@@ -112,6 +114,12 @@ export function Study({
   useEffect(() => {
     void preloadNextAudio(remaining.slice(1, 6));
   }, [remaining]);
+  useEffect(() => {
+    if (stage === "done") {
+      playSuccessChime();
+      fireConfetti(2500);
+    }
+  }, [stage]);
   const chosen = category
     ? catalog?.categories.find((c) => c.id === category)
     : null;
@@ -549,11 +557,11 @@ export function Study({
         </ol>
       ) : null}
       {stage === "setup" ? (
-        <section className="surface p-5 sm:p-8">
-          <p className="text-xs font-bold tracking-widest text-primary">
+        <section className="card-3d p-6 sm:p-8 max-w-2xl mx-auto">
+          <p className="text-xs font-bold tracking-widest text-primary uppercase">
             {t("eyebrow")}
           </p>
-          <h1 className="mt-3 text-3xl font-bold">
+          <h1 className="mt-3 text-3xl font-extrabold">
             {chosen?.title_uz ??
               (selection.categoryIds.length > 1
                 ? nav("combinedTitle", { count: selection.categoryIds.length })
@@ -563,16 +571,16 @@ export function Study({
                     ? nav("review")
                     : t("title"))}
           </h1>
-          <p className="mt-4 leading-7 text-slate-600">
+          <p className="mt-3 leading-7 text-[var(--ds-muted)]">
             {t(ungraded ? "practiceOnlyNote" : "sessionIntro")}
           </p>
-          <div className="my-7 grid grid-cols-3 gap-2">
+          <div className="my-6 grid grid-cols-3 gap-3">
             {(["meet", "recall", "strengthen"] as const).map((step, i) => (
               <div
                 key={step}
-                className="rounded-2xl bg-[var(--surface-blue)] p-3 sm:p-4"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/60 p-3 sm:p-4 text-center sm:text-left"
               >
-                <span className="mb-3 flex size-7 items-center justify-center rounded-full bg-white text-xs font-bold text-primary">
+                <span className="mb-2 inline-flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white shadow-xs">
                   {i + 1}
                 </span>
                 <p className="text-xs font-bold sm:text-sm">
@@ -584,7 +592,7 @@ export function Study({
           {pool.length ? (
             <>
               <fieldset className="mb-6">
-                <legend className="mb-3 text-sm font-bold">
+                <legend className="mb-3 text-sm font-extrabold">
                   {t("sessionSize")}
                 </legend>
                 <div className="grid grid-cols-3 gap-3">
@@ -594,14 +602,14 @@ export function Study({
                       type="button"
                       aria-pressed={sessionSize === count}
                       onClick={() => setSessionSize(count)}
-                      className={`min-h-14 rounded-xl border px-2 text-sm font-bold ${sessionSize === count ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-600"}`}
+                      className={`btn-3d ${sessionSize === count ? "btn-3d-primary" : "btn-3d-secondary"} min-h-12 text-sm font-bold tabular-nums`}
                     >
                       {t("sizeWords", { count })}
                     </button>
                   ))}
                 </div>
               </fieldset>
-              <label htmlFor="mode" className="mt-7 mb-2 block font-semibold">
+              <label htmlFor="mode" className="mt-6 mb-2 block text-sm font-extrabold">
                 {t("mode")}
               </label>
               <select
@@ -610,7 +618,7 @@ export function Study({
                 onChange={(event) =>
                   setSelectedMode(event.target.value as ExerciseMode | "auto")
                 }
-                className="min-h-12 w-full rounded-xl border border-border bg-white p-3"
+                className="min-h-12 w-full rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] p-3 text-sm font-medium focus:border-primary focus:outline-none"
               >
                 <option value="auto">{t("auto")}</option>
                 {modes.map((value) => (
@@ -635,14 +643,14 @@ export function Study({
                   </option>
                 ))}
               </select>
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <p className="mt-2 text-xs leading-5 text-[var(--ds-muted)]">
                 {t(selectedMode === "auto" ? "guidedHint" : "manualHint")}
               </p>
-              <p className="mt-5 text-sm text-slate-600">
+              <p className="mt-4 text-xs font-bold text-[var(--ds-muted)] tabular-nums">
                 {t("planned", { count: planned.length })}
               </p>
               <Button
-                className="mt-5 w-full"
+                className="btn-3d btn-3d-primary mt-5 w-full min-h-12 text-base font-extrabold"
                 disabled={!planned.length}
                 onClick={() => begin(planned, true)}
               >
@@ -662,43 +670,43 @@ export function Study({
         </section>
       ) : stage === "done" ? (
         <section>
-          <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-[28px] bg-[#e9f0d7] text-[#50682c]">
+          <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-[28px] bg-[var(--ds-green)]/15 text-[var(--ds-green)] shadow-xs">
             <Icon name="check" className="size-10" />
           </div>
           <h1 className="text-center text-3xl font-bold">{t("complete")}</h1>
-          <p className="mt-4 leading-7 text-slate-600">{t("encouragement")}</p>
-          <div className="mt-7 grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border bg-white p-5">
-              <p className="text-sm text-slate-600">{t("accuracy")}</p>
-              <p className="mt-2 text-3xl font-bold">
+          <p className="mt-4 leading-7 text-[var(--ds-muted)]">{t("encouragement")}</p>
+          <div className="mt-7 grid grid-cols-2 gap-4">
+            <div className="card-3d p-6 text-center">
+              <p className="text-sm font-bold text-[var(--ds-muted)]">{t("accuracy")}</p>
+              <p className="mt-2 text-4xl font-black tabular-nums text-primary">
                 {gradedAttempts.length
                   ? Math.round((success / gradedAttempts.length) * 100)
                   : 0}
                 %
               </p>
             </div>
-            <div className="rounded-xl bg-primary p-5 text-white">
-              <p className="text-sm">{t("xp")}</p>
-              <p className="mt-2 text-3xl font-bold">
+            <div className="btn-3d btn-3d-primary p-6 text-center flex-col cursor-default">
+              <p className="text-sm font-bold opacity-90">{t("xp")}</p>
+              <p className="mt-2 text-4xl font-black tabular-nums">
                 +{ungraded ? 0 : success * 10}
               </p>
             </div>
           </div>
-          <p className="mt-5 text-sm text-slate-600">
+          <p className="mt-5 text-sm text-[var(--ds-muted)] tabular-nums">
             {t("answers", { correct: success, total: gradedAttempts.length })}
           </p>
           {introductory && (!catalog.user || catalog.internal_pilot) ? (
             <section className="mt-5 rounded-2xl border border-border bg-[var(--surface-blue)] p-5">
               <h2 className="text-lg font-bold">{t("firstLessonTitle")}</h2>
-              <p className="mt-3 text-base leading-7 text-slate-700">
+              <p className="mt-3 text-base leading-7 text-slate-700 dark:text-slate-200">
                 {t("saveProgressHint")}
               </p>
-              <Link href="/login" className="primary-link mt-4 w-full">
+              <Link href="/login" className="primary-link btn-press mt-4 w-full">
                 {t("saveProgress")}
               </Link>
               <Link
                 href="/"
-                className="mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-slate-600"
+                className="btn-press mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-[var(--ds-muted)] hover:text-primary"
               >
                 {t("later")}
               </Link>
@@ -708,13 +716,13 @@ export function Study({
             {t(ungraded ? "practiceOnlyNote" : "nextReviewHint")}
           </p>
           {!ungraded && gradedAttempts.length ? (
-            <section className="surface mt-5 space-y-3 p-5">
+            <section className="surface mt-5 space-y-3 rounded-2xl p-5">
               <h2 className="text-lg font-bold">{t("recallRound")}</h2>
-              <p className="text-sm leading-6 text-slate-600">
+              <p className="text-sm leading-6 text-[var(--ds-muted)]">
                 {t("recallRoundHint")}
               </p>
               <Button
-                className="w-full"
+                className="w-full btn-press"
                 onClick={() => {
                   const words = gradedAttempts.map((a) => a.word);
                   setRepairSession(true);
@@ -737,12 +745,12 @@ export function Study({
                 {difficult.map((w) => (
                   <li
                     key={w.id}
-                    className="rounded-xl border border-border bg-white p-4"
+                    className="rounded-2xl border border-border bg-[var(--ds-surface)] p-4 shadow-xs"
                   >
                     <p className="font-semibold">
                       <GermanWord word={w} />
                     </p>
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-2 text-sm text-[var(--ds-muted)]">
                       {w.translation_uz}
                     </p>
                   </li>
@@ -802,7 +810,7 @@ export function Study({
               )
           ).some((w) => !attempts.some((a) => a.word.id === w.id)) ? (
             <button
-              className="primary-link mt-5 w-full"
+              className="btn-3d btn-3d-accent mt-6 w-full min-h-14 text-base font-extrabold"
               onClick={() => {
                 const rest = (
                   ungraded
@@ -835,7 +843,7 @@ export function Study({
             </button>
           ) : null}
           <Link
-            className={`mt-7 inline-flex w-full items-center justify-center rounded-xl p-3 font-semibold ${introductory ? "border border-border bg-white text-primary" : "bg-primary text-white"}`}
+            className={`btn-3d ${introductory ? "btn-3d-secondary" : "btn-3d-primary"} mt-4 w-full min-h-12 text-sm font-bold`}
             href={returnHref}
           >
             {nav("exit")}

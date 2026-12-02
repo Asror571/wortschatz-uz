@@ -14,7 +14,9 @@ export async function staffIdentity(request: Request) {
     .select("role")
     .eq("id", user.id)
     .single();
-  const role = z.enum(["editor", "reviewer", "admin"]).safeParse(data?.role);
+  const role = z
+    .enum(["editor", "reviewer", "admin", "super_admin"])
+    .safeParse(data?.role);
   return !error && role.success ? { client, user, role: role.data } : null;
 }
 

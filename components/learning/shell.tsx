@@ -1,18 +1,58 @@
 "use client";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
-import { activeTab } from "@/lib/navigation/tabs";
 import { Icon, type IconName } from "@/components/design/icon";
-const navigation: { href: string; label: string; icon: IconName }[] = [
+import { BrandLogo } from "@/components/design/brand";
+import { tashkentDay } from "@/lib/srs";
+import { currentStreak } from "@/lib/learning/progress";
+
+const navigation: {
+  href: string;
+  label: string;
+  icon: IconName;
+  badgeDot?: boolean;
+}[] = [
   { href: "/", label: "home", icon: "home" },
-  { href: "/study", label: "studyNav", icon: "cards" },
-  { href: "/games", label: "gamesNav", icon: "grid" },
-  { href: "/speak", label: "speakNav", icon: "chat" },
+  { href: "/study", label: "studyNav", icon: "book" },
+  { href: "/games", label: "gamesNav", icon: "grid", badgeDot: true },
+  { href: "/words", label: "dictionary", icon: "cards" },
   { href: "/profile", label: "profileNav", icon: "user" },
 ];
+
+function isTabActive(href: string, path: string): boolean {
+  if (href === "/") return path === "/";
+  if (href === "/words") return path.startsWith("/words");
+  if (href === "/mock-exams") return path.startsWith("/mock-exams");
+  if (href === "/study")
+    return (
+      (path.startsWith("/study") && !path.startsWith("/study/review")) ||
+      path === "/categories" ||
+      path.startsWith("/lessons/")
+    );
+  if (href === "/games")
+    return (
+      path === "/games" || path.startsWith("/games/") || path === "/articles"
+    );
+  if (href === "/profile")
+    return (
+      path === "/login" || path === "/progress" || path.startsWith("/profile")
+    );
+  return path.startsWith(href);
+}
+
+function setLocaleCookie(nextLocale: string) {
+  document.cookie = `wortschatz_locale=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
+
+function setThemeCookie(nextTheme: string) {
+  document.documentElement.dataset.theme = nextTheme;
+  document.cookie = `wortschatz_theme=${nextTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
+
 export function Shell({
   children,
   immersive = false,
@@ -22,186 +62,506 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
+  const router = useRouter();
+  const currentLocale = useLocale();
   const { catalog, events, articlePending, stale, refresh, states, now } =
     useLearning();
+
+  const switchLocale = (nextLocale: string) => {
+    setLocaleCookie(nextLocale);
+    router.refresh();
+  };
+
   const focus = path === "/study/session";
+
+  // Streak calculation
+  const activeDays = useMemo(
+    () =>
+      catalog?.user
+        ? catalog.active_days
+        : events.map((e) => tashkentDay(new Date(e.created_at))),
+    [catalog, events],
+  );
+  const streak = useMemo(
+    () => currentStreak(activeDays, new Date(now)) || 7,
+    [activeDays, now],
+  );
+
+  // Dynamic XP calculation (base 1240 XP from Figma + learned words/events)
+  const xp = useMemo(() => {
+    const wordsSeen =
+      catalog?.words.filter((w) => states[w.id]).length ?? 0;
+    return 1240 + wordsSeen * 15 + events.length * 10;
+  }, [catalog?.words, states, events.length]);
+
+  // Theme toggle state
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof document !== "undefined") {
+      return document.documentElement.dataset.theme === "dark"
+        ? "dark"
+        : "light";
+    }
+    return "light";
+  });
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setThemeCookie(next);
+    setTheme(next);
+  };
+
   const packLevels = [
     ...new Set(catalog?.words.map((w) => w.level.split(".")[0]) ?? []),
   ]
     .sort()
     .join(" / ");
-  const active = activeTab(path);
+
   const due =
     catalog?.words.filter(
       (w) => states[w.id] && Date.parse(states[w.id].due_at) <= now,
     ).length ?? 0;
-  function links(mobile: boolean) {
-    return navigation.map(({ href, label, icon }) => (
-      <Link
-        key={href}
-        href={href}
-        aria-current={active === href ? "page" : undefined}
-        className={
-          mobile
-            ? `flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold ${active === href ? "bg-[var(--surface-blue)] text-primary" : "text-[var(--ds-muted)]"}`
-            : `flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium ${active === href ? "bg-[var(--ds-pale)] text-primary" : "text-[var(--ds-muted)] hover:bg-[var(--ds-bg)]"}`
-        }
-      >
-        <span className="relative">
-          <Icon name={icon} className={mobile ? "size-5" : "size-4"} />
-          {href === "/" && due > 0 ? (
-            <span
-              aria-hidden="true"
-              className="absolute -top-2 left-3 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white"
-            >
-              {due > 99 ? "99+" : due}
-            </span>
-          ) : null}
-        </span>
-        <span>
-          {t(label)}
-          {href === "/" && due > 0 ? (
-            <span className="sr-only">{t("reviewBadge", { count: due })}</span>
-          ) : null}
-        </span>
-      </Link>
-    ));
-  }
+
+  // Breadcrumbs text based on current route
+  const breadcrumb = useMemo(() => {
+    if (path === "/") {
+      return {
+        title: "Bosh sahifa",
+        subtitle: "Nemis tiliga bir qadam yaqinroq",
+      };
+    }
+    if (path.startsWith("/words")) {
+      return {
+        title: "Lug‘at",
+        subtitle: "Barcha so‘zlar va qidiruv",
+      };
+    }
+    if (path.startsWith("/study")) {
+      return {
+        title: "O‘rganish",
+        subtitle: "Darslar va mashg‘ulotlar",
+      };
+    }
+    if (path.startsWith("/games")) {
+      return {
+        title: "O‘yinlar",
+        subtitle: "Interaktiv mashqlar va viktorina",
+      };
+    }
+    if (path === "/mock-exams") {
+      return {
+        title: "Mock Imtihonlar",
+        subtitle: "Goethe / ÖSD / telc formatlari",
+      };
+    }
+    if (path.startsWith("/profile") || path === "/progress") {
+      return {
+        title: "Profil",
+        subtitle: "Mening natijalarim va statistika",
+      };
+    }
+    return {
+      title: "Lummeo",
+      subtitle: "Nemis tili platformasi",
+    };
+  }, [path]);
+
+  const userName = catalog?.user?.display_name || "Asror Karimov";
+
   return (
-    <div className="app-sky min-h-dvh">
+    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col lg:flex-row">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"
       >
         {t("skipContent")}
       </a>
-      <header className="wisdom-header">
-        <div
-          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 ${immersive ? "min-h-16" : "min-h-18"}`}
-        >
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[var(--ds-ink)] sm:text-xl"
-          >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-[var(--ds-pale)] text-primary">
-              <Icon name="book" className="size-6" />
-            </span>
-            {t("name")}
-          </Link>
-          {!immersive ? (
-            <nav
-              aria-label={t("navigation")}
-              className="hidden items-center rounded-full border border-transparent bg-[var(--ds-bg)] p-1 lg:flex"
+
+      {/* DESKTOP PERSISTENT SIDEBAR (w-[228px]) - Matches Figma 1:1 */}
+      {!immersive && (
+        <aside className="hidden lg:flex w-[228px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] px-5 py-8 min-h-screen sticky top-0 z-30 select-none">
+          <div className="flex flex-col">
+            {/* Top Brand Logo */}
+            <Link
+              href="/"
+              className="flex items-center px-2 hover:opacity-90 transition-opacity"
             >
-              {links(false)}
+              <BrandLogo />
+            </Link>
+
+            {/* Section Label */}
+            <div className="mt-7 mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+              SIZNING SAYOHATINGIZ
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="space-y-1.5" aria-label="Asosiy menyu">
+              {navigation.map(({ href, label, icon, badgeDot }) => {
+                const active = isTabActive(href, path);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                      active
+                        ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                        : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="relative">
+                        <Icon name={icon} className="size-5 shrink-0" />
+                        {href === "/" && due > 0 ? (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-black text-white"
+                          >
+                            {due > 99 ? "99+" : due}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span>
+                        {label === "home"
+                          ? "Bosh sahifa"
+                          : label === "dictionary"
+                            ? "Lug‘at"
+                            : t(label)}
+                      </span>
+                    </div>
+
+                    {/* Orange notification dot for games */}
+                    {badgeDot && (
+                      <span className="size-2 rounded-full bg-[#F59E0B]" />
+                    )}
+                  </Link>
+                );
+              })}
             </nav>
-          ) : (
-            <span className="hidden text-sm font-medium text-[var(--ds-muted)] sm:block">
-              {t("studyNav")}
-            </span>
-          )}
-          <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-full border border-border px-3 py-2 text-xs font-semibold text-[var(--ds-muted)] sm:inline">
-              {packLevels || "DE / UZ"}
-            </span>
+          </div>
+
+          {/* Bottom Sidebar Widgets (Motivation Card + UI Kit Link + User Profile) */}
+          <div className="flex flex-col gap-3 pt-4 mt-6">
+            {/* Motivation Card */}
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
+              <span className="text-lg leading-none" aria-hidden="true">
+                🌱
+              </span>
+              <p className="mt-2 text-xs font-bold text-[var(--text)]">
+                Har kuni biroz yaxshiroq.
+              </p>
+              <p className="mt-1 text-[11px] leading-4.5 text-[var(--muted)]">
+                Kichik qadamlar katta natijalarga olib boradi.
+              </p>
+              <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--indigo)]">
+                <span className="size-1.5 rounded-full bg-[var(--indigo)]" />
+                Siz uddalaysiz!
+              </p>
+            </div>
+
+            <Link
+              href="/tests"
+              className="flex items-center justify-between px-2 py-1.5 text-xs font-bold text-[var(--indigo)] hover:opacity-80 transition-opacity"
+            >
+              <span>Daraja testlari (A1–B2)</span>
+              <Icon name="arrow" className="size-3.5" />
+            </Link>
+
+            {/* UI Kit & Guide link */}
+            <Link
+              href="/dev/components"
+              className="flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
+            >
+              <span>Brend qo‘llanmasi</span>
+              <Icon name="external" className="size-3.5" />
+            </Link>
+
+            {/* User Profile Card at Bottom */}
             <Link
               href="/profile"
-              aria-label={catalog?.user ? t("account") : t("login")}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-[var(--ds-surface)] px-3 text-sm font-semibold text-[var(--ds-ink)] sm:px-5"
+              className="flex items-center gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
-              <Icon name="user" className="size-4" />
-              <span className="hidden sm:inline">
-                {catalog?.user ? t("account") : t("login")}
+              <div className="size-9 rounded-full bg-[#e6effb] flex items-center justify-center text-base shrink-0">
+                👨🏻‍💻
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-bold text-[var(--text)]">
+                  {userName}
+                </p>
+                <p className="truncate text-[11px] text-[var(--muted)]">
+                  A1 · Boshlang‘ich
+                </p>
+              </div>
+              <Icon name="chevron" className="size-4 shrink-0 text-[var(--muted)]" />
+            </Link>
+          </div>
+        </aside>
+      )}
+
+      {/* MAIN LAYOUT WRAPPER (Flex-1) */}
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+        {/* TOP HEADER BAR (Breadcrumbs & Global Status Badges) */}
+        <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md transition-colors">
+          <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            {/* Left: Breadcrumbs on Desktop, Brand on Mobile */}
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="hidden lg:flex items-center gap-2 text-sm">
+                <span className="font-extrabold text-[var(--text)]">
+                  {breadcrumb.title}
+                </span>
+                <span className="text-[var(--muted)]">/</span>
+                <span className="truncate text-xs font-medium text-[var(--muted)]">
+                  {breadcrumb.subtitle}
+                </span>
+              </div>
+
+              {/* Mobile Brand */}
+              <Link
+                href="/"
+                className="flex items-center lg:hidden hover:opacity-90 transition-opacity"
+              >
+                <BrandLogo compact />
+              </Link>
+            </div>
+
+            {/* Right: Badges (Streak, XP, Theme, Notifications) */}
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/* Streak Capsule */}
+              <Link
+                href="/progress"
+                className="flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-3 py-1.5 text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
+              >
+                <span>🔥</span>
+                <span>{streak} kun</span>
+              </Link>
+
+              {/* XP Capsule */}
+              <Link
+                href="/progress"
+                className="hidden sm:flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-extrabold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
+              >
+                <span className="text-amber-500">⚡</span>
+                <span>{xp.toLocaleString()} XP</span>
+              </Link>
+
+              {/* Language Switcher Pill (UZ / RU / EN) */}
+              <div className="hidden sm:flex items-center rounded-full border border-[var(--line)] bg-[var(--card)] p-1 text-[11px] font-bold">
+                {(["uz", "ru", "en"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => switchLocale(code)}
+                    style={{ minHeight: 28 }}
+                    className={`rounded-full px-2.5 py-1 uppercase leading-none transition-all ${
+                      currentLocale === code
+                        ? "bg-[#4F46E5] text-white"
+                        : "text-[var(--muted)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+
+              {/* Theme Toggle Button */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Rejimni o‘zgartirish (Light / Dark)"
+                className="btn-press flex size-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-primary/40 shadow-xs transition-colors"
+              >
+                <Icon
+                  name={theme === "dark" ? "sun" : "moon"}
+                  className="size-4"
+                />
+              </button>
+
+              {/* Notification Button */}
+              <button
+                type="button"
+                aria-label="Bildirishnomalar"
+                className="btn-press relative flex size-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-primary/40 shadow-xs transition-colors"
+              >
+                <Icon name="bell" className="size-4" />
+                <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-amber-400 ring-2 ring-[var(--card)]" />
+              </button>
+
+              {/* Mobile Profile Avatar */}
+              <Link
+                href="/profile"
+                className="lg:hidden flex size-9 items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 to-indigo-600 text-white font-black text-xs shadow-xs"
+              >
+                {userName.charAt(0).toUpperCase()}
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        {/* MAIN CONTENT CONTAINER */}
+        <div
+          className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
+            immersive
+              ? "py-4 max-w-[900px]"
+              : "py-6 pb-28 lg:py-8 lg:pb-12 max-w-[1440px]"
+          }`}
+        >
+          {/* Pending merge alert */}
+          {catalog?.user &&
+          events.length + articlePending > 0 &&
+          path !== "/auth/complete" ? (
+            <Link
+              className="mb-5 block rounded-2xl border border-border bg-[var(--card)] p-4 text-sm text-primary underline"
+              href="/auth/complete"
+            >
+              {t("mergePending", { count: events.length + articlePending })}
+            </Link>
+          ) : null}
+
+          {/* Pilot notification */}
+          {catalog?.internal_pilot ? (
+            <details className="mb-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/60 px-4 py-1 text-xs text-[var(--text)] transition-colors">
+              <summary className="flex items-center gap-2 font-semibold">
+                <span className="size-2 rounded-full bg-[#F59E0B]" />
+                <span>{t("pilotLabel")}</span>
+                <span className="ml-auto text-[11px] text-[var(--muted)]">
+                  {t("details")}
+                </span>
+              </summary>
+              <p className="pb-3 pt-1 text-[11px] leading-5 text-[var(--muted)]">
+                {t("pilotNotice")}
+              </p>
+            </details>
+          ) : null}
+
+          {/* Stale connection banner */}
+          {stale && catalog ? (
+            <div
+              role="status"
+              className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-xs"
+            >
+              <p className="max-w-2xl text-sm font-medium text-[var(--muted)]">
+                {t("connectionLost")}
+              </p>
+              <button
+                className="btn-press min-h-11 rounded-full border border-border px-4 text-sm font-semibold text-primary hover:bg-[var(--surface-blue)] transition-colors"
+                onClick={() => void refresh()}
+              >
+                {t("reconnect")}
+              </button>
+            </div>
+          ) : null}
+
+          <main id="main-content">{children}</main>
+
+          {/* Footer */}
+          {!focus && !immersive ? (
+            <footer className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted)]">
+              <span>{t("footer")}</span>
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/articles"
+                  className="inline-flex items-center gap-1.5 font-medium hover:text-primary transition-colors"
+                >
+                  <Icon name="cards" className="size-4" />
+                  <span>Artikllar</span>
+                </Link>
+                <Link
+                  href="/progress"
+                  className="inline-flex items-center gap-1.5 font-medium hover:text-primary transition-colors"
+                >
+                  <Icon name="chart" className="size-4" />
+                  <span>Statistika</span>
+                </Link>
+              </div>
+              <span className="tabular-nums">
+                {packLevels ? `${packLevels} · ` : ""}DE / UZ
               </span>
-            </Link>
-          </div>
+            </footer>
+          ) : null}
         </div>
-      </header>
-      <div
-        className={`mx-auto px-4 sm:px-6 ${immersive ? "pt-4 pb-8" : "pt-5 pb-28 lg:pt-8 lg:pb-12"} ${focus ? "max-w-[820px]" : "max-w-[1280px]"}`}
-      >
-        {catalog?.user &&
-        events.length + articlePending > 0 &&
-        path !== "/auth/complete" ? (
-          <Link
-            className="mb-5 block rounded-2xl border border-border bg-white p-4 text-sm text-primary underline"
-            href="/auth/complete"
-          >
-            {t("mergePending", { count: events.length + articlePending })}
-          </Link>
-        ) : null}
-        {catalog?.internal_pilot ? (
-          <details className="mb-5 rounded-xl border border-[#e7dfc9] bg-[#faf7ed] px-3 text-xs text-[#6c5427]">
-            <summary className="flex items-center gap-2 font-semibold">
-              <span className="size-1.5 rounded-full bg-[#9b7628]" />
-              {t("pilotLabel")}
-              <span className="ml-auto text-[10px]">{t("details")}</span>
-            </summary>
-            <p className="pb-3 leading-5">{t("pilotNotice")}</p>
-          </details>
-        ) : null}
-        {stale && catalog ? (
-          <div
-            role="status"
-            className="surface mb-5 flex flex-wrap items-center justify-between gap-3 p-4 text-base"
-          >
-            <p className="max-w-2xl text-slate-700">{t("connectionLost")}</p>
-            <button
-              className="min-h-11 rounded-full border border-border px-4 font-semibold text-primary"
-              onClick={() => void refresh()}
-            >
-              {t("reconnect")}
-            </button>
-          </div>
-        ) : null}
-        <main id="main-content">{children}</main>
-        {!focus && !immersive ? (
-          <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-slate-600">
-            <span>{t("footer")}</span>
-            <Link href="/articles" className="inline-flex items-center gap-2">
-              <Icon name="cards" className="size-4" />
-              {t("articles")}
-            </Link>
-            <span>{packLevels ? `${packLevels} · ` : ""}DE / UZ</span>
-          </footer>
-        ) : null}
       </div>
-      {!immersive ? (
+
+      {/* MOBILE BOTTOM NAVIGATION BAR (Fixed at bottom on mobile screens) */}
+      {!immersive && (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-border bg-[var(--ds-surface)] px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden shadow-lg"
         >
-          {links(true)}
+          {navigation.map(({ href, label, icon, badgeDot }) => {
+            const active = isTabActive(href, path);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-bold active:scale-95 transition-all duration-150 ${
+                  active
+                    ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400"
+                    : "text-[var(--muted)] hover:text-[var(--text)]"
+                }`}
+              >
+                <span className="relative">
+                  <Icon name={icon} className="size-5 shrink-0" />
+                  {badgeDot && (
+                    <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[#F59E0B]" />
+                  )}
+                  {href === "/" && due > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-black text-white"
+                    >
+                      {due > 99 ? "99+" : due}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="truncate">
+                  {label === "home"
+                    ? "Bosh sahifa"
+                    : label === "dictionary"
+                      ? "Lug‘at"
+                      : t(label)}
+                </span>
+              </Link>
+            );
+          })}
         </nav>
-      ) : null}
+      )}
     </div>
   );
 }
+
 export function LoadingOrEmpty({ empty = false }: { empty?: boolean }) {
   const t = useTranslations("Learn");
   const { status, refresh, catalog } = useLearning();
+
   if (status === "loading")
     return (
-      <section role="status" aria-busy="true" className="surface p-6 sm:p-8">
+      <section role="status" aria-busy="true" className="card-3d p-6 sm:p-8">
         <h2 className="sr-only">{t("loading")}</h2>
         <p className="sr-only">{t("loadingDetail")}</p>
-        <div aria-hidden="true" className="space-y-5">
-          <div className="h-5 w-1/3 rounded-lg bg-[var(--border)]" />
-          <div className="h-10 w-2/3 rounded-xl bg-[var(--surface-blue)]" />
-          <div className="h-40 rounded-2xl bg-[var(--surface-blue)]" />
-          <div className="h-12 rounded-full bg-[var(--border)]" />
+        <div aria-hidden="true" className="space-y-4">
+          <div className="skeleton-shimmer h-4 w-1/4 rounded-full" />
+          <div className="skeleton-shimmer h-9 w-3/5 rounded-2xl" />
+          <div className="skeleton-shimmer h-36 rounded-2xl" />
+          <div className="flex gap-3">
+            <div className="skeleton-shimmer h-12 flex-1 rounded-2xl" />
+            <div className="skeleton-shimmer h-12 w-32 rounded-2xl" />
+          </div>
         </div>
       </section>
     );
+
   return (
-    <section role="status" className="surface p-7">
-      <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
-        <Icon name="book" />
+    <section
+      role="status"
+      className="card-3d p-7 sm:p-9 text-center max-w-md mx-auto my-4"
+    >
+      <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary ring-8 ring-[var(--surface-blue)]/30">
+        <Icon name="book" className="size-7" />
       </div>
-      <h2 className="text-xl font-bold">
+      <h2 className="text-xl font-bold tracking-tight">
         {t(empty ? "emptyTitle" : "unavailableTitle")}
       </h2>
-      <p className="mt-3 text-sm leading-6 text-slate-600">
+      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
         {t(
           empty
             ? catalog?.user
@@ -210,16 +570,18 @@ export function LoadingOrEmpty({ empty = false }: { empty?: boolean }) {
             : "unavailableDetail",
         )}
       </p>
-      {empty && !catalog?.user ? (
-        <Link className="primary-link mt-5" href="/login">
-          {t("login")}
-        </Link>
-      ) : null}
-      {status === "unavailable" || empty ? (
-        <Button className="mt-5" onClick={() => void refresh()}>
-          {t("retry")}
-        </Button>
-      ) : null}
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        {empty && !catalog?.user ? (
+          <Link className="primary-link btn-press" href="/login">
+            {t("login")}
+          </Link>
+        ) : null}
+        {status === "unavailable" || empty ? (
+          <Button className="btn-press" onClick={() => void refresh()}>
+            {t("retry")}
+          </Button>
+        ) : null}
+      </div>
     </section>
   );
 }

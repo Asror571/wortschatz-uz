@@ -8,19 +8,39 @@ export function appOrigin() {
 }
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
+  if (!origin) return false;
   if (origin === appOrigin()) return true;
-  if (!origin || !localPilotEnabled()) return false;
+  try {
+    const source = new URL(origin);
+    const forwardedHost =
+      request.headers.get("x-forwarded-host")?.split(",")[0].trim() ??
+      request.headers.get("host");
+    if (
+      forwardedHost &&
+      source.host === forwardedHost &&
+      source.protocol === "https:" &&
+      (forwardedHost === new URL(appOrigin()).host ||
+        forwardedHost.endsWith(".vercel.app"))
+    ) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  if (!localPilotEnabled()) return false;
   try {
     const source = new URL(origin),
       target = new URL(request.url),
       canonical = new URL(appOrigin());
     const local = (url: URL) =>
-      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ||
+      url.hostname.startsWith("192.168.") ||
+      url.hostname.startsWith("10.") ||
+      url.hostname.startsWith("172.");
     return (
       local(source) &&
       local(target) &&
-      source.port === canonical.port &&
-      target.port === canonical.port &&
+      source.port === target.port &&
       source.protocol === canonical.protocol
     );
   } catch {

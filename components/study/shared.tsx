@@ -85,44 +85,44 @@ export function CollectionHeader({
     <>
       <nav
         aria-label={t("breadcrumb")}
-        className="mb-5 hidden flex-wrap items-center gap-2 text-sm text-slate-600 sm:flex"
+        className="mb-5 hidden flex-wrap items-center gap-2 text-sm text-[var(--ds-muted)] sm:flex"
       >
-        <Link href={rootHref} className="inline-flex items-center">
+        <Link href={rootHref} className="inline-flex items-center hover:text-primary transition-colors">
           {t(rootHref === "/study" ? "study" : "home")}
         </Link>
         {parent !== rootHref ? (
           <>
             <Icon name="chevron" className="size-3" />
-            <Link href={parent} className="inline-flex items-center">
+            <Link href={parent} className="inline-flex items-center hover:text-primary transition-colors">
               {parentLabel ?? t("back")}
             </Link>
           </>
         ) : null}
         <Icon name="chevron" className="size-3" />
-        <span aria-current="page">{title}</span>
+        <span aria-current="page" className="font-semibold text-[var(--ds-ink)]">{title}</span>
       </nav>
       <div className="flex items-start gap-3">
         <Link
           href={parent}
           scroll={false}
           aria-label={t("backTo", { name: parentLabel ?? t("study") })}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-white text-primary"
+          className="btn-press flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--ds-surface)] text-primary hover:border-primary transition-all shadow-xs"
         >
           <Icon name="chevron" className="size-5 rotate-180" />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="break-words text-3xl font-bold">{title}</h1>
+          <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
         </div>
         <Link
           href="/words"
           aria-label={t("search")}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-white text-primary"
+          className="btn-press flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--ds-surface)] text-primary hover:border-primary transition-all shadow-xs"
         >
           <Icon name="search" />
         </Link>
       </div>
       {detail ? (
-        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 sm:ml-14">
+        <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--ds-muted)] sm:ml-14">
           {detail}
         </p>
       ) : null}
@@ -151,25 +151,25 @@ export function HubCard({
   return (
     <Link
       href={href}
-      className={`surface flex flex-wrap items-center gap-4 p-5 sm:p-6 ${selected ? "border-primary" : ""}`}
+      className={`card-3d card-3d-interactive flex flex-wrap items-center gap-4 p-5 sm:p-6 ${selected ? "border-primary ring-2 ring-primary/20" : ""}`}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-blue)] text-primary shadow-xs">
         <Icon name={icon} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-lg font-bold">{title}</span>
-        <span className="mt-2 block text-sm leading-6 text-slate-600">
+        <span className="block text-lg font-bold tracking-tight">{title}</span>
+        <span className="mt-1 block text-sm leading-6 text-[var(--ds-muted)]">
           {detail}
         </span>
         {badge ? (
-          <span className="mt-2 inline-block rounded-full bg-[var(--surface-blue)] px-3 py-1 text-xs font-bold text-primary">
+          <span className="mt-2 inline-block rounded-full bg-[var(--surface-blue)] px-3 py-1 text-xs font-bold text-primary tabular-nums">
             {badge}
           </span>
         ) : null}
       </span>
       <Icon name="chevron" className="size-4 shrink-0 text-primary" />
       {total > 0 ? (
-        <div className="basis-full">
+        <div className="basis-full mt-1">
           <ProgressBar value={seen} total={total} label={title} />
         </div>
       ) : null}
@@ -208,7 +208,7 @@ export function StarButton({ word }: { word: Word }) {
         disabled={busy}
         aria-label={t(on ? "unsaveWord" : "saveWord", { word: word.lemma })}
         aria-pressed={on}
-        className={`flex size-11 items-center justify-center rounded-full border ${on ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-white text-slate-500"}`}
+        className={`btn-press flex size-11 items-center justify-center rounded-full border shadow-xs transition-colors ${on ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border bg-[var(--ds-surface)] text-[var(--ds-muted)] hover:border-primary"}`}
         onClick={async () => {
           setBusy(true);
           setError(false);

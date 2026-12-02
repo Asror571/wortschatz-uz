@@ -9,9 +9,10 @@ import {
 import { design } from "../shared/design/tokens";
 import { visualFor } from "../shared/learning/visuals";
 import React, { useEffect, useMemo } from "react";
-import Svg, { Circle, Path } from "react-native-svg";
 import { useAppearance } from "../lib/appearance-provider";
-import type { Colors } from "../lib/appearance";
+import { figmaDark, figmaLight, type Colors } from "../lib/appearance";
+import { BilimdonMascot } from "./bilimdon-mascot";
+import { playWordAudio } from "../lib/word-audio";
 import {
   View,
   Text,
@@ -291,7 +292,7 @@ export function Picture({ word }: { word: Word }) {
   ) : null;
 }
 export function WordRow({ word }: { word: Word }) {
-  const { s } = useUI();
+  const { s, F } = useUI();
   const { data, star, busy } = useNative();
   const saved = data.stars.includes(word.id);
   return (
@@ -305,6 +306,22 @@ export function WordRow({ word }: { word: Word }) {
       >
         <German word={word} />
         <Text style={s.body}>{word.translation_uz}</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Talaffuzni tinglash"
+        onPress={() => void playWordAudio(word)}
+        style={[
+          s.iconButton,
+          {
+            backgroundColor: F.soft,
+            borderRadius: 999,
+            minWidth: 42,
+            minHeight: 42,
+          },
+        ]}
+      >
+        <Icon name="volume-high-outline" color={F.indigo} size={20} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -358,7 +375,7 @@ const createStyles = (C: Colors, scale: number) =>
       lineHeight: 20 * scale,
     },
     card: {
-      borderRadius: design.radius.card,
+      borderRadius: 24,
       padding: 20,
       backgroundColor: C.surface,
       borderWidth: 1,
@@ -383,13 +400,19 @@ const createStyles = (C: Colors, scale: number) =>
     },
     action: {
       minHeight: design.target,
-      borderRadius: 18,
-      backgroundColor: C.blue,
+      borderRadius: 16,
+      backgroundColor: "#4F46E5",
+      borderBottomWidth: 4,
+      borderBottomColor: "#3730A3",
       alignItems: "center",
       justifyContent: "center",
       padding: 14,
     },
-    secondary: { backgroundColor: C.pale },
+    secondary: {
+      backgroundColor: C.pale,
+      borderBottomWidth: 2,
+      borderBottomColor: C.border,
+    },
     actionText: {
       fontFamily: font.bold,
       color: C.onBlue,
@@ -455,12 +478,13 @@ const createStyles = (C: Colors, scale: number) =>
 
 export function useUI() {
   useAppLocale();
-  const { colors: C, settings } = useAppearance();
+  const { colors: C, settings, theme } = useAppearance();
+  const F = theme === "dark" ? figmaDark : figmaLight;
   const s = useMemo(
     () => createStyles(C, settings.largeText ? 1.2 : 1),
     [C, settings.largeText],
   );
-  return { C, s };
+  return { C, s, F, theme };
 }
 export function ProgressRing({
   value,
@@ -474,35 +498,5 @@ export function ProgressRing({
   return <DesignProgressRing value={value} total={total} label={label} />;
 }
 export function Companion() {
-  const { C } = useUI();
-  return (
-    <View
-      accessible={false}
-      style={{
-        width: 64,
-        height: 64,
-        borderRadius: design.radius.card,
-        backgroundColor: C.pale,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Svg width={48} height={48} viewBox="0 0 48 48">
-        <Path
-          d="M8 13 Q8 8 13 8 H35 Q40 8 40 13 V35 Q40 40 35 40 H13 Q8 40 8 35Z"
-          fill={C.blue}
-        />
-        <Circle cx={18} cy={22} r={2.5} fill={C.onBlue} />
-        <Circle cx={30} cy={22} r={2.5} fill={C.onBlue} />
-        <Path
-          d="M18 29 Q24 35 30 29"
-          fill="none"
-          stroke={C.onBlue}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-        />
-        <Path d="M24 9 V16" stroke={C.onBlue} strokeWidth={2} />
-      </Svg>
-    </View>
-  );
+  return <BilimdonMascot width={64} height={56} />;
 }

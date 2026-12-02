@@ -18,6 +18,13 @@ import {
   SPRINT_MS,
 } from "@/lib/articles/core";
 import {
+  playSuccessChime,
+  playErrorBoop,
+  playTactileClick,
+  triggerHaptic,
+} from "@/lib/ui/feedback";
+import { fireConfetti } from "@/lib/ui/confetti";
+import {
   gameSchema,
   type GameMode,
   type ArticleGame,
@@ -205,6 +212,12 @@ export function ArticleGames() {
         throw new Error("save");
       const correct = result.correct ?? false;
       const score = articleScore(game.correct_streak, correct, game.mode);
+      if (correct) {
+        playSuccessChime();
+        if (score.streak >= 2) fireConfetti(1200);
+      } else {
+        playErrorBoop();
+      }
       const next: ArticleGame =
         "game" in result && result.game
           ? result.game
@@ -259,15 +272,95 @@ export function ArticleGames() {
   return (
     <Shell>
       {!game ? (
-        <>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            {t("title")}
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
-            {t("intro")}
-          </p>
-        </>
+        <div className="space-y-6">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-primary animate-ping" />
+              <p className="text-[11px] font-black uppercase tracking-wider text-primary">
+                • ARTIKLLAR MARKAZI · DER · DIE · DAS
+              </p>
+            </div>
+            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-[var(--text)]">
+              Artikllar qoidalari va o‘yinlari
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+              Nemis tilida har bir ot o‘z artikliga ega. Ranglar va so‘z qo‘shimchalari
+              yordamida artikllarni hech qachon unutmang!
+            </p>
+          </div>
+
+          {/* 3 BIG COLORED 3D ARTICLE CARDS (Figma Part 3.4) */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            {/* der card */}
+            <div className="card-3d p-5 rounded-2xl border-2 border-[#93C5FD] dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 shadow-[0_4px_0_#3B82F6] flex flex-col justify-between">
+              <div>
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#3B82F6] text-white font-black text-lg shadow-xs">
+                  der
+                </span>
+                <h3 className="mt-3 text-base font-black text-blue-950 dark:text-blue-200">
+                  Erkak jinsi (Maskulin)
+                </h3>
+                <p className="mt-1 text-xs text-blue-800 dark:text-blue-300">
+                  Rang kodi: <strong className="font-black text-[#3B82F6]">Ko‘k</strong>
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-blue-200 dark:border-blue-900/50">
+                <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  Qo‘shimcha qoidalari:
+                </span>
+                <p className="text-xs font-bold text-blue-900 dark:text-blue-200 mt-1">
+                  -er, -ling, -or, -ist, -ant
+                </p>
+              </div>
+            </div>
+
+            {/* die card */}
+            <div className="card-3d p-5 rounded-2xl border-2 border-[#FDA4AF] dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 shadow-[0_4px_0_#F43F5E] flex flex-col justify-between">
+              <div>
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#F43F5E] text-white font-black text-lg shadow-xs">
+                  die
+                </span>
+                <h3 className="mt-3 text-base font-black text-rose-950 dark:text-rose-200">
+                  Ayol jinsi (Feminin)
+                </h3>
+                <p className="mt-1 text-xs text-rose-800 dark:text-rose-300">
+                  Rang kodi: <strong className="font-black text-[#F43F5E]">Marjon qizil</strong>
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-rose-200 dark:border-rose-900/50">
+                <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                  Qo‘shimcha qoidalari:
+                </span>
+                <p className="text-xs font-bold text-rose-900 dark:text-rose-200 mt-1">
+                  -ung, -heit, -keit, -schaft, -ei, -tät
+                </p>
+              </div>
+            </div>
+
+            {/* das card */}
+            <div className="card-3d p-5 rounded-2xl border-2 border-[#86EFAC] dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 shadow-[0_4px_0_#22C55E] flex flex-col justify-between">
+              <div>
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#22C55E] text-white font-black text-lg shadow-xs">
+                  das
+                </span>
+                <h3 className="mt-3 text-base font-black text-emerald-950 dark:text-emerald-200">
+                  O‘rta jins (Neutral)
+                </h3>
+                <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-300">
+                  Rang kodi: <strong className="font-black text-[#22C55E]">Yashil</strong>
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-emerald-200 dark:border-emerald-900/50">
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  Qo‘shimcha qoidalari:
+                </span>
+                <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200 mt-1">
+                  -chen, -lein, -ment, -tum, -um
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       ) : null}
       {status === "loading" ? (
         <p role="status" className="mt-6">
@@ -282,11 +375,6 @@ export function ArticleGames() {
         </div>
       ) : !game ? (
         <>
-          <div className="mt-7 grid grid-cols-3 gap-3 rounded-2xl border border-border bg-white p-5 text-center">
-            {(["der", "die", "das"] as const).map((article) => (
-              <ArticleBadge key={article} article={article} />
-            ))}
-          </div>
           <p className="mt-5 text-sm text-slate-600">
             {t("due", {
               count: Object.values(states).filter(
@@ -325,54 +413,63 @@ export function ArticleGames() {
               return (
                 <article
                   key={mode}
-                  className={`surface relative overflow-hidden p-6 ${index === 0 ? "border-[var(--border)]" : ""}`}
+                  className="card-3d card-3d-interactive relative overflow-hidden p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs flex flex-col justify-between"
                 >
-                  <div className="mb-6 flex items-center justify-between">
-                    <span
-                      className={`flex size-14 items-center justify-center rounded-2xl ${index === 0 ? "bg-[var(--surface-blue)] text-primary" : index === 1 ? "bg-[#faefdf] text-[#946526]" : index === 2 ? "bg-[#e7f2ed] text-[#3b7059]" : "bg-[#fbe9e6] text-[#a44d3d]"}`}
-                    >
-                      <Icon
-                        name={
-                          index === 0
-                            ? "cards"
-                            : index === 1
-                              ? "search"
-                              : index === 2
-                                ? "grid"
-                                : "clock"
-                        }
-                        className="size-7"
-                      />
-                    </span>
-                    <span className="rounded-full bg-[var(--surface-blue)] px-3 py-1.5 text-[10px] font-semibold text-slate-600">
-                      {t(`skills.${mode}`)}
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-bold">{t(`names.${mode}`)}</h2>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
-                    {t(`descriptions.${mode}`)}
-                  </p>
-                  <p className="mt-4 text-[11px] font-bold tracking-wide text-primary">
-                    {t(`pace.${mode}`)}
-                  </p>
-                  <Button
-                    className="mt-5 w-full"
-                    disabled={!available || busy}
-                    onClick={() => void start(mode)}
-                  >
-                    {t("start")}
-                  </Button>
-                  {!available ? (
-                    <p className="mt-3 text-sm text-slate-600">
-                      {t(
-                        mode === "article_baskets"
-                          ? "needTen"
-                          : mode === "article_suffix"
-                            ? "needRules"
-                            : "empty",
-                      )}
+                  <div>
+                    <div className="mb-5 flex items-center justify-between">
+                      <span
+                        className={`flex size-14 items-center justify-center rounded-2xl shadow-xs ${index === 0 ? "bg-[var(--surface-blue)] text-primary" : index === 1 ? "bg-amber-500/15 text-amber-600 dark:text-amber-400" : index === 2 ? "bg-emerald-500/15 text-emerald-600" : "bg-rose-500/15 text-rose-600"}`}
+                      >
+                        <Icon
+                          name={
+                            index === 0
+                              ? "cards"
+                              : index === 1
+                                ? "search"
+                                : index === 2
+                                  ? "grid"
+                                  : "clock"
+                          }
+                          className="size-7"
+                        />
+                      </span>
+                      <span className="rounded-full bg-[var(--surface-blue)] px-3 py-1 text-[10px] font-black uppercase text-primary">
+                        {t(`skills.${mode}`)}
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-black text-[var(--text)] tracking-tight">
+                      {t(`names.${mode}`)}
+                    </h2>
+                    <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
+                      {t(`descriptions.${mode}`)}
                     </p>
-                  ) : null}
+                    <p className="mt-3 text-[11px] font-extrabold tracking-wide text-primary">
+                      {t(`pace.${mode}`)}
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                      disabled={!available || busy}
+                      onClick={() => void start(mode)}
+                    >
+                      <span>{t("start")}</span>
+                      <Icon name="arrow" className="size-3.5" />
+                    </button>
+                    {!available ? (
+                      <p className="mt-2 text-xs text-[var(--muted)]">
+                        {t(
+                          mode === "article_baskets"
+                            ? "needTen"
+                            : mode === "article_suffix"
+                              ? "needRules"
+                              : "empty",
+                        )}
+                      </p>
+                    ) : null}
+                  </div>
                 </article>
               );
             })}
@@ -458,13 +555,20 @@ export function ArticleGames() {
                 void refresh();
               }}
               aria-label={t("exit")}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-white text-slate-500"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-[var(--ds-surface)] text-[var(--ds-muted)] shadow-xs transition-colors hover:border-primary"
             >
               <Icon name="close" />
             </Link>
-            <span className="text-xs font-semibold text-primary">
-              {t("roundCorrect", { count: game.correct_count })}
-            </span>
+            <div className="flex items-center gap-2">
+              {game.correct_streak >= 2 ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-black text-amber-600 dark:text-amber-400 tabular-nums shadow-xs">
+                  ⚡ {game.correct_streak}x COMBO!
+                </span>
+              ) : null}
+              <span className="text-xs font-bold text-primary tabular-nums">
+                {t("roundCorrect", { count: game.correct_count })}
+              </span>
+            </div>
           </div>
           <progress
             className="mb-5 h-2 w-full"
@@ -615,20 +719,27 @@ export function ArticleGames() {
                     : "chooseArticle",
                 )}
               </p>
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
                 {(["der", "die", "das"] as const).map((article) => (
                   <div key={article} className="min-w-0">
                     <button
                       aria-label={article}
-                      className={`w-full rounded-2xl border-2 px-2 py-4 text-lg font-bold disabled:opacity-50 ${ARTICLE_STYLE[article].button} ${game.mode === "article_baskets" ? "min-h-28 border-t-4 shadow-[0_4px_0_var(--surface-blue)]" : "min-h-16"}`}
+                      className={`w-full rounded-2xl px-2 py-4 text-xl font-black ${ARTICLE_STYLE[article].button} ${game.mode === "article_baskets" ? "min-h-24" : "min-h-16"} cursor-pointer select-none`}
                       disabled={busy || revealing || error || expired}
-                      onClick={() => void answer(article)}
+                      onClick={() => {
+                        playTactileClick();
+                        triggerHaptic();
+                        void answer(article);
+                      }}
                     >
-                      <ArticleBadge article={article} />
+                      <span className="flex items-center justify-center gap-2">
+                        <span aria-hidden="true">{ARTICLE_STYLE[article].symbol}</span>
+                        <span>{article.toUpperCase()}</span>
+                      </span>
                       {game.mode === "article_baskets" ? (
                         <Icon
                           name="grid"
-                          className="mx-auto mt-3 size-5 opacity-60"
+                          className="mx-auto mt-2 size-5 opacity-70"
                         />
                       ) : null}
                     </button>

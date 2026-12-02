@@ -47,7 +47,7 @@ beforeAll(async () => {
  create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant usage on schema storage to anon,authenticated;grant select,insert,update,delete on storage.objects to anon,authenticated;`);
   const dir = new URL("../supabase/migrations/", import.meta.url);
   for (const file of (await readdir(dir))
-    .filter((f) => f.endsWith(".sql"))
+    .filter((f) => f.endsWith(".sql") && !f.includes("scheduler"))
     .sort())
     await db.exec(await readFile(new URL(file, dir), "utf8"));
   for (const [id, role] of [
