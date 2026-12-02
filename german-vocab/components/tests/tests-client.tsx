@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/design/icon";
+import { SpeakButton } from "@/components/audio/speak-button";
 import type { QuizQuestion, QuizTest } from "@/app/api/tests/route";
 
 type SubmissionResult = {
@@ -262,9 +263,17 @@ export function TestsClient() {
 
           {question && (
             <div className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
-              <h2 className="text-xl font-black text-[var(--text)] leading-snug">
-                {question.prompt}
-              </h2>
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="text-xl font-black text-[var(--text)] leading-snug">
+                  {question.prompt}
+                </h2>
+                {question.german_hint && (
+                  <SpeakButton
+                    text={question.german_hint}
+                    label="So‘z talaffuzini tinglash"
+                  />
+                )}
+              </div>
 
               <div className="grid gap-3">
                 {question.options.map((opt) => {

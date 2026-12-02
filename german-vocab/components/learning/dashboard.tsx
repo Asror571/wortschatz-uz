@@ -10,6 +10,7 @@ import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { Icon, type IconName } from "@/components/design/icon";
 import { LummeoHeroGraphic } from "@/components/design/brand";
+import { speakGerman } from "@/lib/audio/speak";
 import {
   learningInsights,
   recommendedCategory,
@@ -121,16 +122,12 @@ export function Dashboard() {
   // Sound playing state for word of day
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const playWordAudio = (text: string) => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      setIsPlayingAudio(true);
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "de-DE";
-      utterance.rate = 0.85;
-      utterance.onend = () => setIsPlayingAudio(false);
-      utterance.onerror = () => setIsPlayingAudio(false);
-      window.speechSynthesis.speak(utterance);
-    }
+    speakGerman(text, {
+      rate: 0.85,
+      onStart: () => setIsPlayingAudio(true),
+      onEnd: () => setIsPlayingAudio(false),
+      onError: () => setIsPlayingAudio(false),
+    });
   };
 
   if (!catalog || status !== "ready")

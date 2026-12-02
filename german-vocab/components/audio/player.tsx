@@ -4,6 +4,7 @@ import { useLearning } from "@/components/learning/provider";
 import { useTranslations } from "next-intl";
 import type { Word } from "@/lib/learning/schema";
 import { audioSource, type AudioKind } from "@/lib/audio/client-cache";
+import { speakGerman } from "@/lib/audio/speak";
 import { Button } from "@/components/ui/button";
 export function AudioPlayer({
   word,
@@ -29,22 +30,14 @@ export function AudioPlayer({
 
   const speakFallback = useCallback(
     (slow = false) => {
-      if (
-        !fallbackText ||
-        typeof window === "undefined" ||
-        !("speechSynthesis" in window)
-      ) {
-        return false;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(fallbackText);
-      utterance.lang = "de-DE";
-      utterance.rate = slow ? 0.72 : speed;
-      utterance.onstart = () => setPlaying(true);
-      utterance.onend = () => setPlaying(false);
-      utterance.onerror = () => setPlaying(false);
-      window.speechSynthesis.speak(utterance);
-      return true;
+      if (!fallbackText) return false;
+      return speakGerman(fallbackText, {
+        slow,
+        rate: speed,
+        onStart: () => setPlaying(true),
+        onEnd: () => setPlaying(false),
+        onError: () => setPlaying(false),
+      });
     },
     [fallbackText, speed],
   );

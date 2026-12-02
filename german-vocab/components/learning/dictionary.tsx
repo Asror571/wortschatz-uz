@@ -13,6 +13,7 @@ import { GermanWord } from "./word-card";
 import { WordPicture } from "./word-picture";
 import { visualFor } from "@/lib/learning/visuals";
 import { Icon } from "@/components/design/icon";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { learningStatus } from "@/lib/srs";
 export function Dictionary() {
   const t = useTranslations("Dictionary");
@@ -447,10 +448,10 @@ export function Dictionary() {
           {words.slice(0, limit).map((w) => (
             <article
               key={w.id}
-              className={`surface interactive-card overflow-hidden rounded-2xl ${view === "visual" && expanded === w.id ? "col-span-2 xl:col-span-3" : ""}`}
+              className={`surface interactive-card flex items-center gap-2 overflow-hidden rounded-2xl ${view === "visual" && expanded === w.id ? "col-span-2 xl:col-span-3" : ""}`}
             >
               <button
-                className={`flex w-full gap-3 text-left ${view === "visual" ? "flex-col p-3" : "items-center p-4 sm:p-5"}`}
+                className={`flex min-w-0 flex-1 gap-3 text-left ${view === "visual" ? "flex-col p-3" : "items-center p-4 sm:p-5"}`}
                 aria-expanded={expanded === w.id}
                 aria-haspopup="dialog"
                 onClick={() => setExpanded(expanded === w.id ? null : w.id)}
@@ -502,6 +503,12 @@ export function Dictionary() {
                   className={`size-4 shrink-0 text-[var(--ds-muted)] transition-transform duration-200 ${expanded === w.id ? "rotate-90 text-primary" : ""}`}
                 />
               </button>
+              <div className="pr-3 sm:pr-4 shrink-0">
+                <SpeakButton
+                  text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                  label={`${w.lemma} talaffuzini tinglash`}
+                />
+              </div>
             </article>
           ))}
           {words.length > limit ? (
