@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/design/icon";
 import { SpeakButton } from "@/components/audio/speak-button";
+import { emitXpGain } from "@/components/xp/xp-feedback";
 import type { QuizQuestion, QuizTest } from "@/app/api/tests/route";
 
 type SubmissionResult = {
@@ -12,6 +14,15 @@ type SubmissionResult = {
   total: number;
   percent: number;
   duration_seconds: number;
+  xpBreakdown?: {
+    answersXp: number;
+    completionXp: number;
+    perfectBonusXp: number;
+    totalAwarded: number;
+    capped: boolean;
+    leveledUp: boolean;
+    levelInfo?: { level: number } | null;
+  };
   results: Array<{
     question_id: string;
     selected_answer: string;
@@ -23,6 +34,7 @@ type SubmissionResult = {
 const LEVELS = ["Barchasi", "A1", "A2", "B1", "B2"] as const;
 
 export function TestsClient() {
+  const queryClient = useQueryClient();
   const [tests, setTests] = useState<QuizTest[]>([]);
   const [loading, setLoading] = useState(true);
   const [levelFilter, setLevelFilter] = useState<string>("Barchasi");
@@ -73,13 +85,22 @@ export function TestsClient() {
             })),
           }),
         });
-        const data = await res.json();
+        const data = (await res.json()) as SubmissionResult;
         setResult(data);
+        if (data.xpBreakdown) {
+          emitXpGain({
+            amount: data.xpBreakdown.totalAwarded,
+            leveledUp: data.xpBreakdown.leveledUp,
+            newLevel: data.xpBreakdown.levelInfo?.level,
+            capped: data.xpBreakdown.capped,
+          });
+          void queryClient.invalidateQueries({ queryKey: ["xp-summary"] });
+        }
       } finally {
         setSubmitting(false);
       }
     },
-    [secondsLeft, submitting],
+    [secondsLeft, submitting, queryClient],
   );
 
   useEffect(() => {
@@ -142,11 +163,34 @@ export function TestsClient() {
               </div>
               <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
                 <div className="text-2xl font-black text-[#F59E0B] tabular-nums">
-                  +{result.score * 10} XP
+                  +{result.xpBreakdown?.totalAwarded ?? 0} XP
                 </div>
                 <div className="text-xs font-bold text-[var(--muted)]">Tajriba</div>
               </div>
             </div>
+
+            {result.xpBreakdown && (
+              <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-left text-xs space-y-1.5">
+                <div className="flex justify-between">
+                  <span className="text-[var(--muted)]">To‘g‘ri javoblar ({result.score} × 3 XP)</span>
+                  <span className="font-extrabold text-[var(--text)]">+{result.xpBreakdown.answersXp} XP</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--muted)]">Testni tugatish bonusi</span>
+                  <span className="font-extrabold text-[var(--text)]">+{result.xpBreakdown.completionXp} XP</span>
+                </div>
+                {result.xpBreakdown.perfectBonusXp > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-[var(--muted)]">100% natija bonusi</span>
+                    <span className="font-extrabold text-[#F59E0B]">+{result.xpBreakdown.perfectBonusXp} XP</span>
+                  </div>
+                )}
+                <div className="flex justify-between border-t border-[var(--line)] pt-1.5 font-black text-[var(--indigo)]">
+                  <span>Jami olingan XP</span>
+                  <span>+{result.xpBreakdown.totalAwarded} XP</span>
+                </div>
+              </div>
+            )}
 
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button variant="primary3d" onClick={() => startTest(activeTest)}>

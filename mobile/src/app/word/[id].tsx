@@ -38,41 +38,18 @@ export default function WordDetail() {
           >
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Talaffuzni tinglash"
+              accessibilityLabel="Talaffuzni eshitish"
               onPress={() => void playWordAudio(word)}
               style={{
-                flexDirection: "row",
+                width: 44,
+                height: 44,
                 alignItems: "center",
-                gap: 6,
+                justifyContent: "center",
                 backgroundColor: "#EFECFC",
-                paddingHorizontal: 14,
-                paddingVertical: 10,
                 borderRadius: 14,
               }}
             >
-              <Icon name="volume-high-outline" color="#6654C9" size={18} />
-              <Text style={{ fontSize: 13, fontWeight: "700", color: "#6654C9" }}>
-                Tinglash
-              </Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Sekin tinglash"
-              onPress={() => void playWordAudio(word, { slow: true })}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 6,
-                backgroundColor: "#F6F6FA",
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-                borderRadius: 14,
-              }}
-            >
-              <Icon name="speedometer-outline" color="#686B7D" size={18} />
-              <Text style={{ fontSize: 13, fontWeight: "700", color: "#686B7D" }}>
-                Sekin
-              </Text>
+              <Icon name="volume-high-outline" color="#4338CA" size={22} />
             </Pressable>
           </View>
           {word.plural ? (

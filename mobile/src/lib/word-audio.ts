@@ -15,7 +15,7 @@ export function germanPronunciationText(
 
 export async function speakGermanText(
   text: string,
-  options?: { slow?: boolean; onDone?: () => void },
+  options?: { onDone?: () => void },
 ): Promise<void> {
   const clean = text.trim();
   if (!clean) {
@@ -23,7 +23,7 @@ export async function speakGermanText(
     return;
   }
 
-  const rate = options?.slow ? 0.72 : 0.92;
+  const rate = 0.95;
 
   if (Platform.OS === "web" && typeof window !== "undefined") {
     if ("speechSynthesis" in window) {
@@ -54,7 +54,7 @@ export async function speakGermanText(
 
 export async function playWordAudio(
   word: Word,
-  options?: { kind?: "word" | "example"; slow?: boolean; onDone?: () => void },
+  options?: { kind?: "word" | "example"; onDone?: () => void },
 ): Promise<void> {
   const kind = options?.kind ?? "word";
   const path = kind === "word" ? word.audio_word_url : word.audio_example_url;
@@ -79,11 +79,10 @@ export async function playWordAudio(
           }
           const player = new Audio(json.url);
           activeAudio = player;
-          player.playbackRate = options?.slow ? 0.75 : 1;
+          player.playbackRate = 1;
           player.onended = () => options?.onDone?.();
           player.onerror = () => {
             void speakGermanText(germanPronunciationText(word, kind), {
-              slow: options?.slow,
               onDone: options?.onDone,
             });
           };
@@ -97,7 +96,6 @@ export async function playWordAudio(
   }
 
   await speakGermanText(germanPronunciationText(word, kind), {
-    slow: options?.slow,
     onDone: options?.onDone,
   });
 }

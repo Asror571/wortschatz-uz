@@ -3,12 +3,14 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
 import { BrandLogo } from "@/components/design/brand";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
+import { XP_RULES } from "@/lib/xp/config";
 
 const navigation: {
   href: string;
@@ -83,16 +85,32 @@ export function Shell({
     [catalog, events],
   );
   const streak = useMemo(
-    () => currentStreak(activeDays, new Date(now)) || 7,
+    () => currentStreak(activeDays, new Date(now)),
     [activeDays, now],
   );
 
-  // Dynamic XP calculation (base 1240 XP from Figma + learned words/events)
+  const xpQuery = useQuery<{ totalXp: number }>({
+    queryKey: ["xp-summary", catalog?.user?.id ?? "guest"],
+    enabled: Boolean(catalog?.user),
+    queryFn: async ({ signal }) => {
+      const r = await fetch("/api/xp", { signal });
+      if (!r.ok) return { totalXp: 0 };
+      return r.json();
+    },
+    staleTime: 20_000,
+  });
+
   const xp = useMemo(() => {
-    const wordsSeen =
-      catalog?.words.filter((w) => states[w.id]).length ?? 0;
-    return 1240 + wordsSeen * 15 + events.length * 10;
-  }, [catalog?.words, states, events.length]);
+    if (catalog?.user && typeof xpQuery.data?.totalXp === "number") {
+      return xpQuery.data.totalXp;
+    }
+    const learnedCount =
+      catalog?.words.filter((w) => {
+        const st = states[w.id];
+        return Boolean(st && (st.mastered || st.box > 1 || st.correct_streak > 0));
+      }).length ?? 0;
+    return learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT;
+  }, [catalog?.user, catalog?.words, states, events.length, xpQuery.data?.totalXp]);
 
   // Theme toggle state
   const [theme, setTheme] = useState<"light" | "dark">(() => {

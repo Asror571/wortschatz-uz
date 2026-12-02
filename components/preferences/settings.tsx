@@ -52,7 +52,6 @@ export function Settings() {
     { key: "theme", group: "appearance", options: ["light", "dark", "system"] },
     { key: "effects", group: "appearance", options: [true, false] },
     { key: "autoplay", group: "audio", options: [true, false] },
-    { key: "audio_speed", group: "audio", options: [1, 0.75] },
   ] as const;
   return (
     <Shell>
