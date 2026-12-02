@@ -345,15 +345,16 @@ export function Shell({
               </Link>
 
               {/* Language Switcher Pill (UZ / RU / EN) */}
-              <div className="hidden sm:flex items-center rounded-full border border-[var(--border)] bg-[var(--card)] p-0.5 text-[10px] font-black shadow-xs">
+              <div className="hidden sm:flex items-center rounded-full border border-[var(--line)] bg-[var(--card)] p-1 text-[11px] font-bold">
                 {(["uz", "ru", "en"] as const).map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => switchLocale(code)}
-                    className={`rounded-full px-2 py-0.5 uppercase transition-all ${
+                    style={{ minHeight: 28 }}
+                    className={`rounded-full px-2.5 py-1 uppercase leading-none transition-all ${
                       currentLocale === code
-                        ? "bg-[#4F46E5] text-white shadow-xs"
+                        ? "bg-[#4F46E5] text-white"
                         : "text-[var(--muted)] hover:text-[var(--text)]"
                     }`}
                   >

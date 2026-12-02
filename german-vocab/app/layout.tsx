@@ -3,11 +3,13 @@ import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, getLocale } from "next-intl/server";
 import "./globals.css";
 import { ClientStateProvider } from "@/components/learning/query-provider";
 import { LearningProvider } from "@/components/learning/provider";
+import { TelegramMiniAppProvider } from "@/components/telegram/tma-provider";
 const uiFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-ui",
@@ -36,9 +38,14 @@ export default async function RootLayout({
       }
     >
       <body className={uiFont.variable}>
+        <Script
+          src="https://telegram.org/js/telegram-web-app.js"
+          strategy="beforeInteractive"
+        />
         <NextIntlClientProvider>
           <ClientStateProvider>
             <LearningProvider>
+              <TelegramMiniAppProvider />
               <Experience>
                 <PageMetrics />
                 {children}

@@ -800,3 +800,6 @@ summary {
 .animate-shake {
   animation: 0.35s ease-in-out shake;
 }
+[data-tma="true"] {
+  padding-bottom: env(safe-area-inset-bottom);
+}

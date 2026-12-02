@@ -27,6 +27,7 @@ export default async function Page({
       failed={!!params.error}
       botCodeEnabled={botCodeEnabled}
       botCodeLinked={botCodeLinked}
+      botUsername={serverEnv.TELEGRAM_BOT_USERNAME}
     />
   );
 }

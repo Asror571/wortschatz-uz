@@ -1,4 +1,5 @@
-import { ContentWorkbench } from "@/components/admin/workbench";
+import { PlatformAdmin } from "@/components/admin/platform-admin";
+
 export default function AdminPage() {
-  return <ContentWorkbench />;
+  return <PlatformAdmin />;
 }

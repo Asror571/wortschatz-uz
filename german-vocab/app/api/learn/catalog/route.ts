@@ -3,6 +3,7 @@ import { z } from "zod";
 import { localPilotEnabled } from "@/lib/pilot/config";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { createAdmin } from "@/lib/supabase/admin";
 import { WORD_COLUMNS } from "@/lib/learning/server";
 import { catalogSchema, settingsSchema } from "@/lib/learning/schema";
 import { tashkentDay } from "@/lib/srs";
@@ -117,6 +118,36 @@ export async function GET() {
       ].some((result) => result.error)
     )
       return jsonError("unavailable", 503);
+    if (words.data.length === 0) {
+      try {
+        const admin = createAdmin();
+        const [adminWords, adminLinks] = await Promise.all([
+          readPages((from, to) =>
+            admin
+              .from("words")
+              .select(WORD_COLUMNS)
+              .eq("status", "published")
+              .order("lektion")
+              .order("id")
+              .range(from, to),
+          ),
+          readPages((from, to) =>
+            admin
+              .from("word_categories")
+              .select("word_id,category_id,sort_order")
+              .order("category_id")
+              .order("word_id")
+              .range(from, to),
+          ),
+        ]);
+        if (!adminWords.error && adminWords.data.length > 0) {
+          words.data = adminWords.data;
+          if (!adminLinks.error) links.data = adminLinks.data;
+        }
+      } catch {
+        // Keep empty fallback when service role is not configured
+      }
+    }
     const parsedProfile = profile.data
       ? z
           .object({
