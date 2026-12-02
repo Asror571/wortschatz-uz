@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import type { Word } from "@/lib/learning/schema";
 import { WordPicture } from "./word-picture";
 import { AudioPlayer } from "@/components/audio/player";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { PronounceCheck } from "@/components/audio/pronounce-check";
 const articles = {
   der: { symbol: "■", className: "text-[var(--ds-der)]" },
@@ -43,48 +44,82 @@ export function WordCard({
 }) {
   const t = useTranslations("Study");
   return (
-    <article className="word-face relative overflow-hidden p-6 text-center sm:p-10 shadow-sm">
-      <p className="text-xs font-bold tracking-wider text-[var(--ds-muted)]">
-        {t("word")}
-      </p>
-      <h2 className="mt-5 break-words text-4xl leading-snug font-bold tracking-tight">
+    <article className="word-face relative overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 text-center sm:p-8 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <span className="inline-flex rounded-full bg-[var(--soft)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+          {t("word")}
+        </span>
+        <div className="flex items-center gap-2">
+          {word.article ? (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase text-white ${
+                word.article === "der"
+                  ? "bg-[var(--der)]"
+                  : word.article === "die"
+                    ? "bg-[var(--die)]"
+                    : "bg-[var(--das)]"
+              }`}
+            >
+              {word.article}
+            </span>
+          ) : null}
+          <AudioButton word={word} autoPlay={autoPlay} />
+        </div>
+      </div>
+
+      <h2 className="mt-5 break-words text-3xl sm:text-4xl leading-snug font-black tracking-tight text-[var(--text)]">
         <GermanWord word={word} />
       </h2>
-      {word.plural ? (
-        <p className="mt-3 text-sm text-[var(--ds-muted)]">
-          {t(word.plural_notation ? "pluralNotation" : "plural")}: {word.plural}
-        </p>
-      ) : null}
-      {word.sg_only ? (
-        <p className="mt-2 text-sm text-[var(--ds-muted)]">{t("singularOnly")}</p>
-      ) : null}
-      {word.pl_only ? (
-        <p className="mt-2 text-sm text-[var(--ds-muted)]">{t("pluralOnly")}</p>
-      ) : null}
-      {word.verb_forms ? (
-        <p className="mt-3 text-sm text-[var(--ds-muted)]">{word.verb_forms}</p>
-      ) : null}
-      {word.pos !== "other" ? (
-        <p className="mt-3 inline-flex rounded-lg bg-[var(--surface-blue)] px-3 py-1 text-xs font-semibold text-[var(--ink-blue)]">
-          {t(`partsOfSpeech.${word.pos}`)}
-        </p>
-      ) : null}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {word.plural ? (
+          <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
+            {t(word.plural_notation ? "pluralNotation" : "plural")}: {word.plural}
+          </span>
+        ) : null}
+        {word.sg_only ? (
+          <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
+            {t("singularOnly")}
+          </span>
+        ) : null}
+        {word.pl_only ? (
+          <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
+            {t("pluralOnly")}
+          </span>
+        ) : null}
+        {word.verb_forms ? (
+          <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
+            {word.verb_forms}
+          </span>
+        ) : null}
+        {word.pos !== "other" ? (
+          <span className="inline-flex rounded-xl bg-[var(--indigo-soft)] px-3 py-1 text-xs font-extrabold text-[var(--indigo)]">
+            {t(`partsOfSpeech.${word.pos}`)}
+          </span>
+        ) : null}
+      </div>
       {translation ? (
-        <div className="mt-4">
+        <div className="mt-5">
           <WordPicture word={word} />
         </div>
       ) : null}
       {translation ? (
         <>
-          <p className="mt-6 rounded-2xl border border-border bg-[var(--surface-blue)] p-4 text-xl font-medium text-foreground">
+          <p className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-xl sm:text-2xl font-black text-[var(--text)]">
             {word.translation_uz}
           </p>
           {word.example_de ? (
-            <blockquote className="mt-6 border-l-2 border-primary pl-4 text-left leading-7">
-              <p className="font-medium">{word.example_de}</p>
-              {word.example_uz ? (
-                <p className="mt-1 text-sm text-[var(--ds-muted)]">{word.example_uz}</p>
-              ) : null}
+            <blockquote className="mt-4 flex items-start justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 text-left leading-7">
+              <div className="min-w-0">
+                <p className="font-bold text-[var(--text)]">{word.example_de}</p>
+                {word.example_uz ? (
+                  <p className="mt-1 text-sm text-[var(--muted)]">{word.example_uz}</p>
+                ) : null}
+              </div>
+              <SpeakButton
+                word={word}
+                kind="example"
+                label="Misol gapni tinglash"
+              />
             </blockquote>
           ) : null}
           <div className="mt-4">
