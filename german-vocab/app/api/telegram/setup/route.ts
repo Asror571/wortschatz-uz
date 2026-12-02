@@ -66,6 +66,8 @@ export async function POST(request: Request) {
         callTelegram(token, "setMyCommands", {
           commands: [
             { command: "start", description: "Asosiy menyu va Mini App" },
+            { command: "word", description: "Kun so‘zi (namuna va tarjima)" },
+            { command: "quiz", description: "Tezkor 10 soniyalik savol" },
             { command: "words", description: "Nemis tili so‘zlari lug‘ati" },
             { command: "tests", description: "Interaktiv testlar" },
             { command: "profile", description: "Profil, XP va statistika" },
