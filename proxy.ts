@@ -3,6 +3,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "./lib/env/public";
 export async function proxy(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === "/" &&
+    request.nextUrl.searchParams.has("code")
+  ) {
+    const callbackUrl = new URL(
+      `/auth/callback${request.nextUrl.search}`,
+      request.url,
+    );
+    return NextResponse.redirect(callbackUrl);
+  }
   let response = NextResponse.next({ request });
   const client = createServerClient(
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
