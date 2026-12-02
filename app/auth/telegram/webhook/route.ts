@@ -2,18 +2,140 @@ import { botUpdateSchema, codeDigest, constantEqual, deliveryCode, opaqueSchema 
 import { botConfig, limitedBody, noStore } from "@/lib/auth/bot-server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/auth/http";
+async function sendBotMessage(
+  token: string,
+  chatId: number,
+  text: string,
+  keyboard?: unknown[][],
+) {
+  return fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    signal: AbortSignal.timeout(10000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text,
+      protect_content: true,
+      ...(keyboard ? { reply_markup: { inline_keyboard: keyboard } } : {}),
+    }),
+  });
+}
+
+async function sendDailyWord(token: string, chatId: number, origin: string) {
+  const admin = createAdmin();
+  const { data } = await admin
+    .from("words")
+    .select("lemma, article, plural, translation_uz, example_de, example_uz")
+    .limit(40);
+  const pool = Array.isArray(data) ? data : [];
+  if (!pool.length) {
+    return sendBotMessage(
+      token,
+      chatId,
+      "📖 Kun so‘zi hozircha mavjud emas. Mini App orqali barcha so‘zlarni ko‘ring!",
+      [[{ text: "📚 So‘zlarni ochish", web_app: { url: `${origin}/words` } }]],
+    );
+  }
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  const head = w.article ? `${w.article} ${w.lemma}` : w.lemma;
+  const lines = [
+    `📖 Kun so‘zi: ${head}`,
+    w.plural ? `Ko‘plik: ${w.plural}` : null,
+    `🇺🇿 Ma’nosi: ${w.translation_uz}`,
+    w.example_de ? `\n💬 Misol: ${w.example_de}` : null,
+    w.example_uz ? `(${w.example_uz})` : null,
+  ].filter(Boolean);
+  return sendBotMessage(token, chatId, lines.join("\n"), [
+    [{ text: "🚀 Mini App’da mashq qilish", web_app: { url: `${origin}/words` } }],
+    [{ text: "🔄 Boshqa so‘z", callback_data: "word:next" }],
+  ]);
+}
+
+async function sendMiniQuiz(token: string, chatId: number, origin: string) {
+  const admin = createAdmin();
+  const { data } = await admin
+    .from("words")
+    .select("id, lemma, article, translation_uz")
+    .limit(50);
+  const pool = Array.isArray(data)
+    ? data.filter((item) => item.lemma && item.translation_uz)
+    : [];
+  if (pool.length < 4) {
+    return sendBotMessage(
+      token,
+      chatId,
+      "🎯 Tezkor savol hozircha tayyor emas. Mini App testlaridan foydalaning!",
+      [[{ text: "📝 Testlarni ochish", web_app: { url: `${origin}/tests` } }]],
+    );
+  }
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
+  const target = shuffled[0];
+  const options = [...shuffled].sort(() => Math.random() - 0.5);
+  const head = target.article ? `${target.article} ${target.lemma}` : target.lemma;
+  const keyboard = options.map((opt) => {
+    const isCorrect = opt.id === target.id ? "1" : "0";
+    const ans = target.translation_uz.slice(0, 40);
+    return [
+      {
+        text: opt.translation_uz,
+        callback_data: `quiz:${isCorrect}:${ans}`,
+      },
+    ];
+  });
+  return sendBotMessage(
+    token,
+    chatId,
+    `🎯 Tezkor savol:\n\n“${head}” so‘zining o‘zbekcha ma’nosi nima?`,
+    keyboard,
+  );
+}
+
 export async function POST(request: Request) {
   try {
     const cfg = botConfig();
     if (!constantEqual(request.headers.get("x-telegram-bot-api-secret-token") ?? "", cfg.webhook)) return new Response(null, { status: 401 });
     const raw = await limitedBody(request, 16384);
     const parsed = botUpdateSchema.safeParse(JSON.parse(raw));
-    if (!parsed.success || !parsed.data.message) return Response.json({ ok: true }, { headers: noStore });
+    if (!parsed.success) return Response.json({ ok: true }, { headers: noStore });
+
+    if (parsed.data.callback_query) {
+      const cq = parsed.data.callback_query;
+      const chatId = cq.message?.chat.id;
+      const data = cq.data ?? "";
+      const origin = appOrigin();
+      await fetch(`https://api.telegram.org/bot${cfg.token}/answerCallbackQuery`, {
+        method: "POST",
+        signal: AbortSignal.timeout(10000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ callback_query_id: cq.id }),
+      }).catch(() => undefined);
+      if (chatId) {
+        if (data === "word:next") {
+          await sendDailyWord(cfg.token, chatId, origin);
+        } else if (data === "quiz:next") {
+          await sendMiniQuiz(cfg.token, chatId, origin);
+        } else if (data.startsWith("quiz:")) {
+          const [, flag, ...rest] = data.split(":");
+          const correct = rest.join(":");
+          const replyText =
+            flag === "1"
+              ? `✅ Barakalla! To‘g‘ri javob: ${correct}`
+              : `❌ Xato! To‘g‘ri javob: ${correct}`;
+          await sendBotMessage(cfg.token, chatId, replyText, [
+            [{ text: "🎯 Yana savol", callback_data: "quiz:next" }],
+            [{ text: "📝 To‘liq testlar", web_app: { url: `${origin}/tests` } }],
+          ]);
+        }
+      }
+      return Response.json({ ok: true }, { headers: noStore });
+    }
+
+    if (!parsed.data.message) return Response.json({ ok: true }, { headers: noStore });
     const { update_id, message } = parsed.data;
     if (message.chat.id !== message.from.id) return Response.json({ ok: true });
     const text = (message.text ?? "").trim();
     const match = /^\/start(?:@[A-Za-z0-9_]+)? ([A-Za-z0-9_-]{43})$/.exec(text);
-    const cmdMatch = /^\/(start|help|words|tests|profile)(?:@[A-Za-z0-9_]+)?$/.exec(text);
+    const cmdMatch = /^\/(start|help|words|tests|profile|word|quiz)(?:@[A-Za-z0-9_]+)?$/.exec(text);
     if (!cmdMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
     const user = String(message.from.id), admin = createAdmin();
     const limited = await admin.rpc("consume_rate_limit", { p_key: `bot-login:${user}`, p_limit: 8, p_seconds: 60 });
@@ -21,15 +143,27 @@ export async function POST(request: Request) {
     if (!match) {
       const origin = appOrigin();
       const cmd = cmdMatch?.[1] ?? "start";
+      if (cmd === "word") {
+        const sent = await sendDailyWord(cfg.token, message.chat.id, origin);
+        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+      }
+      if (cmd === "quiz") {
+        const sent = await sendMiniQuiz(cfg.token, message.chat.id, origin);
+        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+      }
       const copy: Record<string, { text: string; keyboard: unknown[][] }> = {
         start: {
           text:
             "🇩🇪 Lummeo’ga xush kelibsiz!\n\n" +
             "Bu yerda nemis tili so‘zlarini mavzular bo‘yicha o‘rganishingiz, talaffuzni tinglashingiz, testlar yechib XP to‘plashingiz mumkin.\n\n" +
-            "Pastdagi tugmalar orqali ilovani oching yoki saytga kiring:",
+            "Pastdagi tugmalar orqali ilovani oching yoki tezkor mashq qiling:",
           keyboard: [
             [{ text: "🌐 Saytga kirish", url: `${origin}/login` }],
             [{ text: "🚀 Ilovani ochish (Mini App)", web_app: { url: origin } }],
+            [
+              { text: "📖 Kun so‘zi", callback_data: "word:next" },
+              { text: "🎯 Tezkor savol", callback_data: "quiz:next" },
+            ],
             [
               { text: "📚 So‘zlar", web_app: { url: `${origin}/words` } },
               { text: "📝 Testlar", web_app: { url: `${origin}/tests` } },
@@ -40,6 +174,8 @@ export async function POST(request: Request) {
           text:
             "ℹ️ Lummeo yordam\n\n" +
             "• /start — Asosiy menyu va Mini App\n" +
+            "• /word — Kun so‘zi (artikl, tarjima, misol)\n" +
+            "• /quiz — Chat ichida tezkor savol\n" +
             "• /words — Mavzular bo‘yicha nemischa so‘zlar\n" +
             "• /tests — Bilimni tekshirish testlari\n" +
             "• /profile — Statistika, XP va daraja\n\n" +

@@ -427,15 +427,34 @@ export function Exercise({
             </p>
           ) : null}
           {mode === "typing" && !assisted ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-3"
-              disabled={busy}
-              onClick={() => setAssisted(true)}
-            >
-              {t("letterHelp")}
-            </Button>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {(["ä", "ö", "ü", "ß"] as const).map((char) => (
+                <button
+                  type="button"
+                  key={`umlaut-${char}`}
+                  className="btn-3d btn-3d-secondary min-h-11 min-w-11 text-base font-extrabold"
+                  disabled={busy}
+                  aria-label={char}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => {
+                    playTactileClick();
+                    triggerHaptic();
+                    insertCharacter(char);
+                  }}
+                >
+                  {char}
+                </button>
+              ))}
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-11"
+                disabled={busy}
+                onClick={() => setAssisted(true)}
+              >
+                {t("letterHelp")}
+              </Button>
+            </div>
           ) : null}
           {mode !== "typing" || assisted ? (
             <div

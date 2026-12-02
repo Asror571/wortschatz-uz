@@ -51,6 +51,7 @@ export function TestsClient() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [onlyMistakes, setOnlyMistakes] = useState(false);
+  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     fetch("/api/tests")
@@ -126,6 +127,8 @@ export function TestsClient() {
     setActiveTest(test);
     setCurrentIndex(0);
     setSelectedAnswers({});
+    setCheckedIds({});
+    setOnlyMistakes(false);
     setSecondsLeft(test.time_limit_seconds);
     setResult(null);
   }
@@ -356,21 +359,29 @@ export function TestsClient() {
               <div className="grid gap-3">
                 {question.options.map((opt) => {
                   const active = selected === opt;
+                  const isChecked = !!checkedIds[question.id];
+                  const isRight = opt === question.correct_answer;
+                  const optionStyle = isChecked
+                    ? isRight
+                      ? "border-[#22C55E] bg-[#22C55E]/15 text-[#15803D] dark:text-[#4ADE80]"
+                      : active
+                        ? "border-[#F43F5E] bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
+                        : "border-[var(--line)] bg-[var(--soft)] text-[var(--muted)] opacity-75"
+                    : active
+                      ? "border-[#4338CA] bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                      : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[var(--line-strong)]";
                   return (
                     <button
                       key={opt}
                       type="button"
+                      disabled={isChecked}
                       onClick={() =>
                         setSelectedAnswers((prev) => ({
                           ...prev,
                           [question.id]: opt,
                         }))
                       }
-                      className={`min-h-12 w-full rounded-2xl border px-4 py-3 text-left text-sm font-bold transition ${
-                        active
-                          ? "border-[#4338CA] bg-[var(--indigo-soft)] text-[var(--indigo)]"
-                          : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[var(--line-strong)]"
-                      }`}
+                      className={`min-h-12 w-full rounded-2xl border px-4 py-3 text-left text-sm font-bold transition ${optionStyle}`}
                     >
                       {opt}
                     </button>
@@ -378,7 +389,28 @@ export function TestsClient() {
                 })}
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-2">
+              {checkedIds[question.id] && (
+                <div
+                  className={`rounded-2xl border p-4 text-sm ${
+                    selected === question.correct_answer
+                      ? "border-[#22C55E]/40 bg-[#22C55E]/10 text-[#15803D] dark:text-[#4ADE80]"
+                      : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"
+                  }`}
+                >
+                  <p className="font-extrabold">
+                    {selected === question.correct_answer
+                      ? "To‘g‘ri javob!"
+                      : `Xato — to‘g‘ri javob: ${question.correct_answer}`}
+                  </p>
+                  {question.explanation_uz && (
+                    <p className="mt-1 text-xs text-[var(--text)]">
+                      {question.explanation_uz}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <Button
                   variant="outline"
                   disabled={currentIndex === 0}
@@ -387,23 +419,39 @@ export function TestsClient() {
                   Oldingi
                 </Button>
 
-                {currentIndex < activeTest.questions.length - 1 ? (
-                  <Button
-                    variant="primary3d"
-                    disabled={!selected}
-                    onClick={() => setCurrentIndex((i) => i + 1)}
-                  >
-                    Keyingi savol
-                  </Button>
-                ) : (
-                  <Button
-                    variant="primary3d"
-                    disabled={submitting || !selected}
-                    onClick={() => finishTest(activeTest, selectedAnswers)}
-                  >
-                    {submitting ? "Tekshirilmoqda..." : "Testni yakunlash"}
-                  </Button>
-                )}
+                <div className="flex items-center gap-2">
+                  {selected && !checkedIds[question.id] && (
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setCheckedIds((prev) => ({
+                          ...prev,
+                          [question.id]: true,
+                        }))
+                      }
+                    >
+                      Tekshirish
+                    </Button>
+                  )}
+
+                  {currentIndex < activeTest.questions.length - 1 ? (
+                    <Button
+                      variant="primary3d"
+                      disabled={!selected}
+                      onClick={() => setCurrentIndex((i) => i + 1)}
+                    >
+                      Keyingi savol
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="primary3d"
+                      disabled={submitting || !selected}
+                      onClick={() => finishTest(activeTest, selectedAnswers)}
+                    >
+                      {submitting ? "Tekshirilmoqda..." : "Testni yakunlash"}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
             );
