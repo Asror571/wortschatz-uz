@@ -79,13 +79,26 @@ export function Dashboard() {
   const userName = catalog?.user?.display_name || "O‘quvchi";
   const firstName = userName.split(" ")[0];
 
-  // Tashkent formatted date capsule (e.g. "M11 30 · Mon")
+  // Tashkent formatted date capsule (e.g. "02-dek · Chor")
   const datePill = useMemo(() => {
     const d = new Date(now);
-    const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
-    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    return `M${m} ${day} · ${weekdays[d.getDay()]}`;
+    const monthsUz = [
+      "yan",
+      "fev",
+      "mar",
+      "apr",
+      "may",
+      "iyn",
+      "iyl",
+      "avg",
+      "sen",
+      "okt",
+      "noy",
+      "dek",
+    ];
+    const weekdaysUz = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"];
+    return `${day}-${monthsUz[d.getMonth()]} · ${weekdaysUz[d.getDay()]}`;
   }, [now]);
 
   // Weekday rhythm calculation

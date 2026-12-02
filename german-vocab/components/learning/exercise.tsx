@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import type { Word, ExerciseMode } from "@/lib/learning/schema";
 import { cloze, german, options, shuffled } from "@/lib/learning/exercises";
 import { Button } from "@/components/ui/button";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { AudioButton, GermanWord, WordCard } from "./word-card";
 import { WordPicture } from "./word-picture";
 import { Icon } from "@/components/design/icon";
@@ -206,15 +207,22 @@ export function Exercise({
                   {word.translation_uz}
                 </p>
                 {word.example_de ? (
-                  <blockquote className="mt-4 border-l-3 border-primary pl-4 text-left">
-                    <p className="text-sm font-bold text-[var(--text)]">
-                      {word.example_de}
-                    </p>
-                    {word.example_uz ? (
-                      <p className="mt-1 text-xs text-[var(--ds-muted)]">
-                        {word.example_uz}
+                  <blockquote className="mt-4 flex items-start justify-between gap-3 border-l-3 border-primary pl-4 text-left">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[var(--text)]">
+                        {word.example_de}
                       </p>
-                    ) : null}
+                      {word.example_uz ? (
+                        <p className="mt-1 text-xs text-[var(--ds-muted)]">
+                          {word.example_uz}
+                        </p>
+                      ) : null}
+                    </div>
+                    <SpeakButton
+                      word={word}
+                      kind="example"
+                      label="Misol gapni tinglash"
+                    />
                   </blockquote>
                 ) : null}
               </div>
