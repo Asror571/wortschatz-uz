@@ -72,11 +72,11 @@ export function Dashboard() {
     [catalog, events],
   );
   const streak = useMemo(
-    () => currentStreak(activeDays, new Date(now)) || 7,
+    () => currentStreak(activeDays, new Date(now)),
     [activeDays, now],
   );
 
-  const userName = catalog?.user?.display_name || "Asror";
+  const userName = catalog?.user?.display_name || "O‘quvchi";
   const firstName = userName.split(" ")[0];
 
   // Tashkent formatted date capsule (e.g. "M11 30 · Mon")

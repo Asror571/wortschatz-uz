@@ -183,7 +183,7 @@ export function Shell({
     };
   }, [path]);
 
-  const userName = catalog?.user?.display_name || "Asror Karimov";
+  const userName = catalog?.user?.display_name || "Mehmon";
 
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
