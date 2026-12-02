@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { GermanWord } from "./word-card";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { WordPicture } from "./word-picture";
 import { Icon } from "@/components/design/icon";
 import { categoryWords, learningInsights } from "@/lib/learning/insights";
@@ -156,6 +157,10 @@ export function LessonDetail({ id }: { id: string }) {
                         : "learning",
                   )}
                 </span>
+                <SpeakButton
+                  text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                  label={`${w.lemma} talaffuzini tinglash`}
+                />
               </article>
             ))}
           </div>

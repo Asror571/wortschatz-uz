@@ -280,7 +280,7 @@ export function WordRow({
           </span>
         </span>
       </button>
-      {word.audio_word_url ? <AudioButton word={word} /> : null}
+      <AudioButton word={word} />
       <StarButton word={word} />
     </div>
   );
