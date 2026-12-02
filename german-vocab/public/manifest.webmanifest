@@ -1,0 +1,19 @@
+{
+  "name": "Lummeo — Bir so‘zdan yangi dunyoga",
+  "short_name": "Lummeo",
+  "description": "O‘zbek tilida so‘zlovchilar uchun nemis tili lug‘atini o‘rganish ilovasi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F8FD",
+  "theme_color": "#4338CA",
+  "orientation": "portrait-primary",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "/lummeo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

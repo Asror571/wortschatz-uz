@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Login } from "@/components/learning/auth";
 import { createClient } from "@/lib/supabase/server";
 import { connectedProviders } from "@/lib/auth/social";
@@ -7,11 +8,14 @@ import { createAdmin } from "@/lib/supabase/admin";
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; manage?: string; bot?: string }>;
 }) {
   const params = await searchParams;
   const client = await createClient();
   const { data } = await client.auth.getUser();
+  if (data.user && !params.manage && !params.bot && !params.error) {
+    redirect("/");
+  }
   const botCodeEnabled = serverEnv.TELEGRAM_CODE_ENABLED === "true";
   const subject = data.user?.identities?.find(i => i.provider === "custom:telegram")?.identity_data?.sub;
   let botCodeLinked = false;

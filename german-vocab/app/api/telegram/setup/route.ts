@@ -33,7 +33,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           menu_button: {
             type: "web_app",
-            text: "Wortschatz UZ",
+            text: "Lummeo",
             web_app: { url: origin },
           },
         }),

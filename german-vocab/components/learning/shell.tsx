@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
+import { BrandLogo } from "@/components/design/brand";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 
@@ -159,7 +160,7 @@ export function Shell({
       };
     }
     return {
-      title: "Wortschatz",
+      title: "Lummeo",
       subtitle: "Nemis tili platformasi",
     };
   }, [path]);
@@ -182,14 +183,9 @@ export function Shell({
             {/* Top Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 px-2 hover:opacity-90 transition-opacity"
+              className="flex items-center px-2 hover:opacity-90 transition-opacity"
             >
-              <span className="brand-mark" aria-hidden="true">
-                w<span className="text-[#ffca62]">.</span>
-              </span>
-              <span className="text-[19px] font-bold tracking-[-0.7px] text-[var(--text)]">
-                wortschatz<span className="text-[#7163df]">.uz</span>
-              </span>
+              <BrandLogo />
             </Link>
 
             {/* Section Label */}
@@ -262,12 +258,20 @@ export function Shell({
               </p>
             </div>
 
+            <Link
+              href="/tests"
+              className="flex items-center justify-between px-2 py-1.5 text-xs font-bold text-[var(--indigo)] hover:opacity-80 transition-opacity"
+            >
+              <span>Daraja testlari (A1–B2)</span>
+              <Icon name="arrow" className="size-3.5" />
+            </Link>
+
             {/* UI Kit & Guide link */}
             <Link
               href="/dev/components"
               className="flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
             >
-              <span>UI Kit &amp; qo‘llanma</span>
+              <span>Brend qo‘llanmasi</span>
               <Icon name="external" className="size-3.5" />
             </Link>
 
@@ -313,14 +317,9 @@ export function Shell({
               {/* Mobile Brand */}
               <Link
                 href="/"
-                className="flex items-center gap-2 lg:hidden text-[17px] font-bold tracking-[-0.5px] text-[var(--text)]"
+                className="flex items-center lg:hidden hover:opacity-90 transition-opacity"
               >
-                <span className="brand-mark" aria-hidden="true">
-                  w<span className="text-[#ffca62]">.</span>
-                </span>
-                <span>
-                  wortschatz<span className="text-[#7163df]">.uz</span>
-                </span>
+                <BrandLogo compact />
               </Link>
             </div>
 

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { WortschatzMascot } from "@/components/design/mascot";
+import { LummeoHeroGraphic, BrandLogo } from "@/components/design/brand";
 import { Icon } from "@/components/design/icon";
 
 export default function WelcomePage() {
@@ -95,7 +95,7 @@ export default function WelcomePage() {
           {/* Right Mascot Hero Card */}
           <div className="flex justify-center">
             <div className="relative w-full max-w-md rounded-[32px] border border-[#DDD6FE] dark:border-indigo-900/50 bg-gradient-to-br from-[#EEECFB] via-[#F4F1FD] to-[#EDE9FE] dark:from-[#1E1B4B]/60 dark:via-[#1E1B4B]/30 dark:to-[#151B33] p-8 sm:p-12 shadow-lg flex flex-col items-center text-center">
-              <WortschatzMascot className="w-56 h-56 sm:w-64 sm:h-64" />
+              <LummeoHeroGraphic className="w-56 h-56 sm:w-64 sm:h-64" />
               
               <div className="mt-6 space-y-2">
                 <div className="flex items-center justify-center gap-2">
@@ -168,7 +168,10 @@ export default function WelcomePage() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--border)] bg-[var(--card)] px-4 sm:px-8 py-6 text-center text-xs text-[var(--muted)]">
-        <p>© 2026 Wortschatz-UZ. Barcha huquqlar himoyalangan.</p>
+        <div className="mb-2 flex justify-center">
+          <BrandLogo compact />
+        </div>
+        <p>© 2026 Lummeo. Barcha huquqlar himoyalangan.</p>
       </footer>
     </div>
   );

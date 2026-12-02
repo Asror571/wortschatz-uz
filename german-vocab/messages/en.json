@@ -1,6 +1,6 @@
 {
   "App": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "GERMAN · UZBEKI",
     "title": "One step every day.",
     "description": "A new place to learn German words with articles.",
@@ -15,7 +15,7 @@
     "footer": "We learn little by little, regularly."
   },
   "Learn": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "GERMAN LANGUAGE · A1.1",
     "headline": "What will we learn today?",
     "greeting": "Hi {name}!",
@@ -140,7 +140,7 @@
     "linkHint": "Connect the second login method from within this account. We will not automatically transfer a method connected to another account.",
     "googleConnected": "Google connected",
     "telegramConnected": "Telegram connected",
-    "brand": "Wortschatz",
+    "brand": "Lummeo",
     "skip": "Go to login form",
     "heroEyebrow": "GERMAN LANGUAGE · UZBEKI HELP",
     "heroTitle": "Small step every day. A big change in memory.",

@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { Icon, type IconName } from "@/components/design/icon";
-import { WortschatzMascot } from "@/components/design/mascot";
+import { LummeoHeroGraphic } from "@/components/design/brand";
 import {
   learningInsights,
   recommendedCategory,
@@ -174,23 +174,24 @@ export function Dashboard() {
       <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
         {/* LEFT COLUMN: HERO BANNER + 3 ENTRY TILES + ACTIONS */}
         <div className="min-w-0 space-y-7">
-          {/* HERO BANNER CARD (Soft Lavender Surface with Mascot) */}
-          <section className="relative overflow-hidden rounded-[24px] border border-[var(--hero-border)] bg-[var(--hero)] p-6 sm:p-8">
+          {/* HERO BANNER CARD (Lummeo Dark Indigo Hero) */}
+          <section className="relative overflow-hidden rounded-[24px] border border-[#2A2490]/40 bg-[var(--hero)] p-6 text-white sm:p-8">
             <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_220px]">
               <div className="min-w-0 z-10">
                 {/* Eyebrow Pill */}
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--card)] px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-[var(--indigo)] border border-[var(--hero-border)]">
-                  <span className="size-1.5 rounded-full bg-[var(--indigo)]" />
-                  BUGUNGI SARMOYANGIZ
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-[#F3F2FF]">
+                  <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+                  BUGUNGI KEYINGI QADAM
                 </span>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight font-bold tracking-tight text-[var(--text)]">
-                  Katta orzular. Kichik qadamlar.
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] leading-tight font-black tracking-tight text-white">
+                  Bir so‘zdan{" "}
+                  <span className="block text-[#B9B1FF]">yangi dunyoga.</span>
                 </h2>
 
-                <p className="mt-3 max-w-md text-sm leading-6 text-[var(--muted)]">
-                  Nemis tilidagi keyingi suhbatingiz bugungi 5 daqiqadan
-                  boshlanadi.
+                <p className="mt-3 max-w-md text-sm leading-6 text-[#BFBCDB]">
+                  Katta suhbatlar kichik darslardan boshlanadi. Bugun o‘zingizga
+                  5 daqiqa ajrating.
                 </p>
 
                 {/* 3D Amber CTA Button */}
@@ -207,7 +208,7 @@ export function Dashboard() {
                             : studyHref
                           : "/games"
                     }
-                    className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border-b-4 border-[#B97610] bg-[#F7B42C] px-7 py-3 text-sm font-bold text-[#352302] transition hover:brightness-105 active:translate-y-1 active:border-b-0"
+                    className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border-b-4 border-[#B45309] bg-[#F59E0B] px-7 py-3 text-sm font-extrabold text-[#17153B] transition hover:brightness-105 active:translate-y-1 active:border-b-0"
                   >
                     <span>
                       {canResume || planned.length
@@ -217,17 +218,17 @@ export function Dashboard() {
                     <Icon name="arrow" className="size-4.5" />
                   </Link>
 
-                  <p className="text-xs font-medium text-[var(--muted)]">
+                  <p className="text-xs font-medium text-[#BFBCDB]">
                     {recommended
                       ? `A1.1 · ${recommended.title_uz}`
-                      : "A1.1 · 4-dars: Meine Familie"}
+                      : "A1.1 · 4-dars · Meine Familie"}
                   </p>
                 </div>
               </div>
 
-              {/* Right Mascot Illustration */}
+              {/* Right Lummeo 3D Brand Illustration */}
               <div className="hidden sm:flex justify-end items-center">
-                <WortschatzMascot className="w-48 h-44 sm:w-52 sm:h-48" />
+                <LummeoHeroGraphic className="w-48 h-44 sm:w-52 sm:h-48" />
               </div>
             </div>
           </section>

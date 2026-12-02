@@ -1,6 +1,6 @@
 {
   "App": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "NEMIS TILI · O‘ZBEKCHA",
     "title": "Har kuni bir qadam.",
     "description": "Nemischa so‘zlarni artikli bilan o‘rganish uchun yangi makon.",
@@ -15,7 +15,7 @@
     "footer": "Oz-ozdan, muntazam o‘rganamiz."
   },
   "Learn": {
-    "name": "Wortschatz",
+    "name": "Lummeo",
     "eyebrow": "NEMIS TILI · A1.1",
     "headline": "Bugun nimani o‘rganamiz?",
     "greeting": "Salom, {name}!",
@@ -140,7 +140,7 @@
     "linkHint": "Ikkinchi kirish usulini shu hisob ichidan ulang. Boshqa hisobga ulangan usulni avtomatik ko‘chirmaymiz.",
     "googleConnected": "Google ulangan",
     "telegramConnected": "Telegram ulangan",
-    "brand": "Wortschatz",
+    "brand": "Lummeo",
     "skip": "Kirish formasiga o‘tish",
     "heroEyebrow": "NEMIS TILI · O‘ZBEKCHA YORDAM",
     "heroTitle": "Har kuni kichik qadam. Xotirada katta o‘zgarish.",

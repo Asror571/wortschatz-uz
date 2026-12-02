@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
-import { WortschatzMascot } from "@/components/design/mascot";
+import { BrandLogo, BrandMark } from "@/components/design/brand";
 
 const SWATCHES = [
-  { name: "Indigo", hex: "#4F46E5", bg: "bg-[#4F46E5]" },
-  { name: "Amber", hex: "#F7B42C", bg: "bg-[#F7B42C]" },
-  { name: "Light", hex: "#F7F8FC", bg: "bg-[#F7F8FC] border border-[var(--line)]" },
-  { name: "Dark", hex: "#0B1020", bg: "bg-[#0B1020]" },
+  { name: "Indigo", hex: "#4338CA", bg: "bg-[#4338CA]" },
+  { name: "Amber", hex: "#F59E0B", bg: "bg-[#F59E0B]" },
+  { name: "Light", hex: "#F8F8FD", bg: "bg-[#F8F8FD] border border-[var(--line)]" },
+  { name: "Dark", hex: "#100F26", bg: "bg-[#100F26]" },
 ];
 
 export default function DevComponentsPage() {
@@ -19,13 +19,16 @@ export default function DevComponentsPage() {
   return (
     <Shell>
       <div className="space-y-6 max-w-5xl">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[var(--text)]">
-            Soft 3D · Wortschatz-UZ
-          </h1>
-          <p className="mt-1.5 text-sm text-[var(--muted)]">
-            01 Foundations / 02 Components / 03 Interaction notes / 04 System states
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--text)]">
+              Lummeo · Brend qo‘llanmasi
+            </h1>
+            <p className="mt-1.5 text-sm text-[var(--muted)]">
+              01 Foundations / 02 Components / 03 Interaction notes / 04 System states
+            </p>
+          </div>
+          <BrandLogo />
         </div>
 
         {/* 01 / Ranglar va tipografiya */}
@@ -139,7 +142,7 @@ export default function DevComponentsPage() {
             Reduced motion sozlamasi hurmat qilinadi. Barcha ekranlar 390px dan desktopgacha moslashadi.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <WortschatzMascot className="w-32 h-28" showBubble={false} />
+            <BrandMark className="w-24 h-24" />
             <Button
               variant="danger3d"
               className={shake ? "animate-shake" : ""}

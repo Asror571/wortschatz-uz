@@ -21,12 +21,19 @@ export async function establishTelegramSession(profile: TelegramProfile) {
 
   const existing = await admin
     .from("users")
-    .select("id,email,is_blocked")
+    .select("id,email")
     .eq("telegram_id", telegramId)
     .maybeSingle();
 
-  if (existing.data?.is_blocked) {
-    throw new Error("Account blocked");
+  if (existing.data?.id) {
+    const blockedCheck = await admin
+      .from("users")
+      .select("is_blocked")
+      .eq("id", existing.data.id)
+      .maybeSingle();
+    if (!blockedCheck.error && blockedCheck.data?.is_blocked) {
+      throw new Error("Account blocked");
+    }
   }
 
   let email = existing.data?.email || fallbackEmail;
@@ -46,7 +53,6 @@ export async function establishTelegramSession(profile: TelegramProfile) {
       },
     });
     if (created.error || !created.data.user) {
-      // Check if auth user already exists by synthetic email
       const list = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
       const found = list.data.users.find((u) => u.email === fallbackEmail);
       if (!found) throw new Error("Unable to create Telegram user");
@@ -57,7 +63,7 @@ export async function establishTelegramSession(profile: TelegramProfile) {
     }
   }
 
-  await admin.from("users").upsert(
+  const fullUpsert = await admin.from("users").upsert(
     {
       id: userId,
       telegram_id: telegramId,
@@ -69,6 +75,19 @@ export async function establishTelegramSession(profile: TelegramProfile) {
     },
     { onConflict: "id" },
   );
+
+  if (fullUpsert.error) {
+    await admin.from("users").upsert(
+      {
+        id: userId,
+        telegram_id: telegramId,
+        auth_provider: "telegram",
+        email,
+        display_name: displayName,
+      },
+      { onConflict: "id" },
+    );
+  }
 
   const link = await admin.auth.admin.generateLink({
     type: "magiclink",
