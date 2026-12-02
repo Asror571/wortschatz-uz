@@ -33,6 +33,12 @@ type SubmissionResult = {
 
 const LEVELS = ["Barchasi", "A1", "A2", "B1", "B2"] as const;
 
+function extractGermanAudioText(q: QuizQuestion): string | null {
+  if (q.german_hint?.trim()) return q.german_hint.trim();
+  const quoted = /[“"„]([^”"“]+)[”"“]/.exec(q.prompt);
+  return quoted?.[1]?.trim() || null;
+}
+
 export function TestsClient() {
   const queryClient = useQueryClient();
   const [tests, setTests] = useState<QuizTest[]>([]);
@@ -44,6 +50,7 @@ export function TestsClient() {
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
+  const [onlyMistakes, setOnlyMistakes] = useState(false);
 
   useEffect(() => {
     fetch("/api/tests")
@@ -209,12 +216,29 @@ export function TestsClient() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-lg font-black text-[var(--text)]">
-              Xatolar tahlili
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-black text-[var(--text)]">
+                Xatolar tahlili
+              </h2>
+              {result.score < result.total && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyMistakes((v) => !v)}
+                  className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
+                    onlyMistakes
+                      ? "border-[#F43F5E] bg-[#F43F5E]/10 text-[#F43F5E]"
+                      : "border-[var(--line)] bg-[var(--card)] text-[var(--muted)]"
+                  }`}
+                >
+                  {onlyMistakes ? "Barchasini ko‘rsatish" : "Faqat xatolar"}
+                </button>
+              )}
+            </div>
             {activeTest.questions.map((q: QuizQuestion, idx: number) => {
               const r = result.results.find((item) => item.question_id === q.id);
               const ok = r?.is_correct ?? false;
+              if (onlyMistakes && ok) return null;
+              const audioText = extractGermanAudioText(q);
               return (
                 <div
                   key={q.id}
@@ -228,15 +252,23 @@ export function TestsClient() {
                     <p className="text-sm font-bold text-[var(--text)]">
                       {idx + 1}. {q.prompt}
                     </p>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
-                        ok
-                          ? "bg-[#22C55E]/15 text-[#15803D] dark:text-[#4ADE80]"
-                          : "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
-                      }`}
-                    >
-                      {ok ? "To‘g‘ri" : "Xato"}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {audioText && (
+                        <SpeakButton
+                          text={audioText}
+                          label="So‘z talaffuzini tinglash"
+                        />
+                      )}
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
+                          ok
+                            ? "bg-[#22C55E]/15 text-[#15803D] dark:text-[#4ADE80]"
+                            : "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
+                        }`}
+                      >
+                        {ok ? "To‘g‘ri" : "Xato"}
+                      </span>
+                    </div>
                   </div>
                   <div className="mt-2 text-xs text-[var(--muted)] space-y-1">
                     <div>
@@ -305,15 +337,17 @@ export function TestsClient() {
             />
           </div>
 
-          {question && (
+          {question && (() => {
+            const promptAudio = extractGermanAudioText(question);
+            return (
             <div className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-xl font-black text-[var(--text)] leading-snug">
                   {question.prompt}
                 </h2>
-                {question.german_hint && (
+                {promptAudio && (
                   <SpeakButton
-                    text={question.german_hint}
+                    text={promptAudio}
                     label="So‘z talaffuzini tinglash"
                   />
                 )}
@@ -372,7 +406,8 @@ export function TestsClient() {
                 )}
               </div>
             </div>
-          )}
+            );
+          })()}
         </div>
       </Shell>
     );
