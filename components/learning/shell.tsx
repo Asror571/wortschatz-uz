@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
-import { BrandLogo } from "@/components/design/brand";
+import { BrandLogo, BrandMark } from "@/components/design/brand";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
@@ -186,7 +186,7 @@ export function Shell({
   const userName = catalog?.user?.display_name || "Asror Karimov";
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col lg:flex-row">
+    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"
@@ -194,33 +194,47 @@ export function Shell({
         {t("skipContent")}
       </a>
 
-      {/* DESKTOP PERSISTENT SIDEBAR (w-[228px]) - Matches Figma 1:1 */}
+      {/* TABLET COLLAPSED (w-[76px]) & DESKTOP FULL SIDEBAR (w-[228px]) */}
       {!immersive && (
-        <aside className="hidden lg:flex w-[228px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] px-5 py-8 min-h-screen sticky top-0 z-30 select-none">
+        <aside className="hidden md:flex md:w-[76px] lg:w-[228px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] md:px-3 lg:px-5 py-6 lg:py-8 min-h-screen sticky top-0 z-30 select-none transition-[width]">
           <div className="flex flex-col">
             {/* Top Brand Logo */}
             <Link
               href="/"
-              className="flex items-center px-2 hover:opacity-90 transition-opacity"
+              aria-label="Lummeo"
+              className="flex items-center justify-center lg:justify-start lg:px-2 hover:opacity-90 transition-opacity"
             >
-              <BrandLogo />
+              <span className="lg:hidden">
+                <BrandMark className="h-9 w-9" />
+              </span>
+              <span className="hidden lg:inline-flex">
+                <BrandLogo />
+              </span>
             </Link>
 
             {/* Section Label */}
-            <div className="mt-7 mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+            <div className="hidden lg:block mt-7 mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
               SIZNING SAYOHATINGIZ
             </div>
 
             {/* Navigation Links */}
-            <nav className="space-y-1.5" aria-label="Asosiy menyu">
+            <nav className="mt-6 lg:mt-0 space-y-1.5" aria-label="Asosiy menyu">
               {navigation.map(({ href, label, icon, badgeDot }) => {
                 const active = isTabActive(href, path);
+                const text =
+                  label === "home"
+                    ? "Bosh sahifa"
+                    : label === "dictionary"
+                      ? "Lug‘at"
+                      : t(label);
                 return (
                   <Link
                     key={href}
                     href={href}
+                    title={text}
+                    aria-label={text}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between min-h-[44px] rounded-2xl px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                    className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                       active
                         ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
                         : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
@@ -238,18 +252,12 @@ export function Shell({
                           </span>
                         ) : null}
                       </span>
-                      <span>
-                        {label === "home"
-                          ? "Bosh sahifa"
-                          : label === "dictionary"
-                            ? "Lug‘at"
-                            : t(label)}
-                      </span>
+                      <span className="hidden lg:inline">{text}</span>
                     </div>
 
                     {/* Orange notification dot for games */}
                     {badgeDot && (
-                      <span className="size-2 rounded-full bg-[#F59E0B]" />
+                      <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
                     )}
                   </Link>
                 );
@@ -260,7 +268,7 @@ export function Shell({
           {/* Bottom Sidebar Widgets (Motivation Card + UI Kit Link + User Profile) */}
           <div className="flex flex-col gap-3 pt-4 mt-6">
             {/* Motivation Card */}
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
+            <div className="hidden lg:block rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
               <span className="text-lg leading-none" aria-hidden="true">
                 🌱
               </span>
@@ -278,16 +286,19 @@ export function Shell({
 
             <Link
               href="/tests"
-              className="flex items-center justify-between px-2 py-1.5 text-xs font-bold text-[var(--indigo)] hover:opacity-80 transition-opacity"
+              title="Daraja testlari (A1–B2)"
+              aria-label="Daraja testlari (A1–B2)"
+              className="flex min-h-11 items-center justify-center lg:justify-between px-2 py-1.5 text-xs font-bold text-[var(--indigo)] hover:opacity-80 transition-opacity"
             >
-              <span>Daraja testlari (A1–B2)</span>
-              <Icon name="arrow" className="size-3.5" />
+              <span className="hidden lg:inline">Daraja testlari (A1–B2)</span>
+              <Icon name="check" className="size-4 lg:hidden" />
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
             </Link>
 
             {/* UI Kit & Guide link */}
             <Link
               href="/dev/components"
-              className="flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
+              className="hidden lg:flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
             >
               <span>Brend qo‘llanmasi</span>
               <Icon name="external" className="size-3.5" />
@@ -296,12 +307,13 @@ export function Shell({
             {/* User Profile Card at Bottom */}
             <Link
               href="/profile"
-              className="flex items-center gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
+              title={userName}
+              className="flex items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
               <div className="size-9 rounded-full bg-[#e6effb] flex items-center justify-center text-base shrink-0">
                 👨🏻‍💻
               </div>
-              <div className="min-w-0 flex-1">
+              <div className="hidden lg:block min-w-0 flex-1">
                 <p className="truncate text-xs font-bold text-[var(--text)]">
                   {userName}
                 </p>
@@ -309,7 +321,7 @@ export function Shell({
                   A1 · Boshlang‘ich
                 </p>
               </div>
-              <Icon name="chevron" className="size-4 shrink-0 text-[var(--muted)]" />
+              <Icon name="chevron" className="hidden lg:block size-4 shrink-0 text-[var(--muted)]" />
             </Link>
           </div>
         </aside>
@@ -319,10 +331,10 @@ export function Shell({
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* TOP HEADER BAR (Breadcrumbs & Global Status Badges) */}
         <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md transition-colors">
-          <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-            {/* Left: Breadcrumbs on Desktop, Brand on Mobile */}
+          <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+            {/* Left: Breadcrumbs on Tablet/Desktop, Brand on Mobile */}
             <div className="flex items-center gap-3 min-w-0">
-              <div className="hidden lg:flex items-center gap-2 text-sm">
+              <div className="hidden md:flex items-center gap-2 text-sm">
                 <span className="font-extrabold text-[var(--text)]">
                   {breadcrumb.title}
                 </span>
@@ -335,14 +347,14 @@ export function Shell({
               {/* Mobile Brand */}
               <Link
                 href="/"
-                className="flex items-center lg:hidden hover:opacity-90 transition-opacity"
+                className="flex items-center md:hidden hover:opacity-90 transition-opacity"
               >
                 <BrandLogo compact />
               </Link>
             </div>
 
             {/* Right: Badges (Streak, XP, Theme, Notifications) */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               {/* Streak Capsule */}
               <Link
                 href="/progress"
@@ -419,7 +431,7 @@ export function Shell({
           className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
             immersive
               ? "py-4 max-w-[900px]"
-              : "py-6 pb-28 lg:py-8 lg:pb-12 max-w-[1440px]"
+              : "py-6 pb-28 md:py-8 md:pb-12 max-w-[1440px]"
           }`}
         >
           {/* Pending merge alert */}
@@ -498,11 +510,11 @@ export function Shell({
         </div>
       </div>
 
-      {/* MOBILE BOTTOM NAVIGATION BAR (Fixed at bottom on mobile screens) */}
+      {/* MOBILE BOTTOM NAVIGATION BAR (Phones < 768px) */}
       {!immersive && (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden shadow-lg"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] md:hidden shadow-lg"
         >
           {navigation.map(({ href, label, icon, badgeDot }) => {
             const active = isTabActive(href, path);
@@ -511,7 +523,7 @@ export function Shell({
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-bold active:scale-95 transition-all duration-150 ${
+                className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-bold active:scale-95 transition-all duration-150 ${
                   active
                     ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400"
                     : "text-[var(--muted)] hover:text-[var(--text)]"

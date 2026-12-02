@@ -804,6 +804,20 @@ summary {
 .animate-shake {
   animation: 0.35s ease-in-out shake;
 }
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
 [data-tma="true"] {
-  padding-bottom: env(safe-area-inset-bottom);
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  padding-top: var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
