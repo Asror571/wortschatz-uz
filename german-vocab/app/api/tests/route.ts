@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { XP_RULES } from "@/lib/xp/config";
+import { awardXpEvents, type XpAwardResult } from "@/lib/xp/server";
+import { tashkentDay } from "@/lib/srs";
 
 export type QuizQuestion = {
   id: string;
@@ -194,11 +197,19 @@ export async function POST(request: NextRequest) {
   const score = results.filter((r) => r.is_correct).length;
   const total = results.length;
 
+  let xpResult: XpAwardResult | null = null;
+  const answersXpPotential = score * XP_RULES.TEST_ANSWER_CORRECT;
+  const completionXpPotential = total > 0 ? XP_RULES.TEST_COMPLETE : 0;
+  const perfectBonusPotential =
+    total > 0 && score === total ? XP_RULES.TEST_PERFECT_BONUS : 0;
+
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
+
+    let attemptId = `${test_id}:${tashkentDay(new Date())}`;
 
     // Persist attempt if user is logged in and test_id is a real UUID
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
@@ -219,6 +230,7 @@ export async function POST(request: NextRequest) {
         .single();
 
       if (attempt) {
+        attemptId = attempt.id;
         await admin.from("test_answers").insert(
           results.map((r) => ({
             attempt_id: attempt.id,
@@ -228,6 +240,35 @@ export async function POST(request: NextRequest) {
           })),
         );
       }
+    }
+
+    if (user) {
+      const grants = [];
+      if (answersXpPotential > 0) {
+        grants.push({
+          type: "test_answer" as const,
+          sourceType: "test_answers",
+          sourceId: attemptId,
+          amount: answersXpPotential,
+        });
+      }
+      if (completionXpPotential > 0) {
+        grants.push({
+          type: "test_complete" as const,
+          sourceType: "test_complete",
+          sourceId: attemptId,
+          amount: completionXpPotential,
+        });
+      }
+      if (perfectBonusPotential > 0) {
+        grants.push({
+          type: "test_perfect" as const,
+          sourceType: "test_perfect",
+          sourceId: attemptId,
+          amount: perfectBonusPotential,
+        });
+      }
+      xpResult = await awardXpEvents(user.id, grants);
     }
   } catch {
     // Non-blocking persistence
@@ -239,5 +280,19 @@ export async function POST(request: NextRequest) {
     percent: total > 0 ? Math.round((score / total) * 100) : 0,
     duration_seconds,
     results,
+    xpBreakdown: {
+      answersXp: xpResult?.awardedByType.test_answer ?? answersXpPotential,
+      completionXp: xpResult?.awardedByType.test_complete ?? completionXpPotential,
+      perfectBonusXp: xpResult?.awardedByType.test_perfect ?? perfectBonusPotential,
+      totalAwarded:
+        xpResult?.awardedTotal ??
+        answersXpPotential + completionXpPotential + perfectBonusPotential,
+      totalXp: xpResult?.totalXp ?? null,
+      todayXp: xpResult?.todayXp ?? null,
+      dailyCap: xpResult?.dailyCap ?? null,
+      capped: xpResult?.capped ?? false,
+      leveledUp: xpResult?.leveledUp ?? false,
+      levelInfo: xpResult?.levelInfo ?? null,
+    },
   });
 }

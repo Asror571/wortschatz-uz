@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
+import { XP_RULES, levelFromXp } from "@/lib/xp/config";
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 
@@ -93,6 +94,7 @@ export function computeProfileStats(input: {
   activeDays: string[];
   daily: { reviews: number; correct: number };
   testAttempts?: Array<{ score: number; total_questions: number }>;
+  serverTotalXp?: number | null;
   now: Date;
 }) {
   const learnedWords = input.words.filter((w) => {
@@ -109,7 +111,15 @@ export function computeProfileStats(input: {
   const { average: testAverage, count: testCount } = computeTestAverage(
     input.testAttempts ?? [],
   );
-  const xp = learnedWords * 15 + input.daily.correct * 10 + testCount * 50;
+  const computedGuestXp =
+    learnedWords * XP_RULES.NEW_WORD +
+    input.daily.correct * XP_RULES.REVIEW_CORRECT +
+    testCount * XP_RULES.TEST_COMPLETE;
+  const xp =
+    typeof input.serverTotalXp === "number"
+      ? input.serverTotalXp
+      : computedGuestXp;
+  const levelInfo = levelFromXp(xp);
   const heatmap = build84DayHeatmap(input.activeDays, input.now);
 
   const badges: BadgeItem[] = [
@@ -155,6 +165,7 @@ export function computeProfileStats(input: {
     testAverage,
     testCount,
     xp,
+    levelInfo,
     heatmap,
     badges,
   };

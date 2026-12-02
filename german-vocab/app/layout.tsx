@@ -11,6 +11,7 @@ import { ClientStateProvider } from "@/components/learning/query-provider";
 import { LearningProvider } from "@/components/learning/provider";
 import { TelegramMiniAppProvider } from "@/components/telegram/tma-provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
+import { XpFeedbackOverlay } from "@/components/xp/xp-feedback";
 const uiFont = Nunito({
   subsets: ["latin"],
   variable: "--font-ui",
@@ -62,6 +63,7 @@ export default async function RootLayout({
             <LearningProvider>
               <TelegramMiniAppProvider />
               <RegisterServiceWorker />
+              <XpFeedbackOverlay />
               <Experience>
                 <PageMetrics />
                 {children}

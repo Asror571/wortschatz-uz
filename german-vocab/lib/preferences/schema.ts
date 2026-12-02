@@ -5,7 +5,6 @@ export const experienceSchema = z.object({
   session_length: z
     .union([z.literal(5), z.literal(10), z.literal(20)])
     .default(10),
-  audio_speed: z.union([z.literal(0.75), z.literal(1)]).default(1),
 });
 export const preferenceInputSchema = experienceSchema
   .extend({

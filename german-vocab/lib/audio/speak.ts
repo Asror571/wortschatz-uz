@@ -1,40 +1,93 @@
 let activeAudio: HTMLAudioElement | null = null;
+let lastTriggerAt = 0;
+
+export type AudioCallbacks = {
+  onLoading?: () => void;
+  onStart?: () => void;
+  onEnd?: () => void;
+  onError?: () => void;
+};
+
+export function stopAllAudio() {
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore synthesis cancel errors
+    }
+  }
+  if (activeAudio) {
+    try {
+      activeAudio.onplay = null;
+      activeAudio.onended = null;
+      activeAudio.onpause = null;
+      activeAudio.onerror = null;
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    } catch {
+      // Ignore audio pause errors
+    }
+    activeAudio = null;
+  }
+}
+
+export function playAudioUrl(
+  url: string,
+  callbacks?: AudioCallbacks,
+): Promise<boolean> {
+  if (typeof window === "undefined" || !url) return Promise.resolve(false);
+
+  stopAllAudio();
+  callbacks?.onLoading?.();
+
+  const audio = new Audio(url);
+  audio.playbackRate = 1;
+  activeAudio = audio;
+
+  return new Promise<boolean>((resolve) => {
+    audio.onplay = () => callbacks?.onStart?.();
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      callbacks?.onEnd?.();
+    };
+    audio.onpause = () => {
+      if (activeAudio === audio) activeAudio = null;
+      callbacks?.onEnd?.();
+    };
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      callbacks?.onError?.();
+      resolve(false);
+    };
+
+    audio
+      .play()
+      .then(() => resolve(true))
+      .catch(() => {
+        if (activeAudio === audio) activeAudio = null;
+        callbacks?.onError?.();
+        resolve(false);
+      });
+  });
+}
 
 export function speakGerman(
   text: string,
-  options?: {
-    slow?: boolean;
-    rate?: number;
-    onStart?: () => void;
-    onEnd?: () => void;
-    onError?: () => void;
-  },
+  callbacks?: AudioCallbacks,
 ): boolean {
   const clean = text.trim();
   if (!clean || typeof window === "undefined") return false;
 
-  const slow = options?.slow ?? false;
-  const rate = slow ? 0.72 : (options?.rate ?? 0.95);
+  const now = Date.now();
+  if (now - lastTriggerAt < 120) return true;
+  lastTriggerAt = now;
+
+  stopAllAudio();
 
   const playServerTts = () => {
-    try {
-      if (activeAudio) {
-        activeAudio.pause();
-        activeAudio = null;
-      }
-      const url = `/api/tts?text=${encodeURIComponent(clean)}${slow ? "&slow=1" : ""}`;
-      const audio = new Audio(url);
-      activeAudio = audio;
-      audio.playbackRate = slow ? 0.85 : Math.min(1.3, Math.max(0.7, rate));
-      audio.onplay = () => options?.onStart?.();
-      audio.onended = () => options?.onEnd?.();
-      audio.onerror = () => options?.onError?.();
-      void audio.play().catch(() => options?.onError?.());
-      return true;
-    } catch {
-      options?.onError?.();
-      return false;
-    }
+    const url = `/api/tts?text=${encodeURIComponent(clean)}`;
+    void playAudioUrl(url, callbacks);
+    return true;
   };
 
   if ("speechSynthesis" in window) {
@@ -44,12 +97,11 @@ export function speakGerman(
     );
     if (hasGermanVoice || voices.length === 0) {
       try {
-        window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.lang = "de-DE";
-        utterance.rate = rate;
-        utterance.onstart = () => options?.onStart?.();
-        utterance.onend = () => options?.onEnd?.();
+        utterance.rate = 0.95;
+        utterance.onstart = () => callbacks?.onStart?.();
+        utterance.onend = () => callbacks?.onEnd?.();
         utterance.onerror = () => {
           playServerTts();
         };

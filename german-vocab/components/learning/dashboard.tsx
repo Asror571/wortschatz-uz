@@ -123,7 +123,6 @@ export function Dashboard() {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const playWordAudio = (text: string) => {
     speakGerman(text, {
-      rate: 0.85,
       onStart: () => setIsPlayingAudio(true),
       onEnd: () => setIsPlayingAudio(false),
       onError: () => setIsPlayingAudio(false),

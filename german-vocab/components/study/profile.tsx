@@ -93,6 +93,17 @@ export function ProfileHome() {
     [isSignedIn, catalog?.active_days, events],
   );
 
+  const xpQuery = useQuery<{ totalXp: number; todayXp: number; dailyCap: number; capped: boolean }>({
+    queryKey: ["xp-summary", catalog?.user?.id ?? "guest"],
+    enabled: status === "ready" && Boolean(catalog?.user),
+    queryFn: async ({ signal }) => {
+      const res = await fetch("/api/xp", { signal });
+      if (!res.ok) return { totalXp: 0, todayXp: 0, dailyCap: 300, capped: false };
+      return res.json();
+    },
+    staleTime: 20_000,
+  });
+
   const stats = useMemo(
     () =>
       computeProfileStats({
@@ -101,9 +112,19 @@ export function ProfileHome() {
         activeDays,
         daily,
         testAttempts: profile?.test_attempts ?? [],
+        serverTotalXp: isSignedIn ? (xpQuery.data?.totalXp ?? null) : null,
         now: new Date(now),
       }),
-    [catalog?.words, states, activeDays, daily, profile?.test_attempts, now],
+    [
+      catalog?.words,
+      states,
+      activeDays,
+      daily,
+      profile?.test_attempts,
+      isSignedIn,
+      xpQuery.data?.totalXp,
+      now,
+    ],
   );
 
   const displayName =
@@ -137,7 +158,6 @@ export function ProfileHome() {
           theme: "light",
           effects: true,
           autoplay: true,
-          audio_speed: 1,
         },
       ),
     [catalog?.settings],
@@ -614,6 +634,30 @@ export function ProfileHome() {
                   </div>
                 ))}
               </div>
+
+              {/* XP Level Progress Bar */}
+              <div className="mt-5 rounded-2xl bg-[var(--soft)] p-4">
+                <div className="flex items-center justify-between text-xs font-bold">
+                  <span className="text-[var(--indigo)]">
+                    Daraja {stats.levelInfo.level}
+                  </span>
+                  <span className="text-[var(--muted)] tabular-nums">
+                    {formatCompactNumber(stats.levelInfo.remainingXp, locale)} XP qoldi
+                  </span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuenow={stats.levelInfo.percent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--track)]"
+                >
+                  <div
+                    className="h-full rounded-full bg-[var(--primary)] transition-all duration-500 motion-reduce:transition-none"
+                    style={{ width: `${stats.levelInfo.percent}%` }}
+                  />
+                </div>
+              </div>
             </section>
 
             {/* Edit Profile Form */}
@@ -871,24 +915,6 @@ export function ProfileHome() {
                     <option value="light">{t("themeLight")}</option>
                     <option value="dark">{t("themeDark")}</option>
                     <option value="system">{t("themeSystem")}</option>
-                  </select>
-                </label>
-
-                {/* Audio Speed */}
-                <label className="flex min-h-16 items-center justify-between gap-3 text-sm text-[var(--text)]">
-                  <span>{t("audioSpeedLabel")}</span>
-                  <select
-                    aria-label={t("audioSpeedLabel")}
-                    value={String(settings.audio_speed)}
-                    onChange={(e) =>
-                      void saveSettings({
-                        audio_speed: Number(e.target.value) as 1 | 0.75,
-                      })
-                    }
-                    className="min-h-11 rounded-xl border border-[var(--line)] bg-[var(--soft)] px-4 text-xs font-bold text-[var(--text)]"
-                  >
-                    <option value="1">1.0x</option>
-                    <option value="0.75">0.75x</option>
                   </select>
                 </label>
 
