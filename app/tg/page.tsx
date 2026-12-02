@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { Dashboard } from "@/components/learning/dashboard";
 
 type TgWebApp = {
@@ -28,6 +29,7 @@ type TgWebApp = {
 
 export default function TelegramMiniAppPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const win = window as unknown as { Telegram?: { WebApp?: TgWebApp } };
@@ -53,9 +55,17 @@ export default function TelegramMiniAppPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ initData: tg.initData }),
-      }).catch(() => undefined);
+      })
+        .then((res) => {
+          if (res.ok) {
+            void queryClient.invalidateQueries({ queryKey: ["catalog"] });
+            void queryClient.invalidateQueries({ queryKey: ["xp-summary"] });
+            void queryClient.invalidateQueries({ queryKey: ["profile"] });
+          }
+        })
+        .catch(() => undefined);
     }
-  }, [router]);
+  }, [router, queryClient]);
 
   return <Dashboard />;
 }
