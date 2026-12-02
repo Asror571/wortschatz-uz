@@ -1,4 +1,3 @@
-import "server-only";
 import { createAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 

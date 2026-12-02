@@ -20,6 +20,29 @@ export function TelegramCode({ botUrl, username, expiresAt }: { botUrl: string |
     const first = setTimeout(update, 0), timer = setInterval(update, 1000);
     return () => { clearTimeout(first); clearInterval(timer); };
   }, [expiresAt]);
+
+  // 1-Click Auto-Login polling: as soon as user taps Start in Telegram, log in automatically
+  useEffect(() => {
+    if (!botUrl || remaining === 0) return;
+    let active = true;
+    const poll = async () => {
+      try {
+        const res = await fetch("/api/auth/telegram/poll", { cache: "no-store" });
+        if (!res.ok || !active) return;
+        const data = (await res.json()) as { authenticated?: boolean; redirectTo?: string };
+        if (data.authenticated && data.redirectTo && active) {
+          window.location.assign(data.redirectTo);
+        }
+      } catch {
+        // Ignore transient network errors while polling
+      }
+    };
+    const id = setInterval(() => void poll(), 1500);
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, [botUrl, remaining]);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!/^\d{6}$/.test(code) || busy) return;
     setBusy(true); setFailed(false);
