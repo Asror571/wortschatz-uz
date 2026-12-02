@@ -44,6 +44,20 @@ export function Login({
     setBusy(true);
     setError(false);
     try {
+      const tgInitData =
+        typeof window !== "undefined"
+          ? window.Telegram?.WebApp?.initData
+          : undefined;
+      if (provider === "telegram" && intent === "login" && tgInitData) {
+        const webAppRes = await fetch("/api/auth/telegram/webapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ initData: tgInitData }),
+        });
+        if (!webAppRes.ok) throw new Error("webapp_auth");
+        window.location.assign("/");
+        return;
+      }
       const response = await fetch(`/auth/social/${provider}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
