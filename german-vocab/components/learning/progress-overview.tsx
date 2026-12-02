@@ -5,6 +5,7 @@ import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { Icon } from "@/components/design/icon";
 import { GermanWord } from "./word-card";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { learningInsights } from "@/lib/learning/insights";
 import { tashkentDay } from "@/lib/srs";
 import { evaluate } from "@/lib/learning/exercises";
@@ -154,13 +155,19 @@ export function ProgressOverview() {
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {info.difficult.slice(0, 6).map((w) => (
-              <li key={w.id} className="card-3d card-3d-interactive p-4">
-                <p className="font-extrabold">
-                  <GermanWord word={w} />
-                </p>
-                <p className="mt-2 text-xs text-[var(--ds-muted)]">
-                  {w.translation_uz}
-                </p>
+              <li key={w.id} className="card-3d card-3d-interactive flex items-center justify-between gap-3 p-4">
+                <div className="min-w-0">
+                  <p className="font-extrabold">
+                    <GermanWord word={w} />
+                  </p>
+                  <p className="mt-2 text-xs text-[var(--ds-muted)]">
+                    {w.translation_uz}
+                  </p>
+                </div>
+                <SpeakButton
+                  text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                  label={`${w.lemma} talaffuzini tinglash`}
+                />
               </li>
             ))}
           </ul>

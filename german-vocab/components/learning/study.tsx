@@ -9,6 +9,7 @@ import { useLearning } from "./provider";
 import { LoadingOrEmpty, Shell } from "./shell";
 import { Exercise, Matching } from "./exercise";
 import { WordCard, GermanWord } from "./word-card";
+import { SpeakButton } from "@/components/audio/speak-button";
 import { Button } from "@/components/ui/button";
 import { tashkentDay } from "@/lib/srs";
 import { useJourney, resumable } from "@/lib/navigation/store";
@@ -745,14 +746,20 @@ export function Study({
                 {difficult.map((w) => (
                   <li
                     key={w.id}
-                    className="rounded-2xl border border-border bg-[var(--ds-surface)] p-4 shadow-xs"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-[var(--ds-surface)] p-4 shadow-xs"
                   >
-                    <p className="font-semibold">
-                      <GermanWord word={w} />
-                    </p>
-                    <p className="mt-2 text-sm text-[var(--ds-muted)]">
-                      {w.translation_uz}
-                    </p>
+                    <div className="min-w-0">
+                      <p className="font-semibold">
+                        <GermanWord word={w} />
+                      </p>
+                      <p className="mt-2 text-sm text-[var(--ds-muted)]">
+                        {w.translation_uz}
+                      </p>
+                    </div>
+                    <SpeakButton
+                      text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                      label={`${w.lemma} talaffuzini tinglash`}
+                    />
                   </li>
                 ))}
               </ul>
