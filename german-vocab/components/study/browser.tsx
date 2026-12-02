@@ -198,21 +198,21 @@ export function CollectionBrowser({
                       Jarayonda
                     </span>
                   ) : null}
-                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-blue)]/60 px-3 py-1 text-xs font-bold text-[var(--muted)]">
+                  <span className="rounded-full border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-extrabold text-[var(--muted)]">
                     {collectionLevel(c.id, words)}
                   </span>
                 </div>
                 {selecting ? (
                   <span
                     aria-hidden="true"
-                    className={`flex size-7 items-center justify-center rounded-full border ${selected.includes(c.id) ? "border-primary bg-primary text-white" : "border-[var(--border)]"}`}
+                    className={`flex size-7 items-center justify-center rounded-full border ${selected.includes(c.id) ? "border-[#4F46E5] bg-[#4F46E5] text-white" : "border-[var(--line)]"}`}
                   >
                     {selected.includes(c.id) ? (
                       <Icon name="check" className="size-4" />
                     ) : null}
                   </span>
                 ) : (
-                  <Icon name="chevron" className="size-4 text-primary" />
+                  <Icon name="chevron" className="size-4 text-[var(--indigo)]" />
                 )}
               </div>
               <h2 className="mt-4 text-lg font-black text-[var(--text)] tracking-tight">
@@ -229,15 +229,15 @@ export function CollectionBrowser({
                   ? ` · ${t("minutes", { count: Math.max(1, Math.ceil(words.length / 2)) })}`
                   : ""}
               </p>
-              <div className="mt-4 w-full h-2 rounded-full bg-[var(--surface-blue)] overflow-hidden">
+              <div className="mt-4 w-full h-2 rounded-full bg-[var(--track)] overflow-hidden">
                 <div
                   style={{ width: `${progress.percent}%` }}
                   className={`h-full rounded-full transition-all duration-300 ${
                     isDone
                       ? "bg-emerald-500"
                       : isInProgress
-                        ? "bg-amber-500"
-                        : "bg-primary"
+                        ? "bg-[#F59E0B]"
+                        : "bg-[#4F46E5]"
                   }`}
                 />
               </div>
@@ -252,7 +252,7 @@ export function CollectionBrowser({
               role="checkbox"
               aria-checked={selected.includes(c.id)}
               onClick={() => toggle(c.id)}
-              className={`collection-card card-3d card-3d-interactive w-full p-5 sm:p-6 text-left ${selected.includes(c.id) ? "border-primary ring-2 ring-primary/20" : ""}`}
+              className={`collection-card w-full rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 text-left transition hover:border-[#4F46E5] ${selected.includes(c.id) ? "border-[#4F46E5] ring-2 ring-[#4F46E5]/20" : ""}`}
             >
               {content}
             </button>
@@ -260,7 +260,7 @@ export function CollectionBrowser({
             <Link
               key={c.id}
               href={collectionHref(c) + "?from=" + encodeURIComponent(href)}
-              className="collection-card card-3d card-3d-interactive block p-5 sm:p-6"
+              className="collection-card block rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 transition hover:border-[#4F46E5] hover:shadow-sm"
             >
               {content}
             </Link>
