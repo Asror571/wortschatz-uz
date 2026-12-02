@@ -8,8 +8,11 @@ interface TgWebApp {
   initData?: string;
   platform?: string;
   colorScheme?: "light" | "dark";
+  viewportStableHeight?: number;
   ready?: () => void;
   expand?: () => void;
+  onEvent?: (event: "viewportChanged" | "themeChanged", cb: () => void) => void;
+  offEvent?: (event: "viewportChanged" | "themeChanged", cb: () => void) => void;
   BackButton?: {
     show: () => void;
     hide: () => void;
@@ -44,9 +47,27 @@ export function TelegramMiniAppProvider() {
       tg.ready?.();
       tg.expand?.();
       document.documentElement.dataset.tma = "true";
-      if (tg.colorScheme && !document.cookie.includes("wortschatz_theme=")) {
-        document.documentElement.dataset.theme = tg.colorScheme;
-      }
+      const syncViewport = () => {
+        if (tg.viewportStableHeight) {
+          document.documentElement.style.setProperty(
+            "--tg-viewport-stable-height",
+            `${tg.viewportStableHeight}px`,
+          );
+        }
+      };
+      const syncTheme = () => {
+        if (tg.colorScheme && !document.cookie.includes("wortschatz_theme=")) {
+          document.documentElement.dataset.theme = tg.colorScheme;
+        }
+      };
+      syncViewport();
+      syncTheme();
+      tg.onEvent?.("viewportChanged", syncViewport);
+      tg.onEvent?.("themeChanged", syncTheme);
+      return () => {
+        tg.offEvent?.("viewportChanged", syncViewport);
+        tg.offEvent?.("themeChanged", syncTheme);
+      };
     } catch {
       // Ignore WebApp SDK initialization errors outside Telegram
     }
