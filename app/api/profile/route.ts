@@ -18,12 +18,12 @@ export async function GET(request: Request) {
     const { data: row, error } = await admin
       .from("users")
       .select(
-        "id, display_name, username, avatar_url, level, daily_goal, role, auth_provider, email, created_at, updated_at, deleted_at",
+        "id, display_name, username, avatar_url, level, settings, role, auth_provider, email, created_at, updated_at, deleted_at",
       )
       .eq("id", user.id)
       .maybeSingle();
 
-    if (error || !row || row.deleted_at) {
+    if (error || row?.deleted_at) {
       return jsonError("notFound", 404);
     }
 
@@ -37,24 +37,35 @@ export async function GET(request: Request) {
       i.provider === "custom:telegram" ? "telegram" : i.provider,
     );
 
+    const settingsObj =
+      row?.settings && typeof row.settings === "object"
+        ? (row.settings as Record<string, unknown>)
+        : {};
+
     return NextResponse.json(
       {
         profile: {
-          id: row.id,
-          display_name: row.display_name || "",
-          username: row.username || null,
-          avatar_url: row.avatar_url || null,
-          level: row.level || "A1",
-          daily_goal: row.daily_goal ?? 20,
-          role: row.role || "learner",
-          auth_provider: row.auth_provider || "email",
-          email: row.email || user.email || null,
+          id: row?.id || user.id,
+          display_name:
+            row?.display_name ||
+            (typeof user.user_metadata?.name === "string"
+              ? user.user_metadata.name
+              : "") ||
+            "",
+          username: row?.username || null,
+          avatar_url: row?.avatar_url || null,
+          level: row?.level || "A1",
+          daily_goal: Number(settingsObj.daily_goal ?? 20),
+          role: row?.role || "learner",
+          auth_provider: row?.auth_provider || "email",
+          email: row?.email || user.email || null,
           providers,
           has_password:
             providers.includes("email") ||
             (!providers.includes("google") && !providers.includes("telegram")),
-          created_at: row.created_at,
-          updated_at: row.updated_at || row.created_at,
+          created_at: row?.created_at || user.created_at || new Date().toISOString(),
+          updated_at:
+            row?.updated_at || row?.created_at || new Date().toISOString(),
           test_attempts: attempts ?? [],
         },
       },
@@ -81,7 +92,7 @@ export async function PATCH(request: Request) {
     const admin = createAdmin();
     const { data: existing } = await admin
       .from("users")
-      .select("id, updated_at, deleted_at")
+      .select("id, settings, updated_at, deleted_at")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -122,21 +133,39 @@ export async function PATCH(request: Request) {
       updatePatch.level = parsed.data.level;
     }
     if (parsed.data.daily_goal !== undefined) {
-      updatePatch.daily_goal = parsed.data.daily_goal;
+      const prevSettings =
+        existing.settings && typeof existing.settings === "object"
+          ? (existing.settings as Record<string, unknown>)
+          : {};
+      updatePatch.settings = {
+        ...prevSettings,
+        daily_goal: parsed.data.daily_goal,
+      };
     }
 
     const { data: updated, error } = await admin
       .from("users")
       .update(updatePatch)
       .eq("id", user.id)
-      .select(
-        "id, display_name, username, avatar_url, level, daily_goal, updated_at",
-      )
+      .select("id, display_name, username, avatar_url, level, settings, updated_at")
       .single();
 
     if (error) return jsonError("saveError", 400);
 
-    return NextResponse.json({ profile: updated }, { headers: NO_STORE });
+    const updatedSettings =
+      updated?.settings && typeof updated.settings === "object"
+        ? (updated.settings as Record<string, unknown>)
+        : {};
+
+    return NextResponse.json(
+      {
+        profile: {
+          ...updated,
+          daily_goal: Number(updatedSettings.daily_goal ?? 20),
+        },
+      },
+      { headers: NO_STORE },
+    );
   } catch {
     return jsonError("unavailable", 503);
   }
