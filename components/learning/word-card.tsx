@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import type { Word } from "@/lib/learning/schema";
 import { WordPicture } from "./word-picture";
 import { AudioPlayer } from "@/components/audio/player";
+import { PronounceCheck } from "@/components/audio/pronounce-check";
 const articles = {
   der: { symbol: "■", className: "text-[var(--ds-der)]" },
   die: { symbol: "▲", className: "text-[var(--ds-die)]" },
@@ -86,6 +87,11 @@ export function WordCard({
               ) : null}
             </blockquote>
           ) : null}
+          <div className="mt-4">
+            <PronounceCheck
+              expected={word.article ? `${word.article} ${word.lemma}` : word.lemma}
+            />
+          </div>
         </>
       ) : null}
       {word.plural_notation ? (
