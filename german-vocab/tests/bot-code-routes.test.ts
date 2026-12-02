@@ -29,3 +29,12 @@ it("ignores group and mismatched-sender messages", async () => { await webhook(u
 it("sends a protected code only after the transaction is claimed", async () => { f.rpc.mockResolvedValueOnce({ data: true }).mockResolvedValueOnce({ data: true }); expect((await webhook(update())).status).toBe(200); expect(f.fetch).toHaveBeenCalledOnce(); const payload = JSON.parse(f.fetch.mock.calls[0][1].body); expect(payload).toMatchObject({ chat_id: 123, protect_content: true }); expect(payload.text).toMatch(/\b\d{6}\b/); });
 it("explains an unavailable transaction without disclosing a login code", async () => { f.rpc.mockResolvedValueOnce({ data: true }).mockResolvedValueOnce({ data: false }); expect((await webhook(update())).status).toBe(200); expect(f.fetch).toHaveBeenCalledOnce(); const payload = JSON.parse(f.fetch.mock.calls[0][1].body); expect(payload.text).toContain("Yangi kod hozir berilmadi"); expect(payload.text).not.toMatch(/\b\d{6}\b/); });
 it("guides a direct bot visitor without issuing a browserless login code", async () => { f.rpc.mockResolvedValue({ data: true }); expect((await webhook(update("test-webhook-secret", "private", 123, 123, "/start"))).status).toBe(200); expect(f.rpc).toHaveBeenCalledOnce(); expect(f.rpc.mock.calls[0][0]).toBe("consume_rate_limit"); const payload = JSON.parse(f.fetch.mock.calls[0][1].body); expect(payload.reply_markup.inline_keyboard[0][0].url).toBe("https://app.example/login"); expect(payload.text).not.toMatch(/\b\d{6}\b/); });
+it("answers /help and /words commands with Mini App buttons", async () => {
+  f.rpc.mockResolvedValue({ data: true });
+  expect((await webhook(update("test-webhook-secret", "private", 123, 123, "/help"))).status).toBe(200);
+  expect((await webhook(update("test-webhook-secret", "private", 123, 123, "/words"))).status).toBe(200);
+  const helpPayload = JSON.parse(f.fetch.mock.calls[0][1].body);
+  const wordsPayload = JSON.parse(f.fetch.mock.calls[1][1].body);
+  expect(helpPayload.text).toContain("/words");
+  expect(wordsPayload.reply_markup.inline_keyboard[0][0].web_app.url).toBe("https://app.example/words");
+});
