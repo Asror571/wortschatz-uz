@@ -256,32 +256,34 @@ export function WordRow({
           ? "familiar"
           : "learning";
   return (
-    <div className="flex min-w-0 items-center gap-2 border-b border-border py-3 last:border-0">
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3.5 sm:p-4 transition hover:border-[var(--line-strong)]">
       <button
         onClick={onOpen}
-        className="flex min-w-0 flex-1 items-center gap-3 text-left"
+        className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
       >
         <WordPicture word={word} compact concealLabel />
         <span className="min-w-0 flex-1">
-          <span className="block break-words text-base font-bold">
+          <span className="block break-words text-base sm:text-lg font-extrabold text-[var(--text)]">
             <GermanWord word={word} />
           </span>
           {word.plural ? (
-            <span className="mt-1 block text-xs text-slate-500">
+            <span className="mt-0.5 block text-xs font-medium text-[var(--muted)]">
               {word.plural_notation ? t("pluralSymbol") : t("plural")}:{" "}
               {word.plural}
             </span>
           ) : null}
-          <span className="mt-1 block break-words text-base text-slate-600">
+          <span className="mt-1 block break-words text-sm sm:text-base font-medium text-[var(--muted)]">
             {word.translation_uz}
           </span>
-          <span className="mt-2 inline-block rounded-full bg-[var(--surface-blue)] px-2 py-1 text-[10px] font-semibold text-primary">
+          <span className="mt-2 inline-block rounded-full bg-[var(--indigo-soft)] px-2.5 py-0.5 text-[10px] font-extrabold text-[var(--indigo)]">
             {t(`mastery.${mastery}`)}
           </span>
         </span>
       </button>
-      <AudioButton word={word} />
-      <StarButton word={word} />
+      <div className="flex shrink-0 items-center gap-1.5">
+        <AudioButton word={word} />
+        <StarButton word={word} />
+      </div>
     </div>
   );
 }

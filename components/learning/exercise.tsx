@@ -131,17 +131,17 @@ export function Exercise({
           }
         >
           <div
-            className={`card-3d card-3d-interactive relative min-h-[360px] sm:min-h-[400px] w-full transform-style-3d transition-transform duration-300 ${
+            className={`card-3d card-3d-interactive grid w-full transform-style-3d transition-transform duration-300 ${
               flipped ? "rotate-y-180" : ""
             }`}
           >
             {/* FRONT FACE */}
-            <div className="absolute inset-0 flex flex-col items-center justify-between p-7 sm:p-10 text-center backface-hidden">
-              <div className="flex w-full items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ds-muted)]">
+            <div className="col-start-1 row-start-1 flex min-h-[320px] sm:min-h-[360px] flex-col items-center justify-between p-5 sm:p-8 text-center backface-hidden">
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--soft)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
                   {t("word")}
                 </span>
-                <span className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2">
                   {word.article ? (
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase text-white shadow-xs ${
@@ -163,58 +163,63 @@ export function Exercise({
                   <span onClick={(e) => e.stopPropagation()}>
                     <AudioButton word={word} />
                   </span>
-                </span>
+                </div>
               </div>
 
-              <div className="my-auto py-6">
-                <h2 className="break-words text-4xl sm:text-5xl font-extrabold tracking-tight">
+              <div className="my-auto w-full py-6">
+                <h2 className="break-words text-3xl sm:text-5xl font-black tracking-tight text-[var(--text)]">
                   <GermanWord word={word} />
                 </h2>
-                {word.plural ? (
-                  <p className="mt-3 text-sm text-[var(--ds-muted)]">
-                    {t(word.plural_notation ? "pluralNotation" : "plural")}:{" "}
-                    {word.plural}
-                  </p>
-                ) : null}
-                {word.pos !== "other" ? (
-                  <span className="mt-3 inline-flex rounded-lg bg-[var(--surface-blue)] px-3 py-1 text-xs font-bold text-primary">
-                    {t(`partsOfSpeech.${word.pos}`)}
-                  </span>
-                ) : null}
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  {word.plural ? (
+                    <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
+                      {t(word.plural_notation ? "pluralNotation" : "plural")}:{" "}
+                      {word.plural}
+                    </span>
+                  ) : null}
+                  {word.pos !== "other" ? (
+                    <span className="inline-flex rounded-xl bg-[var(--indigo-soft)] px-3 py-1 text-xs font-extrabold text-[var(--indigo)]">
+                      {t(`partsOfSpeech.${word.pos}`)}
+                    </span>
+                  ) : null}
+                </div>
               </div>
 
-              <p className="text-xs font-semibold text-[var(--ds-muted)] flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-[var(--muted)] flex items-center gap-1.5">
                 <Icon name="repeat" className="size-3.5" />
                 Aylantirish uchun bosing (yoki Space)
               </p>
             </div>
 
             {/* BACK FACE */}
-            <div className="absolute inset-0 flex flex-col items-center justify-between p-7 sm:p-10 text-center backface-hidden rotate-y-180 bg-[var(--card)]">
-              <div className="flex w-full items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ds-muted)]">
+            <div className="col-start-1 row-start-1 flex min-h-[320px] sm:min-h-[360px] flex-col items-center justify-between p-5 sm:p-8 text-center backface-hidden rotate-y-180 bg-[var(--card)] rounded-[24px]">
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-full bg-[var(--soft)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
                   Tarjima & Misol
                 </span>
-                <span onClick={(e) => e.stopPropagation()}>
+                <span className="shrink-0" onClick={(e) => e.stopPropagation()}>
                   <AudioButton word={word} />
                 </span>
               </div>
 
-              <div className="my-auto w-full py-4">
-                <div className="mx-auto mb-4 max-w-[140px]">
+              <div className="my-auto w-full space-y-3.5 py-4">
+                <div className="mx-auto max-w-[132px]">
                   <WordPicture word={word} compact />
                 </div>
-                <p className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-blue)] p-4 text-2xl font-extrabold text-[var(--text)] shadow-xs">
+                <p className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-xl sm:text-2xl font-black text-[var(--text)]">
                   {word.translation_uz}
                 </p>
                 {word.example_de ? (
-                  <blockquote className="mt-4 flex items-start justify-between gap-3 border-l-3 border-primary pl-4 text-left">
+                  <blockquote
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3.5 text-left"
+                  >
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[var(--text)]">
+                      <p className="text-sm font-bold text-[var(--text)] leading-snug">
                         {word.example_de}
                       </p>
                       {word.example_uz ? (
-                        <p className="mt-1 text-xs text-[var(--ds-muted)]">
+                        <p className="mt-1 text-xs text-[var(--muted)]">
                           {word.example_uz}
                         </p>
                       ) : null}
@@ -226,12 +231,12 @@ export function Exercise({
                     />
                   </blockquote>
                 ) : null}
-                <div className="mt-4" onClick={(e) => e.stopPropagation()}>
+                <div onClick={(e) => e.stopPropagation()}>
                   <PronounceCheck expected={german(word)} />
                 </div>
               </div>
 
-              <p className="text-xs font-semibold text-[var(--ds-muted)] flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-[var(--muted)] flex items-center gap-1.5">
                 <Icon name="repeat" className="size-3.5" />
                 Oldinga qaytish uchun bosing
               </p>
