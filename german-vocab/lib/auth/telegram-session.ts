@@ -12,10 +12,13 @@ export interface TelegramProfile {
 export async function establishTelegramSession(profile: TelegramProfile) {
   const admin = createAdmin();
   const telegramId = Number(profile.id);
-  const displayName = [profile.first_name, profile.last_name]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
+  const displayName =
+    [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() ||
+    profile.username ||
+    "Telegram foydalanuvchi";
+  const safeUsername = profile.username
+    ? profile.username.replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase().slice(0, 30)
+    : null;
   const fallbackEmail = `tg_${profile.id}@telegram.wortschatz.uz`;
 
   const existing = await admin
@@ -69,7 +72,7 @@ export async function establishTelegramSession(profile: TelegramProfile) {
       auth_provider: "telegram",
       email,
       display_name: displayName,
-      username: profile.username ?? null,
+      username: safeUsername,
       avatar_url: profile.photo_url ?? null,
     },
     { onConflict: "id" },
@@ -83,6 +86,7 @@ export async function establishTelegramSession(profile: TelegramProfile) {
         auth_provider: "telegram",
         email,
         display_name: displayName,
+        avatar_url: profile.photo_url ?? null,
       },
       { onConflict: "id" },
     );
