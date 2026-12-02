@@ -5,6 +5,7 @@ import type { Word, ExerciseMode } from "@/lib/learning/schema";
 import { cloze, german, options, shuffled } from "@/lib/learning/exercises";
 import { Button } from "@/components/ui/button";
 import { SpeakButton } from "@/components/audio/speak-button";
+import { PronounceCheck } from "@/components/audio/pronounce-check";
 import { AudioButton, GermanWord, WordCard } from "./word-card";
 import { WordPicture } from "./word-picture";
 import { Icon } from "@/components/design/icon";
@@ -225,6 +226,9 @@ export function Exercise({
                     />
                   </blockquote>
                 ) : null}
+                <div className="mt-4" onClick={(e) => e.stopPropagation()}>
+                  <PronounceCheck expected={german(word)} />
+                </div>
               </div>
 
               <p className="text-xs font-semibold text-[var(--ds-muted)] flex items-center gap-1.5">
