@@ -5,8 +5,6 @@ import { useTranslations } from "next-intl";
 import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
 import { useLearning } from "@/components/learning/provider";
 import { Icon } from "@/components/design/icon";
-import { WordPicture } from "@/components/learning/word-picture";
-import { ProgressRing } from "@/components/learning/progress-ring";
 import { categoryWords, learningInsights } from "@/lib/learning/insights";
 import { buildQueue } from "@/lib/srs";
 import { collectionLevel, topicInfo } from "@/lib/learning/topics";
@@ -24,7 +22,6 @@ import {
   useFilterURL,
   useScrollRestore,
 } from "./shared";
-import { visualFor } from "@/lib/learning/visuals";
 export function CollectionDetail({
   kind,
   identifier,
@@ -122,8 +119,10 @@ export function CollectionDetail({
     back: path,
     ...(!queue.length ? { practice: "1" } : {}),
   });
-  const cover = words.find(visualFor);
   const allSaved = words.length > 0 && words.every((w) => ids.includes(w.id));
+  const progressPct = words.length
+    ? Math.min(100, Math.round((info.seen / words.length) * 100))
+    : 0;
   function open(id: string) {
     opened.current = true;
     update({ word: id }, true);
@@ -137,46 +136,77 @@ export function CollectionDetail({
   return (
     <Shell>
       <CollectionHeader title={title} parent={parent} parentLabel={t(kind)} />
-      <section className="course-hero mt-6 grid items-center gap-5 rounded-3xl p-5 sm:grid-cols-[minmax(0,1fr)_180px] sm:p-7">
-        <div>
-          <p className="eyebrow">
-            {category
-              ? collectionLevel(category.id, words)
-              : "■ der · ▲ die · ● das"}
-          </p>
-          {category && topicInfo(category.id) ? (
-            <p lang="de" className="mt-2 text-lg font-semibold">
-              {topicInfo(category.id)?.title}
-            </p>
-          ) : null}
-          <p className="mt-4 text-base leading-7 text-slate-600">
-            {t("collectionIntro")}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
-            <span>{t("words", { count: words.length })}</span>
-            <span>{t("seen", { count: info.seen })}</span>
-            <span>{t("due", { count: info.due.length })}</span>
-          </div>
+      <section className="mt-5 rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--indigo-soft)] px-3 py-1 text-xs font-black text-[var(--indigo)]">
+            <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+            {category ? collectionLevel(category.id, words) : "der · die · das"}
+          </span>
+          <span className="text-sm font-black tabular-nums text-[var(--indigo)]">
+            {progressPct}%
+          </span>
         </div>
-        <div className="flex items-center justify-center gap-4">
-          {cover ? (
-            <div className="hidden w-28 sm:block">
-              <WordPicture word={cover} compact concealLabel />
-            </div>
-          ) : null}
-          <ProgressRing
-            value={info.seen}
-            max={Math.max(1, words.length)}
-            label={t("collectionProgress")}
+
+        {category && topicInfo(category.id) ? (
+          <p
+            lang="de"
+            className="mt-2.5 text-base font-extrabold text-[var(--text)]"
+          >
+            {topicInfo(category.id)?.title}
+          </p>
+        ) : null}
+
+        <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-[var(--track)]">
+          <div
+            style={{ width: `${progressPct}%` }}
+            className="h-full rounded-full bg-[#4F46E5] transition-all duration-300"
           />
         </div>
+
+        <div className="mt-4 flex flex-wrap gap-2 text-xs font-extrabold">
+          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--text)]">
+            {t("words", { count: words.length })}
+          </span>
+          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--muted)]">
+            {t("seen", { count: info.seen })}
+          </span>
+          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--muted)]">
+            {t("due", { count: info.due.length })}
+          </span>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <Link
+            href={primary}
+            className="flex min-h-13 flex-1 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#3730A3] bg-[#4F46E5] px-5 text-sm sm:text-base font-black text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-0"
+          >
+            {t(queue.length ? "startLearning" : "freePractice")}
+            <Icon name="arrow" className="size-4 shrink-0" />
+          </Link>
+          {info.due.length ? (
+            <Link
+              href={sessionHref(
+                { ...selection, reviewOnly: true },
+                {
+                  start: "1",
+                  back: path,
+                  ...(!queue.length ? { practice: "1" } : {}),
+                },
+              )}
+              className="inline-flex min-h-13 items-center rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 text-sm font-extrabold text-[var(--indigo)] hover:border-[#4F46E5]"
+            >
+              {t("review")}
+            </Link>
+          ) : null}
+        </div>
       </section>
-      <div className="mt-5 flex flex-wrap gap-2">
+
+      <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href={sessionHref(selection, { practice: "1", back: path })}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
         >
-          <Icon name="cards" className="size-4" />
+          <Icon name="cards" className="size-4 text-[var(--indigo)]" />
           {t("exercises")}
         </Link>
         <Link
@@ -186,17 +216,11 @@ export function CollectionDetail({
             start: "1",
             back: path,
           })}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
         >
-          <Icon name="target" className="size-4" />
+          <Icon name="target" className="size-4 text-[#F59E0B]" />
           {t("test")}
         </Link>
-        <a
-          href="#collection-words"
-          className="inline-flex items-center rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
-        >
-          {t("list")}
-        </a>
         <button
           disabled={saveBusy || !words.length}
           onClick={async () => {
@@ -213,28 +237,32 @@ export function CollectionDetail({
               setBusy(false);
             }
           }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors disabled:opacity-50"
         >
-          <span aria-hidden="true">{allSaved ? "★" : "☆"}</span>
+          <span aria-hidden="true" className="text-[#F59E0B]">
+            {allSaved ? "★" : "☆"}
+          </span>
           {t(allSaved ? "saved" : "saveAll")}
         </button>
         {article ? (
           <Link
             href="/articles"
-            className="inline-flex items-center rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
+            className="inline-flex min-h-10 items-center rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
           >
             {t("articleGame")}
           </Link>
         ) : null}
       </div>
       {saveError ? (
-        <p role="alert" className="mt-3 text-sm text-red-800">
+        <p role="alert" className="mt-3 text-sm text-[#F43F5E]">
           {t("saveError")}
         </p>
       ) : null}
-      <section id="collection-words" className="mt-7 scroll-mt-5">
-        <h2 className="text-xl font-bold">{t("wordList")}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <section id="collection-words" className="mt-6 scroll-mt-5">
+        <h2 className="text-lg font-black text-[var(--text)]">
+          {t("wordList")}
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="sr-only" htmlFor="detail-search">
             {t("wordSearch")}
           </label>
@@ -244,14 +272,14 @@ export function CollectionDetail({
             value={q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder={t("wordSearch")}
-            className="min-h-12 rounded-full border border-border bg-white px-4 text-base"
+            className="min-h-12 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 text-base text-[var(--text)] focus:border-[#4F46E5] focus:outline-none"
           />
-          <label className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+          <label className="flex min-w-0 items-center gap-2 text-xs font-extrabold text-[var(--muted)]">
             {t("sort")}
             <select
               value={sort}
               onChange={(e) => update({ sort: e.target.value })}
-              className="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-white px-3"
+              className="min-h-12 min-w-0 flex-1 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3 text-sm font-bold text-[var(--text)]"
             >
               <option value="default">{t("sourceOrder")}</option>
               <option value="az">A–Z</option>
@@ -310,35 +338,11 @@ export function CollectionDetail({
           </button>
         ) : null}
         {!filtered.length ? (
-          <p className="surface mt-4 p-5 text-base text-slate-600">
+          <p className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5 text-sm font-semibold text-[var(--muted)]">
             {t("noWords")}
           </p>
         ) : null}
       </section>
-      <div className="sticky bottom-20 z-20 mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg lg:bottom-4">
-        <Link
-          href={primary}
-          className="primary-link min-w-0 flex-1 text-center text-sm"
-        >
-          {t(queue.length ? "startLearning" : "freePractice")}
-          <Icon name="arrow" className="size-4 shrink-0" />
-        </Link>
-        {info.due.length ? (
-          <Link
-            href={sessionHref(
-              { ...selection, reviewOnly: true },
-              {
-                start: "1",
-                back: path,
-                ...(!queue.length ? { practice: "1" } : {}),
-              },
-            )}
-            className="inline-flex items-center rounded-full border border-border px-4 text-sm font-semibold text-primary"
-          >
-            {t("review")}
-          </Link>
-        ) : null}
-      </div>
       {word ? <WordDrawer key={word.id} word={word} onClose={close} /> : null}
     </Shell>
   );
