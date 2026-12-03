@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
@@ -555,6 +556,27 @@ export function TestsClient() {
             ))}
           </div>
         </div>
+
+        <Link
+          href="/hoeren"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#2A2490]/35 bg-[var(--hero)] p-5 text-white shadow-sm transition hover:brightness-105"
+        >
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#FDE68A]">
+              🎧 YANGI · A1–C2
+            </span>
+            <h2 className="mt-1.5 text-lg sm:text-xl font-black">
+              Hören — Tinglab tushunish (0 dan Ekspertgacha)
+            </h2>
+            <p className="mt-0.5 text-xs text-[#C7D2FE]">
+              Audio dialoglar, kalit so‘zlar, transkript va o‘zbekcha
+              tushuntirishli testlar
+            </p>
+          </div>
+          <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-[#F59E0B] px-4 text-xs font-black text-[#111827]">
+            Ochish →
+          </span>
+        </Link>
 
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2">
