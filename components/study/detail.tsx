@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Shell, LoadingOrEmpty } from "@/components/learning/shell";
@@ -7,7 +7,7 @@ import { useLearning } from "@/components/learning/provider";
 import { Icon } from "@/components/design/icon";
 import { categoryWords, learningInsights } from "@/lib/learning/insights";
 import { buildQueue } from "@/lib/srs";
-import { collectionLevel, topicInfo } from "@/lib/learning/topics";
+import { collectionLevel } from "@/lib/learning/topics";
 import {
   emptySelection,
   sessionHref,
@@ -31,15 +31,13 @@ export function CollectionDetail({
 }) {
   const t = useTranslations("Nav");
   const { catalog, status, states, now, daily } = useLearning();
-  const { ids, set } = useSaved();
+  const { ids } = useSaved();
   const { params, path, update } = useFilterURL();
   const visibleLimit = Math.min(
     1000,
     Math.max(40, Number(params.get("limit")) || 40),
   );
   const opened = useRef(false);
-  const [saveBusy, setBusy] = useState(false),
-    [saveError, setError] = useState(false);
   useScrollRestore(status === "ready");
   if (!catalog || status !== "ready")
     return (
@@ -79,33 +77,9 @@ export function CollectionDetail({
   const info = learningInsights(words, states, new Date(now));
   const title = category?.title_uz ?? article!.toUpperCase();
   const parent = safeReturn(params.get("from") ?? undefined, `/study/${kind}`);
-  const q = params.get("q") ?? "",
-    filter = params.get("status") ?? "all",
-    sort = params.get("sort") ?? "default",
-    view = params.get("view") ?? "list";
   const word = catalog.words.find(
     (w) => w.id === params.get("word") && words.some((p) => p.id === w.id),
   );
-  const filtered = words
-    .filter(
-      (w) =>
-        `${w.lemma} ${w.translation_uz}`
-          .toLocaleLowerCase("de")
-          .includes(q.toLocaleLowerCase("de")) &&
-        (filter === "all" ||
-          (filter === "new"
-            ? !states[w.id]
-            : filter === "mastered"
-              ? states[w.id]?.mastered
-              : !!states[w.id] && !states[w.id].mastered)),
-    )
-    .sort((a, b) =>
-      sort === "az"
-        ? a.lemma.localeCompare(b.lemma, "de")
-        : sort === "hardest"
-          ? (states[b.id]?.lapses ?? 0) - (states[a.id]?.lapses ?? 0)
-          : 0,
-    );
   const queue = buildQueue(
     words,
     states,
@@ -119,7 +93,6 @@ export function CollectionDetail({
     back: path,
     ...(!queue.length ? { practice: "1" } : {}),
   });
-  const allSaved = words.length > 0 && words.every((w) => ids.includes(w.id));
   const progressPct = words.length
     ? Math.min(100, Math.round((info.seen / words.length) * 100))
     : 0;
@@ -181,116 +154,27 @@ export function CollectionDetail({
       </section>
 
       <section id="collection-words" className="mt-5 scroll-mt-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-base font-black text-[var(--text)]">
-            {t("wordList")}
-          </h2>
-          <button
-            type="button"
-            disabled={saveBusy || !words.length}
-            onClick={async () => {
-              setBusy(true);
-              setError(false);
-              try {
-                await set(
-                  words.map((w) => w.id),
-                  !allSaved,
-                );
-              } catch {
-                setError(true);
-              } finally {
-                setBusy(false);
-              }
-            }}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] disabled:opacity-50"
-          >
-            <span aria-hidden="true" className="text-[#F59E0B]">
-              {allSaved ? "★" : "☆"}
-            </span>
-            {t(allSaved ? "saved" : "saveAll")}
-          </button>
-        </div>
-        {saveError ? (
-          <p role="alert" className="mb-3 text-xs text-[#F43F5E]">
-            {t("saveError")}
-          </p>
-        ) : null}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="sr-only" htmlFor="detail-search">
-            {t("wordSearch")}
-          </label>
-          <input
-            id="detail-search"
-            type="search"
-            value={q}
-            onChange={(e) => update({ q: e.target.value })}
-            placeholder={t("wordSearch")}
-            className="min-h-11 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 text-sm text-[var(--text)] focus:border-[#4F46E5] focus:outline-none"
-          />
-          <label className="flex min-w-0 items-center gap-2 text-xs font-extrabold text-[var(--muted)]">
-            {t("sort")}
-            <select
-              value={sort}
-              onChange={(e) => update({ sort: e.target.value })}
-              className="min-h-12 min-w-0 flex-1 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3 text-sm font-bold text-[var(--text)]"
-            >
-              <option value="default">{t("sourceOrder")}</option>
-              <option value="az">A–Z</option>
-              <option value="hardest">{t("hardest")}</option>
-            </select>
-          </label>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <div
-            role="group"
-            aria-label={t("masteryFilter")}
-            className="flex flex-wrap gap-2"
-          >
-            {["all", "new", "learning", "mastered"].map((value) => (
-              <button
-                key={value}
-                aria-pressed={filter === value}
-                onClick={() => update({ status: value })}
-                className={`min-h-11 rounded-full border px-3 text-sm ${filter === value ? "border-primary bg-primary text-white" : "border-border bg-white text-slate-600"}`}
-              >
-                {t(value === "all" ? "all" : `mastery.${value}`)}
-              </button>
-            ))}
-          </div>
-          <button
-            aria-pressed={view === "cards"}
-            onClick={() =>
-              update({ view: view === "cards" ? "list" : "cards" })
-            }
-            className="ml-auto min-h-11 rounded-full border border-border bg-white px-4 text-sm font-semibold text-primary"
-          >
-            {t(view === "cards" ? "list" : "cardsView")}
-          </button>
-        </div>
-        <div
-          className={`mt-4 ${view === "cards" ? "grid gap-3 sm:grid-cols-2" : "surface px-4"}`}
-        >
-          {filtered.slice(0, visibleLimit).map((w) => (
-            <div key={w.id} className={view === "cards" ? "surface px-4" : ""}>
-              <WordRow
-                word={w}
-                state={states[w.id]}
-                onOpen={() => open(w.id)}
-              />
-            </div>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {words.slice(0, visibleLimit).map((w) => (
+            <WordRow
+              key={w.id}
+              word={w}
+              state={states[w.id]}
+              onOpen={() => open(w.id)}
+            />
           ))}
         </div>
-        {filtered.length > visibleLimit ? (
+        {words.length > visibleLimit ? (
           <button
-            className="mt-4 min-h-12 rounded-full border border-border bg-white px-5 text-base font-semibold text-primary"
+            className="mt-4 min-h-11 w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-5 text-sm font-extrabold text-[var(--indigo)] hover:border-[#4F46E5] transition-colors"
             onClick={() => update({ limit: String(visibleLimit + 40) })}
           >
             {t("showMore", {
-              count: Math.min(40, filtered.length - visibleLimit),
+              count: Math.min(40, words.length - visibleLimit),
             })}
           </button>
         ) : null}
-        {!filtered.length ? (
+        {!words.length ? (
           <p className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5 text-sm font-semibold text-[var(--muted)]">
             {t("noWords")}
           </p>
