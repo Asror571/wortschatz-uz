@@ -1,6 +1,42 @@
 export type SearchDirection = "both" | "de" | "uz";
 export type SearchTab = "soz" | "grammatika" | "kollokatsiya";
 
+export interface NuanceSynonym {
+  word: string;
+  uzbek: string;
+  nuanceUz: string;
+  exampleDe: string;
+  exampleUz: string;
+}
+
+export interface WordGrammarRule {
+  titleUz: string;
+  ruleUz: string;
+  incorrectDe: string;
+  correctDe: string;
+}
+
+export interface WordSense {
+  id: string;
+  uzbek: string;
+  definitionDe: string;
+  examples: Array<{ de: string; uz: string }>;
+  moreExamples?: Array<{ pattern: string; de: string; uz: string }>;
+  nuanceSynonyms?: NuanceSynonym[];
+  grammarRules?: WordGrammarRule[];
+}
+
+export interface CollocationGroup {
+  groupTitle: string;
+  items: Array<{ de: string; uz: string; exampleDe: string }>;
+}
+
+export interface ThesaurusCard {
+  word: string;
+  uzbek: string;
+  noteUz: string;
+}
+
 export interface WordEnrichment {
   lemma: string;
   article?: "der" | "die" | "das";
@@ -14,6 +50,9 @@ export interface WordEnrichment {
     praeteritum: string;
     perfekt: string;
   };
+  senses?: WordSense[];
+  collocationGroups?: CollocationGroup[];
+  thesaurus?: ThesaurusCard[];
   examples: Array<{ de: string; uz: string }>;
   collocations: Array<{ de: string; uz: string }>;
   synonyms: string[];
@@ -72,9 +111,170 @@ export const GERMAN_ENRICHMENT: WordEnrichment[] = [
     article: "das",
     pos: "Ot (Nomen)",
     cefr: "A1",
-    uzbek: "kitob",
+    uzbek: "kitob; daftar; hisob kitobi",
     ipa: "/buːx/",
     plural: "die Bücher",
+    senses: [
+      {
+        id: "buch-s1",
+        uzbek: "kitob (bosma yoki elektron nashr)",
+        definitionDe:
+          "Ein gedrucktes oder digitales Werk mit vielen Seiten zum Lesen oder Lernen.",
+        examples: [
+          {
+            de: "Ich lese jeden Abend ein interessantes Buch.",
+            uz: "Men har kechqurun qiziqarli kitob o‘qiyman.",
+          },
+          {
+            de: "Dieses Buch hilft mir beim Deutschlernen.",
+            uz: "Bu kitob menga nemis tilini o‘rganishda yordam beradi.",
+          },
+        ],
+        moreExamples: [
+          {
+            pattern: "[Adjektiv + ~]",
+            de: "ein spannendes Buch / ein dickes Buch",
+            uz: "qiziqarli kitob / qalin kitob",
+          },
+          {
+            pattern: "[Typen von ~]",
+            de: "das Lehrbuch, das Wörterbuch, das Hörbuch",
+            uz: "darslik, lug‘at, audiokitob",
+          },
+        ],
+        nuanceSynonyms: [
+          {
+            word: "der Band",
+            uzbek: "jild, tom",
+            nuanceUz:
+              "'der Band' ko‘proq ko‘p jildli asarlar yoki rasmiy nashrlar uchun ishlatiladi; 'das Buch' esa kundalik va umumiy so‘z.",
+            exampleDe: "Der erste Band des Romans ist sehr spannend.",
+            exampleUz: "Romanning birinchi jildi juda qiziqarli.",
+          },
+          {
+            word: "die Lektüre",
+            uzbek: "o‘qish uchun kitob/material",
+            nuanceUz:
+              "'die Lektüre' — ko‘proq bo‘sh vaqtda yoki darsda o‘qiladigan matn/kitob ma’nosida ishlatiladi.",
+            exampleDe: "Das ist eine leichte Lektüre für den Urlaub.",
+            exampleUz: "Bu ta’til uchun yengil o‘qiladigan kitob.",
+          },
+        ],
+        grammarRules: [
+          {
+            titleUz: "1. Artikl va umlautli ko‘plik",
+            ruleUz:
+              "'Buch' neytral ot (das Buch). Ko‘plikda 'u' harfi 'ü' ga aylanadi va '-er' qo‘shiladi: die Bücher.",
+            incorrectDe: "Ich habe drei Buchs gekauft.",
+            correctDe: "Ich habe drei Bücher gekauft.",
+          },
+          {
+            titleUz: "2. 'ch' talaffuzi (ach-Laut vs ich-Laut)",
+            ruleUz:
+              "Birlikda 'u' dan keyin 'ch' qattiq 'x' (Bux), ko‘plikda 'ü' dan keyin yumshoq (Bücher) o‘qiladi!",
+            incorrectDe: "Bücher ni 'Buxer' deb o‘qish",
+            correctDe: "das Buch [buːx] → die Bücher [ˈbyːçɐ]",
+          },
+        ],
+      },
+      {
+        id: "buch-s2",
+        uzbek: "daftar, qayd kitobi, hisob-kitob daftari",
+        definitionDe:
+          "Ein Heft oder Verzeichnis, in dem man Notizen oder Finanzen festhält.",
+        examples: [
+          {
+            de: "Die Firma führt genau Buch über alle Ausgaben.",
+            uz: "Kompaniya barcha xarajatlar bo‘yicha aniq hisob yuritadi.",
+          },
+        ],
+        nuanceSynonyms: [
+          {
+            word: "das Heft",
+            uzbek: "daftar",
+            nuanceUz:
+              "Maktab va dars daftari uchun nemischada odatda 'das Heft' yoki 'das Notizbuch' ishlatiladi.",
+            exampleDe: "Schreib die neuen Wörter in dein Heft.",
+            exampleUz: "Yangi so‘zlarni daftaringga yoz.",
+          },
+        ],
+      },
+    ],
+    collocationGroups: [
+      {
+        groupTitle: "FE’LLAR (Verb + Buch)",
+        items: [
+          {
+            de: "ein Buch lesen",
+            uz: "kitob o‘qimoq",
+            exampleDe: "Am Wochenende lese ich ein Buch.",
+          },
+          {
+            de: "ein Buch ausleihen",
+            uz: "kutubxonadan kitob olmoq",
+            exampleDe: "Ich leihe mir ein Buch in der Bibliothek aus.",
+          },
+          {
+            de: "ein Buch zurückgeben",
+            uz: "kitobni qaytarib topshirmoq",
+            exampleDe: "Morgen muss ich das Buch zurückgeben.",
+          },
+          {
+            de: "ein Buch veröffentlichen",
+            uz: "kitob nashr etmoq",
+            exampleDe: "Die Autorin hat ein neues Buch veröffentlicht.",
+          },
+        ],
+      },
+      {
+        groupTitle: "OT + OT (Komposita)",
+        items: [
+          {
+            de: "die Buchhandlung",
+            uz: "kitob do‘koni",
+            exampleDe: "Die Buchhandlung ist um die Ecke.",
+          },
+          {
+            de: "das Bücherregal",
+            uz: "kitob javoni",
+            exampleDe: "Mein Bücherregal ist schon voll.",
+          },
+          {
+            de: "die Buchmesse",
+            uz: "kitob yarmarkasi",
+            exampleDe: "Die Frankfurter Buchmesse ist weltberühmt.",
+          },
+        ],
+      },
+    ],
+    thesaurus: [
+      { word: "der Roman", uzbek: "roman", noteUz: "Badiiy uzun hikoya" },
+      {
+        word: "das Lehrbuch",
+        uzbek: "darslik",
+        noteUz: "Maktab yoki til kursi kitobi",
+      },
+      {
+        word: "das Wörterbuch",
+        uzbek: "lug‘at",
+        noteUz: "So‘zlar tarjimasi kitobi",
+      },
+      {
+        word: "das Sachbuch",
+        uzbek: "ilmiy-ommabop kitob",
+        noteUz: "Badiiy bo‘lmagan (non-fiction)",
+      },
+      {
+        word: "das Hörbuch",
+        uzbek: "audiokitob",
+        noteUz: "Tinglash uchun yozilgan kitob",
+      },
+      {
+        word: "die Biografie",
+        uzbek: "tarjimai hol",
+        noteUz: "Biror inson hayoti haqidagi kitob",
+      },
+    ],
     examples: [
       {
         de: "Ich lese jeden Abend ein interessantes Buch.",
@@ -115,6 +315,119 @@ export const GERMAN_ENRICHMENT: WordEnrichment[] = [
       praeteritum: "lernte",
       perfekt: "hat gelernt",
     },
+    senses: [
+      {
+        id: "lernen-s1",
+        uzbek: "o‘rganmoq, bilim yoki ko‘nikma egallamoq",
+        definitionDe: "Neues Wissen oder eine Fähigkeit durch Übung erwerben.",
+        examples: [
+          {
+            de: "Ich lerne seit sechs Monaten Deutsch.",
+            uz: "Men olti oydan beri nemis tilini o‘rganyapman.",
+          },
+          {
+            de: "Wir lernen heute zwanzig neue Wörter.",
+            uz: "Bugun yigirmata yangi so‘z o‘rganamiz.",
+          },
+        ],
+        moreExamples: [
+          {
+            pattern: "[~ + Infinitiv]",
+            de: "Sie lernt gerade Auto fahren.",
+            uz: "U hozir mashina haydashni o‘rganyapti.",
+          },
+          {
+            pattern: "[für + Akk + ~]",
+            de: "Ich lerne für die B1-Prüfung.",
+            uz: "Men B1 imtihoniga tayyorlanyapman.",
+          },
+        ],
+        nuanceSynonyms: [
+          {
+            word: "studieren",
+            uzbek: "universitetda o‘qimoq",
+            nuanceUz:
+              "'studieren' faqat oliygohda mutaxassislik bo‘yicha o‘qishda ishlatiladi. Til o‘rganishda doim 'lernen' deng!",
+            exampleDe: "Mein Bruder studiert Medizin in München.",
+            exampleUz: "Akam Myunxenda tibbiyot bo‘yicha o‘qiydi.",
+          },
+          {
+            word: "üben",
+            uzbek: "mashq qilmoq",
+            nuanceUz:
+              "'üben' — allaqachon o‘rgangan narsani takrorlab mustahkamlash (talaffuz, grammatika, sport).",
+            exampleDe: "Wir üben jeden Tag das Hörverstehen.",
+            exampleUz: "Biz har kuni tinglab tushunishni mashq qilamiz.",
+          },
+        ],
+        grammarRules: [
+          {
+            titleUz: "1. Perfekt zamoni 'haben' bilan yasaladi",
+            ruleUz: "'lernen' to‘g‘ri (regelmäßig) fe’l: hat gelernt.",
+            incorrectDe: "Ich bin gestern Deutsch gelernt.",
+            correctDe: "Ich habe gestern Deutsch gelernt.",
+          },
+          {
+            titleUz: "2. 'lernen' + ikkinchi fe’l ('zu' siz!)",
+            ruleUz:
+              "Harakat o‘rganishni aytganda 'zu' ishlatilmaydi: schwimmen lernen, kochen lernen.",
+            incorrectDe: "Ich lerne zu schwimmen.",
+            correctDe: "Ich lerne schwimmen.",
+          },
+        ],
+      },
+      {
+        id: "lernen-s2",
+        uzbek: "saboq olmoq, tajribadan xulosa chiqarmoq",
+        definitionDe: "Aus einer Erfahrung oder einem Fehler klüger werden.",
+        examples: [
+          {
+            de: "Man lernt am meisten aus eigenen Fehlern.",
+            uz: "Inson eng ko‘p o‘z xatolaridan saboq oladi.",
+          },
+        ],
+      },
+    ],
+    collocationGroups: [
+      {
+        groupTitle: "ASOSIY BIRIKMALAR",
+        items: [
+          {
+            de: "eine Sprache lernen",
+            uz: "til o‘rganmoq",
+            exampleDe: "Sie lernt ihre dritte Sprache.",
+          },
+          {
+            de: "auswendig lernen",
+            uz: "yoddan o‘rganmoq",
+            exampleDe: "Lerne die Artikel am besten gleich mit!",
+          },
+          {
+            de: "kennenlernen",
+            uz: "tanishmoq",
+            exampleDe: "Im Kurs habe ich nette Leute kennengelernt.",
+          },
+        ],
+      },
+    ],
+    thesaurus: [
+      { word: "üben", uzbek: "mashq qilmoq", noteUz: "Takroriy amaliyot" },
+      {
+        word: "studieren",
+        uzbek: "oliygohda o‘qimoq",
+        noteUz: "Universitet ta’limi",
+      },
+      {
+        word: "wiederholen",
+        uzbek: "takrorlamoq",
+        noteUz: "O‘tilgan mavzuni mustahkamlash",
+      },
+      {
+        word: "pauken",
+        uzbek: "qattiq yodlamoq",
+        noteUz: "Imtihondan oldin (norasmiy)",
+      },
+    ],
     examples: [
       {
         de: "Ich lerne seit sechs Monaten Deutsch.",

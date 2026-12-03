@@ -467,6 +467,246 @@ export function WisdomGermanSearch({
                 </p>
               )}
 
+              {/* Multi-Sense Accordions (Wisdom Word Detail: Ma'nolari + Ta'rif + Ko'proq misollar + Premium Sinonimlar & Grammatika) */}
+              {activeEnrichment?.senses &&
+                activeEnrichment.senses.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="text-xs font-black uppercase tracking-wider text-[var(--muted)]">
+                      Ma’nolari ({activeEnrichment.senses.length})
+                    </p>
+                    {activeEnrichment.senses.map((sense, sIdx) => (
+                      <details
+                        key={sense.id}
+                        open={sIdx === 0}
+                        className="group rounded-2xl border border-[var(--border)] bg-[var(--soft)]/70 p-4"
+                      >
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                addToReviewQueue(
+                                  activeTitle,
+                                  sense.uzbek,
+                                  activeArticle,
+                                );
+                              }}
+                              title="Shu ma’noni Takrorlashga saqlash"
+                              aria-label="Shu ma’noni saqlash"
+                              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#4338CA]/40 bg-[#F3F2FF] text-sm font-black text-[#4338CA] hover:bg-[#4338CA] hover:text-white"
+                            >
+                              +
+                            </button>
+                            <span className="text-base font-black text-[var(--text)]">
+                              {sIdx + 1}. {sense.uzbek}
+                            </span>
+                          </div>
+                          <span className="text-xs font-bold text-[var(--muted)] group-open:rotate-180 transition-transform">
+                            ▼
+                          </span>
+                        </summary>
+
+                        <div className="mt-3 space-y-3 border-t border-[var(--border)] pt-3">
+                          <p className="text-xs text-[var(--muted)]">
+                            <strong className="text-[var(--text)]">
+                              Ta’rif:
+                            </strong>{" "}
+                            {sense.definitionDe}
+                          </p>
+
+                          {/* Sense Examples */}
+                          <div className="space-y-2">
+                            {sense.examples.map((ex, i) => (
+                              <div
+                                key={i}
+                                className="flex items-start justify-between gap-2 rounded-xl bg-[var(--surface)] p-3 text-sm"
+                              >
+                                <div>
+                                  <p className="font-bold text-[var(--text)]">
+                                    • {ex.de}
+                                  </p>
+                                  <p className="mt-0.5 text-xs text-[var(--muted)]">
+                                    {ex.uz}
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => playTts(ex.de)}
+                                  aria-label="Misolni tinglash"
+                                  className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--soft)] text-[#4338CA]"
+                                >
+                                  <Icon name="sound" className="size-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Expandable Extra Examples (Ko'proq misollar) */}
+                          {sense.moreExamples &&
+                            sense.moreExamples.length > 0 && (
+                              <details className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
+                                <summary className="cursor-pointer font-extrabold text-[#4338CA]">
+                                  Ko‘proq misollar ({sense.moreExamples.length})
+                                </summary>
+                                <div className="mt-2 space-y-2">
+                                  {sense.moreExamples.map((m, i) => (
+                                    <div key={i} className="space-y-0.5">
+                                      <span className="inline-block rounded bg-[#F3F2FF] px-1.5 py-0.5 text-[11px] font-bold text-[#4338CA]">
+                                        {m.pattern}
+                                      </span>
+                                      <p className="font-bold text-[var(--text)]">
+                                        {m.de}
+                                      </p>
+                                      <p className="text-[var(--muted)]">
+                                        {m.uz}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              </details>
+                            )}
+
+                          {/* Wisdom Premium-Grade Nuance Synonyms (Unlocked) */}
+                          {sense.nuanceSynonyms &&
+                            sense.nuanceSynonyms.length > 0 && (
+                              <div className="space-y-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs">
+                                <p className="font-black uppercase tracking-wider text-emerald-800">
+                                  ✨ Sinonimlar va ma’no farqi
+                                </p>
+                                {sense.nuanceSynonyms.map((syn) => (
+                                  <div
+                                    key={syn.word}
+                                    className="rounded-xl bg-white p-2.5 space-y-1"
+                                  >
+                                    <p className="font-extrabold text-[var(--text)]">
+                                      {syn.word}{" "}
+                                      <span className="font-semibold text-emerald-700">
+                                        – {syn.uzbek}
+                                      </span>
+                                    </p>
+                                    <p className="text-[var(--muted)]">
+                                      {syn.nuanceUz}
+                                    </p>
+                                    <p className="font-semibold text-[var(--text)]">
+                                      • {syn.exampleDe}{" "}
+                                      <span className="font-normal text-[var(--muted)]">
+                                        ({syn.exampleUz})
+                                      </span>
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                          {/* Wisdom Premium-Grade Word Grammar Rules (Incorrect vs Correct) */}
+                          {sense.grammarRules &&
+                            sense.grammarRules.length > 0 && (
+                              <div className="space-y-2 rounded-2xl border border-[#4338CA]/25 bg-[#F3F2FF] p-3.5 text-xs">
+                                <p className="font-black uppercase tracking-wider text-[#4338CA]">
+                                  📘 Grammatika (Xato vs To‘g‘ri)
+                                </p>
+                                {sense.grammarRules.map((gr) => (
+                                  <div
+                                    key={gr.titleUz}
+                                    className="rounded-xl bg-white p-2.5 space-y-1"
+                                  >
+                                    <p className="font-extrabold text-[var(--text)]">
+                                      {gr.titleUz}
+                                    </p>
+                                    <p className="text-[var(--muted)]">
+                                      {gr.ruleUz}
+                                    </p>
+                                    <p className="text-rose-700">
+                                      ❌ {gr.incorrectDe}
+                                    </p>
+                                    <p className="font-bold text-emerald-700">
+                                      ✅ {gr.correctDe}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                )}
+
+              {/* Grouped Collocations Accordion (So'z birikmalari) */}
+              {activeEnrichment?.collocationGroups &&
+                activeEnrichment.collocationGroups.length > 0 && (
+                  <details className="rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4">
+                    <summary className="cursor-pointer text-sm font-black text-[var(--text)]">
+                      🔗 So‘z birikmalari (Kollokatsiyalar)
+                    </summary>
+                    <div className="mt-3 space-y-3">
+                      {activeEnrichment.collocationGroups.map((grp) => (
+                        <div key={grp.groupTitle} className="space-y-1.5">
+                          <p className="text-[11px] font-black uppercase tracking-wider text-[#4338CA]">
+                            {grp.groupTitle}
+                          </p>
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            {grp.items.map((it) => (
+                              <button
+                                key={it.de}
+                                type="button"
+                                onClick={() => playTts(it.exampleDe)}
+                                className="rounded-xl bg-[var(--surface)] p-2.5 text-left text-xs hover:border-[#4338CA] border border-transparent"
+                              >
+                                <p className="font-extrabold text-[var(--text)]">
+                                  🔊 {it.de}{" "}
+                                  <span className="font-semibold text-[#4338CA]">
+                                    — {it.uz}
+                                  </span>
+                                </p>
+                                <p className="mt-0.5 text-[var(--muted)]">
+                                  {it.exampleDe}
+                                </p>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                )}
+
+              {/* Thesaurus Accordion (Tezaurus) */}
+              {activeEnrichment?.thesaurus &&
+                activeEnrichment.thesaurus.length > 0 && (
+                  <details className="rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4">
+                    <summary className="cursor-pointer text-sm font-black text-[var(--text)]">
+                      📚 Tezaurus (Aloqador so‘zlar ·{" "}
+                      {activeEnrichment.thesaurus.length})
+                    </summary>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {activeEnrichment.thesaurus.map((card) => (
+                        <button
+                          key={card.word}
+                          type="button"
+                          onClick={() =>
+                            onQueryChange(
+                              card.word.replace(/^(der|die|das)\s+/i, ""),
+                            )
+                          }
+                          className="rounded-xl bg-[var(--surface)] p-3 text-left text-xs transition hover:border-[#4338CA] border border-[var(--border)]"
+                        >
+                          <p className="font-black text-[var(--text)]">
+                            {card.word}
+                          </p>
+                          <p className="font-bold text-[#4338CA]">
+                            {card.uzbek}
+                          </p>
+                          <p className="mt-0.5 text-[var(--muted)]">
+                            {card.noteUz}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  </details>
+                )}
+
               {/* Grammar / Forms */}
               {(activePlural || activeEnrichment?.verbForms) && (
                 <div className="rounded-2xl bg-[var(--soft)] p-4 text-sm">
