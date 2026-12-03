@@ -107,10 +107,20 @@ export function Shell({
     const learnedCount =
       catalog?.words.filter((w) => {
         const st = states[w.id];
-        return Boolean(st && (st.mastered || st.box > 1 || st.correct_streak > 0));
+        return Boolean(
+          st && (st.mastered || st.box > 1 || st.correct_streak > 0),
+        );
       }).length ?? 0;
-    return learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT;
-  }, [catalog?.user, catalog?.words, states, events.length, xpQuery.data?.totalXp]);
+    return (
+      learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT
+    );
+  }, [
+    catalog?.user,
+    catalog?.words,
+    states,
+    events.length,
+    xpQuery.data?.totalXp,
+  ]);
 
   // Theme toggle state
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -269,59 +279,61 @@ export function Shell({
           <div className="flex flex-col gap-3 pt-4 mt-6">
             {/* Motivation Card */}
             <div className="hidden lg:block rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
-              <span className="text-lg leading-none" aria-hidden="true">
-                🌱
-              </span>
-              <p className="mt-2 text-xs font-bold text-[var(--text)]">
+              <p className="text-xs font-extrabold text-[var(--text)]">
                 Har kuni biroz yaxshiroq.
               </p>
-              <p className="mt-1 text-[11px] leading-4.5 text-[var(--muted)]">
+              <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
                 Kichik qadamlar katta natijalarga olib boradi.
               </p>
-              <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-bold text-[var(--indigo)]">
-                <span className="size-1.5 rounded-full bg-[var(--indigo)]" />
+              <p className="mt-2.5 flex items-center gap-1.5 text-xs font-bold text-[var(--indigo)]">
+                <span className="size-1.5 rounded-full bg-[#F59E0B]" />
                 Siz uddalaysiz!
               </p>
             </div>
 
             <Link
-              href="/tests"
-              title="Daraja testlari (A1–B2)"
-              aria-label="Daraja testlari (A1–B2)"
-              className="flex min-h-11 items-center justify-center lg:justify-between px-2 py-1.5 text-xs font-bold text-[var(--indigo)] hover:opacity-80 transition-opacity"
+              href="/hoeren"
+              title="Hören (A1–C2)"
+              aria-label="Hören (A1–C2)"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
             >
-              <span className="hidden lg:inline">Daraja testlari (A1–B2)</span>
-              <Icon name="check" className="size-4 lg:hidden" />
+              <span className="hidden lg:inline">Hören (A1–C2)</span>
+              <Icon name="sound" className="size-4 lg:hidden" />
               <Icon name="arrow" className="hidden lg:block size-3.5" />
             </Link>
 
-            {/* UI Kit & Guide link */}
             <Link
-              href="/dev/components"
-              className="hidden lg:flex items-center justify-between px-2 py-1 text-xs font-semibold text-[var(--muted)] hover:text-[var(--indigo)] transition-colors"
+              href="/tests"
+              title="Daraja testlari (A1–B2)"
+              aria-label="Daraja testlari (A1–B2)"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--indigo)] hover:bg-[var(--indigo-soft)] transition-colors"
             >
-              <span>Brend qo‘llanmasi</span>
-              <Icon name="external" className="size-3.5" />
+              <span className="hidden lg:inline">Daraja testlari</span>
+              <Icon name="check" className="size-4 lg:hidden" />
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
             </Link>
 
             {/* User Profile Card at Bottom */}
             <Link
               href="/profile"
               title={userName}
-              className="flex items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
+              className="flex min-h-11 items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
-              <div className="size-9 rounded-full bg-[#e6effb] flex items-center justify-center text-base shrink-0">
-                👨🏻‍💻
+              <div className="size-10 rounded-full bg-[#4338CA] text-white flex items-center justify-center text-sm font-black shrink-0">
+                {userName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden lg:block min-w-0 flex-1">
                 <p className="truncate text-xs font-bold text-[var(--text)]">
                   {userName}
                 </p>
-                <p className="truncate text-[11px] text-[var(--muted)]">
+                <p className="truncate text-xs text-[var(--muted)]">
                   A1 · Boshlang‘ich
                 </p>
               </div>
-              <Icon name="chevron" className="hidden lg:block size-4 shrink-0 text-[var(--muted)]" />
+              <Icon
+                name="chevron"
+                className="hidden lg:block size-4 shrink-0 text-[var(--muted)]"
+              />
             </Link>
           </div>
         </aside>
@@ -374,16 +386,15 @@ export function Shell({
               </Link>
 
               {/* Language Switcher Pill (UZ / RU / EN) */}
-              <div className="hidden sm:flex items-center rounded-full border border-[var(--line)] bg-[var(--card)] p-1 text-[11px] font-bold">
+              <div className="hidden sm:flex items-center gap-0.5 rounded-full border border-[var(--line)] bg-[var(--card)] p-1 text-xs font-bold">
                 {(["uz", "ru", "en"] as const).map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => switchLocale(code)}
-                    style={{ minHeight: 28 }}
-                    className={`rounded-full px-2.5 py-1 uppercase leading-none transition-all ${
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 uppercase leading-none transition-colors ${
                       currentLocale === code
-                        ? "bg-[#4F46E5] text-white"
+                        ? "bg-[#4338CA] text-white"
                         : "text-[var(--muted)] hover:text-[var(--text)]"
                     }`}
                   >
@@ -392,33 +403,24 @@ export function Shell({
                 ))}
               </div>
 
-              {/* Theme Toggle Button */}
+              {/* Theme Toggle Button (44x44px) */}
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Rejimni o‘zgartirish (Light / Dark)"
-                className="btn-press flex size-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-primary/40 shadow-xs transition-colors"
+                className="btn-press flex size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[#4338CA] transition-colors"
               >
                 <Icon
                   name={theme === "dark" ? "sun" : "moon"}
-                  className="size-4"
+                  className="size-5"
                 />
               </button>
 
-              {/* Notification Button */}
-              <button
-                type="button"
-                aria-label="Bildirishnomalar"
-                className="btn-press relative flex size-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-primary/40 shadow-xs transition-colors"
-              >
-                <Icon name="bell" className="size-4" />
-                <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-amber-400 ring-2 ring-[var(--card)]" />
-              </button>
-
-              {/* Mobile Profile Avatar */}
+              {/* Mobile Profile Avatar (44x44px) */}
               <Link
                 href="/profile"
-                className="lg:hidden flex size-9 items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 to-indigo-600 text-white font-black text-xs shadow-xs"
+                aria-label={userName}
+                className="lg:hidden flex size-11 items-center justify-center rounded-full bg-[#4338CA] text-white font-black text-sm shadow-xs"
               >
                 {userName.charAt(0).toUpperCase()}
               </Link>
@@ -523,21 +525,21 @@ export function Shell({
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-bold active:scale-95 transition-all duration-150 ${
+                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-xs font-bold active:scale-95 transition-all duration-150 ${
                   active
-                    ? "bg-[#EEECFB] dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-400"
+                    ? "bg-[#4338CA] text-white"
                     : "text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
                 <span className="relative">
                   <Icon name={icon} className="size-5 shrink-0" />
-                  {badgeDot && (
+                  {badgeDot && !active && (
                     <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[#F59E0B]" />
                   )}
                   {href === "/" && due > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-black text-white"
+                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-xs font-black text-[#17153B]"
                     >
                       {due > 99 ? "99+" : due}
                     </span>

@@ -93,12 +93,18 @@ export function ProfileHome() {
     [isSignedIn, catalog?.active_days, events],
   );
 
-  const xpQuery = useQuery<{ totalXp: number; todayXp: number; dailyCap: number; capped: boolean }>({
+  const xpQuery = useQuery<{
+    totalXp: number;
+    todayXp: number;
+    dailyCap: number;
+    capped: boolean;
+  }>({
     queryKey: ["xp-summary", catalog?.user?.id ?? "guest"],
     enabled: status === "ready" && Boolean(catalog?.user),
     queryFn: async ({ signal }) => {
       const res = await fetch("/api/xp", { signal });
-      if (!res.ok) return { totalXp: 0, todayXp: 0, dailyCap: 300, capped: false };
+      if (!res.ok)
+        return { totalXp: 0, todayXp: 0, dailyCap: 300, capped: false };
       return res.json();
     },
     staleTime: 20_000,
@@ -226,7 +232,8 @@ export function ProfileHome() {
     } catch {
       setOptimisticSettings(null);
       if (patch.theme) {
-        document.documentElement.dataset.theme = prev.theme === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          prev.theme === "dark" ? "dark" : "light";
       }
       setToast({ kind: "err", text: t("saveError") });
     }
@@ -313,7 +320,10 @@ export function ProfileHome() {
           { signal: ctrl.signal },
         );
         if (!res.ok) return;
-        const data = (await res.json()) as { valid: boolean; available: boolean };
+        const data = (await res.json()) as {
+          valid: boolean;
+          available: boolean;
+        };
         setUsernameStatus(
           !data.valid ? "invalid" : data.available ? "available" : "taken",
         );
@@ -353,7 +363,8 @@ export function ProfileHome() {
         const err = (await res.json().catch(() => ({}))) as { error?: string };
         setToast({
           kind: "err",
-          text: err.error === "usernameTaken" ? t("usernameTaken") : t("saveError"),
+          text:
+            err.error === "usernameTaken" ? t("usernameTaken") : t("saveError"),
         });
         return;
       }
@@ -385,7 +396,10 @@ export function ProfileHome() {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/profile/avatar", { method: "POST", body: fd });
+      const res = await fetch("/api/profile/avatar", {
+        method: "POST",
+        body: fd,
+      });
       if (!res.ok) throw new Error("upload");
       setAvatarFailed(false);
       await queryClient.invalidateQueries({ queryKey: ["profile-me"] });
@@ -426,7 +440,9 @@ export function ProfileHome() {
   async function performLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+      await fetch("/api/auth/logout", { method: "POST" }).catch(
+        () => undefined,
+      );
       if (typeof window !== "undefined") {
         localStorage.clear();
         sessionStorage.clear();
@@ -453,7 +469,10 @@ export function ProfileHome() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...(newPassword
-            ? { current_password: currentPassword || undefined, new_password: newPassword }
+            ? {
+                current_password: currentPassword || undefined,
+                new_password: newPassword,
+              }
             : {}),
           ...(newEmail ? { email: newEmail.trim() } : {}),
         }),
@@ -511,7 +530,9 @@ export function ProfileHome() {
     return (
       <Shell>
         <div className="mx-auto max-w-md rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-8 text-center">
-          <p className="text-sm font-bold text-[var(--text)]">{t("loadError")}</p>
+          <p className="text-sm font-bold text-[var(--text)]">
+            {t("loadError")}
+          </p>
           <Button
             variant="primary3d"
             className="mt-4"
@@ -594,7 +615,9 @@ export function ProfileHome() {
                     )}
                     <p className="mt-1 truncate text-sm text-[var(--muted)]">
                       🌱 {t("levelLabel", { level })}
-                      {joinedLabel ? ` · ${t("joined", { date: joinedLabel })}` : ""}
+                      {joinedLabel
+                        ? ` · ${t("joined", { date: joinedLabel })}`
+                        : ""}
                     </p>
                   </div>
                 </div>
@@ -615,8 +638,14 @@ export function ProfileHome() {
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {[
                   [formatCompactNumber(stats.streak, locale), t("statsStreak")],
-                  [formatCompactNumber(stats.learnedWords, locale), t("statsLearned")],
-                  [formatCompactNumber(stats.todayReviews, locale), t("statsToday")],
+                  [
+                    formatCompactNumber(stats.learnedWords, locale),
+                    t("statsLearned"),
+                  ],
+                  [
+                    formatCompactNumber(stats.todayReviews, locale),
+                    t("statsToday"),
+                  ],
                   [
                     stats.testCount > 0 ? `${stats.testAverage}%` : "—",
                     t("statsTestAvg"),
@@ -642,7 +671,8 @@ export function ProfileHome() {
                     Daraja {stats.levelInfo.level}
                   </span>
                   <span className="text-[var(--muted)] tabular-nums">
-                    {formatCompactNumber(stats.levelInfo.remainingXp, locale)} XP qoldi
+                    {formatCompactNumber(stats.levelInfo.remainingXp, locale)}{" "}
+                    XP qoldi
                   </span>
                 </div>
                 <div
@@ -706,19 +736,23 @@ export function ProfileHome() {
                     <label className="block text-xs font-bold text-[var(--text)]">
                       {t("displayName")}
                       <input
+                        id="profile-display-name"
+                        name="display_name"
                         type="text"
                         required
                         minLength={2}
                         maxLength={50}
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
-                        className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
+                        className="mt-1.5 min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                       />
                     </label>
 
                     <label className="block text-xs font-bold text-[var(--text)]">
                       {t("username")}
                       <input
+                        id="profile-username"
+                        name="username"
                         type="text"
                         value={editUsername}
                         placeholder="asror_uz"
@@ -726,9 +760,14 @@ export function ProfileHome() {
                           const val = e.target.value;
                           setEditUsername(val);
                           const cleaned = val.trim().toLowerCase();
-                          if (!cleaned || cleaned === (profile?.username || "")) {
+                          if (
+                            !cleaned ||
+                            cleaned === (profile?.username || "")
+                          ) {
                             setUsernameStatus("idle");
-                          } else if (!usernameSchema.safeParse(cleaned).success) {
+                          } else if (
+                            !usernameSchema.safeParse(cleaned).success
+                          ) {
                             setUsernameStatus("invalid");
                           } else {
                             setUsernameStatus("checking");
@@ -762,7 +801,9 @@ export function ProfileHome() {
                       <select
                         value={editLevel}
                         onChange={(e) =>
-                          setEditLevel(e.target.value as (typeof LEVELS)[number])
+                          setEditLevel(
+                            e.target.value as (typeof LEVELS)[number],
+                          )
                         }
                         className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                       >
@@ -782,7 +823,9 @@ export function ProfileHome() {
                         max={100}
                         step={5}
                         value={editGoal}
-                        onChange={(e) => setEditGoal(Number(e.target.value) || 20)}
+                        onChange={(e) =>
+                          setEditGoal(Number(e.target.value) || 20)
+                        }
                         className="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                       />
                     </label>
@@ -954,7 +997,11 @@ export function ProfileHome() {
                     onClick={() => {
                       const next = !hapticOn;
                       setHapticOn(next);
-                      if (next && typeof navigator !== "undefined" && navigator.vibrate) {
+                      if (
+                        next &&
+                        typeof navigator !== "undefined" &&
+                        navigator.vibrate
+                      ) {
                         navigator.vibrate(40);
                       }
                     }}
@@ -1075,7 +1122,10 @@ export function ProfileHome() {
                   {t("manageProviders")} →
                 </Link>
 
-                <form onSubmit={updateAccountSecurity} className="space-y-3 border-t border-[var(--line)] pt-4">
+                <form
+                  onSubmit={updateAccountSecurity}
+                  className="space-y-3 border-t border-[var(--line)] pt-4"
+                >
                   {!profile?.has_password && (
                     <p className="text-[11px] text-[var(--muted)]">
                       {t("telegramNoPassword")}
@@ -1083,31 +1133,42 @@ export function ProfileHome() {
                   )}
                   {profile?.has_password && (
                     <input
+                      id="profile-current-password"
+                      name="current_password"
                       type="password"
+                      autoComplete="current-password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder={t("currentPassword")}
-                      className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-xs text-[var(--text)]"
+                      className="min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                     />
                   )}
                   <input
+                    id="profile-new-password"
+                    name="new_password"
                     type="password"
+                    autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder={t("newPassword")}
-                    className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-xs text-[var(--text)]"
+                    className="min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                   />
                   <input
+                    id="profile-new-email"
+                    name="new_email"
                     type="email"
+                    autoComplete="email"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
                     placeholder={t("changeEmail")}
-                    className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-xs text-[var(--text)]"
+                    className="min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 text-sm text-[var(--text)]"
                   />
                   <Button
                     type="submit"
                     variant="outline"
-                    disabled={updatingSecurity || !online || (!newPassword && !newEmail)}
+                    disabled={
+                      updatingSecurity || !online || (!newPassword && !newEmail)
+                    }
                     className="w-full"
                   >
                     {t("changePassword")}

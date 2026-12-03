@@ -37,7 +37,8 @@ export function Dashboard() {
     [words, states, now],
   );
   const recommended = useMemo(
-    () => (catalog ? recommendedCategory(catalog, states, new Date(now)) : null),
+    () =>
+      catalog ? recommendedCategory(catalog, states, new Date(now)) : null,
     [catalog, states, now],
   );
   const goal = catalog?.settings.daily_goal ?? 10;
@@ -52,7 +53,16 @@ export function Dashboard() {
             Math.max(0, 100 - (daily.reviews - daily.new_words)),
           ).slice(0, 10)
         : [],
-    [catalog, recommended, words, states, now, goal, daily.new_words, daily.reviews],
+    [
+      catalog,
+      recommended,
+      words,
+      states,
+      now,
+      goal,
+      daily.new_words,
+      daily.reviews,
+    ],
   );
   const studyHref = `/study/session?start=1${recommended ? `&category=${recommended.id}` : ""}`;
   const lessons = useMemo(
@@ -406,7 +416,11 @@ export function Dashboard() {
             <div className="mt-4 flex flex-wrap gap-2">
               {[
                 { href: "/words", label: "dictionary", icon: "cards" },
-                { href: "/study/categories", label: "categories", icon: "folder" },
+                {
+                  href: "/study/categories",
+                  label: "categories",
+                  icon: "folder",
+                },
                 { href: "/study/articles", label: "articles", icon: "spark" },
               ].map((item) => (
                 <Link
@@ -484,21 +498,24 @@ export function Dashboard() {
             {/* 7 Day Indicators */}
             <div className="mt-4 grid grid-cols-7 gap-1.5">
               {week.map((item) => (
-                <div key={item.day} className="flex flex-col items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-[var(--muted)]">
+                <div
+                  key={item.day}
+                  className="flex flex-col items-center gap-1.5"
+                >
+                  <span className="text-xs font-bold text-[var(--muted)]">
                     {item.label}
                   </span>
                   <div
                     className={`flex size-8 items-center justify-center rounded-full text-xs font-bold transition-transform ${
                       item.isToday
-                        ? "bg-[#F7B42C] text-white ring-2 ring-[#F7B42C]/30"
+                        ? "bg-[#F59E0B] text-[#17153B] ring-2 ring-[#F59E0B]/30"
                         : item.active
                           ? "bg-[var(--amber-soft)] text-[var(--amber-text)]"
                           : "bg-[var(--soft)] text-[var(--muted)]"
                     }`}
                   >
                     {item.isToday ? (
-                      <span className="text-xs">🔥</span>
+                      <Icon name="flame" className="size-4" />
                     ) : item.active ? (
                       <Icon name="check" className="size-3.5" />
                     ) : (
@@ -509,67 +526,66 @@ export function Dashboard() {
               ))}
             </div>
 
-            <p className="mt-4 text-[11px] leading-5 text-[var(--muted)]">
+            <p className="mt-4 text-xs leading-5 text-[var(--muted)]">
               Yaxshi odat — eng kuchli super kuch.
             </p>
           </section>
 
-          {/* 3. KUN SO'ZI CARD (Lavender Surface) */}
-          <section className="relative overflow-hidden rounded-[24px] border border-[var(--hero-border)] bg-[var(--hero)] p-5">
-            {/* Header: Title + Sound Button */}
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--indigo)]">
-                ✦ KUN SO‘ZI
+          {/* 3. KUN SO'ZI CARD (High-Contrast Dark Indigo Hero Surface) */}
+          <section className="relative overflow-hidden rounded-[20px] border border-[#2A2490]/40 bg-[var(--hero)] p-5 text-white shadow-sm">
+            {/* Header: Title + 44x44 Sound Button */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
+                <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+                KUN SO‘ZI
               </span>
               <button
                 type="button"
                 onClick={() => playWordAudio(wordOfDay.german)}
                 aria-label="Kun so‘zini tinglash"
-                className={`flex size-9 items-center justify-center rounded-full border border-[var(--hero-border)] bg-[var(--card)] text-[var(--indigo)] hover:scale-105 active:scale-95 transition-transform ${
-                  isPlayingAudio ? "ring-2 ring-[var(--indigo)] animate-pulse" : ""
+                className={`flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition ${
+                  isPlayingAudio ? "ring-2 ring-[#F59E0B] animate-pulse" : ""
                 }`}
               >
-                <Icon name="sound" className="size-4" />
+                <Icon name="sound" className="size-5" />
               </button>
             </div>
 
             {/* German Word */}
             <div className="mt-3">
-              <span className="inline-flex items-center justify-center rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700">
+              <span className="inline-flex items-center justify-center rounded-lg bg-white/15 px-2.5 py-1 text-xs font-extrabold text-[#FDE68A]">
                 {wordOfDay.article}
               </span>
-              <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text)]">
+              <h3 className="mt-2.5 text-2xl font-black tracking-tight text-white">
                 {wordOfDay.german}
               </h3>
-              <p className="mt-1 text-sm font-medium text-[var(--muted)]">
+              <p className="mt-1 text-sm font-semibold text-[#E5E3F3]">
                 {wordOfDay.uzbek}
               </p>
-              <p className="mt-2 text-xs italic text-[var(--muted)]">
+              <p className="mt-2 text-xs italic text-[#BFBCDB]">
                 „Jeder Tag ist eine neue Möglichkeit.“
               </p>
             </div>
           </section>
 
-          {/* 4. MOCK IMTIHONLAR EXPANSION PROMO */}
-          <section className="card-3d rounded-2xl border-dashed border-[var(--border)] bg-gradient-to-br from-[var(--card)] to-[var(--surface-blue)]/50 p-5">
+          {/* 4. HÖREN A1-C2 LIVE MODULE CARD */}
+          <Link
+            href="/hoeren"
+            className="block rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-5 transition hover:border-[#4338CA] shadow-xs"
+          >
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="text-base select-none" aria-hidden="true">
-                  🔒
-                </span>
-                <h2 className="text-sm font-extrabold text-[var(--text)]">
-                  Mock Imtihonlar
-                </h2>
-              </div>
-              <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-extrabold text-primary border border-primary/20">
-                Tez kunda
+              <h2 className="text-sm font-black text-[var(--text)]">
+                Hören (A1–C2)
+              </h2>
+              <span className="rounded-full bg-[var(--indigo-soft)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--indigo)]">
+                Yangi
               </span>
             </div>
             <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
-              Goethe-Zertifikat A1/A2, ÖSD va telc formati bo‘yicha to‘liq sinov
-              testlari qo‘shilmoqda.
+              0 dan Ekspertgacha audio dialoglar, kalit so‘zlar va
+              tushuntirishli testlar.
             </p>
-          </section>
+          </Link>
         </aside>
       </div>
     </Shell>
