@@ -11,7 +11,11 @@ type SpeechRecognitionLike = {
   lang: string;
   interimResults: boolean;
   maxAlternatives: number;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onresult:
+    | ((event: {
+        results: ArrayLike<ArrayLike<{ transcript: string }>>;
+      }) => void)
+    | null;
   onerror: ((event: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
@@ -30,7 +34,7 @@ function getSpeechCtor(): SpeechRecognitionCtor | null {
   return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
 }
 
-/** Interactive German pronunciation checker using browser Web Speech API (de-DE). */
+/** Sleek circular German pronunciation checker (de-DE) inspired by modern language apps. */
 export function PronounceCheck({
   expected,
   className = "",
@@ -40,7 +44,8 @@ export function PronounceCheck({
 }) {
   const [state, setState] = useState<{
     forExpected: string;
-    status: "idle" | "listening" | "result" | "unsupported" | "denied" | "no-speech";
+    status:
+      "idle" | "listening" | "result" | "unsupported" | "denied" | "no-speech";
     result: PronunciationResult | null;
   }>({ forExpected: expected, status: "idle", result: null });
   const recRef = useRef<SpeechRecognitionLike | null>(null);
@@ -94,12 +99,19 @@ export function PronounceCheck({
 
     rec.onerror = (event) => {
       handled = true;
-      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      if (
+        event.error === "not-allowed" ||
+        event.error === "service-not-allowed"
+      ) {
         setState({ forExpected: expected, status: "denied", result: null });
       } else if (event.error === "no-speech") {
         setState({ forExpected: expected, status: "no-speech", result: null });
       } else {
-        setState({ forExpected: expected, status: "unsupported", result: null });
+        setState({
+          forExpected: expected,
+          status: "unsupported",
+          result: null,
+        });
       }
     };
 
@@ -126,56 +138,49 @@ export function PronounceCheck({
   }
 
   return (
-    <div
-      className={`rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 text-left ${className}`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]">
-            Talaffuzni tekshirish (de-DE)
-          </p>
-          <p className="text-xs font-semibold text-[var(--text)] truncate">
-            Ayting: <span className="font-black text-[var(--indigo)]">{expected}</span>
-          </p>
-        </div>
+    <div className={`flex flex-col items-center gap-2.5 pt-2 ${className}`}>
+      {status === "listening" ? (
+        <button
+          type="button"
+          onClick={stopListening}
+          aria-label="Ovoz yozishni to‘xtatish"
+          className="grid size-14 place-items-center rounded-full bg-[#F43F5E] text-white shadow-[0_0_0_8px_rgba(244,63,94,0.18)] animate-pulse transition active:scale-95"
+        >
+          <span className="size-4 rounded-sm bg-white" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={startListening}
+          aria-label="Ovoz chiqarib talaffuzni tekshirish"
+          className="grid size-14 place-items-center rounded-full bg-[#4F46E5] text-white shadow-[0_0_0_6px_rgba(79,70,229,0.14)] hover:bg-[#4338CA] hover:shadow-[0_0_0_8px_rgba(79,70,229,0.2)] transition active:scale-95"
+        >
+          <svg
+            className="size-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
+        </button>
+      )}
 
-        {status === "listening" ? (
-          <button
-            type="button"
-            onClick={stopListening}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#F43F5E] bg-[#F43F5E]/10 px-3.5 text-xs font-extrabold text-[#F43F5E] animate-pulse"
-          >
-            <span className="size-2 rounded-full bg-[#F43F5E]" />
-            Eshitilmoqda... To‘xtatish
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={startListening}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-extrabold text-[var(--text)] hover:border-[#4338CA] hover:text-[var(--indigo)] transition"
-          >
-            <svg
-              className="size-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" x2="12" y1="19" y2="22" />
-            </svg>
-            {status === "result" ? "Qayta aytish" : "Gapirib tekshirish"}
-          </button>
-        )}
-      </div>
+      <p className="text-xs font-bold text-[var(--muted)]">
+        {status === "listening"
+          ? `Eshitilmoqda... “${expected}” deng`
+          : "Ovoz chiqarib ayting (de-DE)"}
+      </p>
 
       {status === "result" && result ? (
         <div
-          className={`mt-3 rounded-xl border px-3 py-2 text-xs ${
+          className={`w-full max-w-sm rounded-2xl border px-4 py-2.5 text-center text-xs ${
             result.feedback === "excellent"
               ? "border-[#22C55E]/40 bg-[#22C55E]/10 text-[#15803D] dark:text-[#4ADE80]"
               : result.feedback === "good"
@@ -183,41 +188,39 @@ export function PronounceCheck({
                 : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"
           }`}
         >
-          <div className="flex items-center justify-between gap-2 font-extrabold">
-            <span>
-              {result.feedback === "excellent"
-                ? "Ajoyib talaffuz!"
-                : result.feedback === "good"
-                  ? result.matchedArticle
-                    ? "Yaxshi! Biroz aniqroq ayting."
-                    : "Yaxshi! Artiklini ham qo‘shib ayting."
-                  : "Qayta urinib ko‘ring"}
-            </span>
-            <span className="tabular-nums">{result.score}%</span>
-          </div>
+          <p className="font-black">
+            {result.feedback === "excellent"
+              ? `✅ Ajoyib talaffuz! (${result.score}%)`
+              : result.feedback === "good"
+                ? result.matchedArticle
+                  ? `👍 Yaxshi! (${result.score}%)`
+                  : `👍 Yaxshi! Artiklini ham ayting (${result.score}%)`
+                : `🔄 Qayta urinib ko‘ring (${result.score}%)`}
+          </p>
           {result.heard ? (
-            <p className="mt-1 text-[11px] font-medium text-[var(--text)]">
-              Eshitildi: <span className="font-bold">“{result.heard}”</span>
+            <p className="mt-1 text-[11px] font-semibold text-[var(--text)]">
+              Eshitildi: “{result.heard}”
             </p>
           ) : null}
         </div>
       ) : null}
 
       {status === "denied" ? (
-        <p className="mt-2.5 text-xs font-semibold text-[#F43F5E]">
-          Mikrofon ruxsati berilmadi. Brauzer sozlamalaridan mikrofonga ruxsat bering.
+        <p className="text-xs font-semibold text-[#F43F5E]">
+          Mikrofon ruxsati berilmadi — brauzer sozlamasidan ruxsat bering.
         </p>
       ) : null}
 
       {status === "no-speech" ? (
-        <p className="mt-2.5 text-xs font-semibold text-[var(--muted)]">
-          Ovoz eshitilmadi — mikrofonga yaqinroq gapirib qayta urinib ko‘ring.
+        <p className="text-xs font-semibold text-[var(--muted)]">
+          Ovoz eshitilmadi — qayta bosib gapiring.
         </p>
       ) : null}
 
       {status === "unsupported" ? (
-        <p className="mt-2.5 text-xs font-semibold text-[var(--muted)]">
-          Bu brauzerda ovozni aniqlash qo‘llab-quvvatlanmaydi (Chrome / Safari da ishlaydi).
+        <p className="text-xs font-semibold text-[var(--muted)]">
+          Bu brauzerda ovoz tekshiruvi qo‘llab-quvvatlanmaydi (Chrome /
+          Safari’da oching).
         </p>
       ) : null}
     </div>

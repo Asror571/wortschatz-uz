@@ -610,7 +610,10 @@ export function Study({
                   ))}
                 </div>
               </fieldset>
-              <label htmlFor="mode" className="mt-6 mb-2 block text-sm font-extrabold">
+              <label
+                htmlFor="mode"
+                className="mt-6 mb-2 block text-sm font-extrabold"
+              >
                 {t("mode")}
               </label>
               <select
@@ -675,10 +678,14 @@ export function Study({
             <Icon name="check" className="size-10" />
           </div>
           <h1 className="text-center text-3xl font-bold">{t("complete")}</h1>
-          <p className="mt-4 leading-7 text-[var(--ds-muted)]">{t("encouragement")}</p>
+          <p className="mt-4 leading-7 text-[var(--ds-muted)]">
+            {t("encouragement")}
+          </p>
           <div className="mt-7 grid grid-cols-2 gap-4">
             <div className="card-3d p-6 text-center">
-              <p className="text-sm font-bold text-[var(--ds-muted)]">{t("accuracy")}</p>
+              <p className="text-sm font-bold text-[var(--ds-muted)]">
+                {t("accuracy")}
+              </p>
               <p className="mt-2 text-4xl font-black tabular-nums text-primary">
                 {gradedAttempts.length
                   ? Math.round((success / gradedAttempts.length) * 100)
@@ -702,7 +709,10 @@ export function Study({
               <p className="mt-3 text-base leading-7 text-slate-700 dark:text-slate-200">
                 {t("saveProgressHint")}
               </p>
-              <Link href="/login" className="primary-link btn-press mt-4 w-full">
+              <Link
+                href="/login"
+                className="primary-link btn-press mt-4 w-full"
+              >
                 {t("saveProgress")}
               </Link>
               <Link
@@ -867,34 +877,46 @@ export function Study({
             <button
               onClick={() => setExitOpen(true)}
               aria-label={t("exit")}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-white text-slate-500"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors"
             >
               <Icon name="close" />
             </button>
-            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+            <div className="flex items-center gap-2 rounded-full bg-[var(--indigo-soft)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--indigo)]">
               <Icon
                 name={stage === "intro" ? "book" : "target"}
                 className="size-4"
               />
               {t(stage === "intro" ? "previewStage" : "recallStage")}
             </div>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs font-extrabold tabular-nums text-[var(--muted)]">
               {stage === "intro"
                 ? `${introTotal - introductions.length + 1} / ${introTotal}`
                 : `${gradedAttempts.length} / ${initialSize}`}
             </span>
           </div>
-          <progress
-            max={Math.max(1, initialSize)}
-            value={gradedAttempts.length}
-            aria-label={t("sessionProgress")}
-            className="mb-6 h-2 w-full"
-          />
+          <div className="mb-6 h-2.5 w-full overflow-hidden rounded-full bg-[var(--track)]">
+            <div
+              role="progressbar"
+              aria-label={t("sessionProgress")}
+              aria-valuemin={0}
+              aria-valuemax={Math.max(1, initialSize)}
+              aria-valuenow={gradedAttempts.length}
+              style={{
+                width: `${Math.min(
+                  100,
+                  Math.round(
+                    (gradedAttempts.length / Math.max(1, initialSize)) * 100,
+                  ),
+                )}%`,
+              }}
+              className="h-full rounded-full bg-[#4F46E5] transition-all duration-300"
+            />
+          </div>
           <div className="mb-5 flex items-center justify-between gap-3">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm font-semibold text-[var(--muted)]">
               {t("remaining", { count: remaining.length })}
             </p>
-            <span className="rounded-full border border-border px-3 py-2 text-xs font-semibold">
+            <span className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold text-[var(--text)]">
               {stage === "intro" ? t("newWord") : t(`modes.${mode}`)}
             </span>
           </div>
@@ -966,50 +988,97 @@ export function Study({
           ) : stage === "feedback" && feedback ? (
             <div
               role="status"
-              className={`surface p-6 sm:p-8 ${feedback.correct ? "border-[#c8ddcb]" : "border-[#e6cdb8]"}`}
+              className={`rounded-[24px] border-2 p-6 sm:p-8 shadow-sm ${
+                feedback.correct
+                  ? "border-[#22C55E]/40 bg-[#22C55E]/10"
+                  : feedback.score === 0.5
+                    ? "border-[#F59E0B]/40 bg-[#F59E0B]/10"
+                    : "border-[#F43F5E]/40 bg-[#F43F5E]/10"
+              }`}
             >
-              <h2
-                className={`text-2xl font-bold ${feedback.correct ? "text-primary" : feedback.score === 0.5 ? "text-amber-900" : "text-red-800"}`}
-              >
-                {t(
-                  feedback.correct
-                    ? "correct"
-                    : feedback.score === 0.5
-                      ? "almost"
-                      : "incorrect",
-                )}
-              </h2>
-              <p className="mt-4 text-sm leading-6 text-slate-500">
-                {t(
-                  feedback.correct
-                    ? ungraded
-                      ? "practiceCorrectReason"
-                      : "correctReason"
-                    : "repairReason",
-                )}
-              </p>
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-black text-white ${
+                    feedback.correct
+                      ? "bg-[#22C55E]"
+                      : feedback.score === 0.5
+                        ? "bg-[#F59E0B]"
+                        : "bg-[#F43F5E]"
+                  }`}
+                >
+                  {feedback.correct ? "✓" : feedback.score === 0.5 ? "~" : "✕"}
+                </span>
+                <div>
+                  <h2
+                    className={`text-2xl font-black ${
+                      feedback.correct
+                        ? "text-[#15803D] dark:text-[#4ADE80]"
+                        : feedback.score === 0.5
+                          ? "text-[#B45309] dark:text-[#FBBF24]"
+                          : "text-[#BE123C] dark:text-[#FB7185]"
+                    }`}
+                  >
+                    {t(
+                      feedback.correct
+                        ? "correct"
+                        : feedback.score === 0.5
+                          ? "almost"
+                          : "incorrect",
+                    )}
+                  </h2>
+                  <p className="text-xs font-semibold text-[var(--muted)]">
+                    {t(
+                      feedback.correct
+                        ? ungraded
+                          ? "practiceCorrectReason"
+                          : "correctReason"
+                        : "repairReason",
+                    )}
+                  </p>
+                </div>
+              </div>
+
               {assistedFeedback ? (
-                <p className="mt-3 text-sm text-slate-600">
+                <p className="mt-3 text-sm font-medium text-[var(--muted)]">
                   {t("assistedNote")}
                 </p>
               ) : null}
               {feedback.issues.map((issue) => (
-                <p key={issue} className="mt-3 leading-7">
+                <p
+                  key={issue}
+                  className="mt-3 text-sm leading-6 text-[var(--text)]"
+                >
                   {t(`issues.${issue}`)}
                 </p>
               ))}
-              <p className="mt-5 text-sm text-slate-600">
-                {t("correctAnswer")}
-              </p>
-              <p className="mt-2 break-words text-xl font-semibold">
-                {feedback.expected}
-              </p>
-              <p className="mt-3 text-sm text-slate-500">
-                {word.translation_uz}
-              </p>
-              <Button className="mt-6 w-full" disabled={busy} onClick={next}>
+
+              <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+                  {t("correctAnswer")}
+                </p>
+                <p className="mt-1 break-words text-xl font-black text-[var(--text)]">
+                  {feedback.expected}
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--muted)]">
+                  {word.translation_uz}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={next}
+                className={`mt-6 flex min-h-14 w-full items-center justify-center rounded-2xl px-5 text-base font-black text-white shadow-sm transition active:translate-y-0.5 disabled:opacity-50 ${
+                  feedback.correct
+                    ? "bg-[#22C55E] hover:bg-[#16A34A]"
+                    : feedback.score === 0.5
+                      ? "bg-[#F59E0B] hover:bg-[#D97706] text-[#111827]"
+                      : "bg-[#F43F5E] hover:bg-[#E11D48]"
+                }`}
+              >
                 {t("next")}
-              </Button>
+              </button>
             </div>
           ) : mode === "matching" ? (
             <Matching

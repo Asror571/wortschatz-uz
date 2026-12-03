@@ -73,7 +73,8 @@ export function WordCard({
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
         {word.plural ? (
           <span className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--soft)] px-3 py-1 text-xs font-bold text-[var(--muted)]">
-            {t(word.plural_notation ? "pluralNotation" : "plural")}: {word.plural}
+            {t(word.plural_notation ? "pluralNotation" : "plural")}:{" "}
+            {word.plural}
           </span>
         ) : null}
         {word.sg_only ? (
@@ -104,15 +105,19 @@ export function WordCard({
       ) : null}
       {translation ? (
         <>
-          <p className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-xl sm:text-2xl font-black text-[var(--text)]">
+          <p className="mt-5 rounded-2xl border border-[#4F46E5]/20 bg-[var(--indigo-soft)] p-4 text-xl sm:text-2xl font-black text-[var(--indigo)]">
             {word.translation_uz}
           </p>
           {word.example_de ? (
-            <blockquote className="mt-4 flex items-start justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 text-left leading-7">
+            <blockquote className="mt-4 flex items-start justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-left leading-7">
               <div className="min-w-0">
-                <p className="font-bold text-[var(--text)]">{word.example_de}</p>
+                <p className="font-bold text-[var(--text)]">
+                  {word.example_de}
+                </p>
                 {word.example_uz ? (
-                  <p className="mt-1 text-sm text-[var(--muted)]">{word.example_uz}</p>
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    {word.example_uz}
+                  </p>
                 ) : null}
               </div>
               <SpeakButton
@@ -122,9 +127,11 @@ export function WordCard({
               />
             </blockquote>
           ) : null}
-          <div className="mt-4">
+          <div className="mt-5 border-t border-[var(--line)] pt-4">
             <PronounceCheck
-              expected={word.article ? `${word.article} ${word.lemma}` : word.lemma}
+              expected={
+                word.article ? `${word.article} ${word.lemma}` : word.lemma
+              }
             />
           </div>
         </>
