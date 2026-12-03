@@ -310,41 +310,43 @@ export function Exercise({
     <section
       data-testid="exercise"
       data-mode={mode}
-      className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-8 shadow-sm"
+      className="flex min-h-[390px] sm:min-h-[420px] flex-col justify-between rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-7 shadow-sm"
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[var(--indigo-soft)] px-3 py-1 text-xs font-extrabold text-[var(--indigo)]">
-          <span className="size-1.5 rounded-full bg-[#F59E0B]" />
-          {t(`prompt.${mode}`)}
-        </span>
-        {mode === "multiple_choice_de_uz" ? (
-          <SpeakButton word={word} label="So‘zni tinglash" />
-        ) : null}
-      </div>
-      {mode === "listening" ? (
-        <div className="mt-7 flex justify-center">
-          <AudioButton word={word} />
-        </div>
-      ) : gap ? (
-        <p className="mt-6 break-words text-2xl sm:text-3xl font-bold leading-relaxed text-[var(--text)]">
-          {gap.before}
-          <span
-            className="mx-1.5 inline-block min-w-14 border-b-3 border-[#4F46E5] px-4 text-center text-[var(--indigo)]"
-            aria-label={t("gap")}
-          >
-            …
+      <div className="min-h-[118px] rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 sm:p-5 flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[var(--muted)]">
+            <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+            {t(`prompt.${mode}`)}
           </span>
-          {gap.after}
-        </p>
-      ) : (
-        <p className="mt-6 break-words text-3xl sm:text-4xl leading-snug font-black tracking-tight text-[var(--text)]">
           {mode === "multiple_choice_de_uz" ? (
-            <GermanWord word={word} />
-          ) : (
-            word.translation_uz
-          )}
-        </p>
-      )}
+            <SpeakButton word={word} label="So‘zni tinglash" />
+          ) : null}
+        </div>
+        {mode === "listening" ? (
+          <div className="mt-4 flex justify-center">
+            <AudioButton word={word} />
+          </div>
+        ) : gap ? (
+          <p className="mt-3 break-words text-xl sm:text-2xl font-bold leading-relaxed text-[var(--text)]">
+            {gap.before}
+            <span
+              className="mx-1.5 inline-block min-w-14 border-b-3 border-[#4F46E5] px-4 text-center text-[var(--indigo)]"
+              aria-label={t("gap")}
+            >
+              …
+            </span>
+            {gap.after}
+          </p>
+        ) : (
+          <p className="mt-3 break-words text-2xl sm:text-3xl leading-snug font-black tracking-tight text-[var(--text)]">
+            {mode === "multiple_choice_de_uz" ? (
+              <GermanWord word={word} />
+            ) : (
+              word.translation_uz
+            )}
+          </p>
+        )}
+      </div>
       {mode === "multiple_choice_de_uz" || mode === "multiple_choice_uz_de" ? (
         <div className="mt-7 space-y-5">
           <div className="grid gap-3">

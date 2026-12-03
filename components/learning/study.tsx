@@ -867,57 +867,56 @@ export function Study({
           </Link>
         </section>
       ) : word ? (
-        <section>
+        <section className="mx-auto max-w-xl">
           {ungraded ? (
-            <p className="mb-4 rounded-xl border border-border bg-[var(--surface-blue)] p-4 text-sm leading-6 text-[var(--ink-blue)]">
+            <p className="mb-3 rounded-xl border border-[var(--line)] bg-[var(--indigo-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--indigo)]">
               {t("practiceOnlyNote")}
             </p>
           ) : null}
-          <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="mb-5 flex items-center gap-3">
             <button
               onClick={() => setExitOpen(true)}
               aria-label={t("exit")}
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors"
             >
-              <Icon name="close" />
+              <Icon name="close" className="size-4" />
             </button>
-            <div className="flex items-center gap-2 rounded-full bg-[var(--indigo-soft)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--indigo)]">
-              <Icon
-                name={stage === "intro" ? "book" : "target"}
-                className="size-4"
+            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--track)]">
+              <div
+                role="progressbar"
+                aria-label={t("sessionProgress")}
+                aria-valuemin={0}
+                aria-valuemax={Math.max(
+                  1,
+                  stage === "intro" ? introTotal : initialSize,
+                )}
+                aria-valuenow={
+                  stage === "intro"
+                    ? introTotal - introductions.length + 1
+                    : gradedAttempts.length
+                }
+                style={{
+                  width: `${Math.min(
+                    100,
+                    Math.round(
+                      ((stage === "intro"
+                        ? introTotal - introductions.length + 1
+                        : gradedAttempts.length) /
+                        Math.max(
+                          1,
+                          stage === "intro" ? introTotal : initialSize,
+                        )) *
+                        100,
+                    ),
+                  )}%`,
+                }}
+                className="h-full rounded-full bg-[#4F46E5] transition-all duration-300"
               />
-              {t(stage === "intro" ? "previewStage" : "recallStage")}
             </div>
-            <span className="text-xs font-extrabold tabular-nums text-[var(--muted)]">
+            <span className="shrink-0 text-xs font-black tabular-nums text-[var(--muted)]">
               {stage === "intro"
                 ? `${introTotal - introductions.length + 1} / ${introTotal}`
                 : `${gradedAttempts.length} / ${initialSize}`}
-            </span>
-          </div>
-          <div className="mb-6 h-2.5 w-full overflow-hidden rounded-full bg-[var(--track)]">
-            <div
-              role="progressbar"
-              aria-label={t("sessionProgress")}
-              aria-valuemin={0}
-              aria-valuemax={Math.max(1, initialSize)}
-              aria-valuenow={gradedAttempts.length}
-              style={{
-                width: `${Math.min(
-                  100,
-                  Math.round(
-                    (gradedAttempts.length / Math.max(1, initialSize)) * 100,
-                  ),
-                )}%`,
-              }}
-              className="h-full rounded-full bg-[#4F46E5] transition-all duration-300"
-            />
-          </div>
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-[var(--muted)]">
-              {t("remaining", { count: remaining.length })}
-            </p>
-            <span className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold text-[var(--text)]">
-              {stage === "intro" ? t("newWord") : t(`modes.${mode}`)}
             </span>
           </div>
           {attempts.filter((a) => a.word.id === word.id).length >
@@ -958,15 +957,14 @@ export function Study({
           ) : null}
           {stage === "intro" ? (
             <>
-              <p className="mb-4 text-center text-sm leading-6 text-slate-500">
-                {t("previewHint")}
-              </p>
               <WordCard
                 word={introductions[0] ?? word}
                 autoPlay={catalog.settings.autoplay}
               />
               <Button
-                className="mt-5 w-full"
+                variant="primary3d"
+                size="lg"
+                className="mt-4 w-full"
                 data-testid="preview-next"
                 onClick={() => {
                   startedAt.current = readEventClock();
