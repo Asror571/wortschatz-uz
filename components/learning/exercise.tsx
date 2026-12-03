@@ -30,6 +30,7 @@ export function Exercise({
   const [input, setInput] = useState("");
   const [assisted, setAssisted] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [choices] = useState(() => shuffled(options(word, pool, mode)));
   const [letters] = useState(() => shuffled(Array.from(german(word))));
   const [picked, setPicked] = useState<number[]>([]);
@@ -345,37 +346,75 @@ export function Exercise({
         </p>
       )}
       {mode === "multiple_choice_de_uz" || mode === "multiple_choice_uz_de" ? (
-        <div className="mt-7 grid gap-3">
-          {choices.map((choice, idx) => (
-            <button
-              key={choice}
-              className="group min-h-14 w-full rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 py-3.5 text-left text-base font-bold text-[var(--text)] flex items-center justify-between gap-3 transition hover:border-[#4F46E5] hover:bg-[var(--indigo-soft)] active:scale-[0.99] disabled:opacity-50"
-              disabled={busy}
-              onClick={() => {
-                playTactileClick();
-                triggerHaptic();
-                onAnswer(choice);
-              }}
-            >
-              <span className="flex min-w-0 items-center gap-3">
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--card)] border border-[var(--line)] text-xs font-black text-[var(--indigo)] group-hover:border-[#4F46E5]">
-                  {String.fromCharCode(65 + idx)}
-                </span>
-                <span className="min-w-0 break-words">
-                  {mode === "multiple_choice_uz_de" &&
-                  pool.some((w) => german(w) === choice) ? (
-                    <GermanWord word={pool.find((w) => german(w) === choice)!} />
-                  ) : (
-                    choice
-                  )}
-                </span>
-              </span>
-              <Icon
-                name="arrow"
-                className="size-4 shrink-0 text-[var(--muted)] group-hover:text-[var(--indigo)] transition-colors"
-              />
-            </button>
-          ))}
+        <div className="mt-7 space-y-5">
+          <div className="grid gap-3">
+            {choices.map((choice, idx) => {
+              const isSelected = selectedChoice === choice;
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  className={`group min-h-14 w-full rounded-2xl border-2 px-4 py-3.5 text-left text-base font-bold flex items-center justify-between gap-3 transition active:scale-[0.99] disabled:opacity-50 ${
+                    isSelected
+                      ? "border-[#4F46E5] bg-[var(--indigo-soft)] text-[var(--indigo)] shadow-xs"
+                      : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[#4F46E5]/60 hover:bg-[var(--indigo-soft)]/50"
+                  }`}
+                  disabled={busy}
+                  onClick={() => {
+                    playTactileClick();
+                    triggerHaptic();
+                    setSelectedChoice(choice);
+                  }}
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`grid size-7 shrink-0 place-items-center rounded-lg border text-xs font-black transition-colors ${
+                        isSelected
+                          ? "border-[#4F46E5] bg-[#4F46E5] text-white"
+                          : "border-[var(--line)] bg-[var(--card)] text-[var(--indigo)] group-hover:border-[#4F46E5]"
+                      }`}
+                    >
+                      {String.fromCharCode(65 + idx)}
+                    </span>
+                    <span className="min-w-0 break-words">
+                      {mode === "multiple_choice_uz_de" &&
+                      pool.some((w) => german(w) === choice) ? (
+                        <GermanWord
+                          word={pool.find((w) => german(w) === choice)!}
+                        />
+                      ) : (
+                        choice
+                      )}
+                    </span>
+                  </span>
+                  <span
+                    className={`grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors ${
+                      isSelected
+                        ? "border-[#4F46E5] bg-[#4F46E5] text-white"
+                        : "border-[var(--line)]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {isSelected ? (
+                      <Icon name="check" className="size-3" />
+                    ) : null}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <Button
+            type="button"
+            variant="primary3d"
+            size="lg"
+            className="w-full"
+            disabled={busy || !selectedChoice}
+            onClick={() => {
+              if (selectedChoice) onAnswer(selectedChoice);
+            }}
+          >
+            {t("check")}
+          </Button>
         </div>
       ) : mode === "scramble" ? (
         <div className="mt-7">
@@ -584,7 +623,10 @@ export function Matching({
           ))}
         </div>
       </div>
-      <p className="mt-4 text-sm font-semibold text-[var(--ds-muted)]" aria-live="polite">
+      <p
+        className="mt-4 text-sm font-semibold text-[var(--ds-muted)]"
+        aria-live="polite"
+      >
         {wrong ? t("matchRetry") : t("matched", { count: matched.length })}
       </p>
     </section>
