@@ -146,11 +146,6 @@ export function WordCard({
           </p>
         </details>
       ) : null}
-      {word.source === "owner_provided_topics_v1" ? (
-        <p className="mt-4 text-xs leading-5 text-[var(--ds-muted)]">
-          {t("ownerSource")}
-        </p>
-      ) : null}
       {word.source_url?.startsWith("https://de.wiktionary.org/") ? (
         <p className="mt-4 text-[11px] leading-5 text-[var(--ds-muted)]">
           <a

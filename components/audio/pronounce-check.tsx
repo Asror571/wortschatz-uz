@@ -5,6 +5,7 @@ import {
   scorePronunciation,
   type PronunciationResult,
 } from "@/lib/audio/pronunciation";
+import { speakGerman } from "@/lib/audio/speak";
 import { playTactileClick, triggerHaptic } from "@/lib/ui/feedback";
 
 type SpeechRecognitionLike = {
@@ -34,7 +35,11 @@ function getSpeechCtor(): SpeechRecognitionCtor | null {
   return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
 }
 
-/** Sleek circular German pronunciation checker (de-DE) inspired by modern language apps. */
+/**
+ * Dual-mode German pronunciation checker:
+ * 1) Uses Web Speech API (de-DE) when supported (Chrome/Android/Desktop).
+ * 2) Falls back to MediaRecorder voice-capture + native comparison on iOS WKWebView / Telegram Mini App.
+ */
 export function PronounceCheck({
   expected,
   className = "",
@@ -45,20 +50,115 @@ export function PronounceCheck({
   const [state, setState] = useState<{
     forExpected: string;
     status:
-      "idle" | "listening" | "result" | "unsupported" | "denied" | "no-speech";
+      | "idle"
+      | "listening"
+      | "recording"
+      | "result"
+      | "recorded"
+      | "unsupported"
+      | "denied"
+      | "no-speech";
     result: PronunciationResult | null;
-  }>({ forExpected: expected, status: "idle", result: null });
-  const recRef = useRef<SpeechRecognitionLike | null>(null);
+    audioUrl: string | null;
+  }>({ forExpected: expected, status: "idle", result: null, audioUrl: null });
 
-  const status = state.forExpected === expected ? state.status : "idle";
-  const result = state.forExpected === expected ? state.result : null;
+  const recRef = useRef<SpeechRecognitionLike | null>(null);
+  const mediaRecRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const autoStopRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
+
+  const active = state.forExpected === expected;
+  const status = active ? state.status : "idle";
+  const result = active ? state.result : null;
+  const audioUrl = active ? state.audioUrl : null;
 
   useEffect(() => {
     return () => {
       recRef.current?.abort();
       recRef.current = null;
+      if (autoStopRef.current) clearTimeout(autoStopRef.current);
+      if (mediaRecRef.current && mediaRecRef.current.state !== "inactive") {
+        mediaRecRef.current.stop();
+      }
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     };
   }, []);
+
+  async function startRecorderFallback() {
+    if (
+      typeof navigator === "undefined" ||
+      !navigator.mediaDevices?.getUserMedia ||
+      typeof MediaRecorder === "undefined"
+    ) {
+      setState({
+        forExpected: expected,
+        status: "unsupported",
+        result: null,
+        audioUrl: null,
+      });
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      const chunks: BlobPart[] = [];
+      const mr = new MediaRecorder(stream);
+      mediaRecRef.current = mr;
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+
+      mr.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+        if (autoStopRef.current) {
+          clearTimeout(autoStopRef.current);
+          autoStopRef.current = null;
+        }
+        const blob = new Blob(chunks, { type: mr.mimeType || "audio/mp4" });
+        if (blob.size < 400) {
+          setState({
+            forExpected: expected,
+            status: "no-speech",
+            result: null,
+            audioUrl: null,
+          });
+          return;
+        }
+        if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+        const url = URL.createObjectURL(blob);
+        audioUrlRef.current = url;
+        setState({
+          forExpected: expected,
+          status: "recorded",
+          result: null,
+          audioUrl: url,
+        });
+      };
+
+      mr.start();
+      setState({
+        forExpected: expected,
+        status: "recording",
+        result: null,
+        audioUrl: null,
+      });
+      autoStopRef.current = setTimeout(() => {
+        if (mr.state === "recording") mr.stop();
+      }, 3500);
+    } catch {
+      setState({
+        forExpected: expected,
+        status: "denied",
+        result: null,
+        audioUrl: null,
+      });
+    }
+  }
 
   function startListening() {
     playTactileClick();
@@ -66,7 +166,7 @@ export function PronounceCheck({
 
     const Ctor = getSpeechCtor();
     if (!Ctor) {
-      setState({ forExpected: expected, status: "unsupported", result: null });
+      void startRecorderFallback();
       return;
     }
 
@@ -76,7 +176,12 @@ export function PronounceCheck({
     rec.interimResults = false;
     rec.maxAlternatives = 4;
     recRef.current = rec;
-    setState({ forExpected: expected, status: "listening", result: null });
+    setState({
+      forExpected: expected,
+      status: "listening",
+      result: null,
+      audioUrl: null,
+    });
 
     let handled = false;
     rec.onresult = (event) => {
@@ -90,11 +195,21 @@ export function PronounceCheck({
         }
       }
       if (!alts.length) {
-        setState({ forExpected: expected, status: "no-speech", result: null });
+        setState({
+          forExpected: expected,
+          status: "no-speech",
+          result: null,
+          audioUrl: null,
+        });
         return;
       }
       const scored = scorePronunciation(expected, alts);
-      setState({ forExpected: expected, status: "result", result: scored });
+      setState({
+        forExpected: expected,
+        status: "result",
+        result: scored,
+        audioUrl: null,
+      });
     };
 
     rec.onerror = (event) => {
@@ -103,15 +218,21 @@ export function PronounceCheck({
         event.error === "not-allowed" ||
         event.error === "service-not-allowed"
       ) {
-        setState({ forExpected: expected, status: "denied", result: null });
-      } else if (event.error === "no-speech") {
-        setState({ forExpected: expected, status: "no-speech", result: null });
-      } else {
         setState({
           forExpected: expected,
-          status: "unsupported",
+          status: "denied",
           result: null,
+          audioUrl: null,
         });
+      } else if (event.error === "no-speech") {
+        setState({
+          forExpected: expected,
+          status: "no-speech",
+          result: null,
+          audioUrl: null,
+        });
+      } else {
+        void startRecorderFallback();
       }
     };
 
@@ -119,7 +240,12 @@ export function PronounceCheck({
       if (!handled) {
         setState((prev) =>
           prev.forExpected === expected && prev.status === "listening"
-            ? { forExpected: expected, status: "no-speech", result: null }
+            ? {
+                forExpected: expected,
+                status: "no-speech",
+                result: null,
+                audioUrl: null,
+              }
             : prev,
         );
       }
@@ -128,18 +254,29 @@ export function PronounceCheck({
     try {
       rec.start();
     } catch {
-      setState({ forExpected: expected, status: "unsupported", result: null });
+      void startRecorderFallback();
     }
   }
 
   function stopListening() {
     recRef.current?.stop();
-    setState({ forExpected: expected, status: "idle", result: null });
+    if (mediaRecRef.current && mediaRecRef.current.state === "recording") {
+      mediaRecRef.current.stop();
+      return;
+    }
+    setState({
+      forExpected: expected,
+      status: "idle",
+      result: null,
+      audioUrl: null,
+    });
   }
+
+  const isBusy = status === "listening" || status === "recording";
 
   return (
     <div className={`flex flex-col items-center gap-2.5 pt-2 ${className}`}>
-      {status === "listening" ? (
+      {isBusy ? (
         <button
           type="button"
           onClick={stopListening}
@@ -173,7 +310,7 @@ export function PronounceCheck({
       )}
 
       <p className="text-xs font-bold text-[var(--muted)]">
-        {status === "listening"
+        {isBusy
           ? `Eshitilmoqda... “${expected}” deng`
           : "Ovoz chiqarib ayting (de-DE)"}
       </p>
@@ -205,9 +342,36 @@ export function PronounceCheck({
         </div>
       ) : null}
 
+      {status === "recorded" && audioUrl ? (
+        <div className="w-full max-w-sm rounded-2xl border border-[#4F46E5]/30 bg-[var(--indigo-soft)] px-4 py-3 text-center">
+          <p className="text-xs font-extrabold text-[var(--indigo)]">
+            ✅ Ovoz yozib olindi! Asl talaffuz bilan solishtiring:
+          </p>
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const a = new Audio(audioUrl);
+                void a.play().catch(() => undefined);
+              }}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#4F46E5] px-3.5 text-xs font-extrabold text-white"
+            >
+              🔊 O‘z ovozingiz
+            </button>
+            <button
+              type="button"
+              onClick={() => void speakGerman(expected)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-extrabold text-[var(--text)]"
+            >
+              🇩🇪 Asl talaffuz
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {status === "denied" ? (
         <p className="text-xs font-semibold text-[#F43F5E]">
-          Mikrofon ruxsati berilmadi — brauzer sozlamasidan ruxsat bering.
+          Mikrofon ruxsati berilmadi — sozlamalardan mikrofonga ruxsat bering.
         </p>
       ) : null}
 
@@ -219,8 +383,7 @@ export function PronounceCheck({
 
       {status === "unsupported" ? (
         <p className="text-xs font-semibold text-[var(--muted)]">
-          Bu brauzerda ovoz tekshiruvi qo‘llab-quvvatlanmaydi (Chrome /
-          Safari’da oching).
+          Ushbu qurilmada mikrofon yozuvi bloklangan.
         </p>
       ) : null}
     </div>
