@@ -87,19 +87,30 @@ export function CollectionHeader({
         aria-label={t("breadcrumb")}
         className="mb-5 hidden flex-wrap items-center gap-2 text-sm text-[var(--ds-muted)] sm:flex"
       >
-        <Link href={rootHref} className="inline-flex items-center hover:text-primary transition-colors">
+        <Link
+          href={rootHref}
+          className="inline-flex items-center hover:text-primary transition-colors"
+        >
           {t(rootHref === "/study" ? "study" : "home")}
         </Link>
         {parent !== rootHref ? (
           <>
             <Icon name="chevron" className="size-3" />
-            <Link href={parent} className="inline-flex items-center hover:text-primary transition-colors">
+            <Link
+              href={parent}
+              className="inline-flex items-center hover:text-primary transition-colors"
+            >
               {parentLabel ?? t("back")}
             </Link>
           </>
         ) : null}
         <Icon name="chevron" className="size-3" />
-        <span aria-current="page" className="font-semibold text-[var(--ds-ink)]">{title}</span>
+        <span
+          aria-current="page"
+          className="font-semibold text-[var(--ds-ink)]"
+        >
+          {title}
+        </span>
       </nav>
       <div className="flex items-start gap-3">
         <Link
@@ -111,7 +122,9 @@ export function CollectionHeader({
           <Icon name="chevron" className="size-5 rotate-180" />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+          <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-4xl">
+            {title}
+          </h1>
         </div>
         <Link
           href="/words"
@@ -270,6 +283,10 @@ export function WordRow({
             <span className="mt-0.5 block text-xs font-medium text-[var(--muted)]">
               {word.plural_notation ? t("pluralSymbol") : t("plural")}:{" "}
               {word.plural}
+            </span>
+          ) : word.verb_forms ? (
+            <span className="mt-0.5 block text-xs font-medium text-[var(--muted)]">
+              {word.verb_forms}
             </span>
           ) : null}
           <span className="mt-1 block break-words text-sm sm:text-base font-medium text-[var(--muted)]">

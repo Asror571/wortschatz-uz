@@ -36,6 +36,26 @@ export function AudioButton({
   return <AudioPlayer word={word} autoPlay={autoPlay} />;
 }
 
+function genusPedagogyHint(word: Word): string | null {
+  if (word.pos !== "noun" || !word.article) return null;
+  const lower = word.lemma.toLowerCase();
+  if (
+    /(ung|heit|keit|schaft|tion|tät|ik)$/.test(lower) &&
+    word.article === "die"
+  ) {
+    return "Qoida: -ung / -heit / -keit / -tion → die";
+  }
+  if (/(chen|lein|ment|tum)$/.test(lower) && word.article === "das") {
+    return "Qoida: -chen / -lein / -ment → das";
+  }
+  if (/(ling|ismus|or)$/.test(lower) && word.article === "der") {
+    return "Qoida: -ling / -ismus / -or → der";
+  }
+  if (word.article === "der") return "Maskulin (mujskoy rod)";
+  if (word.article === "die") return "Feminin (jenskiy rod)";
+  return "Neutrum (sredniy rod)";
+}
+
 export function WordCard({
   word,
   translation = true,
@@ -46,6 +66,7 @@ export function WordCard({
   autoPlay?: boolean;
 }) {
   const t = useTranslations("Study");
+  const grammarHint = genusPedagogyHint(word);
   return (
     <article className="word-face relative flex min-h-[390px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 text-center sm:p-8 shadow-sm">
       {/* TOP BAR: POS / WORD LABEL + GENUS + AUDIO */}
@@ -86,6 +107,11 @@ export function WordCard({
                   : word.sg_only
                     ? t("singularOnly")
                     : t("pluralOnly")}
+            </p>
+          ) : null}
+          {grammarHint ? (
+            <p className="mt-1 text-[11px] font-bold text-[var(--indigo)]">
+              {grammarHint}
             </p>
           ) : null}
         </div>

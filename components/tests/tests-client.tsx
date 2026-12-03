@@ -46,7 +46,9 @@ export function TestsClient() {
   const [levelFilter, setLevelFilter] = useState<string>("Barchasi");
   const [activeTest, setActiveTest] = useState<QuizTest | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<
+    Record<string, string>
+  >({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
@@ -113,13 +115,20 @@ export function TestsClient() {
 
   useEffect(() => {
     if (!activeTest || result) return;
-    const id = setTimeout(() => {
-      if (secondsLeft <= 0) {
-        void finishTest(activeTest, selectedAnswers, activeTest.time_limit_seconds);
-      } else {
-        setSecondsLeft((s) => s - 1);
-      }
-    }, secondsLeft <= 0 ? 0 : 1000);
+    const id = setTimeout(
+      () => {
+        if (secondsLeft <= 0) {
+          void finishTest(
+            activeTest,
+            selectedAnswers,
+            activeTest.time_limit_seconds,
+          );
+        } else {
+          setSecondsLeft((s) => s - 1);
+        }
+      },
+      secondsLeft <= 0 ? 0 : 1000,
+    );
     return () => clearTimeout(id);
   }, [activeTest, result, secondsLeft, selectedAnswers, finishTest]);
 
@@ -155,7 +164,8 @@ export function TestsClient() {
                   : "Yana biroz mashq qiling"}
             </h1>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              {activeTest.title_uz} · {result.duration_seconds} soniyada yakunlandi
+              {activeTest.title_uz} · {result.duration_seconds} soniyada
+              yakunlandi
             </p>
 
             <div className="mt-6 grid grid-cols-3 gap-3">
@@ -163,36 +173,54 @@ export function TestsClient() {
                 <div className="text-2xl font-black text-[var(--indigo)] tabular-nums">
                   {result.score}/{result.total}
                 </div>
-                <div className="text-xs font-bold text-[var(--muted)]">To‘g‘ri javob</div>
+                <div className="text-xs font-bold text-[var(--muted)]">
+                  To‘g‘ri javob
+                </div>
               </div>
               <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
                 <div className="text-2xl font-black text-[var(--text)] tabular-nums">
                   {result.percent}%
                 </div>
-                <div className="text-xs font-bold text-[var(--muted)]">Aniqlik</div>
+                <div className="text-xs font-bold text-[var(--muted)]">
+                  Aniqlik
+                </div>
               </div>
               <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
                 <div className="text-2xl font-black text-[#F59E0B] tabular-nums">
                   +{result.xpBreakdown?.totalAwarded ?? 0} XP
                 </div>
-                <div className="text-xs font-bold text-[var(--muted)]">Tajriba</div>
+                <div className="text-xs font-bold text-[var(--muted)]">
+                  Tajriba
+                </div>
               </div>
             </div>
 
             {result.xpBreakdown && (
               <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 text-left text-xs space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-[var(--muted)]">To‘g‘ri javoblar ({result.score} × 3 XP)</span>
-                  <span className="font-extrabold text-[var(--text)]">+{result.xpBreakdown.answersXp} XP</span>
+                  <span className="text-[var(--muted)]">
+                    To‘g‘ri javoblar ({result.score} × 3 XP)
+                  </span>
+                  <span className="font-extrabold text-[var(--text)]">
+                    +{result.xpBreakdown.answersXp} XP
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[var(--muted)]">Testni tugatish bonusi</span>
-                  <span className="font-extrabold text-[var(--text)]">+{result.xpBreakdown.completionXp} XP</span>
+                  <span className="text-[var(--muted)]">
+                    Testni tugatish bonusi
+                  </span>
+                  <span className="font-extrabold text-[var(--text)]">
+                    +{result.xpBreakdown.completionXp} XP
+                  </span>
                 </div>
                 {result.xpBreakdown.perfectBonusXp > 0 && (
                   <div className="flex justify-between">
-                    <span className="text-[var(--muted)]">100% natija bonusi</span>
-                    <span className="font-extrabold text-[#F59E0B]">+{result.xpBreakdown.perfectBonusXp} XP</span>
+                    <span className="text-[var(--muted)]">
+                      100% natija bonusi
+                    </span>
+                    <span className="font-extrabold text-[#F59E0B]">
+                      +{result.xpBreakdown.perfectBonusXp} XP
+                    </span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-[var(--line)] pt-1.5 font-black text-[var(--indigo)]">
@@ -203,6 +231,30 @@ export function TestsClient() {
             )}
 
             <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {result.score < result.total && (
+                <Button
+                  variant="accent3d"
+                  onClick={() => {
+                    const wrongIds = new Set(
+                      result.results
+                        .filter((item) => !item.is_correct)
+                        .map((item) => item.question_id),
+                    );
+                    const wrongQuestions = activeTest.questions.filter((q) =>
+                      wrongIds.has(q.id),
+                    );
+                    if (wrongQuestions.length) {
+                      startTest({
+                        ...activeTest,
+                        title_uz: `${activeTest.title_uz} (Xatolar)`,
+                        questions: wrongQuestions,
+                      });
+                    }
+                  }}
+                >
+                  Xato savollarni qayta yechish
+                </Button>
+              )}
               <Button variant="primary3d" onClick={() => startTest(activeTest)}>
                 Qayta topshirish
               </Button>
@@ -238,7 +290,9 @@ export function TestsClient() {
               )}
             </div>
             {activeTest.questions.map((q: QuizQuestion, idx: number) => {
-              const r = result.results.find((item) => item.question_id === q.id);
+              const r = result.results.find(
+                (item) => item.question_id === q.id,
+              );
               const ok = r?.is_correct ?? false;
               if (onlyMistakes && ok) return null;
               const audioText = extractGermanAudioText(q);
@@ -319,7 +373,8 @@ export function TestsClient() {
               Chiqish
             </Button>
             <div className="text-sm font-extrabold text-[var(--text)]">
-              {activeTest.level_code} · {currentIndex + 1}/{activeTest.questions.length}
+              {activeTest.level_code} · {currentIndex + 1}/
+              {activeTest.questions.length}
             </div>
             <div
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-black tabular-nums ${
@@ -340,122 +395,127 @@ export function TestsClient() {
             />
           </div>
 
-          {question && (() => {
-            const promptAudio = extractGermanAudioText(question);
-            return (
-            <div className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="text-xl font-black text-[var(--text)] leading-snug">
-                  {question.prompt}
-                </h2>
-                {promptAudio && (
-                  <SpeakButton
-                    text={promptAudio}
-                    label="So‘z talaffuzini tinglash"
-                  />
-                )}
-              </div>
+          {question &&
+            (() => {
+              const promptAudio = extractGermanAudioText(question);
+              return (
+                <div className="rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h2 className="text-xl font-black text-[var(--text)] leading-snug">
+                      {question.prompt}
+                    </h2>
+                    {promptAudio && (
+                      <SpeakButton
+                        text={promptAudio}
+                        label="So‘z talaffuzini tinglash"
+                      />
+                    )}
+                  </div>
 
-              <div className="grid gap-3">
-                {question.options.map((opt) => {
-                  const active = selected === opt;
-                  const isChecked = !!checkedIds[question.id];
-                  const isRight = opt === question.correct_answer;
-                  const optionStyle = isChecked
-                    ? isRight
-                      ? "border-[#22C55E] bg-[#22C55E]/15 text-[#15803D] dark:text-[#4ADE80]"
-                      : active
-                        ? "border-[#F43F5E] bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
-                        : "border-[var(--line)] bg-[var(--soft)] text-[var(--muted)] opacity-75"
-                    : active
-                      ? "border-[#4338CA] bg-[var(--indigo-soft)] text-[var(--indigo)]"
-                      : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[var(--line-strong)]";
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      disabled={isChecked}
-                      onClick={() =>
-                        setSelectedAnswers((prev) => ({
-                          ...prev,
-                          [question.id]: opt,
-                        }))
-                      }
-                      className={`min-h-12 w-full rounded-2xl border px-4 py-3 text-left text-sm font-bold transition ${optionStyle}`}
+                  <div className="grid gap-3">
+                    {question.options.map((opt) => {
+                      const active = selected === opt;
+                      const isChecked = !!checkedIds[question.id];
+                      const isRight = opt === question.correct_answer;
+                      const optionStyle = isChecked
+                        ? isRight
+                          ? "border-[#22C55E] bg-[#22C55E]/15 text-[#15803D] dark:text-[#4ADE80]"
+                          : active
+                            ? "border-[#F43F5E] bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
+                            : "border-[var(--line)] bg-[var(--soft)] text-[var(--muted)] opacity-75"
+                        : active
+                          ? "border-[#4338CA] bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                          : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[var(--line-strong)]";
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={isChecked}
+                          onClick={() =>
+                            setSelectedAnswers((prev) => ({
+                              ...prev,
+                              [question.id]: opt,
+                            }))
+                          }
+                          className={`min-h-12 w-full rounded-2xl border px-4 py-3 text-left text-sm font-bold transition ${optionStyle}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {checkedIds[question.id] && (
+                    <div
+                      className={`rounded-2xl border p-4 text-sm ${
+                        selected === question.correct_answer
+                          ? "border-[#22C55E]/40 bg-[#22C55E]/10 text-[#15803D] dark:text-[#4ADE80]"
+                          : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"
+                      }`}
                     >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {checkedIds[question.id] && (
-                <div
-                  className={`rounded-2xl border p-4 text-sm ${
-                    selected === question.correct_answer
-                      ? "border-[#22C55E]/40 bg-[#22C55E]/10 text-[#15803D] dark:text-[#4ADE80]"
-                      : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"
-                  }`}
-                >
-                  <p className="font-extrabold">
-                    {selected === question.correct_answer
-                      ? "To‘g‘ri javob!"
-                      : `Xato — to‘g‘ri javob: ${question.correct_answer}`}
-                  </p>
-                  {question.explanation_uz && (
-                    <p className="mt-1 text-xs text-[var(--text)]">
-                      {question.explanation_uz}
-                    </p>
+                      <p className="font-extrabold">
+                        {selected === question.correct_answer
+                          ? "To‘g‘ri javob!"
+                          : `Xato — to‘g‘ri javob: ${question.correct_answer}`}
+                      </p>
+                      {question.explanation_uz && (
+                        <p className="mt-1 text-xs text-[var(--text)]">
+                          {question.explanation_uz}
+                        </p>
+                      )}
+                    </div>
                   )}
-                </div>
-              )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <Button
-                  variant="outline"
-                  disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                >
-                  Oldingi
-                </Button>
-
-                <div className="flex items-center gap-2">
-                  {selected && !checkedIds[question.id] && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <Button
                       variant="outline"
-                      onClick={() =>
-                        setCheckedIds((prev) => ({
-                          ...prev,
-                          [question.id]: true,
-                        }))
-                      }
+                      disabled={currentIndex === 0}
+                      onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                     >
-                      Tekshirish
+                      Oldingi
                     </Button>
-                  )}
 
-                  {currentIndex < activeTest.questions.length - 1 ? (
-                    <Button
-                      variant="primary3d"
-                      disabled={!selected}
-                      onClick={() => setCurrentIndex((i) => i + 1)}
-                    >
-                      Keyingi savol
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="primary3d"
-                      disabled={submitting || !selected}
-                      onClick={() => finishTest(activeTest, selectedAnswers)}
-                    >
-                      {submitting ? "Tekshirilmoqda..." : "Testni yakunlash"}
-                    </Button>
-                  )}
+                    <div className="flex items-center gap-2">
+                      {selected && !checkedIds[question.id] && (
+                        <Button
+                          variant="outline"
+                          onClick={() =>
+                            setCheckedIds((prev) => ({
+                              ...prev,
+                              [question.id]: true,
+                            }))
+                          }
+                        >
+                          Tekshirish
+                        </Button>
+                      )}
+
+                      {currentIndex < activeTest.questions.length - 1 ? (
+                        <Button
+                          variant="primary3d"
+                          disabled={!selected}
+                          onClick={() => setCurrentIndex((i) => i + 1)}
+                        >
+                          Keyingi savol
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="primary3d"
+                          disabled={submitting || !selected}
+                          onClick={() =>
+                            finishTest(activeTest, selectedAnswers)
+                          }
+                        >
+                          {submitting
+                            ? "Tekshirilmoqda..."
+                            : "Testni yakunlash"}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            );
-          })()}
+              );
+            })()}
         </div>
       </Shell>
     );
@@ -473,7 +533,8 @@ export function TestsClient() {
               Daraja testlari (A1–B2)
             </h1>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Vaqt chegarali testlar orqali so‘z boyligingiz va artikl bilimingizni sinang.
+              Vaqt chegarali testlar orqali so‘z boyligingiz va artikl
+              bilimingizni sinang.
             </p>
           </div>
 
@@ -517,7 +578,8 @@ export function TestsClient() {
                       {test.level_code}
                     </span>
                     <span className="text-xs font-bold text-[var(--muted)]">
-                      {test.questions.length} savol · {Math.round(test.time_limit_seconds / 60)} daqiqa
+                      {test.questions.length} savol ·{" "}
+                      {Math.round(test.time_limit_seconds / 60)} daqiqa
                     </span>
                   </div>
                   <h2 className="mt-3 text-lg font-black text-[var(--text)]">

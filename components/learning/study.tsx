@@ -1010,16 +1010,22 @@ export function Study({
                 </p>
               ))}
 
-              <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                  {t("correctAnswer")}
-                </p>
-                <p className="mt-1 break-words text-xl font-black text-[var(--text)]">
-                  {feedback.expected}
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-[var(--muted)]">
-                  {word.translation_uz}
-                </p>
+              <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+                    {t("correctAnswer")}
+                  </p>
+                  <p className="mt-1 break-words text-xl font-black text-[var(--text)]">
+                    {feedback.expected}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-[var(--muted)]">
+                    {word.translation_uz}
+                  </p>
+                </div>
+                <SpeakButton
+                  text={feedback.expected}
+                  label="To‘g‘ri talaffuzni tinglash"
+                />
               </div>
 
               <button
