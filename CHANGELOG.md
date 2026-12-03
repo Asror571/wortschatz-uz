@@ -1,81 +1,30 @@
 # Changelog
 
-## 2026-11-18 — Phase 2 audit and reliability polish
+## 2026-12-03 — Priority 1 (A0 → A1 Path) & Priority 2 (CEFR 4-Skill Level Tests)
 
-- Preserved baseline on phase2/polish; added route/component/schema audit, prioritized plan and measured performance/accessibility reports.
-- Closed privileged-grading visibility leak; fixed nullable-lesson audio retrieval and transient-catalog screen loss.
-- Added real account/guest settings, validated atomic SQL preferences, acknowledged guest preference merge, dark semantic surfaces and central effects controls.
-- Fixed duplicate word-dialog dismissal and context breadcrumbs; preserved category/new/mistake cards at the top of Library.
-- Paged source/state queries beyond 1000 rows, bounded long-list rendering and direct returning-learner Home start.
-- Added renamed OFL-compliant font subset, axe/theme/motion/viewport tests, visual baselines and scoped CI workflow.
-- Broader content/admin/PWA/retention/localization and upstream dependency advisory remain open; this is not a full public-release claim.
+### Added
 
-## 2026-11-17 — Study hierarchy and compact library
-
-- Added five-tab navigation, Study Hub, category/lesson/article drilldowns, due review, personal saved/difficult collections and full word deep links.
-- Added collection selection and deduplicated combined sessions; source-order lists, actual progress, filters, safe parent URLs and scroll restoration.
-- Added five-word immediate starts, account/day-scoped unfinished-session drafts, refresh/Continue restoration and exit confirmation. Restored feedback retains the original graded attempt.
-- Collapsed the oversized library filters; URL search/filter state survives word sheets and return navigation. Native dialogs support Escape, focus containment and mobile bottom sheets.
-- Added private saved-word migration/API and guest favorites/account merge. No source vocabulary was rewritten.
-- Broader learning/content/media/PWA milestones remain pending as recorded in the implementation plan.
-
-## 2026-11-17 — Wisdom reference and visual foundation
-
-- Inspected the public Wisdom home, search, word detail and registration screens on desktop/mobile; recorded measured tokens, screen inventory and private-screen assumptions in DESIGN_NOTES.md.
-- Applied a blue/white shared theme, official locally hosted Mona Sans (OFL), pill actions, translucent desktop navigation and five mobile destinations.
-- Added working DE/UZ home search linked to the source dictionary, with direction controls on results.
-- Added an accessible real daily-goal ring and aligned source word cards with the word-first, image, meaning-panel hierarchy.
-- Preserved vocabulary provenance, internal review restrictions, learner progress, exercise grading and SRS behavior.
-
-## 2026-11-17 — Ten-word mixed learning
-
-- Default and recommendations plan ten words, respecting daily limits; five/twenty remain selectable.
-- New-word practice cycles through both translation directions and typing; mature cards/repairs keep productive recall.
-- Flashcard touch/pen swipes reveal first, then submit known/unknown; vertical gestures and buttons remain safe.
-- Added unit/browser coverage for mixed mode selection, ten unique persisted attempts, ungraded preview, swipe reveal and vertical-scroll behavior.
-
-## 2026-11-17 — Onboarding and owner content intake
-
-- Added welcome and three-question setup, optional topic interests, two-tap quick start and automatic five-word introductory session without a signup wall.
-- Added validated Zustand preference persistence, React Query catalog request coalescing and short reduced-motion-aware transitions; mobile onboarding actions sit at the bottom.
-- Added own-user profile RLS and an atomic profile/actual-goal RPC, guest preference transfer during account merge, and honest A1 content availability copy.
-- Seeded thirty topic metadata records. Parsed 300 owner bullets into 301 review candidates; no vocabulary was published. Added CSV/JSON/QC artifacts and CONTENT_GUIDE.md.
-- Added schema, database, real-user flow and responsive regressions. Skeleton loading replaces the generic loading icon panel.
-
-## 2026-11-17 — Owner topic publication and memorization
-
-- Added all 301 owner-approved source entries to the local internal pilot, linked in source order to 30 topics; retained prior content and progress.
-- Added an idempotent atomic loader, source-hash verification, explicit plural-notation metadata and topic ordering migration. Unresolved QA flags and internal-only licensing remain.
-- Topics now open first when available, with A1/A2 and Uzbek/German search, direct memorization, previews and per-topic progress. Dictionary has source/topic filters.
-- Daily-cap fallback offers clearly labeled ungraded topic practice with no SRS/XP writes.
-- Fixed duplicate picture answers across multiple sources; options deduplicate both words and illustrations.
-
-## Remaining functional milestones
-
-- Sentence building from verified source examples.
-- SM-2/FSRS choice and explicit migration of existing Leitner history; a dedicated review route.
-- Email sign-in, Russian/English UI, settings, protected admin/import/audio management.
-- Source-backed IPA, structured verb forms and A1–B2/exam content as verified datasets become available.
-- Generated audio/provider comparison (credentials required), browser German speech fallback, PWA batch/audio caching and measured performance pass.
-
-## v2 exclusions
-
-The latest brief places Telegram reminders, an optional weekly league and referrals in the v1 plan; they remain unimplemented. Mock exams, grammar lessons, speaking practice and an AI conversation partner remain v2. Payments remain outside the requested scope. See docs/implementation-plan.md for current milestone status.
-
-## 2026-11-17 — Library learning cards correction
-
-- Placed three large learning cards at the start of `/words`: category learning, unseen words and mistakes. Cards navigate to dedicated learning collections; search/filter controls follow below.
-- Added `/study/new` and unseen-only session queues, retaining assessed words in the session restoration pool so refresh never loses feedback or duplicates an answer.
-
-## 2026-11-19 — Learning-first comfort pass
-
-- Prioritized the real learning/resume CTA on Home; retained dictionary search and collection shortcuts as secondary actions.
-- Added clear session-stage markers and delayed mistake repair rather than always appending at the end.
-- Added one-tap typed repair of the exact missed session set, with ungraded draft restoration and no duplicated SRS/XP.
-- Kept vocabulary, source content, audio pause and existing review schedule intact.
-
-## 2026-11-19 — Answer-specific typing letters
-
-- Replaced fixed special-character shortcuts under typing prompts with shuffled characters from that exact German source answer, including article, repeated letters, case, spaces and punctuation.
-- Letter buttons insert at the caret or replace selected text, then return focus to the answer. Listening/cloze keep their special-character shortcuts.
-- Added browser regressions for the exact letter inventory, answer submission and caret insertion.
+- **Supabase Data Model & RLS (`supabase/migrations/202612030001_a0_path_and_cefr_tests.sql`):**
+  - Extended `levels` with `A0` (`0 dan boshlash`).
+  - Added `path_units`, `path_lessons`, `path_exercises`, `user_path_progress`, `review_cards` (FSRS state).
+  - Added `cefr_test_sets`, `cefr_test_modules`, `cefr_test_items`, `cefr_test_attempts`, `cefr_attempt_answers`, `writing_submissions`, `speaking_submissions`, `ai_grading_logs`.
+  - Strict RLS: learners read only `published` content and own progress/attempts; admins (`role = 'admin'`) have full content CRUD.
+- **Priority 1 — Absolute Beginner A0 → A1 Path:**
+  - Updated `/onboarding` (`components/onboarding/flow.tsx`) with 3 big entry cards (_Noldan boshlayman_, _Biroz bilaman_, _Darajamni bilaman_), goal, daily time (5/10/20 min), reminder time, skippable, no signup wall.
+  - Authored complete 8-unit A0 curriculum (`lib/a0/curriculum.ts`): Unit 1 Alphabet & Pronunciation (with Uzbek pitfalls & mouth tips), Unit 2 First 50 words, Unit 3 Greetings, Unit 4 Numbers/Time/Days/Months, Unit 5 Articles (`der`/`die`/`das` colored) + Pronouns + `sein`/`haben`, Unit 6 Simple Sentences, Unit 7 Everyday Mini-Dialogs, Unit 8 A0 Final Check (12 mixed questions, 70% pass → unlocks A1).
+  - Built 9 reusable beginner exercise types (`components/a0/exercises.tsx`) with gentle coaching feedback, _"Bilmayman"_ button, hints, and audio preloading.
+  - Built FSRS spaced repetition queue & weekend streak freeze (`lib/a0/srs-queue.ts`) + daily 10-item `/a0/review` session.
+  - Added web routes `/a0`, `/a0/[unitSlug]/[lessonSlug]`, `/a0/final-check`, `/a0/review` and mobile Expo screen `mobile/app/a0.tsx` + `mobile/lib/audio-cache.ts`.
+- **Priority 2 — Adaptive Placement & CEFR 4-Skill Level Tests (A1–B2, C1 behind flag):**
+  - Built adaptive Placement Test engine (`lib/cefr-tests/placement.ts`) & `/tests/placement` UI (Lesen + Hören, 3 consecutive _"Bilmayman"_ taps kindly stop and place in A0).
+  - Authored original 4-skill CEFR test bank (`lib/cefr-tests/bank.ts`) with 2 distinct sets per level A1–B2 (Lesen, Hören with max 2 plays & post-test transcript, Schreiben, Sprechen).
+  - Built server-side AI grading endpoints (`/api/tests/grade-writing`, `/api/tests/grade-speaking`, `lib/cefr-tests/ai-grader.ts`) with Whisper transcription, strict Zod rubric validation, 1 retry on malformed JSON, rate-limiting, SHA-256 caching, cost logging, and mandatory _"Bu AI baholash, rasmiy imtihon natijasi emas."_ disclaimer.
+  - Added `/tests/cefr`, `/tests/cefr/[setSlug]`, attempt history, 4-skill bar chart results, personalized next steps, FSRS weak-word enqueue, zero-PII share card, and mobile screen `mobile/app/cefr-tests.tsx`.
+- **Admin Content Tooling & Seeding:**
+  - Added `/admin/curriculum` and `/api/admin/curriculum` for creating/editing items, `draft → reviewed → published` workflow, and bulk JSON import.
+  - Added `scripts/seed-a0-and-tests.mjs` and `CONTENT_GUIDE.md`.
+- **TTS Storage Caching & Analytics:**
+  - Upgraded `/api/tts` with `lib/audio/tts-provider.ts` (provider abstraction + Supabase Storage cache).
+  - Added zero-PII analytics helper `lib/analytics/events.ts`.
+- **Unit Tests:**
+  - `tests/placement-adaptive.test.ts`, `tests/cefr-scoring.test.ts`, `tests/a0-srs.test.ts`.

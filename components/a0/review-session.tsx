@@ -1,0 +1,208 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Shell } from "@/components/learning/shell";
+import { Icon } from "@/components/design/icon";
+import { playGermanAudio } from "@/components/a0/exercises";
+import {
+  getDueReviewCards,
+  loadA0Progress,
+  saveA0Progress,
+  scheduleFsrsCard,
+  updateStreakWithWeekendFreeze,
+  type FsrsCard,
+  type ReviewRating,
+} from "@/lib/a0/srs-queue";
+import { trackEvent } from "@/lib/analytics/events";
+
+export function A0ReviewSession() {
+  const [cards, setCards] = useState<FsrsCard[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [goodCount, setGoodCount] = useState(0);
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      const state = loadA0Progress();
+      setCards(getDueReviewCards(state.reviewCards, 10));
+      setHydrated(true);
+    });
+  }, []);
+
+  function rate(rating: ReviewRating) {
+    const currentCard = cards[idx];
+    if (!currentCard) return;
+
+    const updatedCard = scheduleFsrsCard(currentCard, rating);
+    const state = loadA0Progress();
+    const nextCards = {
+      ...state.reviewCards,
+      [updatedCard.itemKey]: updatedCard,
+    };
+
+    const isGood = rating === "good" || rating === "easy";
+    const nextGood = goodCount + (isGood ? 1 : 0);
+    setGoodCount(nextGood);
+
+    if (idx + 1 < cards.length) {
+      saveA0Progress({ ...state, reviewCards: nextCards });
+      setIdx((i) => i + 1);
+      setRevealed(false);
+    } else {
+      const streak = updateStreakWithWeekendFreeze(state);
+      saveA0Progress({
+        ...state,
+        ...streak,
+        xp: state.xp + 15,
+        todayMinutes: state.todayMinutes + 3,
+        reviewCards: nextCards,
+      });
+      trackEvent("review_session_completed", {
+        cards_reviewed: cards.length,
+        good_count: nextGood,
+      });
+      setCompleted(true);
+    }
+  }
+
+  return (
+    <Shell immersive>
+      <div className="mx-auto max-w-[600px] space-y-5 pb-12">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/a0"
+            aria-label="A0 xaritasiga qaytish"
+            className="flex size-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+          >
+            <Icon name="close" className="size-5" />
+          </Link>
+          <span className="text-sm font-extrabold text-[var(--text)]">
+            Kunlik Takrorlash (FSRS)
+          </span>
+          <span className="text-xs font-bold text-[var(--muted)]">
+            {cards.length > 0
+              ? `${Math.min(idx + 1, cards.length)}/${cards.length}`
+              : "0/0"}
+          </span>
+        </div>
+
+        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+          {!hydrated ? (
+            <div className="h-48 animate-pulse rounded-2xl bg-[var(--soft)]" />
+          ) : cards.length === 0 ? (
+            <div className="space-y-4 py-6 text-center">
+              <div className="mx-auto flex size-16 items-center justify-center rounded-3xl bg-[#F3F2FF] text-3xl">
+                ✨
+              </div>
+              <h1 className="text-xl font-black text-[var(--text)]">
+                Bugungi takrorlash tayyor!
+              </h1>
+              <p className="text-sm text-[var(--muted)]">
+                Hozircha navbatda so‘z yo‘q. Yangi darsni tugatsangiz, o‘rgangan
+                so‘zlaringiz avtomatik shu yerga tushadi.
+              </p>
+              <Link
+                href="/a0"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white"
+              >
+                A0 darslariga o‘tish →
+              </Link>
+            </div>
+          ) : completed ? (
+            <div className="space-y-4 py-6 text-center">
+              <div className="mx-auto flex size-16 items-center justify-center rounded-3xl bg-emerald-100 text-3xl">
+                🎉
+              </div>
+              <h1 className="text-2xl font-black text-[var(--text)]">
+                Takrorlash yakunlandi!
+              </h1>
+              <p className="text-sm text-[var(--muted)]">
+                {cards.length} ta so‘z ko‘rib chiqildi · +15 XP qo‘shildi.
+              </p>
+              <Link
+                href="/a0"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white"
+              >
+                Davom etish →
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-6 text-center">
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => playGermanAudio(cards[idx].german)}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[#F3F2FF] px-5 text-sm font-extrabold text-[#4338CA]"
+                >
+                  <Icon name="sound" className="size-5" />
+                  Tinglash
+                </button>
+              </div>
+
+              <div className="py-4">
+                {cards[idx].emoji && (
+                  <p className="mb-2 text-5xl">{cards[idx].emoji}</p>
+                )}
+                <p className="text-3xl font-black text-[var(--text)]">
+                  {cards[idx].german}
+                </p>
+                {revealed && (
+                  <p className="mt-3 text-xl font-bold text-[#4338CA]">
+                    {cards[idx].uzbek}
+                  </p>
+                )}
+              </div>
+
+              {!revealed ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRevealed(true);
+                    playGermanAudio(cards[idx].german);
+                  }}
+                  className="min-h-[54px] w-full rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
+                >
+                  Javobni ko‘rish
+                </button>
+              ) : (
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <button
+                    type="button"
+                    onClick={() => rate("again")}
+                    className="min-h-12 rounded-2xl border border-amber-300 bg-amber-50 px-3 text-sm font-extrabold text-amber-900"
+                  >
+                    Qayta
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rate("hard")}
+                    className="min-h-12 rounded-2xl border border-[var(--border)] bg-[var(--soft)] px-3 text-sm font-extrabold text-[var(--text)]"
+                  >
+                    Qiyin
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rate("good")}
+                    className="min-h-12 rounded-2xl bg-[#4338CA] px-3 text-sm font-extrabold text-white"
+                  >
+                    Yaxshi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rate("easy")}
+                    className="min-h-12 rounded-2xl bg-emerald-600 px-3 text-sm font-extrabold text-white"
+                  >
+                    Juda oson
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
+    </Shell>
+  );
+}

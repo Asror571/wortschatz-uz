@@ -292,6 +292,17 @@ export function Shell({
             </div>
 
             <Link
+              href="/a0"
+              title="0 dan boshlash (A0 → A1)"
+              aria-label="0 dan boshlash (A0 → A1)"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
+            >
+              <span className="hidden lg:inline">0 dan boshlash (A0)</span>
+              <Icon name="book" className="size-4 lg:hidden" />
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
+            </Link>
+
+            <Link
               href="/hoeren"
               title="Hören (A1–C2)"
               aria-label="Hören (A1–C2)"

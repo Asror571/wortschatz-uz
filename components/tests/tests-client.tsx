@@ -557,6 +557,48 @@ export function TestsClient() {
           </div>
         </div>
 
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/tests/placement"
+            className="flex min-h-[76px] items-center justify-between gap-3 rounded-3xl border-2 border-[#4338CA]/30 bg-[#F3F2FF] p-4 transition hover:border-[#4338CA]"
+          >
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#4338CA]">
+                🧭 MOSLASHUVCHAN TEST
+              </p>
+              <p className="mt-0.5 text-base font-black text-[#17153B]">
+                Darajamni aniqlash (Lesen + Hören)
+              </p>
+              <p className="text-xs text-[var(--muted)]">
+                10–15 daqiqa · A0–B2 aniq tavsiya
+              </p>
+            </div>
+            <span className="shrink-0 text-sm font-extrabold text-[#4338CA]">
+              Boshlash →
+            </span>
+          </Link>
+
+          <Link
+            href="/tests/cefr"
+            className="flex min-h-[76px] items-center justify-between gap-3 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-4 transition hover:border-[#4338CA]"
+          >
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
+                🏆 4 KO‘NIKMA (A1–B2)
+              </p>
+              <p className="mt-0.5 text-base font-black text-[var(--text)]">
+                Lesen · Hören · Schreiben · Sprechen
+              </p>
+              <p className="text-xs text-[var(--muted)]">
+                Har darajada 2 ta to‘plam + AI baholash
+              </p>
+            </div>
+            <span className="shrink-0 text-sm font-extrabold text-[#4338CA]">
+              Ochish →
+            </span>
+          </Link>
+        </div>
+
         <Link
           href="/hoeren"
           className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#2A2490]/35 bg-[var(--hero)] p-5 text-white shadow-sm transition hover:brightness-105"

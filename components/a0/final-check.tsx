@@ -1,0 +1,177 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Shell } from "@/components/learning/shell";
+import { Icon } from "@/components/design/icon";
+import { A0ExerciseCard, type ExerciseResult } from "@/components/a0/exercises";
+import {
+  A0_FINAL_CHECK_QUESTIONS,
+  A0_FINAL_PASS_PCT,
+  getUnitBySlug,
+} from "@/lib/a0/curriculum";
+import {
+  loadA0Progress,
+  saveA0Progress,
+  updateStreakWithWeekendFreeze,
+} from "@/lib/a0/srs-queue";
+import { trackEvent } from "@/lib/analytics/events";
+
+export function A0FinalCheck() {
+  const [index, setIndex] = useState(0);
+  const [correct, setCorrect] = useState(0);
+  const [missedUnits, setMissedUnits] = useState<string[]>([]);
+  const [done, setDone] = useState(false);
+
+  const total = A0_FINAL_CHECK_QUESTIONS.length;
+  const currentQ = A0_FINAL_CHECK_QUESTIONS[index];
+  const pct = done
+    ? Math.round((correct / total) * 100)
+    : Math.round((index / total) * 100);
+  const passed = pct >= A0_FINAL_PASS_PCT;
+
+  function handleAnswer(res: ExerciseResult) {
+    const nextCorrect = correct + (res.correct ? 1 : 0);
+    const nextMissed = res.correct
+      ? missedUnits
+      : Array.from(new Set([...missedUnits, currentQ.unitSlug]));
+
+    setCorrect(nextCorrect);
+    setMissedUnits(nextMissed);
+
+    if (index + 1 < total) {
+      setIndex((i) => i + 1);
+    } else {
+      const finalPct = Math.round((nextCorrect / total) * 100);
+      const isPass = finalPct >= A0_FINAL_PASS_PCT;
+      const prev = loadA0Progress();
+      const streak = updateStreakWithWeekendFreeze(prev);
+      saveA0Progress({
+        ...prev,
+        ...streak,
+        xp: prev.xp + (isPass ? 50 : 15),
+        finalCheckPassed: prev.finalCheckPassed || isPass,
+        finalCheckBestPct: Math.max(prev.finalCheckBestPct, finalPct),
+      });
+      trackEvent("a0_lesson_completed", {
+        unit_slug: "unit-8-final-check",
+        lesson_slug: "a0-final-check",
+        score_pct: finalPct,
+        passed: isPass,
+      });
+      setDone(true);
+    }
+  }
+
+  function retry() {
+    setIndex(0);
+    setCorrect(0);
+    setMissedUnits([]);
+    setDone(false);
+  }
+
+  return (
+    <Shell immersive>
+      <div className="mx-auto max-w-[680px] space-y-5 pb-12">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/a0"
+            aria-label="A0 xaritasiga qaytish"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+          >
+            <Icon name="close" className="size-5" />
+          </Link>
+          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--soft)]">
+            <div
+              className="h-full rounded-full bg-[#4338CA] transition-all duration-200"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+          <span className="text-xs font-extrabold text-[var(--muted)]">
+            {done ? `${total}/${total}` : `${index + 1}/${total}`}
+          </span>
+        </div>
+
+        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-7">
+          {!done && currentQ ? (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[#4338CA]">
+                <span>8-bo‘lim · A0 Yakuniy tekshiruv (vaqt chegarasiz)</span>
+                <span>O‘tish bali: {A0_FINAL_PASS_PCT}%</span>
+              </div>
+              <A0ExerciseCard
+                key={currentQ.id}
+                exercise={currentQ}
+                nextAudioText={A0_FINAL_CHECK_QUESTIONS[index + 1]?.audioText}
+                onComplete={handleAnswer}
+              />
+            </div>
+          ) : (
+            <div className="space-y-5 text-center">
+              <div
+                className={`mx-auto flex size-20 items-center justify-center rounded-3xl text-4xl ${
+                  passed ? "bg-emerald-100" : "bg-amber-100"
+                }`}
+              >
+                {passed ? "🏆" : "🧭"}
+              </div>
+              <h1 className="text-2xl font-black text-[var(--text)]">
+                {passed
+                  ? "Tabriklaymiz! A1 yo‘li ochildi!"
+                  : "Hali tayyor emas, mana reja"}
+              </h1>
+              <p className="text-base font-bold text-[#4338CA]">
+                Natija: {correct} / {total} ({pct}%)
+              </p>
+
+              {!passed && missedUnits.length > 0 && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left">
+                  <p className="text-sm font-extrabold text-amber-950">
+                    Qayta ko‘rib chiqish tavsiya etiladigan bo‘limlar:
+                  </p>
+                  <ul className="mt-2 space-y-2">
+                    {missedUnits.map((uSlug) => {
+                      const u = getUnitBySlug(uSlug);
+                      if (!u) return null;
+                      return (
+                        <li key={uSlug}>
+                          <Link
+                            href={`/a0/${u.slug}/${u.lessons[0].slug}`}
+                            className="flex min-h-11 items-center justify-between rounded-xl bg-white px-3 py-2 text-sm font-bold text-[var(--text)] hover:text-[#4338CA]"
+                          >
+                            <span>
+                              {u.iconEmoji} {u.unitNumber}-bo‘lim: {u.titleUz}
+                            </span>
+                            <span className="text-xs text-[#4338CA]">
+                              Takrorlash →
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="min-h-[52px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--text)] sm:w-44"
+                >
+                  Qayta urinish
+                </button>
+                <Link
+                  href={passed ? "/study" : "/a0"}
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
+                >
+                  {passed ? "A1 darajasiga o‘tish →" : "A0 xaritasiga qaytish"}
+                </Link>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+    </Shell>
+  );
+}

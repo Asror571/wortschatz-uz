@@ -1,36 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getOrGenerateGermanAudio } from "@/lib/audio/tts-provider";
 
 export async function GET(request: NextRequest) {
   const text = request.nextUrl.searchParams.get("text")?.trim() ?? "";
 
-  if (!text || text.length > 200) {
+  if (!text || text.length > 600) {
     return NextResponse.json({ error: "Invalid text" }, { status: 400 });
   }
 
-  const ttsUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=de&ttsspeed=0.9&q=${encodeURIComponent(text)}`;
-
   try {
-    const upstream = await fetch(ttsUrl, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!upstream.ok) {
-      return NextResponse.json(
-        { error: "TTS upstream unavailable" },
-        { status: 502 },
-      );
-    }
-
-    const audioBuffer = await upstream.arrayBuffer();
-    return new NextResponse(audioBuffer, {
+    const result = await getOrGenerateGermanAudio({ text, lang: "de-DE" });
+    return new NextResponse(result.buffer, {
       status: 200,
       headers: {
-        "Content-Type": "audio/mpeg",
+        "Content-Type": result.contentType,
         "Cache-Control": "public, max-age=86400, s-maxage=86400",
+        "X-TTS-Provider": result.provider,
       },
     });
   } catch {
