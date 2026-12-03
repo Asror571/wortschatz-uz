@@ -136,49 +136,28 @@ export function CollectionDetail({
   return (
     <Shell>
       <CollectionHeader title={title} parent={parent} parentLabel={t(kind)} />
-      <section className="mt-5 rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--indigo-soft)] px-3 py-1 text-xs font-black text-[var(--indigo)]">
+      <section className="mt-4 rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 shadow-sm">
+        <div className="flex items-center justify-between gap-3 text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--indigo-soft)] px-3 py-1 text-[var(--indigo)]">
             <span className="size-1.5 rounded-full bg-[#F59E0B]" />
             {category ? collectionLevel(category.id, words) : "der · die · das"}
           </span>
-          <span className="text-sm font-black tabular-nums text-[var(--indigo)]">
-            {progressPct}%
+          <span className="tabular-nums text-[var(--muted)]">
+            {info.seen} / {words.length} ({progressPct}%)
           </span>
         </div>
 
-        {category && topicInfo(category.id) ? (
-          <p
-            lang="de"
-            className="mt-2.5 text-base font-extrabold text-[var(--text)]"
-          >
-            {topicInfo(category.id)?.title}
-          </p>
-        ) : null}
-
-        <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-[var(--track)]">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--track)]">
           <div
             style={{ width: `${progressPct}%` }}
             className="h-full rounded-full bg-[#4F46E5] transition-all duration-300"
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-xs font-extrabold">
-          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--text)]">
-            {t("words", { count: words.length })}
-          </span>
-          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--muted)]">
-            {t("seen", { count: info.seen })}
-          </span>
-          <span className="rounded-xl bg-[var(--soft)] px-3 py-1.5 text-[var(--muted)]">
-            {t("due", { count: info.due.length })}
-          </span>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <div className="mt-4 flex items-center gap-2.5">
           <Link
             href={primary}
-            className="flex min-h-13 flex-1 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#3730A3] bg-[#4F46E5] px-5 text-sm sm:text-base font-black text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-0"
+            className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border-b-4 border-[#3730A3] bg-[#4F46E5] px-5 text-sm sm:text-base font-black text-white transition hover:brightness-105 active:translate-y-0.5 active:border-b-0"
           >
             {t(queue.length ? "startLearning" : "freePractice")}
             <Icon name="arrow" className="size-4 shrink-0" />
@@ -193,7 +172,7 @@ export function CollectionDetail({
                   ...(!queue.length ? { practice: "1" } : {}),
                 },
               )}
-              className="inline-flex min-h-13 items-center rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 text-sm font-extrabold text-[var(--indigo)] hover:border-[#4F46E5]"
+              className="inline-flex min-h-12 items-center rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-4 text-sm font-extrabold text-[var(--indigo)] hover:border-[#4F46E5]"
             >
               {t("review")}
             </Link>
@@ -201,68 +180,42 @@ export function CollectionDetail({
         </div>
       </section>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link
-          href={sessionHref(selection, { practice: "1", back: path })}
-          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
-        >
-          <Icon name="cards" className="size-4 text-[var(--indigo)]" />
-          {t("exercises")}
-        </Link>
-        <Link
-          href={sessionHref(selection, {
-            practice: "1",
-            mode: "typing",
-            start: "1",
-            back: path,
-          })}
-          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
-        >
-          <Icon name="target" className="size-4 text-[#F59E0B]" />
-          {t("test")}
-        </Link>
-        <button
-          disabled={saveBusy || !words.length}
-          onClick={async () => {
-            setBusy(true);
-            setError(false);
-            try {
-              await set(
-                words.map((w) => w.id),
-                !allSaved,
-              );
-            } catch {
-              setError(true);
-            } finally {
-              setBusy(false);
-            }
-          }}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors disabled:opacity-50"
-        >
-          <span aria-hidden="true" className="text-[#F59E0B]">
-            {allSaved ? "★" : "☆"}
-          </span>
-          {t(allSaved ? "saved" : "saveAll")}
-        </button>
-        {article ? (
-          <Link
-            href="/articles"
-            className="inline-flex min-h-10 items-center rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
+      <section id="collection-words" className="mt-5 scroll-mt-5">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-base font-black text-[var(--text)]">
+            {t("wordList")}
+          </h2>
+          <button
+            type="button"
+            disabled={saveBusy || !words.length}
+            onClick={async () => {
+              setBusy(true);
+              setError(false);
+              try {
+                await set(
+                  words.map((w) => w.id),
+                  !allSaved,
+                );
+              } catch {
+                setError(true);
+              } finally {
+                setBusy(false);
+              }
+            }}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3 text-xs font-extrabold text-[var(--text)] hover:border-[#4F46E5] disabled:opacity-50"
           >
-            {t("articleGame")}
-          </Link>
+            <span aria-hidden="true" className="text-[#F59E0B]">
+              {allSaved ? "★" : "☆"}
+            </span>
+            {t(allSaved ? "saved" : "saveAll")}
+          </button>
+        </div>
+        {saveError ? (
+          <p role="alert" className="mb-3 text-xs text-[#F43F5E]">
+            {t("saveError")}
+          </p>
         ) : null}
-      </div>
-      {saveError ? (
-        <p role="alert" className="mt-3 text-sm text-[#F43F5E]">
-          {t("saveError")}
-        </p>
-      ) : null}
-      <section id="collection-words" className="mt-6 scroll-mt-5">
-        <h2 className="text-lg font-black text-[var(--text)]">
-          {t("wordList")}
-        </h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           <label className="sr-only" htmlFor="detail-search">
             {t("wordSearch")}
           </label>
@@ -272,7 +225,7 @@ export function CollectionDetail({
             value={q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder={t("wordSearch")}
-            className="min-h-12 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 text-base text-[var(--text)] focus:border-[#4F46E5] focus:outline-none"
+            className="min-h-11 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 text-sm text-[var(--text)] focus:border-[#4F46E5] focus:outline-none"
           />
           <label className="flex min-w-0 items-center gap-2 text-xs font-extrabold text-[var(--muted)]">
             {t("sort")}
