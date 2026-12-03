@@ -15,6 +15,8 @@ import { visualFor } from "@/lib/learning/visuals";
 import { Icon } from "@/components/design/icon";
 import { SpeakButton } from "@/components/audio/speak-button";
 import { learningStatus } from "@/lib/srs";
+import { WisdomGermanSearch } from "./wisdom-search";
+import { normalizeGermanSearch } from "@/lib/search/german-search";
 export function Dictionary() {
   const t = useTranslations("Dictionary");
   const nav = useTranslations("Nav");
@@ -24,10 +26,7 @@ export function Dictionary() {
   const setQuery = (value: string) => update({ q: value });
   const direction = (params.get("lang") ?? "both") as "de" | "uz" | "both";
   const setDirection = (value: string) => update({ lang: value });
-  const search = useDeferredValue(query)
-    .normalize("NFC")
-    .trim()
-    .toLocaleLowerCase("de");
+  const search = normalizeGermanSearch(useDeferredValue(query));
   const article = params.get("article") ?? "all",
     lesson = params.get("lesson") ?? "all",
     topic = params.get("topic") ?? "all";
@@ -40,10 +39,7 @@ export function Dictionary() {
   }
   const [limit, setLimit] = useState(30);
   const view = (params.get("collection") ?? "all") as
-    | "all"
-    | "visual"
-    | "supplemental"
-    | "owner";
+    "all" | "visual" | "supplemental" | "owner";
   const setView = (value: string) => update({ collection: value });
   const showFilters = params.get("filters") === "1";
   const filterCount =
@@ -65,14 +61,13 @@ export function Dictionary() {
           (link) => link.word_id === w.id && link.category_id === topic,
         )) &&
       (!search ||
-        (direction === "de"
-          ? `${w.article ?? ""} ${w.lemma}`
-          : direction === "uz"
-            ? w.translation_uz
-            : `${w.article ?? ""} ${w.lemma} ${w.translation_uz}`
-        )
-          .toLocaleLowerCase("de")
-          .includes(search)),
+        normalizeGermanSearch(
+          direction === "de"
+            ? `${w.article ?? ""} ${w.lemma}`
+            : direction === "uz"
+              ? w.translation_uz
+              : `${w.article ?? ""} ${w.lemma} ${w.translation_uz}`,
+        ).includes(search)),
   );
   return (
     <Shell>
@@ -143,49 +138,33 @@ export function Dictionary() {
                       { count: card.count },
                     )
                   : "…"}
-                <Icon name="arrow" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                <Icon
+                  name="arrow"
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                />
               </span>
             </span>
           </Link>
         ))}
       </section>
-      <div className="card-3d mt-7 p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
-        <label htmlFor="word-search" className="sr-only">
-          {t("search")}
-        </label>
-        <div className="relative">
-          <Icon
-            name="search"
-            className="absolute top-4 left-4 size-5 text-primary"
-          />
-          <input
-            id="word-search"
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setLimit(30);
-            }}
-            placeholder={t("searchPlaceholder")}
-            className="min-h-13 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/50 py-3 pr-12 pl-12 text-base text-[var(--text)] focus:border-primary focus:outline-none transition-colors"
-          />
-          {query ? (
-            <button
-              type="button"
-              aria-label="Tozalash"
-              onClick={() => {
-                setQuery("");
-                setLimit(30);
-              }}
-              className="absolute top-3.5 right-4 text-[var(--muted)] hover:text-[var(--text)]"
-            >
-              <Icon name="close" className="size-5" />
-            </button>
-          ) : null}
-        </div>
 
+      <WisdomGermanSearch
+        catalogWords={catalog?.words ?? []}
+        query={query}
+        onQueryChange={(val) => {
+          setQuery(val);
+          setLimit(30);
+        }}
+        direction={direction}
+        onDirectionChange={(val) => {
+          setDirection(val);
+          setLimit(30);
+        }}
+      />
+
+      <div className="card-3d mt-5 p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
         {/* QUICK ARTICLE FILTER CHIPS (Figma Part 3.6) */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -252,9 +231,16 @@ export function Dictionary() {
           >
             <Icon name="grid" className="size-4" />
             {nav("filters")}
-            {filterCount ? <span className="tabular-nums">({filterCount})</span> : ""}
+            {filterCount ? (
+              <span className="tabular-nums">({filterCount})</span>
+            ) : (
+              ""
+            )}
           </button>
-          <span role="status" className="text-sm text-[var(--ds-muted)] tabular-nums">
+          <span
+            role="status"
+            className="text-sm text-[var(--ds-muted)] tabular-nums"
+          >
             {t("results", { count: words.length })}
           </span>
           {filterCount ? (
@@ -417,7 +403,9 @@ export function Dictionary() {
             <Icon name="search" className="size-6" />
           </div>
           <h2 className="text-lg font-bold">{t("empty")}</h2>
-          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ds-muted)]">{t("emptyDetail")}</p>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-[var(--ds-muted)]">
+            {t("emptyDetail")}
+          </p>
           {filterCount || query ? (
             <button
               onClick={() => {

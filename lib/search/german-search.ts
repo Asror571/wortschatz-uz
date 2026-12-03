@@ -1,0 +1,885 @@
+export type SearchDirection = "both" | "de" | "uz";
+export type SearchTab = "soz" | "grammatika" | "kollokatsiya";
+
+export interface WordEnrichment {
+  lemma: string;
+  article?: "der" | "die" | "das";
+  pos: "Ot (Nomen)" | "Fe’l (Verb)" | "Sifat (Adjektiv)" | "Ibora (Ausdruck)";
+  cefr: "A1" | "A2" | "B1" | "B2" | "C1";
+  uzbek: string;
+  ipa?: string;
+  plural?: string;
+  verbForms?: {
+    praesens3: string;
+    praeteritum: string;
+    perfekt: string;
+  };
+  examples: Array<{ de: string; uz: string }>;
+  collocations: Array<{ de: string; uz: string }>;
+  synonyms: string[];
+  antonyms: string[];
+  idioms?: Array<{ de: string; uz: string }>;
+  differenceUz?: {
+    pair: string;
+    explanationUz: string;
+  };
+}
+
+export interface GrammarTopic {
+  id: string;
+  titleDe: string;
+  titleUz: string;
+  cefr: "A0" | "A1" | "A2" | "B1" | "B2";
+  keywords: string[];
+  summaryUz: string;
+  rulesUz: string[];
+  examples: Array<{ de: string; uz: string }>;
+}
+
+export interface CollocationEntry {
+  id: string;
+  german: string;
+  uzbek: string;
+  cefr: "A1" | "A2" | "B1" | "B2" | "C1";
+  categoryUz: string;
+  exampleDe: string;
+  exampleUz: string;
+}
+
+/**
+ * Normalizes German umlauts, ß, and Uzbek apostrophe variants so users
+ * can type "uber"/"ueber" -> "über", "strasse" -> "straße", "o'qish" -> "o‘qish".
+ */
+export function normalizeGermanSearch(input: string): string {
+  return input
+    .normalize("NFC")
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "a")
+    .replace(/ö/g, "o")
+    .replace(/ü/g, "u")
+    .replace(/ae/g, "a")
+    .replace(/oe/g, "o")
+    .replace(/ue/g, "u")
+    .replace(/ß/g, "ss")
+    .replace(/[‘’'`ʻ]/g, "'")
+    .replace(/\s+/g, " ");
+}
+
+export const GERMAN_ENRICHMENT: WordEnrichment[] = [
+  {
+    lemma: "Buch",
+    article: "das",
+    pos: "Ot (Nomen)",
+    cefr: "A1",
+    uzbek: "kitob",
+    ipa: "/buːx/",
+    plural: "die Bücher",
+    examples: [
+      {
+        de: "Ich lese jeden Abend ein interessantes Buch.",
+        uz: "Men har kechqurun qiziqarli kitob o‘qiyman.",
+      },
+      {
+        de: "Dieses Buch hilft mir beim Deutschlernen.",
+        uz: "Bu kitob menga nemis tilini o‘rganishda yordam beradi.",
+      },
+    ],
+    collocations: [
+      { de: "ein Buch lesen", uz: "kitob o‘qimoq" },
+      { de: "ein Buch ausleihen", uz: "kitobni kutubxonadan olmoq" },
+      { de: "ein Buch schreiben", uz: "kitob yozmoq" },
+      { de: "ein Buch empfehlen", uz: "kitob tavsiya qilmoq" },
+    ],
+    synonyms: ["Werk", "Lektüre", "Band"],
+    antonyms: [],
+    idioms: [
+      {
+        de: "wie ein offenes Buch sein",
+        uz: "ochiq kitobdek tushunarli bo‘lmoq",
+      },
+      {
+        de: "ein Buch mit sieben Siegeln",
+        uz: "juda tushunarsiz, sirli narsa",
+      },
+    ],
+  },
+  {
+    lemma: "lernen",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "o‘rganmoq, tahsil olmoq, yodlamoq",
+    ipa: "/ˈlɛʁnən/",
+    verbForms: {
+      praesens3: "er/sie lernt",
+      praeteritum: "lernte",
+      perfekt: "hat gelernt",
+    },
+    examples: [
+      {
+        de: "Ich lerne seit sechs Monaten Deutsch.",
+        uz: "Men olti oydan beri nemis tilini o‘rganyapman.",
+      },
+      {
+        de: "Wir lernen heute zwanzig neue Wörter.",
+        uz: "Bugun yigirmata yangi so‘z o‘rganamiz.",
+      },
+    ],
+    collocations: [
+      { de: "eine Sprache lernen", uz: "til o‘rganmoq" },
+      { de: "auswendig lernen", uz: "yoddan o‘rganmoq" },
+      { de: "für eine Prüfung lernen", uz: "imtihonga tayyorlanmoq" },
+      { de: "aus Fehlern lernen", uz: "xatolardan saboq olmoq" },
+    ],
+    synonyms: ["üben", "pauken", "sich aneignen"],
+    antonyms: ["vergessen", "verlernen"],
+    differenceUz: {
+      pair: "lernen vs. studieren",
+      explanationUz:
+        "'lernen' — til, so‘z, ko‘nikma yoki maktabda o‘rganish (Ich lerne Deutsch). 'studieren' — faqat universitetda biror yo‘nalishda tahsil olish (Ich studiere Informatik).",
+    },
+  },
+  {
+    lemma: "arbeiten",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "ishlamoq, mehnat qilmoq",
+    ipa: "/ˈaʁbaɪ̯tn̩/",
+    verbForms: {
+      praesens3: "er/sie arbeitet",
+      praeteritum: "arbeitete",
+      perfekt: "hat gearbeitet",
+    },
+    examples: [
+      {
+        de: "Sie arbeitet als Ärztin im Krankenhaus.",
+        uz: "U kasalxonada shifokor bo‘lib ishlaydi.",
+      },
+      {
+        de: "Wir arbeiten an einem neuen Projekt.",
+        uz: "Biz yangi loyiha ustida ishlayapmiz.",
+      },
+    ],
+    collocations: [
+      {
+        de: "Vollzeit / Teilzeit arbeiten",
+        uz: "to‘liq / yarim stavkada ishlamoq",
+      },
+      { de: "im Homeoffice arbeiten", uz: "uydan turib ishlamoq" },
+      { de: "an einem Projekt arbeiten", uz: "loyiha ustida ishlamoq" },
+      { de: "hart arbeiten", uz: "qattiq mehnat qilmoq" },
+    ],
+    synonyms: ["tätig sein", "schaffen", "jobben"],
+    antonyms: ["ausruhen", "faulenzen"],
+    differenceUz: {
+      pair: "arbeiten vs. funktionieren",
+      explanationUz:
+        "Odamlar 'arbeiten' qiladi (Ich arbeite). Texnika, telefon yoki ilova ishlasa nemischada 'funktionieren' ishlatiladi (Das Internet funktioniert nicht).",
+    },
+  },
+  {
+    lemma: "wissen",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "bilmoq (fakt, ma’lumotni)",
+    ipa: "/ˈvɪsn̩/",
+    verbForms: {
+      praesens3: "er/sie weiß",
+      praeteritum: "wusste",
+      perfekt: "hat gewusst",
+    },
+    examples: [
+      {
+        de: "Ich weiß die Antwort leider nicht.",
+        uz: "Afsuski, javobni bilmayman.",
+      },
+      {
+        de: "Weißt du, wann der Zug abfährt?",
+        uz: "Poyezd qachon jo‘nashini bilasanmi?",
+      },
+    ],
+    collocations: [
+      { de: "Bescheid wissen", uz: "xabardor bo‘lmoq" },
+      { de: "genau wissen", uz: "aniq bilmoq" },
+      { de: "nicht weiter wissen", uz: "nima qilishni bilmay qolmoq" },
+    ],
+    synonyms: ["Bescheid wissen", "informiert sein"],
+    antonyms: ["ahnungslos sein"],
+    differenceUz: {
+      pair: "wissen vs. kennen",
+      explanationUz:
+        "'wissen' — fakt va ma’lumotni bilish (Ich weiß, dass er kommt). 'kennen' — inson, shahar yoki kitob bilan tanish bo‘lish (Ich kenne Berlin gut).",
+    },
+  },
+  {
+    lemma: "kennen",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "tanimoq, bilmoq (inson, joy, asarni)",
+    ipa: "/ˈkɛnən/",
+    verbForms: {
+      praesens3: "er/sie kennt",
+      praeteritum: "kannte",
+      perfekt: "hat gekannt",
+    },
+    examples: [
+      {
+        de: "Kennst du einen guten Deutschkurs in Taschkent?",
+        uz: "Toshkentda yaxshi nemis tili kursini bilasanmi?",
+      },
+      {
+        de: "Ich kenne diesen Film schon.",
+        uz: "Men bu filmni allaqachon bilaman.",
+      },
+    ],
+    collocations: [
+      { de: "jemanden persönlich kennen", uz: "kimnidir shaxsan tanimoq" },
+      { de: "sich gut auskennen", uz: "biror sohani yaxshi bilmoq" },
+      { de: "kennenlernen", uz: "tanishmoq" },
+    ],
+    synonyms: ["vertraut sein mit"],
+    antonyms: ["fremd sein"],
+    differenceUz: {
+      pair: "kennen vs. wissen",
+      explanationUz:
+        "'kennen' dan keyin doim ot (Akkusativ) keladi: Ich kenne ihn. 'wissen' esa fakt yoki 'dass/ob/w-' gaplar bilan ishlatiladi.",
+    },
+  },
+  {
+    lemma: "Haus",
+    article: "das",
+    pos: "Ot (Nomen)",
+    cefr: "A1",
+    uzbek: "uy, bino, xonadon",
+    ipa: "/haʊ̯s/",
+    plural: "die Häuser",
+    examples: [
+      {
+        de: "Wir wohnen in einem kleinen Haus mit Garten.",
+        uz: "Biz bog‘li kichkina uyda yashaymiz.",
+      },
+      {
+        de: "Am Wochenende bleibe ich gern zu Hause.",
+        uz: "Dam olish kunlari uyda qolishni yoqtiraman.",
+      },
+    ],
+    collocations: [
+      { de: "zu Hause sein", uz: "uyda bo‘lmoq" },
+      { de: "nach Hause gehen", uz: "uyga ketmoq" },
+      { de: "ein Haus bauen / mieten", uz: "uy qurmoq / ijaraga olmoq" },
+    ],
+    synonyms: ["Gebäude", "Wohnhaus", "Heim"],
+    antonyms: [],
+    idioms: [
+      {
+        de: "sich wie zu Hause fühlen",
+        uz: "o‘zini o‘z uyidagidek his qilmoq",
+      },
+    ],
+    differenceUz: {
+      pair: "zu Hause vs. nach Hause",
+      explanationUz:
+        "'zu Hause' — qayerda? (uyda: Ich bin zu Hause). 'nach Hause' — qayerga? (uyga: Ich gehe nach Hause).",
+    },
+  },
+  {
+    lemma: "Termin",
+    article: "der",
+    pos: "Ot (Nomen)",
+    cefr: "A1",
+    uzbek: "qabul, belgilangan uchrashuv, muddat",
+    ipa: "/tɛʁˈmiːn/",
+    plural: "die Termine",
+    examples: [
+      {
+        de: "Ich möchte einen Termin beim Zahnarzt vereinbaren.",
+        uz: "Tish shifokori qabuliga yozilmoqchiman.",
+      },
+      {
+        de: "Können wir den Termin auf Freitag verschieben?",
+        uz: "Uchrashuvni juma kuniga ko‘chira olamizmi?",
+      },
+    ],
+    collocations: [
+      {
+        de: "einen Termin vereinbaren / machen",
+        uz: "qabulga yozilmoq / uchrashuv belgilamoq",
+      },
+      { de: "einen Termin absagen", uz: "uchrashuvni bekor qilmoq" },
+      {
+        de: "einen Termin verschieben",
+        uz: "uchrashuvni boshqa kunga ko‘chirmoq",
+      },
+      { de: "einen Termin einhalten", uz: "belgilangan vaqtda kelmoq" },
+    ],
+    synonyms: ["Verabredung", "Frist", "Treffen"],
+    antonyms: [],
+  },
+  {
+    lemma: "Entscheidung",
+    article: "die",
+    pos: "Ot (Nomen)",
+    cefr: "B1",
+    uzbek: "qaror, yechim",
+    ipa: "/ɛntˈʃaɪ̯dʊŋ/",
+    plural: "die Entscheidungen",
+    examples: [
+      {
+        de: "Der Umzug nach Deutschland war eine wichtige Entscheidung.",
+        uz: "Germaniyaga ko‘chish muhim qaror edi.",
+      },
+    ],
+    collocations: [
+      { de: "eine Entscheidung treffen", uz: "qaror qabul qilmoq" },
+      { de: "eine schwere Entscheidung", uz: "og‘ir qaror" },
+      { de: "vor einer Entscheidung stehen", uz: "qaror oldida turmoq" },
+    ],
+    synonyms: ["Beschluss", "Wahl", "Urteil"],
+    antonyms: ["Unentschlossenheit", "Zweifel"],
+    differenceUz: {
+      pair: "eine Entscheidung treffen (machen emas!)",
+      explanationUz:
+        "O‘zbekchada 'qaror qilmoq' deyilsa-da, nemischada 'Entscheidung machen' xato! To‘g‘ri kollokatsiya: 'eine Entscheidung treffen'.",
+    },
+  },
+  {
+    lemma: "sprechen",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "gapirmoq, so‘zlashmoq",
+    ipa: "/ˈʃpʁɛçn̩/",
+    verbForms: {
+      praesens3: "er/sie spricht",
+      praeteritum: "sprach",
+      perfekt: "hat gesprochen",
+    },
+    examples: [
+      {
+        de: "Ich spreche Usbekisch, Russisch und ein bisschen Deutsch.",
+        uz: "Men o‘zbek, rus va biroz nemis tilida gapiraman.",
+      },
+      {
+        de: "Wir müssen über dieses Thema sprechen.",
+        uz: "Biz bu mavzu haqida gaplashishimiz kerak.",
+      },
+    ],
+    collocations: [
+      { de: "fließend Deutsch sprechen", uz: "nemis tilida ravon gapirmoq" },
+      { de: "mit jemandem sprechen", uz: "kim bilandir gaplashmoq" },
+      { de: "über ein Thema sprechen", uz: "mavzu haqida so‘zlashmoq" },
+    ],
+    synonyms: ["reden", "sich unterhalten"],
+    antonyms: ["schweigen"],
+    differenceUz: {
+      pair: "sprechen vs. sagen",
+      explanationUz:
+        "'sprechen' — til bilish yoki suhbatlashish (Ich spreche Deutsch). 'sagen' — aniq bir gap/fikrni aytish (Er sagt die Wahrheit).",
+    },
+  },
+  {
+    lemma: "hören",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "eshitmoq, tinglamoq",
+    ipa: "/ˈhøːʁən/",
+    verbForms: {
+      praesens3: "er/sie hört",
+      praeteritum: "hörte",
+      perfekt: "hat gehört",
+    },
+    examples: [
+      {
+        de: "Ich höre gern deutsche Podcasts im Bus.",
+        uz: "Men avtobusda nemischa podkastlar tinglashni yaxshi ko‘raman.",
+      },
+    ],
+    collocations: [
+      { de: "Musik / Radio hören", uz: "musiqa / radio tinglamoq" },
+      { de: "aufmerksam zuhören", uz: "diqqat bilan tinglamoq" },
+      { de: "von jemandem hören", uz: "kimdandir xabar eshitmoq" },
+    ],
+    synonyms: ["zuhören", "lauschen", "vernehmen"],
+    antonyms: ["überhören"],
+    differenceUz: {
+      pair: "hören vs. zuhören",
+      explanationUz:
+        "'hören' — oddiy eshitish yoki musiqa tinglash. 'zuhören' — birovga diqqat bilan quloq solish (Hör mir bitte zu!).",
+    },
+  },
+  {
+    lemma: "Zeit",
+    article: "die",
+    pos: "Ot (Nomen)",
+    cefr: "A1",
+    uzbek: "vaqt, payt, zamon",
+    ipa: "/tsaɪ̯t/",
+    plural: "die Zeiten",
+    examples: [
+      {
+        de: "Hast du morgen Nachmittag Zeit?",
+        uz: "Ertaga tushdan keyin vaqting bormi?",
+      },
+    ],
+    collocations: [
+      { de: "Zeit haben / sparen", uz: "vaqti bo‘lmoq / vaqt tejamoq" },
+      { de: "sich Zeit nehmen", uz: "vaqt ajratmoq" },
+      { de: "zur rechten Zeit", uz: "ayni vaqtida" },
+    ],
+    synonyms: ["Dauer", "Zeitraum", "Epoche"],
+    antonyms: ["Zeitnot", "Hektik"],
+    idioms: [
+      {
+        de: "Kommt Zeit, kommt Rat.",
+        uz: "Vaqt o‘tishi bilan yechim ham topiladi.",
+      },
+    ],
+  },
+  {
+    lemma: "machen",
+    pos: "Fe’l (Verb)",
+    cefr: "A1",
+    uzbek: "qilmoq, bajarmoq, yasamoq",
+    ipa: "/ˈmaxn̩/",
+    verbForms: {
+      praesens3: "er/sie macht",
+      praeteritum: "machte",
+      perfekt: "hat gemacht",
+    },
+    examples: [
+      {
+        de: "Was machst du am Wochenende?",
+        uz: "Dam olish kunlari nima qilasan?",
+      },
+    ],
+    collocations: [
+      { de: "Hausaufgaben machen", uz: "uy vazifasini bajarmoq" },
+      { de: "eine Pause machen", uz: "tanaffus qilmoq" },
+      { de: "Spaß machen", uz: "zavq bag‘ishlamoq" },
+      { de: "einen Fehler machen", uz: "xato qilmoq" },
+    ],
+    synonyms: ["tun", "erledigen", "herstellen"],
+    antonyms: ["unterlassen"],
+  },
+];
+
+export const GERMAN_GRAMMAR_TOPICS: GrammarTopic[] = [
+  {
+    id: "gr-artikel",
+    titleDe: "Artikel: der, die, das",
+    titleUz: "Nemis artikllari (der / die / das) va qo‘shimcha sirlari",
+    cefr: "A0",
+    keywords: [
+      "der",
+      "die",
+      "das",
+      "artikl",
+      "artikel",
+      "jins",
+      "genus",
+      "plural",
+    ],
+    summaryUz:
+      "Nemis tilida har bir ot 3 jinsdan biriga kiradi: der (erkak — ko‘k), die (ayol va ko‘plik — qizg‘ish), das (neytral — yashil).",
+    rulesUz: [
+      "-ung, -heit, -keit, -schaft, -tion bilan tugagan so‘zlar 100% DIE (die Zeitung, die Freiheit).",
+      "-chen va -lein qo‘shimchalari 100% DAS (das Mädchen, das Brötchen).",
+      "Hafta kunlari, oylar va fasllar 100% DER (der Montag, der Mai, der Sommer).",
+    ],
+    examples: [
+      { de: "der Tisch → die Tische", uz: "stol → stollar" },
+      { de: "die Entscheidung → die Entscheidungen", uz: "qaror → qarorlar" },
+      { de: "das Buch → die Bücher", uz: "kitob → kitoblar" },
+    ],
+  },
+  {
+    id: "gr-pos2",
+    titleDe: "Satzbau: Verb auf Position 2",
+    titleUz: "Gap tartibi: tuslangan fe’l doim 2-o‘rinda",
+    cefr: "A1",
+    keywords: ["satzbau", "verb", "position", "tartib", "gap", "inversiya"],
+    summaryUz:
+      "Darak gapda tuslangan fe’l har doim 2-o‘rinda turadi. 1-o‘ringa vaqt yoki joy chiqsa, ega fe’ldan keyinga o‘tadi.",
+    rulesUz: [
+      "Oddiy tartib: Ich (1) lerne (2) heute Deutsch.",
+      "Vaqt 1-o‘rinda: Heute (1) lerne (2) ich (3) Deutsch.",
+      "Ja/Nein savolda fe’l 1-o‘rinda: Lernst (1) du (2) heute Deutsch?",
+    ],
+    examples: [
+      {
+        de: "Morgen fahre ich nach Samarkand.",
+        uz: "Ertaga Samarqandga ketaman.",
+      },
+      { de: "Am Abend lese ich ein Buch.", uz: "Kechqurun kitob o‘qiyman." },
+    ],
+  },
+  {
+    id: "gr-nicht-kein",
+    titleDe: "Verneinung: nicht vs. kein",
+    titleUz: "Inkor: nicht va kein qachon ishlatiladi?",
+    cefr: "A1",
+    keywords: ["nicht", "kein", "keine", "inkor", "verneinung", "emas", "yoq"],
+    summaryUz:
+      "Noaniq artiklli (ein/eine) yoki artiklsiz otlar KEIN bilan, fe’l, sifat va aniq artiklli otlar esa NICHT bilan inkor qilinadi.",
+    rulesUz: [
+      "Ot (ein/artiklsiz): Ich habe kein Auto. / Ich habe keine Zeit.",
+      "Fe’l va sifat: Ich komme heute nicht. / Das ist nicht schwer.",
+    ],
+    examples: [
+      { de: "Ich trinke keinen Kaffee.", uz: "Men qahva ichmayman." },
+      { de: "Er versteht die Frage nicht.", uz: "U savolni tushunmayapti." },
+    ],
+  },
+  {
+    id: "gr-kasus",
+    titleDe: "Die 4 Fälle: Nominativ, Akkusativ, Dativ, Genitiv",
+    titleUz: "Nemis tilidagi 4 ta kelishik",
+    cefr: "A2",
+    keywords: [
+      "kasus",
+      "kelishik",
+      "nominativ",
+      "akkusativ",
+      "dativ",
+      "genitiv",
+      "den",
+      "dem",
+    ],
+    summaryUz:
+      "Akkusativda faqat 'der → den' o‘zgaradi. Dativda: der/das → dem, die → der, Plural → den + n.",
+    rulesUz: [
+      "Akkusativ (Kimni? Nimani?): Ich sehe den Mann / die Frau / das Kind.",
+      "Dativ (Kimga? Qayerda?): Ich helfe dem Mann / der Frau / dem Kind.",
+      "Genitiv (Kimning?): trotz des Regens, wegen der Arbeit.",
+    ],
+    examples: [
+      {
+        de: "Ich kaufe einen neuen Tisch.",
+        uz: "Men yangi stol sotib olyapman (Akk).",
+      },
+      {
+        de: "Ich danke dir für deine Hilfe.",
+        uz: "Yordaming uchun rahmat (Dat).",
+      },
+    ],
+  },
+  {
+    id: "gr-perfekt",
+    titleDe: "Perfekt: haben oder sein?",
+    titleUz: "O‘tgan zamon (Perfekt): haben va sein farqi",
+    cefr: "A2",
+    keywords: [
+      "perfekt",
+      "otgan",
+      "zamon",
+      "haben",
+      "sein",
+      "partizip",
+      "gegangen",
+      "gemacht",
+    ],
+    summaryUz:
+      "Og‘zaki nutqda o‘tgan zamon Perfekt bilan aytiladi: haben/sein (2-o‘rin) + Partizip II (gap oxirida).",
+    rulesUz: [
+      "Harakat (joy o‘zgarishi) va holat o‘zgarishi → SEIN (gehen, fahren, fliegen, aufstehen, werden).",
+      "Qolgan barcha ko‘pchilik fe’llar → HABEN (lernen, machen, essen, arbeiten).",
+    ],
+    examples: [
+      {
+        de: "Gestern bin ich nach Berlin gefahren.",
+        uz: "Kecha Berlinga bordim.",
+      },
+      {
+        de: "Ich habe viel Deutsch gelernt.",
+        uz: "Men ko‘p nemis tili o‘rgandim.",
+      },
+    ],
+  },
+  {
+    id: "gr-nebensatz",
+    titleDe: "Nebensätze: weil, dass, obwohl, wenn",
+    titleUz: "Ergash gaplar (fe’l eng oxiriga ketadi)",
+    cefr: "B1",
+    keywords: [
+      "weil",
+      "dass",
+      "obwohl",
+      "wenn",
+      "nebensatz",
+      "ergash",
+      "boglovchi",
+    ],
+    summaryUz:
+      "weil, dass, obwohl, wenn, ob bog‘lovchilaridan keyin tuslangan fe’l ergash gapning eng oxiriga tushadi.",
+    rulesUz: [
+      "Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
+      "Obwohl es regnet, gehen wir spazieren.",
+    ],
+    examples: [
+      {
+        de: "Ich glaube, dass diese Methode sehr effektiv ist.",
+        uz: "Bu usul juda samarali deb o‘ylayman.",
+      },
+    ],
+  },
+];
+
+export const GERMAN_COLLOCATIONS: CollocationEntry[] = [
+  {
+    id: "col-1",
+    german: "eine Entscheidung treffen",
+    uzbek: "qaror qabul qilmoq",
+    cefr: "B1",
+    categoryUz: "Ish va hayot",
+    exampleDe: "Wir müssen bis morgen eine Entscheidung treffen.",
+    exampleUz: "Ertagacha qaror qabul qilishimiz kerak.",
+  },
+  {
+    id: "col-2",
+    german: "einen Termin vereinbaren",
+    uzbek: "qabulga yozilmoq / uchrashuv belgilamoq",
+    cefr: "A1",
+    categoryUz: "Kundalik hayot",
+    exampleDe: "Ich möchte telefonisch einen Termin vereinbaren.",
+    exampleUz: "Telefon orqali qabulga yozilmoqchiman.",
+  },
+  {
+    id: "col-3",
+    german: "Sport treiben",
+    uzbek: "sport bilan shug‘ullanmoq",
+    cefr: "A1",
+    categoryUz: "Sog‘liq",
+    exampleDe: "Er treibt dreimal pro Woche Sport.",
+    exampleUz: "U haftada uch marta sport bilan shug‘ullanadi.",
+  },
+  {
+    id: "col-4",
+    german: "eine Frage stellen",
+    uzbek: "savol bermoq",
+    cefr: "A1",
+    categoryUz: "O‘qish",
+    exampleDe: "Darf ich Ihnen eine kurze Frage stellen?",
+    exampleUz: "Sizga qisqa savol bersam maylimi?",
+  },
+  {
+    id: "col-5",
+    german: "Bescheid geben / sagen",
+    uzbek: "xabar bermoq",
+    cefr: "A2",
+    categoryUz: "Muloqot",
+    exampleDe: "Gib mir bitte Bescheid, wenn du ankommst!",
+    exampleUz: "Yetib borganingda menga xabar ber, iltimos!",
+  },
+  {
+    id: "col-6",
+    german: "sich Zeit nehmen",
+    uzbek: "vaqt ajratmoq",
+    cefr: "A2",
+    categoryUz: "Kundalik hayot",
+    exampleDe: "Nimm dir jeden Tag zehn Minuten Zeit für Deutsch.",
+    exampleUz: "Har kuni nemis tili uchun o‘n daqiqa vaqt ajrat.",
+  },
+  {
+    id: "col-7",
+    german: "Angst haben vor (+ Dat)",
+    uzbek: "...dan qo‘rqmoq",
+    cefr: "A2",
+    categoryUz: "His-tuyg‘ular",
+    exampleDe: "Hab keine Angst vor Fehlern!",
+    exampleUz: "Xatolardan qo‘rqma!",
+  },
+  {
+    id: "col-8",
+    german: "sich interessieren für (+ Akk)",
+    uzbek: "...ga qiziqmoq",
+    cefr: "A2",
+    categoryUz: "Qiziqishlar",
+    exampleDe: "Ich interessiere mich sehr für Technologie.",
+    exampleUz: "Men texnologiyaga juda qiziqaman.",
+  },
+  {
+    id: "col-9",
+    german: "zur Verfügung stehen",
+    uzbek: "ixtiyorida / xizmatida bo‘lmoq",
+    cefr: "B2",
+    categoryUz: "Rasmiy / Ish",
+    exampleDe: "Für Rückfragen stehe ich Ihnen jederzeit zur Verfügung.",
+    exampleUz: "Qo‘shimcha savollar uchun har doim xizmatingizdaman.",
+  },
+  {
+    id: "col-10",
+    german: "Rücksicht nehmen auf (+ Akk)",
+    uzbek: "...ni inobatga olmoq / hurmat qilmoq",
+    cefr: "B2",
+    categoryUz: "Jamiyat",
+    exampleDe: "Im Straßenverkehr muss man Rücksicht auf Fußgänger nehmen.",
+    exampleUz: "Yo‘l harakatida piyodalarni inobatga olish kerak.",
+  },
+  {
+    id: "col-11",
+    german: "eine Rolle spielen",
+    uzbek: "rol o‘ynamoq, ahamiyatga ega bo‘lmoq",
+    cefr: "B1",
+    categoryUz: "Tahlil",
+    exampleDe:
+      "Regelmäßiges Hören spielt beim Sprachenlernen eine große Rolle.",
+    exampleUz: "Muntazam tinglash til o‘rganishda katta rol o‘ynaydi.",
+  },
+  {
+    id: "col-12",
+    german: "in Betracht ziehen",
+    uzbek: "ko‘rib chiqmoq, nazarda tutmoq",
+    cefr: "C1",
+    categoryUz: "Akademik / Ish",
+    exampleDe: "Wir sollten auch alternative Lösungen in Betracht ziehen.",
+    exampleUz: "Biz muqobil yechimlarni ham ko‘rib chiqishimiz kerak.",
+  },
+];
+
+export interface SearchableCatalogWord {
+  id: string;
+  lemma: string;
+  article?: string | null;
+  translation_uz: string;
+  plural?: string | null;
+  lektion?: number | null;
+  example_de?: string | null;
+  example_uz?: string | null;
+}
+
+export interface UnifiedSearchHit {
+  id: string;
+  lemma: string;
+  article?: "der" | "die" | "das";
+  pos: string;
+  cefr: string;
+  uzbek: string;
+  plural?: string;
+  score: number;
+  enrichment?: WordEnrichment;
+  catalogWord?: SearchableCatalogWord;
+}
+
+export function findEnrichmentForLemma(
+  lemma: string,
+): WordEnrichment | undefined {
+  const norm = normalizeGermanSearch(lemma);
+  return GERMAN_ENRICHMENT.find((e) => normalizeGermanSearch(e.lemma) === norm);
+}
+
+export function searchUnifiedGermanWords(
+  query: string,
+  direction: SearchDirection,
+  catalogWords: SearchableCatalogWord[],
+  limit = 20,
+): UnifiedSearchHit[] {
+  const normQ = normalizeGermanSearch(query);
+  if (!normQ) return [];
+
+  const byKey = new Map<string, UnifiedSearchHit>();
+
+  function scoreField(haystack: string): number {
+    const normH = normalizeGermanSearch(haystack);
+    if (!normH) return 0;
+    if (normH === normQ) return 100;
+    if (normH.startsWith(normQ)) return 82;
+    if (normH.split(/[\s,;/()]+/).some((tok) => tok === normQ)) return 75;
+    if (normH.split(/[\s,;/()]+/).some((tok) => tok.startsWith(normQ)))
+      return 65;
+    if (normH.includes(normQ)) return 48;
+    return 0;
+  }
+
+  // 1. Score enriched entries first
+  for (const e of GERMAN_ENRICHMENT) {
+    const deScore =
+      direction === "uz"
+        ? 0
+        : Math.max(
+            scoreField(e.lemma),
+            scoreField(`${e.article ?? ""} ${e.lemma}`),
+            ...e.synonyms.map((s) => Math.round(scoreField(s) * 0.6)),
+          );
+    const uzScore = direction === "de" ? 0 : scoreField(e.uzbek);
+    const best = Math.max(deScore, uzScore);
+    if (best > 0) {
+      const key = normalizeGermanSearch(e.lemma);
+      byKey.set(key, {
+        id: `enriched-${key}`,
+        lemma: e.lemma,
+        article: e.article,
+        pos: e.pos,
+        cefr: e.cefr,
+        uzbek: e.uzbek,
+        plural: e.plural,
+        score: best + 5, // slight boost for rich linguistic entry
+        enrichment: e,
+      });
+    }
+  }
+
+  // 2. Score catalog words
+  for (const w of catalogWords) {
+    const deScore =
+      direction === "uz"
+        ? 0
+        : Math.max(
+            scoreField(w.lemma),
+            scoreField(`${w.article ?? ""} ${w.lemma}`),
+          );
+    const uzScore = direction === "de" ? 0 : scoreField(w.translation_uz);
+    const best = Math.max(deScore, uzScore);
+    if (best <= 0) continue;
+
+    const key = normalizeGermanSearch(w.lemma);
+    const existing = byKey.get(key);
+    const art =
+      w.article === "der" || w.article === "die" || w.article === "das"
+        ? w.article
+        : undefined;
+    if (existing) {
+      existing.id = w.id;
+      existing.catalogWord = w;
+      existing.score = Math.max(existing.score, best + 5);
+    } else {
+      byKey.set(key, {
+        id: w.id,
+        lemma: w.lemma,
+        article: art,
+        pos: art ? "Ot (Nomen)" : "So‘z",
+        cefr: w.lektion && w.lektion <= 8 ? "A1" : "A2",
+        uzbek: w.translation_uz,
+        plural: w.plural ?? undefined,
+        score: best,
+        catalogWord: w,
+      });
+    }
+  }
+
+  return Array.from(byKey.values())
+    .sort((a, b) => b.score - a.score || a.lemma.localeCompare(b.lemma))
+    .slice(0, limit);
+}
+
+export function searchGrammarTopics(query: string): GrammarTopic[] {
+  const normQ = normalizeGermanSearch(query);
+  if (!normQ) return GERMAN_GRAMMAR_TOPICS;
+  return GERMAN_GRAMMAR_TOPICS.filter((g) => {
+    const hay = [
+      g.titleDe,
+      g.titleUz,
+      g.summaryUz,
+      ...g.keywords,
+      ...g.rulesUz,
+    ].join(" ");
+    return normalizeGermanSearch(hay).includes(normQ);
+  });
+}
+
+export function searchCollocations(query: string): CollocationEntry[] {
+  const normQ = normalizeGermanSearch(query);
+  if (!normQ) return GERMAN_COLLOCATIONS;
+  return GERMAN_COLLOCATIONS.filter((c) => {
+    const hay = `${c.german} ${c.uzbek} ${c.categoryUz} ${c.exampleDe}`;
+    return normalizeGermanSearch(hay).includes(normQ);
+  });
+}
