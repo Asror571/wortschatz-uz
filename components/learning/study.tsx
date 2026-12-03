@@ -537,26 +537,6 @@ export function Study({
     );
   return (
     <Shell immersive={stage !== "setup" && stage !== "done"}>
-      {stage !== "setup" ? (
-        <ol
-          aria-label={t("learningSteps")}
-          className="mb-5 grid grid-cols-3 gap-2"
-        >
-          {["meetStep", "recallStep", "resultStep"].map((key, index) => {
-            const active = stage === "intro" ? 0 : stage === "done" ? 2 : 1;
-            return (
-              <li
-                key={key}
-                aria-current={active === index ? "step" : undefined}
-                className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-2 text-xs font-semibold sm:text-sm ${active === index ? "border-primary bg-[var(--surface-blue)] text-primary" : "border-border text-slate-600"}`}
-              >
-                <span aria-hidden="true">{index + 1}</span>
-                {t(key)}
-              </li>
-            );
-          })}
-        </ol>
-      ) : null}
       {stage === "setup" ? (
         <section className="card-3d p-6 sm:p-8 max-w-2xl mx-auto">
           <p className="text-xs font-bold tracking-widest text-primary uppercase">
@@ -673,67 +653,104 @@ export function Study({
           )}
         </section>
       ) : stage === "done" ? (
-        <section>
-          <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-[28px] bg-[var(--ds-green)]/15 text-[var(--ds-green)] shadow-xs">
-            <Icon name="check" className="size-10" />
+        <section className="mx-auto max-w-md py-2">
+          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-[#22C55E]/15 text-[#22C55E]">
+            <Icon name="check" className="size-8" />
           </div>
-          <h1 className="text-center text-3xl font-bold">{t("complete")}</h1>
-          <p className="mt-4 leading-7 text-[var(--ds-muted)]">
-            {t("encouragement")}
-          </p>
-          <div className="mt-7 grid grid-cols-2 gap-4">
-            <div className="card-3d p-6 text-center">
-              <p className="text-sm font-bold text-[var(--ds-muted)]">
+          <h1 className="text-center text-2xl sm:text-3xl font-black text-[var(--text)]">
+            {t("complete")}
+          </h1>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 text-center">
+              <p className="text-xs font-bold text-[var(--muted)]">
                 {t("accuracy")}
               </p>
-              <p className="mt-2 text-4xl font-black tabular-nums text-primary">
+              <p className="mt-1 text-3xl font-black tabular-nums text-[var(--indigo)]">
                 {gradedAttempts.length
                   ? Math.round((success / gradedAttempts.length) * 100)
                   : 0}
                 %
               </p>
             </div>
-            <div className="btn-3d btn-3d-primary p-6 text-center flex-col cursor-default">
-              <p className="text-sm font-bold opacity-90">{t("xp")}</p>
-              <p className="mt-2 text-4xl font-black tabular-nums">
+            <div className="rounded-2xl bg-[#4F46E5] p-4 text-center text-white">
+              <p className="text-xs font-bold opacity-90">{t("xp")}</p>
+              <p className="mt-1 text-3xl font-black tabular-nums">
                 +{ungraded ? 0 : success * 10}
               </p>
             </div>
           </div>
-          <p className="mt-5 text-sm text-[var(--ds-muted)] tabular-nums">
+          <p className="mt-3 text-center text-xs font-bold text-[var(--muted)] tabular-nums">
             {t("answers", { correct: success, total: gradedAttempts.length })}
           </p>
+
           {introductory && (!catalog.user || catalog.internal_pilot) ? (
-            <section className="mt-5 rounded-2xl border border-border bg-[var(--surface-blue)] p-5">
-              <h2 className="text-lg font-bold">{t("firstLessonTitle")}</h2>
-              <p className="mt-3 text-base leading-7 text-slate-700 dark:text-slate-200">
-                {t("saveProgressHint")}
+            <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--indigo-soft)] p-4 text-center">
+              <p className="text-sm font-bold text-[var(--text)]">
+                {t("firstLessonTitle")}
               </p>
               <Link
                 href="/login"
-                className="primary-link btn-press mt-4 w-full"
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#4F46E5] px-4 text-sm font-extrabold text-white"
               >
                 {t("saveProgress")}
               </Link>
-              <Link
-                href="/"
-                className="btn-press mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-[var(--ds-muted)] hover:text-primary"
-              >
-                {t("later")}
-              </Link>
-            </section>
+            </div>
           ) : null}
-          <p className="mt-4 rounded-xl bg-[var(--surface-blue)] p-4 text-sm leading-6 text-primary">
-            {t(ungraded ? "practiceOnlyNote" : "nextReviewHint")}
-          </p>
-          {!ungraded && gradedAttempts.length ? (
-            <section className="surface mt-5 space-y-3 rounded-2xl p-5">
-              <h2 className="text-lg font-bold">{t("recallRound")}</h2>
-              <p className="text-sm leading-6 text-[var(--ds-muted)]">
-                {t("recallRoundHint")}
-              </p>
+
+          {difficult.length ? (
+            <div className="mt-5 space-y-2.5">
+              <h2 className="text-sm font-extrabold text-[var(--text)]">
+                {t("difficult")}
+              </h2>
+              <ul className="space-y-2">
+                {difficult.map((w) => (
+                  <li
+                    key={w.id}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-extrabold text-[var(--text)]">
+                        <GermanWord word={w} />
+                      </p>
+                      <p className="text-xs text-[var(--muted)]">
+                        {w.translation_uz}
+                      </p>
+                    </div>
+                    <SpeakButton
+                      text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
+                      label={`${w.lemma} talaffuzini tinglash`}
+                    />
+                  </li>
+                ))}
+              </ul>
               <Button
-                className="w-full btn-press"
+                variant="primary3d"
+                size="lg"
+                className="mt-2 w-full"
+                onClick={() => {
+                  setRepairSession(true);
+                  setAttempts([]);
+                  shown.current = new Set(difficult.map((w) => w.id));
+                  retries.current = {};
+                  reinforced.current.clear();
+                  setSelectedMode("typing");
+                  begin(difficult, true, "typing");
+                }}
+              >
+                {t("retrySet", { count: difficult.length })}
+              </Button>
+            </div>
+          ) : null}
+
+          <div className="mt-5 space-y-2.5">
+            {!ungraded &&
+            gradedAttempts.length &&
+            !difficult.length &&
+            !repairSession ? (
+              <Button
+                variant="outline"
+                size="md"
+                className="w-full"
                 onClick={() => {
                   const words = gradedAttempts.map((a) => a.word);
                   setRepairSession(true);
@@ -747,124 +764,66 @@ export function Study({
               >
                 {t("recallRoundStart")}
               </Button>
-            </section>
-          ) : null}
-          {difficult.length ? (
-            <>
-              <h2 className="mt-8 text-xl font-bold">{t("difficult")}</h2>
-              <ul className="mt-4 space-y-3">
-                {difficult.map((w) => (
-                  <li
-                    key={w.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-[var(--ds-surface)] p-4 shadow-xs"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-semibold">
-                        <GermanWord word={w} />
-                      </p>
-                      <p className="mt-2 text-sm text-[var(--ds-muted)]">
-                        {w.translation_uz}
-                      </p>
-                    </div>
-                    <SpeakButton
-                      text={`${w.article ? `${w.article} ` : ""}${w.lemma}`}
-                      label={`${w.lemma} talaffuzini tinglash`}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {difficult.length ? (
-            <button
-              className="primary-link mt-6 w-full"
-              onClick={() => {
-                setRepairSession(true);
-                setAttempts([]);
-                shown.current = new Set(difficult.map((w) => w.id));
-                retries.current = {};
-                reinforced.current.clear();
-                setSelectedMode("typing");
-                begin(difficult, true, "typing");
-              }}
-            >
-              {t("retrySet", { count: difficult.length })}
-              <Icon name="repeat" className="size-5" />
-            </button>
-          ) : null}
-          <section className="surface mt-6 p-5">
-            <h2 className="text-base font-extrabold">{t("nextStepTitle")}</h2>
-            <p className="mt-2 text-xs leading-6 text-slate-500">
-              {t(difficult.length ? "nextRepair" : "nextSuccess")}
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <Link
-                href="/progress"
-                className="inline-flex items-center justify-center rounded-xl bg-[var(--surface-blue)] p-3 text-center text-xs font-bold text-primary"
-              >
-                {t("viewProgress")}
-              </Link>
-              <Link
-                href={difficult.length ? "/games#mistake_recall" : "/articles"}
-                className="inline-flex items-center justify-center rounded-xl border border-border p-3 text-center text-xs font-bold"
-              >
-                {t(difficult.length ? "repairGame" : "articleGame")}
-              </Link>
-            </div>
-          </section>
-          {!repairSession &&
-          !difficult.length &&
-          (ungraded
-            ? pool
-            : buildQueue(
-                pool,
-                states,
-                new Date(now),
-                reviewOnly
-                  ? 0
-                  : Math.max(0, catalog.settings.daily_goal - daily.new_words),
-                Math.max(0, 100 - (daily.reviews - daily.new_words)),
-              )
-          ).some((w) => !attempts.some((a) => a.word.id === w.id)) ? (
-            <button
-              className="btn-3d btn-3d-accent mt-6 w-full min-h-14 text-base font-extrabold"
-              onClick={() => {
-                const rest = (
-                  ungraded
-                    ? pool
-                    : buildQueue(
-                        pool,
-                        states,
-                        new Date(now),
-                        reviewOnly
-                          ? 0
-                          : Math.max(
-                              0,
-                              catalog.settings.daily_goal - daily.new_words,
-                            ),
-                        Math.max(0, 100 - (daily.reviews - daily.new_words)),
-                      )
+            ) : null}
+            {!repairSession &&
+            !difficult.length &&
+            (ungraded
+              ? pool
+              : buildQueue(
+                  pool,
+                  states,
+                  new Date(now),
+                  reviewOnly
+                    ? 0
+                    : Math.max(
+                        0,
+                        catalog.settings.daily_goal - daily.new_words,
+                      ),
+                  Math.max(0, 100 - (daily.reviews - daily.new_words)),
                 )
-                  .filter((w) => !attempts.some((a) => a.word.id === w.id))
-                  .slice(0, 5);
-                if (rest.length) {
-                  setAttempts([]);
-                  shown.current.clear();
-                  retries.current = {};
-                  reinforced.current.clear();
-                  begin(rest, true);
-                }
-              }}
+            ).some((w) => !attempts.some((a) => a.word.id === w.id)) ? (
+              <Button
+                variant="accent3d"
+                size="lg"
+                className="w-full"
+                onClick={() => {
+                  const rest = (
+                    ungraded
+                      ? pool
+                      : buildQueue(
+                          pool,
+                          states,
+                          new Date(now),
+                          reviewOnly
+                            ? 0
+                            : Math.max(
+                                0,
+                                catalog.settings.daily_goal - daily.new_words,
+                              ),
+                          Math.max(0, 100 - (daily.reviews - daily.new_words)),
+                        )
+                  )
+                    .filter((w) => !attempts.some((a) => a.word.id === w.id))
+                    .slice(0, 5);
+                  if (rest.length) {
+                    setAttempts([]);
+                    shown.current.clear();
+                    retries.current = {};
+                    reinforced.current.clear();
+                    begin(rest, true);
+                  }
+                }}
+              >
+                {nav("nextFive")}
+              </Button>
+            ) : null}
+            <Link
+              className="flex min-h-12 w-full items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--card)] text-sm font-extrabold text-[var(--text)] hover:border-[#4F46E5] transition-colors"
+              href={returnHref}
             >
-              {nav("nextFive")}
-            </button>
-          ) : null}
-          <Link
-            className={`btn-3d ${introductory ? "btn-3d-secondary" : "btn-3d-primary"} mt-4 w-full min-h-12 text-sm font-bold`}
-            href={returnHref}
-          >
-            {nav("exit")}
-          </Link>
+              {nav("exit")}
+            </Link>
+          </div>
         </section>
       ) : word ? (
         <section className="mx-auto max-w-xl">

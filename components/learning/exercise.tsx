@@ -310,9 +310,9 @@ export function Exercise({
     <section
       data-testid="exercise"
       data-mode={mode}
-      className="flex min-h-[390px] sm:min-h-[420px] flex-col justify-between rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5 sm:p-7 shadow-sm"
+      className="flex flex-col justify-between rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-4 sm:p-6 shadow-sm"
     >
-      <div className="min-h-[118px] rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4 sm:p-5 flex flex-col justify-between">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-3.5 sm:p-4 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[var(--muted)]">
             <span className="size-1.5 rounded-full bg-[#F59E0B]" />
@@ -323,11 +323,11 @@ export function Exercise({
           ) : null}
         </div>
         {mode === "listening" ? (
-          <div className="mt-4 flex justify-center">
+          <div className="mt-3 flex justify-center">
             <AudioButton word={word} />
           </div>
         ) : gap ? (
-          <p className="mt-3 break-words text-xl sm:text-2xl font-bold leading-relaxed text-[var(--text)]">
+          <p className="mt-2.5 break-words text-xl sm:text-2xl font-bold leading-relaxed text-[var(--text)]">
             {gap.before}
             <span
               className="mx-1.5 inline-block min-w-14 border-b-3 border-[#4F46E5] px-4 text-center text-[var(--indigo)]"
@@ -338,7 +338,7 @@ export function Exercise({
             {gap.after}
           </p>
         ) : (
-          <p className="mt-3 break-words text-2xl sm:text-3xl leading-snug font-black tracking-tight text-[var(--text)]">
+          <p className="mt-2.5 break-words text-2xl sm:text-3xl leading-snug font-black tracking-tight text-[var(--text)]">
             {mode === "multiple_choice_de_uz" ? (
               <GermanWord word={word} />
             ) : (
@@ -348,15 +348,15 @@ export function Exercise({
         )}
       </div>
       {mode === "multiple_choice_de_uz" || mode === "multiple_choice_uz_de" ? (
-        <div className="mt-7 space-y-5">
-          <div className="grid gap-3">
+        <div className="mt-4 space-y-4">
+          <div className="grid gap-2.5">
             {choices.map((choice, idx) => {
               const isSelected = selectedChoice === choice;
               return (
                 <button
                   key={choice}
                   type="button"
-                  className={`group min-h-14 w-full rounded-2xl border-2 px-4 py-3.5 text-left text-base font-bold flex items-center justify-between gap-3 transition active:scale-[0.99] disabled:opacity-50 ${
+                  className={`group min-h-12 w-full rounded-2xl border-2 px-3.5 py-2.5 text-left text-sm sm:text-base font-bold flex items-center justify-between gap-3 transition active:scale-[0.99] disabled:opacity-50 ${
                     isSelected
                       ? "border-[#4F46E5] bg-[var(--indigo-soft)] text-[var(--indigo)] shadow-xs"
                       : "border-[var(--line)] bg-[var(--soft)] text-[var(--text)] hover:border-[#4F46E5]/60 hover:bg-[var(--indigo-soft)]/50"
@@ -418,19 +418,31 @@ export function Exercise({
             {t("check")}
           </Button>
         </div>
-      ) : mode === "scramble" ? (
-        <div className="mt-7">
-          <output
-            className="flex min-h-14 items-center rounded-2xl border border-[var(--line)] bg-[var(--indigo-soft)] px-4 py-3 text-2xl font-black text-[var(--indigo)] tracking-wide"
-            aria-live="polite"
-          >
-            {picked.map((index) => letters[index]).join("") || "…"}
-          </output>
-          <div className="mt-4 flex flex-wrap gap-2">
+      ) : mode === "scramble" || mode === "typing" ? (
+        <div className="mt-4">
+          <div className="flex items-center justify-between gap-2">
+            <output
+              className="flex min-h-13 flex-1 items-center rounded-2xl border border-[var(--line)] bg-[var(--indigo-soft)] px-4 py-2.5 text-xl sm:text-2xl font-black text-[var(--indigo)] tracking-wide"
+              aria-live="polite"
+            >
+              {picked.map((index) => letters[index]).join("") || "…"}
+            </output>
+            <button
+              type="button"
+              disabled={busy || picked.length === 0}
+              aria-label="Oxirgi harfni o‘chirish"
+              onClick={() => setPicked((prev) => prev.slice(0, -1))}
+              className="grid size-13 shrink-0 place-items-center rounded-2xl border border-[var(--line)] bg-[var(--soft)] text-base font-black text-[var(--text)] disabled:opacity-35"
+            >
+              ⌫
+            </button>
+          </div>
+          <div className="mt-3.5 flex flex-wrap gap-2">
             {letters.map((letter, index) => (
               <button
                 key={index}
-                className="btn-3d btn-3d-secondary min-h-12 min-w-12 text-base font-extrabold disabled:opacity-30"
+                type="button"
+                className="btn-3d btn-3d-secondary min-h-11 min-w-11 px-3 text-base font-extrabold disabled:opacity-25"
                 disabled={busy || picked.includes(index)}
                 aria-label={letter === " " ? t("space") : letter}
                 onClick={() => {
@@ -443,10 +455,10 @@ export function Exercise({
               </button>
             ))}
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3">
             <Button
               variant="secondary3d"
-              disabled={busy}
+              disabled={busy || picked.length === 0}
               onClick={() => setPicked([])}
             >
               {t("clear")}
@@ -485,70 +497,29 @@ export function Exercise({
             onChange={(event) => setInput(event.target.value)}
             disabled={busy}
           />
-          {mode === "typing" ? (
-            <p className="mt-3 text-sm text-[var(--ds-muted)]">
-              {t("answerLettersHint")}
-            </p>
-          ) : null}
-          {mode === "typing" && !assisted ? (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {(["ä", "ö", "ü", "ß"] as const).map((char) => (
-                <button
-                  type="button"
-                  key={`umlaut-${char}`}
-                  className="btn-3d btn-3d-secondary min-h-11 min-w-11 text-base font-extrabold"
-                  disabled={busy}
-                  aria-label={char}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => {
-                    playTactileClick();
-                    triggerHaptic();
-                    insertCharacter(char);
-                  }}
-                >
-                  {char}
-                </button>
-              ))}
-              <Button
+          <div
+            role="group"
+            className="mt-3 flex flex-wrap gap-2"
+            aria-label={t("germanCharacters")}
+          >
+            {(["ä", "ö", "ü", "ß"] as const).map((char, index) => (
+              <button
                 type="button"
-                variant="outline"
-                className="min-h-11"
+                key={`${char}-${index}`}
+                className="btn-3d btn-3d-secondary min-h-12 min-w-12 text-base font-extrabold"
                 disabled={busy}
-                onClick={() => setAssisted(true)}
+                aria-label={char}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  playTactileClick();
+                  triggerHaptic();
+                  insertCharacter(char);
+                }}
               >
-                {t("letterHelp")}
-              </Button>
-            </div>
-          ) : null}
-          {mode !== "typing" || assisted ? (
-            <div
-              role="group"
-              className="mt-3 flex flex-wrap gap-2"
-              aria-label={t(
-                mode === "typing" ? "answerLetters" : "germanCharacters",
-              )}
-            >
-              {(mode === "typing" ? letters : ["ä", "ö", "ü", "ß"]).map(
-                (char, index) => (
-                  <button
-                    type="button"
-                    key={`${char}-${index}`}
-                    className="btn-3d btn-3d-secondary min-h-12 min-w-12 text-base font-extrabold"
-                    disabled={busy}
-                    aria-label={char === " " ? t("space") : char}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                      playTactileClick();
-                      triggerHaptic();
-                      insertCharacter(char);
-                    }}
-                  >
-                    {char === " " ? "␣" : char}
-                  </button>
-                ),
-              )}
-            </div>
-          ) : null}
+                {char}
+              </button>
+            ))}
+          </div>
           <Button
             variant="primary3d"
             className="mt-6 w-full min-h-14 text-base"
