@@ -7,7 +7,7 @@ import {
   View,
 } from "react-native";
 import * as Speech from "expo-speech";
-import { ARTICLE_TOKENS, getSeoWordEntry } from "../../../../packages/core";
+import { ARTICLE_TOKENS, getSeoWordEntry } from "../../shared/core";
 
 export default function MobileDeepLinkWordScreen() {
   const { word } = useLocalSearchParams<{ word: string }>();

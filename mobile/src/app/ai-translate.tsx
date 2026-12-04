@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import * as Speech from "expo-speech";
-import { createLummeoApiClient } from "../../../packages/core";
+import { createLummeoApiClient } from "../shared/core";
 
 const API_BASE =
   process.env.EXPO_PUBLIC_API_URL ?? "https://wortschatz-uz.vercel.app";

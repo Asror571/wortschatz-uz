@@ -1,4 +1,4 @@
-import type { BillingPlanId } from "@/lib/billing/payments";
+import type { BillingPlanId } from "./payments";
 
 export interface EntitlementState {
   isPremium: boolean;

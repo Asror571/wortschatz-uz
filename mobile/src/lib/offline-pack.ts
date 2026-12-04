@@ -1,8 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  GERMAN_ENRICHMENT,
-  type WordEnrichment,
-} from "../../../lib/search/german-search";
+import { GERMAN_ENRICHMENT, type WordEnrichment } from "../shared/core";
 
 export type OfflinePackPhase =
   "idle" | "yuklanmoqda" | "saqlanmoqda" | "tayyor" | "xato";

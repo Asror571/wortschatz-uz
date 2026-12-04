@@ -21,5 +21,8 @@
   "learning/visuals.ts": "09547f6a23b6e842e77610181ccd1a430b922d0dad6d5d6583d0e880b8f25f3c",
   "learning/progress.ts": "29a2954e827efccb5429265157d591582be7721926cf6c5283da99cce6c5f7d8",
   "preferences/schema.ts": "386553b2083856e79fb2ac752a8744ca7513f2f7a01fc2c737581f45105afa2e",
-  "onboarding/schema.ts": "79d64228d5678d63482a4bbf229744f9a978567ced81b915d9fbbb02889e8018"
+  "onboarding/schema.ts": "79d64228d5678d63482a4bbf229744f9a978567ced81b915d9fbbb02889e8018",
+  "search/german-search.ts": "26de669a049e9f28078c647eac3a2ab9bf5c516212f7c16670723309ae3638bc",
+  "billing/payments.ts": "39cad61333b75cdc7970fb45bf6bfc4baa12fc65f4d72b18dbc5a1b72f8a41dc",
+  "billing/entitlements.ts": "e67ba7118d9049a3eabf2f13ae7ffb92c4e2ef1e71f91b3427d62e6dcaf2d2d3"
 }

@@ -16,7 +16,7 @@ import {
   type SearchDirection,
   type SearchTab,
   type UnifiedSearchHit,
-} from "../../../packages/core";
+} from "../shared/core";
 import {
   downloadOfflineDictionaryPack,
   type OfflinePackProgress,

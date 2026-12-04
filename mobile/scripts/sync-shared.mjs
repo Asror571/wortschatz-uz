@@ -25,6 +25,9 @@ const files = [
   "learning/progress.ts",
   "preferences/schema.ts",
   "onboarding/schema.ts",
+  "search/german-search.ts",
+  "billing/payments.ts",
+  "billing/entitlements.ts",
 ];
 const hashes = {};
 for (const file of files) {
