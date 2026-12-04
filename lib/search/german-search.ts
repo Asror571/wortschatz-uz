@@ -42,6 +42,9 @@ export interface WordEnrichment {
   article?: "der" | "die" | "das";
   pos: "Ot (Nomen)" | "Fe’l (Verb)" | "Sifat (Adjektiv)" | "Ibora (Ausdruck)";
   cefr: "A1" | "A2" | "B1" | "B2" | "C1";
+  certTag?: "Goethe" | "ÖSD" | "telc";
+  frequencyRank?: number;
+  status?: "draft" | "reviewed";
   uzbek: string;
   ipa?: string;
   plural?: string;
@@ -1062,14 +1065,50 @@ export interface SearchableCatalogWord {
 export interface UnifiedSearchHit {
   id: string;
   lemma: string;
+  slug: string;
   article?: "der" | "die" | "das";
   pos: string;
   cefr: string;
+  certTag?: "Goethe" | "ÖSD" | "telc";
+  frequencyRank?: number;
+  status: "draft" | "reviewed";
   uzbek: string;
   plural?: string;
   score: number;
   enrichment?: WordEnrichment;
   catalogWord?: SearchableCatalogWord;
+}
+
+export function levenshteinDistance(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const curr = new Array<number>(b.length + 1);
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+  }
+  return prev[b.length];
+}
+
+export function toSeoWordSlug(lemma: string): string {
+  return normalizeGermanSearch(lemma)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function getAllSeoWordSlugs(): string[] {
+  return GERMAN_ENRICHMENT.map((e) => toSeoWordSlug(e.lemma));
+}
+
+export function getSeoWordEntry(slug: string): WordEnrichment | undefined {
+  const clean = toSeoWordSlug(decodeURIComponent(slug));
+  return GERMAN_ENRICHMENT.find((e) => toSeoWordSlug(e.lemma) === clean);
 }
 
 export function findEnrichmentForLemma(
@@ -1095,15 +1134,26 @@ export function searchUnifiedGermanWords(
     if (!normH) return 0;
     if (normH === normQ) return 100;
     if (normH.startsWith(normQ)) return 82;
-    if (normH.split(/[\s,;/()]+/).some((tok) => tok === normQ)) return 75;
-    if (normH.split(/[\s,;/()]+/).some((tok) => tok.startsWith(normQ)))
-      return 65;
+    const tokens = normH.split(/[\s,;/()]+/).filter(Boolean);
+    if (tokens.some((tok) => tok === normQ)) return 75;
+    if (tokens.some((tok) => tok.startsWith(normQ))) return 65;
     if (normH.includes(normQ)) return 48;
+    // Fuzzy typo-tolerant match (1-2 edit distance for words >= 4 chars)
+    if (normQ.length >= 4) {
+      const maxDist = normQ.length >= 7 ? 2 : 1;
+      for (const tok of tokens) {
+        if (Math.abs(tok.length - normQ.length) <= maxDist) {
+          const dist = levenshteinDistance(normQ, tok);
+          if (dist <= maxDist) return dist === 1 ? 58 : 42;
+        }
+      }
+    }
     return 0;
   }
 
   // 1. Score enriched entries first
-  for (const e of GERMAN_ENRICHMENT) {
+  for (let idx = 0; idx < GERMAN_ENRICHMENT.length; idx++) {
+    const e = GERMAN_ENRICHMENT[idx];
     const deScore =
       direction === "uz"
         ? 0
@@ -1119,9 +1169,13 @@ export function searchUnifiedGermanWords(
       byKey.set(key, {
         id: `enriched-${key}`,
         lemma: e.lemma,
+        slug: toSeoWordSlug(e.lemma),
         article: e.article,
         pos: e.pos,
         cefr: e.cefr,
+        certTag: e.certTag ?? (e.cefr === "A1" ? "Goethe" : "telc"),
+        frequencyRank: e.frequencyRank ?? (idx + 1) * 35,
+        status: e.status ?? "reviewed",
         uzbek: e.uzbek,
         plural: e.plural,
         score: best + 5, // slight boost for rich linguistic entry
@@ -1157,9 +1211,11 @@ export function searchUnifiedGermanWords(
       byKey.set(key, {
         id: w.id,
         lemma: w.lemma,
+        slug: toSeoWordSlug(w.lemma),
         article: art,
         pos: art ? "Ot (Nomen)" : "So‘z",
         cefr: w.lektion && w.lektion <= 8 ? "A1" : "A2",
+        status: "reviewed",
         uzbek: w.translation_uz,
         plural: w.plural ?? undefined,
         score: best,

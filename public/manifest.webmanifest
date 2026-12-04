@@ -1,12 +1,11 @@
 {
-  "name": "Lummeo — Bir so‘zdan yangi dunyoga",
+  "name": "Lummeo — Nemischa-O‘zbekcha Lug‘at va O‘rganish",
   "short_name": "Lummeo",
-  "description": "O‘zbek tilida so‘zlovchilar uchun nemis tili lug‘atini o‘rganish ilovasi",
+  "description": "O‘zbekistonliklar uchun nemis tilini 0 dan B2 gacha o‘rgatuvchi zamonaviy lug‘at, FSRS takrorlash va daraja testlari platformasi.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F8FD",
+  "background_color": "#F8F7FC",
   "theme_color": "#4338CA",
-  "orientation": "portrait-primary",
   "lang": "uz",
   "icons": [
     {

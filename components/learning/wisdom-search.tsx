@@ -86,6 +86,51 @@ export function WisdomGermanSearch({
   const [aiBusy, setAiBusy] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [recent, setRecent] = useState<string[]>([]);
+  const [listening, setListening] = useState(false);
+
+  function startVoiceSearch() {
+    if (typeof window === "undefined") return;
+    type SpeechRecInstance = {
+      lang: string;
+      interimResults: boolean;
+      maxAlternatives: number;
+      onstart: (() => void) | null;
+      onend: (() => void) | null;
+      onerror: (() => void) | null;
+      onresult:
+        | ((e: {
+            results?: ArrayLike<ArrayLike<{ transcript?: string }>>;
+          }) => void)
+        | null;
+      start: () => void;
+    };
+    type SpeechRecCtor = new () => SpeechRecInstance;
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecCtor;
+      webkitSpeechRecognition?: SpeechRecCtor;
+    };
+    const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setSavedNotice("Brauzeringizda ovozli qidiruv qo‘llab-quvvatlanmaydi.");
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      rec.lang = direction === "uz" ? "uz-UZ" : "de-DE";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => setListening(true);
+      rec.onend = () => setListening(false);
+      rec.onerror = () => setListening(false);
+      rec.onresult = (e) => {
+        const spoken = e.results?.[0]?.[0]?.transcript?.trim();
+        if (spoken) onQueryChange(spoken);
+      };
+      rec.start();
+    } catch {
+      setListening(false);
+    }
+  }
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -193,6 +238,21 @@ export function WisdomGermanSearch({
             autoComplete="off"
             className="min-h-11 min-w-0 flex-1 bg-transparent text-base font-semibold text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
           />
+
+          {/* Voice Search Button */}
+          <button
+            type="button"
+            onClick={startVoiceSearch}
+            aria-label="Ovoz orqali qidirish"
+            title="Ovoz orqali qidirish"
+            className={`flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold transition ${
+              listening
+                ? "bg-amber-500 text-white animate-pulse"
+                : "bg-[var(--soft)] text-[#4338CA] hover:bg-[#4338CA] hover:text-white"
+            }`}
+          >
+            🎙️
+          </button>
 
           {/* Inline Direction Toggle (DE / UZ / All) */}
           <div
@@ -408,6 +468,23 @@ export function WisdomGermanSearch({
                     <span className="rounded-lg bg-[#F3F2FF] px-2.5 py-0.5 text-xs font-black text-[#4338CA]">
                       {activeCefr} · {activePos}
                     </span>
+                    {(aiEntry
+                      ? aiEntry.status === "reviewed"
+                      : (selectedHit?.status ?? "reviewed") === "reviewed") && (
+                      <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">
+                        ✅ Tekshirilgan
+                      </span>
+                    )}
+                    {selectedHit?.certTag && (
+                      <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900">
+                        {selectedHit.certTag}
+                      </span>
+                    )}
+                    {selectedHit?.frequencyRank && (
+                      <span className="rounded-lg bg-[var(--soft)] px-2 py-0.5 text-xs font-bold text-[var(--muted)]">
+                        Top #{selectedHit.frequencyRank}
+                      </span>
+                    )}
                   </div>
                   {activeEnrichment?.ipa && (
                     <p className="mt-1 text-xs font-semibold text-[var(--muted)]">

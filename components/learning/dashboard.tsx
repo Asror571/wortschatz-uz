@@ -189,6 +189,37 @@ export function Dashboard() {
         </div>
       </div>
 
+      {/* 1.5 ONE-TAP SEARCH BAR (Wisdom-inspired instant access from Home) */}
+      <form
+        action="/words"
+        method="GET"
+        className="mb-6 flex items-center gap-2 rounded-2xl border-2 border-[#4338CA]/25 bg-[var(--card)] px-3.5 py-2 shadow-xs focus-within:border-[#4338CA]"
+      >
+        <Icon name="search" className="size-5 shrink-0 text-[#4338CA]" />
+        <label htmlFor="home-quick-search" className="sr-only">
+          Nemischa yoki o‘zbekcha so‘z qidirish
+        </label>
+        <input
+          id="home-quick-search"
+          name="q"
+          type="search"
+          placeholder="Nemischa yoki o‘zbekcha so‘z qidiring (masalan: Buch, lernen, qaror)..."
+          className="min-h-11 min-w-0 flex-1 bg-transparent text-sm font-semibold text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
+        />
+        <Link
+          href="/ai-translate"
+          className="hidden sm:inline-flex min-h-10 items-center rounded-xl bg-[var(--soft)] px-3 text-xs font-extrabold text-[#4338CA] hover:bg-[#F3F2FF]"
+        >
+          ✨ AI tarjimon
+        </Link>
+        <button
+          type="submit"
+          className="min-h-10 shrink-0 rounded-xl bg-[#4338CA] px-4 text-xs font-extrabold text-white hover:bg-[#2A2490]"
+        >
+          Qidirish
+        </button>
+      </form>
+
       {/* 2. MAIN 2-COLUMN GRID (Content Left max-w + Right Sidebar w-[320px]) */}
       <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
         {/* LEFT COLUMN: HERO BANNER + 3 ENTRY TILES + ACTIONS */}

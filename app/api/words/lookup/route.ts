@@ -89,7 +89,10 @@ export async function POST(request: NextRequest) {
           if (raw) {
             const aiEntry = JSON.parse(raw) as WordEnrichment;
             if (aiEntry?.lemma && aiEntry?.uzbek) {
-              return NextResponse.json({ entry: aiEntry, source: "ai" });
+              return NextResponse.json({
+                entry: { ...aiEntry, status: "draft" },
+                source: "ai",
+              });
             }
           }
         }
@@ -104,6 +107,7 @@ export async function POST(request: NextRequest) {
       article: guess.article,
       pos: guess.article ? "Ot (Nomen)" : "Ibora (Ausdruck)",
       cefr: "A2",
+      status: "draft",
       uzbek: `"${q}" — kengaytirilgan bazada topilmadi. Talaffuzini tinglab ko‘rishingiz yoki FSRS takrorlashga qo‘shishingiz mumkin.`,
       examples: [
         {

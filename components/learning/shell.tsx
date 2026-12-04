@@ -314,6 +314,28 @@ export function Shell({
             </Link>
 
             <Link
+              href="/ai-translate"
+              title="AI tarjimon (DE ↔ UZ)"
+              aria-label="AI tarjimon (DE ↔ UZ)"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
+            >
+              <span className="hidden lg:inline">AI tarjimon</span>
+              <Icon name="spark" className="size-4 lg:hidden" />
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
+            </Link>
+
+            <Link
+              href="/premium"
+              title="Lummeo Premium"
+              aria-label="Lummeo Premium"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl bg-[#FEF3C7]/70 px-2.5 py-2 text-xs font-extrabold text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
+            >
+              <span className="hidden lg:inline">⚡ Lummeo Premium</span>
+              <span className="lg:hidden">⚡</span>
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
+            </Link>
+
+            <Link
               href="/tests"
               title="Daraja testlari (A1–B2)"
               aria-label="Daraja testlari (A1–B2)"
