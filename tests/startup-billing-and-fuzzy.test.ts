@@ -14,6 +14,8 @@ import {
   canPerformSearch,
   createDefaultEntitlement,
   FREE_DAILY_SEARCH_LIMIT,
+  hasFullAccess,
+  isBillingEnabled,
 } from "@/lib/billing/entitlements";
 
 describe("Fuzzy search, reviewed status & SEO helpers", () => {
@@ -52,18 +54,38 @@ describe("Startup billing abstraction & Freemium entitlements", () => {
     expect(uzum.orderId).toContain("lum_uzum_");
   });
 
-  it("enforces free daily search limit and lifts it for Premium", () => {
+  it("grants full unlimited access when BILLING_ENABLED=false and enforces limits when true", () => {
+    expect(isBillingEnabled({})).toBe(false);
+    expect(isBillingEnabled({ BILLING_ENABLED: "true" })).toBe(true);
+
     const free = createDefaultEntitlement();
-    expect(canPerformSearch(free)).toBe(true);
+    // Free mode (BILLING_ENABLED=false): everyone has full access & unlimited search
+    expect(hasFullAccess(free, false)).toBe(true);
     expect(
-      canPerformSearch({ ...free, dailySearchCount: FREE_DAILY_SEARCH_LIMIT }),
+      canPerformSearch(
+        { ...free, dailySearchCount: FREE_DAILY_SEARCH_LIMIT + 100 },
+        false,
+      ),
+    ).toBe(true);
+
+    // Billing enabled mode (BILLING_ENABLED=true): limits apply to free tier, lifted for Premium
+    expect(hasFullAccess(free, true)).toBe(false);
+    expect(canPerformSearch(free, true)).toBe(true);
+    expect(
+      canPerformSearch(
+        { ...free, dailySearchCount: FREE_DAILY_SEARCH_LIMIT },
+        true,
+      ),
     ).toBe(false);
     expect(
-      canPerformSearch({
-        ...free,
-        isPremium: true,
-        dailySearchCount: FREE_DAILY_SEARCH_LIMIT + 50,
-      }),
+      canPerformSearch(
+        {
+          ...free,
+          isPremium: true,
+          dailySearchCount: FREE_DAILY_SEARCH_LIMIT + 50,
+        },
+        true,
+      ),
     ).toBe(true);
   });
 });

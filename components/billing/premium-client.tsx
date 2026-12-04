@@ -11,10 +11,12 @@ import {
 } from "@/lib/billing/payments";
 import {
   createDefaultEntitlement,
+  isBillingEnabled,
   loadEntitlement,
   saveEntitlement,
   type EntitlementState,
 } from "@/lib/billing/entitlements";
+import { trackEvent } from "@/lib/analytics/events";
 
 const PROVIDERS: Array<{ id: PaymentProviderId; label: string }> = [
   { id: "payme", label: "Payme" },
@@ -89,6 +91,78 @@ export function PremiumClient() {
     const url = `${window.location.origin}/onboarding?ref=${entitlement.referralCode}`;
     void navigator.clipboard?.writeText(url);
     setCopiedRef(true);
+    trackEvent("referral_shared", { source: "referral_card" });
+  }
+
+  const billingOn = isBillingEnabled();
+
+  if (!billingOn) {
+    return (
+      <Shell>
+        <div className="mx-auto max-w-[820px] space-y-6 pb-16">
+          <section className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 text-center space-y-3">
+            <span className="inline-flex rounded-full bg-emerald-600 px-3.5 py-1 text-xs font-extrabold text-white">
+              🎉 100% BEPUL DAVR
+            </span>
+            <h1 className="text-2xl font-black text-emerald-950 sm:text-3xl">
+              Lummeo hozircha hamma uchun to‘liq bepul!
+            </h1>
+            <p className="mx-auto max-w-xl text-sm text-emerald-900">
+              Sinonimlar, Grammatika, Kollokatsiyalar, Farqlar, AI Tarjimon, A0
+              → A1 yo‘li, 4 ko‘nikmali daraja testlari va oflayn lug‘at hech
+              qanday cheklovsiz hamda reklamasiz ochiq.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Link
+                href="/words"
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white"
+              >
+                Lug‘atni ochish →
+              </Link>
+              <Link
+                href="/a0"
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-white px-5 text-sm font-bold text-[var(--text)]"
+              >
+                0 dan boshlash (A0)
+              </Link>
+            </div>
+          </section>
+
+          {/* Community Referral Card (no Premium reward copy) */}
+          <section className="flex flex-col gap-4 rounded-3xl border border-[#4338CA]/25 bg-[#F3F2FF] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wider text-[#4338CA]">
+                🤝 DO‘STINGNI TAKLIF QIL
+              </p>
+              <h2 className="mt-1 text-lg font-black text-[#17153B]">
+                Nemis tilini do‘stlaringiz bilan birga o‘rganing!
+              </h2>
+              <p className="mt-1 text-xs text-[var(--muted)]">
+                Shaxsiy kodingiz: <strong>{entitlement.referralCode}</strong> ·
+                Taklif qilinganlar: <strong>{entitlement.referralCount}</strong>{" "}
+                · Nishon:{" "}
+                <strong>
+                  {entitlement.referralCount >= 5
+                    ? "🏆 Hamjamiyat elchisi"
+                    : entitlement.referralCount >= 1
+                      ? "🌟 Faol do‘st"
+                      : "🌱 Yangi ishtirokchi"}
+                </strong>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={copyReferral}
+              className="min-h-12 shrink-0 rounded-2xl bg-[#4338CA] px-5 text-xs font-extrabold text-white"
+            >
+              {copiedRef
+                ? "✅ Havola nusxalandi"
+                : "Taklif havolasini nusxalash"}
+            </button>
+          </section>
+        </div>
+      </Shell>
+    );
   }
 
   return (

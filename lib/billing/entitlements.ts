@@ -7,11 +7,29 @@ export interface EntitlementState {
   dailySearchCount: number;
   dailySearchDate: string;
   referralCode: string;
+  referralCount: number;
   referralBonusDays: number;
 }
 
 export const FREE_DAILY_SEARCH_LIMIT = 20;
 const ENTITLEMENT_KEY = "lummeo_entitlement_v1";
+
+/**
+ * Global billing feature flag.
+ * Default is FALSE (Lummeo is 100% free for everyone during launch/growth phase).
+ * Set BILLING_ENABLED=true or NEXT_PUBLIC_BILLING_ENABLED=true to re-enable Premium paywalls.
+ */
+export function isBillingEnabled(
+  env: Record<string, string | undefined> = typeof process !== "undefined"
+    ? process.env
+    : {},
+): boolean {
+  return (
+    env.NEXT_PUBLIC_BILLING_ENABLED === "true" ||
+    env.BILLING_ENABLED === "true" ||
+    env.EXPO_PUBLIC_BILLING_ENABLED === "true"
+  );
+}
 
 function todayStr(): string {
   return new Date().toISOString().slice(0, 10);
@@ -25,6 +43,7 @@ export function createDefaultEntitlement(): EntitlementState {
     dailySearchCount: 0,
     dailySearchDate: todayStr(),
     referralCode: `LUM${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
+    referralCount: 0,
     referralBonusDays: 0,
   };
 }
@@ -62,7 +81,27 @@ export function saveEntitlement(state: EntitlementState): void {
   }
 }
 
-export function canPerformSearch(state: EntitlementState): boolean {
+/**
+ * Returns true if the user has access to all advanced features
+ * (Synonyms, Grammar, Collocations, Differences, AI Translator, Offline Dictionary, Ad-free).
+ * When BILLING_ENABLED=false, ALWAYS returns true for both signed-in and guest users.
+ */
+export function hasFullAccess(
+  state: EntitlementState,
+  billingEnabled = isBillingEnabled(),
+): boolean {
+  if (!billingEnabled) return true;
+  return state.isPremium;
+}
+
+/**
+ * When BILLING_ENABLED=false, daily search limits are disabled for everyone.
+ */
+export function canPerformSearch(
+  state: EntitlementState,
+  billingEnabled = isBillingEnabled(),
+): boolean {
+  if (!billingEnabled) return true;
   if (state.isPremium) return true;
   return state.dailySearchCount < FREE_DAILY_SEARCH_LIMIT;
 }

@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useLearning } from "./provider";
 import { Shell, LoadingOrEmpty } from "./shell";
 import { Icon, type IconName } from "@/components/design/icon";
+import { WordShortsStrip } from "./word-shorts";
 import { LummeoHeroGraphic } from "@/components/design/brand";
 import { speakGerman } from "@/lib/audio/speak";
 import {
@@ -222,8 +223,9 @@ export function Dashboard() {
 
       {/* 2. MAIN 2-COLUMN GRID (Content Left max-w + Right Sidebar w-[320px]) */}
       <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_320px]">
-        {/* LEFT COLUMN: HERO BANNER + 3 ENTRY TILES + ACTIONS */}
+        {/* LEFT COLUMN: HERO BANNER + WORD SHORTS + 3 ENTRY TILES + ACTIONS */}
         <div className="min-w-0 space-y-7">
+          <WordShortsStrip />
           {/* HERO BANNER CARD (Lummeo Dark Indigo Hero) */}
           <section className="relative overflow-hidden rounded-[24px] border border-[#2A2490]/40 bg-[var(--hero)] p-6 text-white sm:p-8">
             <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_220px]">

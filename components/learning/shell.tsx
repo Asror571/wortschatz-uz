@@ -11,6 +11,7 @@ import { BrandLogo, BrandMark } from "@/components/design/brand";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
+import { isBillingEnabled } from "@/lib/billing/entitlements";
 
 const navigation: {
   href: string;
@@ -325,15 +326,39 @@ export function Shell({
             </Link>
 
             <Link
-              href="/premium"
-              title="Lummeo Premium"
-              aria-label="Lummeo Premium"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl bg-[#FEF3C7]/70 px-2.5 py-2 text-xs font-extrabold text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
+              href="/top-words"
+              title="Top 3000 nemis so‘zi"
+              aria-label="Top 3000 nemis so‘zi"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
             >
-              <span className="hidden lg:inline">⚡ Lummeo Premium</span>
-              <span className="lg:hidden">⚡</span>
+              <span className="hidden lg:inline">Top 3000 so‘z</span>
+              <Icon name="spark" className="size-4 lg:hidden" />
               <Icon name="arrow" className="hidden lg:block size-3.5" />
             </Link>
+
+            <Link
+              href="/roadmap"
+              title="Roadmap va So‘rov"
+              aria-label="Roadmap va So‘rov"
+              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
+            >
+              <span className="hidden lg:inline">Roadmap &amp; So‘rov</span>
+              <Icon name="grid" className="size-4 lg:hidden" />
+              <Icon name="arrow" className="hidden lg:block size-3.5" />
+            </Link>
+
+            {isBillingEnabled() && (
+              <Link
+                href="/premium"
+                title="Lummeo Premium"
+                aria-label="Lummeo Premium"
+                className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl bg-[#FEF3C7]/70 px-2.5 py-2 text-xs font-extrabold text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
+              >
+                <span className="hidden lg:inline">⚡ Lummeo Premium</span>
+                <span className="lg:hidden">⚡</span>
+                <Icon name="arrow" className="hidden lg:block size-3.5" />
+              </Link>
+            )}
 
             <Link
               href="/tests"

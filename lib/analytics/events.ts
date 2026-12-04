@@ -11,7 +11,13 @@ export type AnalyticsEventName =
   | "test_completed"
   | "writing_submitted"
   | "speaking_submitted"
-  | "review_session_completed";
+  | "review_session_completed"
+  | "feature_used"
+  | "word_shorts_viewed"
+  | "top_words_opened"
+  | "referral_shared"
+  | "survey_submitted"
+  | "offline_pack_downloaded";
 
 export type AnalyticsProperties = Record<
   string,
