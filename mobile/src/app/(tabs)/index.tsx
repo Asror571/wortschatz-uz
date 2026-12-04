@@ -101,6 +101,89 @@ export default function Home() {
         </Pressable>
       </View>
 
+      {/* 1-Tap Lummeo Search Bar (Wisdom-grade German Search) */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Nemischa yoki o‘zbekcha so‘z qidirish"
+        onPress={() => router.push("/wisdom-search")}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 10,
+          backgroundColor: F.card,
+          borderRadius: 18,
+          borderWidth: 2,
+          borderColor: "#4338CA",
+          paddingHorizontal: 14,
+          paddingVertical: 12,
+        }}
+      >
+        <Icon name="search-outline" color="#4338CA" size={20} />
+        <Text
+          style={{ flex: 1, fontSize: 14, fontWeight: "700", color: F.muted }}
+        >
+          So‘z qidiring (Buch, lernen, qaror)...
+        </Text>
+        <View
+          style={{
+            backgroundColor: "#F3F2FF",
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+            borderRadius: 10,
+          }}
+        >
+          <Text style={{ fontSize: 11, fontWeight: "800", color: "#4338CA" }}>
+            DE↔UZ
+          </Text>
+        </View>
+      </Pressable>
+
+      {/* Quick Links: AI Tarjimon & Mening so'zlarim */}
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        <Pressable
+          onPress={() => router.push("/ai-translate")}
+          style={{
+            flex: 1,
+            minHeight: 48,
+            borderRadius: 16,
+            backgroundColor: "#F3F2FF",
+            borderWidth: 1,
+            borderColor: "#C7C3F6",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            paddingHorizontal: 12,
+          }}
+        >
+          <Text style={{ fontSize: 14 }}>✨</Text>
+          <Text style={{ fontSize: 13, fontWeight: "800", color: "#4338CA" }}>
+            AI Tarjimon
+          </Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push("/my-words")}
+          style={{
+            flex: 1,
+            minHeight: 48,
+            borderRadius: 16,
+            backgroundColor: F.card,
+            borderWidth: 1,
+            borderColor: F.line,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 6,
+            paddingHorizontal: 12,
+          }}
+        >
+          <Text style={{ fontSize: 14 }}>📚</Text>
+          <Text style={{ fontSize: 13, fontWeight: "800", color: F.text }}>
+            Mening so‘zlarim
+          </Text>
+        </Pressable>
+      </View>
+
       {/* Daily Goal Card */}
       <View
         style={{

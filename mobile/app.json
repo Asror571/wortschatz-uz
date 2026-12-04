@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Wortschatz Sinov",
-    "slug": "wortschatz-internal",
-    "version": "0.1.4",
+    "name": "Lummeo",
+    "slug": "lummeo",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0064eb",
+        "backgroundColor": "#4338CA",
         "foregroundImage": "./assets/icon.png"
       },
       "predictiveBackGestureEnabled": false,

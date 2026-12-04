@@ -90,10 +90,6 @@ export function Screen({
           </Text>
         </View>
       ) : null}
-      <View style={s.pilot}>
-        <View style={s.dot} />
-        <Text style={s.pilotText}>{t("pilot")}</Text>
-      </View>
       {!ready || !appearance.ready ? (
         <View
           accessibilityRole="progressbar"
