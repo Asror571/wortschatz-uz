@@ -57,11 +57,15 @@ export function LessonStartSheet({
     router.push(`/lesson/${lesson.id}?${params.toString()}`);
   }
 
+  const modalTitle = lesson.titleUz.startsWith("Dars ")
+    ? lesson.titleUz
+    : `Dars ${lesson.number}: ${lesson.titleUz}`;
+
   return (
     <BottomSheet
       open={Boolean(lesson)}
       onClose={onClose}
-      title={`Dars ${lesson.number}: ${lesson.titleUz}`}
+      title={modalTitle}
     >
       <div className="space-y-4">
         {/* Header badges */}

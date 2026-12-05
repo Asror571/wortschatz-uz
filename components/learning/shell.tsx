@@ -393,7 +393,7 @@ export function Shell({
             </Link>
 
             <Link
-              href="/roadmap"
+              href="/roadmap-vote"
               title="Roadmap va So‘rov"
               aria-label="Roadmap va So‘rov"
               className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
@@ -415,17 +415,6 @@ export function Shell({
                 <Icon name="arrow" className="hidden lg:block size-3.5" />
               </Link>
             )}
-
-            <Link
-              href="/tests"
-              title="Daraja testlari (A1–B2)"
-              aria-label="Daraja testlari (A1–B2)"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--indigo)] hover:bg-[var(--indigo-soft)] transition-colors"
-            >
-              <span className="hidden lg:inline">Daraja testlari</span>
-              <Icon name="check" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
 
             {/* User Profile Card at Bottom */}
             <Link
@@ -627,7 +616,7 @@ export function Shell({
                   <span>Artikllar</span>
                 </Link>
                 <Link
-                  href="/progress"
+                  href="/stats"
                   className="inline-flex items-center gap-1.5 font-medium hover:text-primary transition-colors"
                 >
                   <Icon name="chart" className="size-4" />

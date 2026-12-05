@@ -7,7 +7,6 @@ import {
   createPlacementSession,
   finalizePlacement,
   generateCertificateCode,
-  mapScoreToEstimatedCefr,
   nextDifficultyLevel,
   recordPlacementAnswer,
   type PlacementCefrLevel,
@@ -244,10 +243,17 @@ export function LevelTestsHub() {
         ? Math.round(activeValues.reduce((a, b) => a + b, 0) / activeValues.length)
         : 0;
 
-    const mapped = mapScoreToEstimatedCefr(overall);
+    // Targeted level test caps estimated level at the tested level (A1 test cannot award B2)
+    const LEVEL_ORDER: PlacementCefrLevel[] = ["A0", "A1", "A2", "B1", "B2"];
+    const testedIdx = LEVEL_ORDER.indexOf(selectedLevel);
+    const estimatedLevel: PlacementCefrLevel =
+      overall >= 60
+        ? selectedLevel
+        : LEVEL_ORDER[Math.max(0, testedIdx - 1)];
+
     setFinalResult({
       overall,
-      estimatedLevel: mapped.level,
+      estimatedLevel,
       skillScores,
       certCode: generateCertificateCode(),
       date: new Date().toISOString().slice(0, 10),
@@ -347,7 +353,7 @@ export function LevelTestsHub() {
                     icon: "✍️",
                     title: "Schreiben (Yozish)",
                     meta: "1 insho · 15 daqiqa · AI rubrika",
-                    desc: "Phase 5 AI insho baholash mezonlari bilan tekshiriladi.",
+                    desc: "AI insho baholash mezonlari bilan tekshiriladi.",
                   },
                   {
                     id: "sprechen" as const,
@@ -596,7 +602,7 @@ export function LevelTestsHub() {
                   {ESSAY_TOPICS[0].promptDe}
                 </p>
                 <Textarea
-                  label="Javobingiz (Phase 5 AI rubrika bilan baholanadi)"
+                  label="Javobingiz (AI rubrika bilan baholanadi)"
                   value={writingText}
                   onChange={(e) => setWritingText(e.target.value)}
                   maxChars={1500}
@@ -708,10 +714,10 @@ export function LevelTestsHub() {
                   <div className="flex flex-wrap gap-2">
                     <a
                       href={`/api/tests/certificate?name=${encodeURIComponent(learnerName)}&level=${finalResult.estimatedLevel}&score=${finalResult.overall}&code=${finalResult.certCode}&date=${finalResult.date}`}
-                      download={`lummeo-${finalResult.certCode}.png`}
+                      download={`lummeo-${finalResult.certCode}.svg`}
                       className="inline-flex min-h-[44px] items-center rounded-[14px] bg-[var(--lm-primary)] px-4 text-xs font-bold text-white"
                     >
-                      ⬇ PNG yuklab olish
+                      ⬇ Sertifikatni yuklab olish
                     </a>
                     <Link
                       href={`/tests/verify/${finalResult.certCode}?name=${encodeURIComponent(learnerName)}&level=${finalResult.estimatedLevel}&score=${finalResult.overall}&date=${finalResult.date}`}

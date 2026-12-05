@@ -214,11 +214,21 @@ export function evaluateEssayHeuristic(
   for (const rule of rules) {
     let m: RegExpExecArray | null;
     while ((m = rule.regex.exec(text)) !== null) {
+      const matched = m[0];
+      // Preserve leading uppercase if the original span started with a capital letter
+      const firstOrig = matched.charAt(0);
+      const isOrigUpper =
+        firstOrig !== "" &&
+        firstOrig === firstOrig.toUpperCase() &&
+        firstOrig !== firstOrig.toLowerCase();
+      const suggestion = isOrigUpper
+        ? rule.suggestion.charAt(0).toUpperCase() + rule.suggestion.slice(1)
+        : rule.suggestion;
       rawCorrections.push({
         start: m.index,
-        end: m.index + m[0].length,
-        original: m[0],
-        suggestion: rule.suggestion,
+        end: m.index + matched.length,
+        original: matched,
+        suggestion,
         type: rule.type,
         explanation_uz: rule.explanation_uz,
       });

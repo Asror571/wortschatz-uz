@@ -40,11 +40,12 @@ export function ProfileHub() {
     pinnedUser: RankedLeaderboardRow | null;
   }>({ top: [], pinnedUser: null });
 
-  const [streakDays, setStreakDays] = useState(4);
+  const [streakDays, setStreakDays] = useState(0);
+  const [totalXp, setTotalXp] = useState(0);
   const [freezes, setFreezes] = useState(1);
   const [streakLostDemo, setStreakLostDemo] = useState(false);
   const [dailyGoalMin, setDailyGoalMin] = useState(10);
-  const [todayMin] = useState(7);
+  const [todayMin, setTodayMin] = useState(0);
 
   const [unlockedSlugs, setUnlockedSlugs] = useState<string[]>([]);
   const [celebratingSlug, setCelebratingSlug] = useState<string | null>(null);
@@ -52,21 +53,29 @@ export function ProfileHub() {
 
   useEffect(() => {
     const wordsCount = loadSavedSearchWords().length;
-    const lessonsCount = Object.keys(loadRoadmapProgress()).length;
+    const progressRecords = Object.values(loadRoadmapProgress());
+    const lessonsCount = progressRecords.length;
+    const computedXp = wordsCount * 10 + lessonsCount * 35;
+    const activeStreak = lessonsCount > 0 || wordsCount > 0 ? 1 : 0;
 
     const newly = evaluateNewAchievements(
       {
-        streakDays,
+        streakDays: activeStreak,
         learnedWordsCount: wordsCount,
-        articlesCorrectCount: wordsCount * 2,
-        essaysSubmittedCount: 1,
-        lessonsCompletedCount: Math.max(1, lessonsCount),
-        perfectLessonsCount: lessonsCount > 0 ? 1 : 0,
+        articlesCorrectCount: wordsCount,
+        essaysSubmittedCount: 0,
+        lessonsCompletedCount: lessonsCount,
+        perfectLessonsCount: progressRecords.filter((r) => r.bestScore === 100).length,
       },
       [],
     );
-    queueMicrotask(() => setUnlockedSlugs(newly.map((a) => a.slug)));
-  }, [streakDays]);
+    queueMicrotask(() => {
+      setTotalXp(computedXp);
+      setStreakDays(activeStreak);
+      setTodayMin(Math.min(dailyGoalMin, lessonsCount * 5 + Math.min(5, wordsCount)));
+      setUnlockedSlugs(newly.map((a) => a.slug));
+    });
+  }, [dailyGoalMin]);
 
   useEffect(() => {
     fetch(
@@ -132,7 +141,7 @@ export function ProfileHub() {
               </h1>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <StreakChip days={streakDays} />
-                <XpChip xp={1240} />
+                <XpChip xp={totalXp} />
                 <Badge tone="indigo">{league} ligasi</Badge>
               </div>
             </div>

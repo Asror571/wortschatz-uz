@@ -301,7 +301,7 @@ export function MyWordsHub() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-sm font-bold text-[var(--lm-ink)]">
-                📅 Takrorlash taqvimi · Bugun: {dailyQueue.dueCount} ta so‘z
+                📅 Takrorlash taqvimi · Bugun: {calendar[0]?.dueCount ?? dailyQueue.dueCount} ta so‘z
               </p>
               <p className="text-xs text-[var(--lm-ink-muted)]">
                 Keyingi 7 kunlik takrorlash rejasi
