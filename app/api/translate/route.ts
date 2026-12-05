@@ -43,9 +43,37 @@ async function translateViaPublicFallback(
 ): Promise<string | null> {
   const sl = direction === "uz-de" ? "uz" : "de";
   const tl = direction === "uz-de" ? "de" : "uz";
+
+  // 1. Primary free fallback: MyMemory public translation API (datacenter-friendly)
+  try {
+    const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=${sl}|${tl}`;
+    const mmRes = await fetch(mmUrl, {
+      headers: { "User-Agent": "Lummeo/1.0 (https://wortschatz-uz.vercel.app)" },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (mmRes.ok) {
+      const mmData = (await mmRes.json()) as {
+        responseData?: { translatedText?: string };
+      };
+      const translated = mmData.responseData?.translatedText?.trim();
+      if (translated && translated.toLowerCase() !== text.trim().toLowerCase()) {
+        return translated;
+      }
+    }
+  } catch {
+    // try secondary fallback below
+  }
+
+  // 2. Secondary free fallback: Google Translate gtx endpoint
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      },
+      signal: AbortSignal.timeout(6000),
+    });
     if (!res.ok) return null;
     const data = (await res.json()) as unknown;
     if (!Array.isArray(data) || !Array.isArray(data[0])) return null;
