@@ -1,0 +1,183 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { RoadmapLesson } from "@/lib/roadmap/curriculum";
+import type { LessonProgressRecord } from "@/lib/roadmap/progress-store";
+import {
+  Badge,
+  BottomSheet,
+  Chip,
+  LockedItem,
+  LumiMascot,
+  LummeoButton,
+} from "@/components/lummeo";
+
+export interface LessonStartSheetProps {
+  lesson: RoadmapLesson | null;
+  status: "locked" | "available" | "current" | "completed";
+  progress?: LessonProgressRecord;
+  downloaded: boolean;
+  onToggleDownload: (lessonId: string) => void;
+  onClose: () => void;
+}
+
+export function LessonStartSheet({
+  lesson,
+  status,
+  progress,
+  downloaded,
+  onToggleDownload,
+  onClose,
+}: LessonStartSheetProps) {
+  const router = useRouter();
+  const [directions, setDirections] = useState<Array<"lesen" | "hoeren">>([
+    "lesen",
+    "hoeren",
+  ]);
+  const [includeEssay, setIncludeEssay] = useState(false);
+
+  if (!lesson) return null;
+
+  function toggleDirection(dir: "lesen" | "hoeren") {
+    setDirections((prev) => {
+      if (prev.includes(dir)) {
+        return prev.length === 1 ? prev : prev.filter((d) => d !== dir);
+      }
+      return [...prev, dir];
+    });
+  }
+
+  function startLesson() {
+    if (!lesson) return;
+    const params = new URLSearchParams();
+    params.set("dirs", directions.join(","));
+    if (includeEssay) params.set("essay", "1");
+    onClose();
+    router.push(`/lesson/${lesson.id}?${params.toString()}`);
+  }
+
+  return (
+    <BottomSheet
+      open={Boolean(lesson)}
+      onClose={onClose}
+      title={`Dars ${lesson.number}: ${lesson.titleUz}`}
+    >
+      <div className="space-y-4">
+        {/* Header badges */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="indigo">{lesson.level}</Badge>
+            <Badge tone="neutral">{lesson.wordCount} ta so‘z</Badge>
+            <Badge tone="neutral">~{lesson.estimatedMinutes} daqiqa</Badge>
+          </div>
+          <button
+            type="button"
+            onClick={() => onToggleDownload(lesson.id)}
+            className="min-h-[36px] rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:text-[var(--lm-primary)] cursor-pointer"
+          >
+            {downloaded ? "✓ Oflayn yuklangan" : "⬇ Oflayn yuklash"}
+          </button>
+        </div>
+
+        {/* LOCKED VARIANT */}
+        {status === "locked" ? (
+          <div className="space-y-4">
+            <LockedItem
+              title={lesson.titleUz}
+              reason="Oldingi darsni kamida 60% natija bilan tugating"
+              badgeText="Yopiq"
+            />
+            <LummeoButton variant="secondary" fullWidth onClick={onClose}>
+              Tushunarli
+            </LummeoButton>
+          </div>
+        ) : (
+          <>
+            {/* COMPLETED VARIANT BANNER */}
+            {status === "completed" && progress && (
+              <div className="flex items-center justify-between gap-3 rounded-[16px] border border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)] p-3.5">
+                <div className="flex items-center gap-3">
+                  <LumiMascot pose="trophy" size={52} />
+                  <div>
+                    <p className="text-sm font-bold text-[var(--lm-ink)]">
+                      Yakunlangan · {progress.bestScore}%
+                    </p>
+                    <p className="text-base tracking-widest text-[#F59E0B]">
+                      {"★".repeat(progress.stars)}
+                      {"☆".repeat(3 - progress.stars)}
+                    </p>
+                  </div>
+                </div>
+                <Badge tone="success">Takrorlash mumkin</Badge>
+              </div>
+            )}
+
+            {/* Step Cards: O'ynash (required) + AI Insho (optional) */}
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="rounded-[16px] border-2 border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-[var(--lm-ink)]">
+                    🎮 O‘ynash
+                  </span>
+                  <Badge tone="indigo">Majburiy</Badge>
+                </div>
+                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+                  Kartochkalar, juftlashtirish, viktorina, artikl va yozish.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                aria-pressed={includeEssay}
+                onClick={() => setIncludeEssay((v) => !v)}
+                className={`rounded-[16px] border p-3.5 text-left transition-colors cursor-pointer ${
+                  includeEssay
+                    ? "border-[var(--lm-amber)] bg-[var(--lm-amber-soft)]"
+                    : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)]"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-[var(--lm-ink)]">
+                    ✍️ AI Insho
+                  </span>
+                  <Badge tone="neutral">Ixtiyoriy</Badge>
+                </div>
+                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+                  {includeEssay
+                    ? "Dars oxirida qisqa nemischa insho qo‘shiladi ✓"
+                    : "Qo‘shimcha yozma mashqni yoqish uchun bosing"}
+                </p>
+              </button>
+            </div>
+
+            {/* Direction multi-select (Lesen / Hören) */}
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                Mashq yo‘nalishlari
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Chip
+                  selected={directions.includes("lesen")}
+                  onClick={() => toggleDirection("lesen")}
+                >
+                  📖 Lesen (O‘qish)
+                </Chip>
+                <Chip
+                  selected={directions.includes("hoeren")}
+                  onClick={() => toggleDirection("hoeren")}
+                >
+                  🎧 Hören (Tinglash)
+                </Chip>
+              </div>
+            </div>
+
+            <LummeoButton size="lg" fullWidth onClick={startLesson}>
+              {status === "completed" ? "Qayta boshlash" : "Boshlash"}
+            </LummeoButton>
+          </>
+        )}
+      </div>
+    </BottomSheet>
+  );
+}

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -8,6 +8,7 @@ import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
 import { BrandLogo, BrandMark } from "@/components/design/brand";
+import { CommandPalette, PageTransition } from "@/components/lummeo";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
@@ -16,34 +17,54 @@ import { isBillingEnabled } from "@/lib/billing/entitlements";
 const navigation: {
   href: string;
   label: string;
+  uzLabel: string;
   icon: IconName;
   badgeDot?: boolean;
 }[] = [
-  { href: "/", label: "home", icon: "home" },
-  { href: "/study", label: "studyNav", icon: "book" },
-  { href: "/games", label: "gamesNav", icon: "grid", badgeDot: true },
-  { href: "/words", label: "dictionary", icon: "cards" },
-  { href: "/profile", label: "profileNav", icon: "user" },
+  { href: "/", label: "home", uzLabel: "Asosiy", icon: "home" },
+  { href: "/words", label: "dictionary", uzLabel: "So‘zlarim", icon: "cards" },
+  { href: "/search", label: "search", uzLabel: "Qidirish", icon: "search" },
+  { href: "/roadmap", label: "roadmap", uzLabel: "Yo‘l xaritasi", icon: "book" },
+  { href: "/profile", label: "profileNav", uzLabel: "Profil", icon: "user" },
+];
+
+const desktopExtraNavigation: {
+  href: string;
+  label: string;
+  icon: IconName;
+  badgeDot?: boolean;
+}[] = [
+  { href: "/games", label: "O‘yinlar", icon: "grid", badgeDot: true },
+  { href: "/tests", label: "Daraja testlari", icon: "check" },
+  { href: "/stats", label: "Statistika", icon: "chart" },
+  { href: "/settings", label: "Sozlamalar", icon: "settings" },
 ];
 
 function isTabActive(href: string, path: string): boolean {
   if (href === "/") return path === "/";
-  if (href === "/words") return path.startsWith("/words");
-  if (href === "/mock-exams") return path.startsWith("/mock-exams");
-  if (href === "/study")
+  if (href === "/words")
+    return path.startsWith("/words") || path.startsWith("/vocabulary");
+  if (href === "/search")
+    return path.startsWith("/search") || path.startsWith("/de/");
+  if (href === "/roadmap")
     return (
-      (path.startsWith("/study") && !path.startsWith("/study/review")) ||
-      path === "/categories" ||
-      path.startsWith("/lessons/")
+      path.startsWith("/roadmap") ||
+      path.startsWith("/lesson") ||
+      path.startsWith("/study") ||
+      path.startsWith("/a0")
     );
   if (href === "/games")
     return (
       path === "/games" || path.startsWith("/games/") || path === "/articles"
     );
+  if (href === "/tests")
+    return path.startsWith("/tests") || path.startsWith("/mock-exams");
+  if (href === "/stats")
+    return path.startsWith("/stats") || path === "/progress";
+  if (href === "/settings")
+    return path.startsWith("/settings") || path === "/profile/settings";
   if (href === "/profile")
-    return (
-      path === "/login" || path === "/progress" || path.startsWith("/profile")
-    );
+    return path === "/login" || path === "/profile";
   return path.startsWith(href);
 }
 
@@ -123,15 +144,26 @@ export function Shell({
     xpQuery.data?.totalXp,
   ]);
 
-  // Theme toggle state
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
+  // Theme toggle state (light / dark / system) + Command Palette (Cmd/Ctrl+K)
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
     if (typeof document !== "undefined") {
-      return document.documentElement.dataset.theme === "dark"
-        ? "dark"
-        : "light";
+      const t = document.documentElement.dataset.theme;
+      if (t === "dark" || t === "system") return t;
     }
     return "light";
   });
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -205,9 +237,9 @@ export function Shell({
         {t("skipContent")}
       </a>
 
-      {/* TABLET COLLAPSED (w-[76px]) & DESKTOP FULL SIDEBAR (w-[228px]) */}
+      {/* TABLET COLLAPSED (w-[76px]) & DESKTOP FULL SIDEBAR (w-[256px]) */}
       {!immersive && (
-        <aside className="hidden md:flex md:w-[76px] lg:w-[228px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] md:px-3 lg:px-5 py-6 lg:py-8 min-h-screen sticky top-0 z-30 select-none transition-[width]">
+        <aside className="hidden md:flex md:w-[76px] lg:w-[256px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] md:px-3 lg:px-5 py-6 lg:py-8 min-h-screen sticky top-0 z-30 select-none transition-[width]">
           <div className="flex flex-col">
             {/* Top Brand Logo */}
             <Link
@@ -225,19 +257,14 @@ export function Shell({
 
             {/* Section Label */}
             <div className="hidden lg:block mt-7 mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
-              SIZNING SAYOHATINGIZ
+              ASOSIY BO‘LIMLAR
             </div>
 
-            {/* Navigation Links */}
+            {/* Primary Navigation Links */}
             <nav className="mt-6 lg:mt-0 space-y-1.5" aria-label="Asosiy menyu">
-              {navigation.map(({ href, label, icon, badgeDot }) => {
+              {navigation.map(({ href, uzLabel, icon, badgeDot }) => {
                 const active = isTabActive(href, path);
-                const text =
-                  label === "home"
-                    ? "Bosh sahifa"
-                    : label === "dictionary"
-                      ? "Lug‘at"
-                      : t(label);
+                const text = uzLabel;
                 return (
                   <Link
                     key={href}
@@ -266,7 +293,36 @@ export function Shell({
                       <span className="hidden lg:inline">{text}</span>
                     </div>
 
-                    {/* Orange notification dot for games */}
+                    {badgeDot && (
+                      <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
+                    )}
+                  </Link>
+                );
+              })}
+
+              <div className="hidden lg:block pt-4 pb-1 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+                MASHQLAR VA HISOB
+              </div>
+
+              {desktopExtraNavigation.map(({ href, label: text, icon, badgeDot }) => {
+                const active = isTabActive(href, path);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    title={text}
+                    aria-label={text}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                      active
+                        ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                        : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon name={icon} className="size-5 shrink-0" />
+                      <span className="hidden lg:inline">{text}</span>
+                    </div>
                     {badgeDot && (
                       <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
                     )}
@@ -423,8 +479,22 @@ export function Shell({
               </Link>
             </div>
 
-            {/* Right: Badges (Streak, XP, Theme, Notifications) */}
+            {/* Right: Command Palette, Badges (Streak, XP, Theme) */}
             <div className="flex items-center gap-1.5 sm:gap-3">
+              {/* Cmd/Ctrl+K Command Palette Trigger */}
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Tezkor qidiruv (Ctrl+K)"
+                className="hidden md:inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-semibold text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors cursor-pointer"
+              >
+                <Icon name="search" className="size-4" />
+                <span>Qidirish...</span>
+                <kbd className="rounded-md bg-[var(--soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                  ⌘K
+                </kbd>
+              </button>
+
               {/* Streak Capsule */}
               <Link
                 href="/progress"
@@ -540,7 +610,9 @@ export function Shell({
             </div>
           ) : null}
 
-          <main id="main-content">{children}</main>
+          <main id="main-content">
+            <PageTransition>{children}</PageTransition>
+          </main>
 
           {/* Footer */}
           {!focus && !immersive ? (
@@ -570,22 +642,22 @@ export function Shell({
         </div>
       </div>
 
-      {/* MOBILE BOTTOM NAVIGATION BAR (Phones < 768px) */}
+      {/* MOBILE FLOATING BOTTOM TAB BAR (Phones < 768px) */}
       {!immersive && (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] md:hidden shadow-lg"
+          className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 grid grid-cols-5 gap-1 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-glass)] backdrop-blur-lg p-1.5 md:hidden shadow-[var(--lm-shadow-floating)]"
         >
-          {navigation.map(({ href, label, icon, badgeDot }) => {
+          {navigation.map(({ href, uzLabel, icon, badgeDot }) => {
             const active = isTabActive(href, path);
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-xs font-bold active:scale-95 transition-all duration-150 ${
+                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-1.5 text-[11px] font-bold active:scale-95 transition-all duration-150 ${
                   active
-                    ? "bg-[#4338CA] text-white"
+                    ? "bg-[#4F46E5] text-white shadow-sm"
                     : "text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
@@ -597,24 +669,20 @@ export function Shell({
                   {href === "/" && due > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-xs font-black text-[#17153B]"
+                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-black text-[#17153B]"
                     >
                       {due > 99 ? "99+" : due}
                     </span>
                   ) : null}
                 </span>
-                <span className="truncate">
-                  {label === "home"
-                    ? "Bosh sahifa"
-                    : label === "dictionary"
-                      ? "Lug‘at"
-                      : t(label)}
-                </span>
+                <span className="truncate">{uzLabel}</span>
               </Link>
             );
           })}
         </nav>
       )}
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

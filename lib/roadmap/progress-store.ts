@@ -1,0 +1,200 @@
+"use client";
+
+import {
+  createClientEventId,
+  isLessonPassed,
+  type GamificationEvent,
+} from "@/packages/gamification";
+
+export interface LessonProgressRecord {
+  lessonId: string;
+  bestScore: number;
+  stars: 0 | 1 | 2 | 3;
+  attempts: number;
+  completedAt: string | null;
+}
+
+export interface AutosavedSession {
+  lessonId: string;
+  activityIndex: number;
+  correctCount: number;
+  totalAnswered: number;
+  wrongWordIds: string[];
+  startedAtMs: number;
+  updatedAt: string;
+}
+
+const PROGRESS_KEY = "lummeo_roadmap_progress_v1";
+const DOWNLOADED_KEY = "lummeo_downloaded_lessons_v1";
+const PENDING_EVENTS_KEY = "lummeo_pending_lesson_events_v1";
+const AUTOSAVE_KEY = "lummeo_lesson_autosave_v1";
+const SCROLL_KEY = "lummeo_roadmap_scroll_v1";
+
+export function loadRoadmapProgress(): Record<string, LessonProgressRecord> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, LessonProgressRecord>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveLessonCompletionLocal(
+  lessonId: string,
+  score: number,
+  stars: 0 | 1 | 2 | 3,
+  xpEarned: number,
+): { record: LessonProgressRecord; event: GamificationEvent } {
+  const all = loadRoadmapProgress();
+  const prev = all[lessonId];
+  const record: LessonProgressRecord = {
+    lessonId,
+    bestScore: Math.max(prev?.bestScore ?? 0, score),
+    stars: Math.max(prev?.stars ?? 0, stars) as 0 | 1 | 2 | 3,
+    attempts: (prev?.attempts ?? 0) + 1,
+    completedAt: isLessonPassed(score)
+      ? new Date().toISOString()
+      : prev?.completedAt ?? null,
+  };
+  all[lessonId] = record;
+
+  const event: GamificationEvent = {
+    clientEventId: createClientEventId("lesson"),
+    lessonId,
+    xpEarned,
+    stars,
+    score,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+      const pending = loadPendingEvents();
+      pending.push(event);
+      window.localStorage.setItem(PENDING_EVENTS_KEY, JSON.stringify(pending));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+  return { record, event };
+}
+
+export function loadPendingEvents(): GamificationEvent[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(PENDING_EVENTS_KEY);
+    return raw ? (JSON.parse(raw) as GamificationEvent[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function flushPendingLessonEvents(): Promise<number> {
+  if (typeof window === "undefined" || !navigator.onLine) return 0;
+  const pending = loadPendingEvents();
+  if (pending.length === 0) return 0;
+
+  const remaining: GamificationEvent[] = [];
+  let syncedCount = 0;
+
+  for (const ev of pending) {
+    try {
+      const res = await fetch("/api/lesson/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(ev),
+      });
+      if (res.ok) {
+        syncedCount += 1;
+      } else {
+        remaining.push(ev);
+      }
+    } catch {
+      remaining.push(ev);
+    }
+  }
+
+  try {
+    window.localStorage.setItem(PENDING_EVENTS_KEY, JSON.stringify(remaining));
+  } catch {
+    // ignore
+  }
+  return syncedCount;
+}
+
+export function loadDownloadedLessonIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(DOWNLOADED_KEY);
+    return raw ? (JSON.parse(raw) as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function toggleDownloadedLesson(lessonId: string): string[] {
+  const existing = loadDownloadedLessonIds();
+  const next = existing.includes(lessonId)
+    ? existing.filter((id) => id !== lessonId)
+    : [...existing, lessonId];
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(DOWNLOADED_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+  return next;
+}
+
+export function loadAutosavedSession(lessonId: string): AutosavedSession | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(`${AUTOSAVE_KEY}:${lessonId}`);
+    return raw ? (JSON.parse(raw) as AutosavedSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveAutosavedSession(session: AutosavedSession): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      `${AUTOSAVE_KEY}:${session.lessonId}`,
+      JSON.stringify(session),
+    );
+  } catch {
+    // ignore
+  }
+}
+
+export function clearAutosavedSession(lessonId: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(`${AUTOSAVE_KEY}:${lessonId}`);
+  } catch {
+    // ignore
+  }
+}
+
+export function saveRoadmapScroll(y: number): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(SCROLL_KEY, String(Math.round(y)));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadRoadmapScroll(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const v = Number(window.sessionStorage.getItem(SCROLL_KEY) ?? "0");
+    return Number.isFinite(v) ? v : 0;
+  } catch {
+    return 0;
+  }
+}

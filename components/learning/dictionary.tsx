@@ -16,6 +16,7 @@ import { Icon } from "@/components/design/icon";
 import { SpeakButton } from "@/components/audio/speak-button";
 import { learningStatus } from "@/lib/srs";
 import { WisdomGermanSearch } from "./wisdom-search";
+import { SavedWordsSection } from "@/components/search/saved-words-section";
 import { normalizeGermanSearch } from "@/lib/search/german-search";
 export function Dictionary() {
   const t = useTranslations("Dictionary");
@@ -76,6 +77,7 @@ export function Dictionary() {
       <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
         {t("intro")}
       </p>
+      <SavedWordsSection />
       <section
         aria-label={t("learningPaths")}
         className="mt-6 grid gap-3 sm:grid-cols-3"

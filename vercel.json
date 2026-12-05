@@ -1,4 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "crons": [
+    {
+      "path": "/api/cron/cleanup-media",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/reset-leaderboard",
+      "schedule": "5 0 * * 1"
+    }
+  ]
 }

@@ -1,0 +1,116 @@
+export interface EssayTopic {
+  id: string;
+  level: "A1" | "A2" | "B1" | "B2";
+  taskType: "Task 1" | "Task 2";
+  titleUz: string;
+  promptDe: string;
+  promptUz: string;
+  minChars: number;
+  targetMinWords: number;
+  targetMaxWords: number;
+  hintWords: string[];
+  sampleAnswerDe: string;
+}
+
+export const ESSAY_TOPICS: EssayTopic[] = [
+  {
+    id: "a1-task1-vorstellen",
+    level: "A1",
+    taskType: "Task 1",
+    titleUz: "O‘zingizni tanishtirish (E-Mail)",
+    promptDe:
+      "Schreiben Sie eine kurze E-Mail an einen neuen Sprachpartner: Wie heißen Sie, woher kommen Sie, wo wohnen Sie und warum lernen Sie Deutsch?",
+    promptUz:
+      "Yangi til hamkoringizga qisqa xat yozing: ismingiz, qayerdansiz, qayerda yashaysiz va nima uchun nemis tilini o‘rganyapsiz?",
+    minChars: 20,
+    targetMinWords: 30,
+    targetMaxWords: 50,
+    hintWords: ["Ich heiße", "Ich komme aus", "Ich wohne in", "Deutsch lernen", "Viele Grüße"],
+    sampleAnswerDe:
+      "Hallo! Ich heiße Timur und ich komme aus Usbekistan. Ich wohne in Taschkent mit meiner Familie. Ich lerne jeden Tag Deutsch, weil ich in Deutschland studieren möchte. Viele Grüße, Timur.",
+  },
+  {
+    id: "a1-task2-einladung",
+    level: "A1",
+    taskType: "Task 2",
+    titleUz: "Tug‘ilgan kunga taklifnoma",
+    promptDe:
+      "Laden Sie Ihre Freundin Anna zu Ihrer Geburtstagsparty ein. Schreiben Sie: Wann ist die Party, wo findet sie statt und was soll Anna mitbringen?",
+    promptUz:
+      "Do‘stingiz Annani tug‘ilgan kuningizga taklif qiling: qachon, qayerda bo‘ladi va nima olib kelishi mumkin?",
+    minChars: 20,
+    targetMinWords: 30,
+    targetMaxWords: 50,
+    hintWords: ["Liebe Anna", "am Samstag", "um 18 Uhr", "bei mir zu Hause", "mitbringen"],
+    sampleAnswerDe:
+      "Liebe Anna, ich lade dich zu meiner Geburtstagsparty ein. Die Party ist am Samstag um 18 Uhr bei mir zu Hause. Kannst du bitte etwas Musik mitbringen? Ich freue mich auf dich!",
+  },
+  {
+    id: "a2-task1-urlaub",
+    level: "A2",
+    taskType: "Task 1",
+    titleUz: "Ta’til haqida xat",
+    promptDe:
+      "Schreiben Sie einem Freund über Ihren letzten Urlaub: Wohin sind Sie gefahren, wie war das Wetter und was haben Sie dort gemacht?",
+    promptUz:
+      "Do‘stingizga oxirgi ta’tilingiz haqida yozing: qayerga bordingiz, ob-havo qanday edi va nimalar qildingiz?",
+    minChars: 20,
+    targetMinWords: 50,
+    targetMaxWords: 80,
+    hintWords: ["letzten Sommer", "bin gefahren", "das Wetter war", "habe besucht", "es hat mir gefallen"],
+    sampleAnswerDe:
+      "Hallo Lukas, letzten Sommer bin ich nach Samarkand gefahren. Das Wetter war sehr warm und sonnig. Ich habe viele alte Gebäude besucht und leckeres Essen gegessen. Der Urlaub hat mir sehr gut gefallen!",
+  },
+  {
+    id: "a2-task2-termin",
+    level: "A2",
+    taskType: "Task 2",
+    titleUz: "Uchrashuvni ko‘chirish",
+    promptDe:
+      "Sie können morgen nicht zum Deutschkurs kommen. Schreiben Sie Ihrer Lehrerin eine Nachricht: Entschuldigen Sie sich, nennen Sie den Grund und fragen Sie nach den Hausaufgaben.",
+    promptUz:
+      "Ertaga nemis tili darsiga kela olmaysiz. O‘qituvchingizga uzr so‘rab, sababini ayting va uy vazifasini so‘rang.",
+    minChars: 20,
+    targetMinWords: 50,
+    targetMaxWords: 80,
+    hintWords: ["Sehr geehrte Frau", "leider kann ich nicht", "weil ich", "Hausaufgaben", "Mit freundlichen Grüßen"],
+    sampleAnswerDe:
+      "Sehr geehrte Frau Weber, leider kann ich morgen nicht zum Kurs kommen, weil ich einen wichtigen Arzttermin habe. Könnten Sie mir bitte die Hausaufgaben schicken? Vielen Dank und mit freundlichen Grüßen, Madina.",
+  },
+  {
+    id: "b1-task1-homeoffice",
+    level: "B1",
+    taskType: "Task 1",
+    titleUz: "Masofaviy ish (Homeoffice) — Fikr bildirish",
+    promptDe:
+      "In einem Internetforum wird über Homeoffice diskutiert. Schreiben Sie Ihre Meinung: Welche Vorteile und Nachteile hat Homeoffice und wie arbeiten Sie lieber?",
+    promptUz:
+      "Internet forumida masofaviy ish (Homeoffice) haqida fikringizni yozing: afzalliklari, kamchiliklari va siz qaysi usulni afzal ko‘rasiz?",
+    minChars: 20,
+    targetMinWords: 80,
+    targetMaxWords: 120,
+    hintWords: ["Meiner Meinung nach", "Einerseits", "andererseits", "spart man Zeit", "Zusammenfassend"],
+    sampleAnswerDe:
+      "Meiner Meinung nach hat Homeoffice viele Vorteile. Einerseits spart man jeden Tag viel Zeit, weil man nicht zur Arbeit fahren muss. Andererseits fehlt manchmal der persönliche Kontakt zu den Kollegen. Ich arbeite am liebsten zweimal pro Woche im Büro und dreimal zu Hause. Zusammenfassend finde ich eine flexible Lösung am besten.",
+  },
+  {
+    id: "b1-task2-beschwerde",
+    level: "B1",
+    taskType: "Task 2",
+    titleUz: "Rasmiy murojaat / Taklif",
+    promptDe:
+      "In Ihrer Stadt gibt es zu wenige Fahrradwege. Schreiben Sie eine kurze Nachricht an das Rathaus und machen Sie konkrete Vorschläge.",
+    promptUz:
+      "Shahringizda velosiped yo‘laklari kam. Hokimiyatga qisqa rasmiy xat yozib, aniq takliflar bering.",
+    minChars: 20,
+    targetMinWords: 80,
+    targetMaxWords: 120,
+    hintWords: ["Sehr geehrte Damen und Herren", "ich möchte vorschlagen", "außerdem", "wäre es sinnvoll", "Mit freundlichen Grüßen"],
+    sampleAnswerDe:
+      "Sehr geehrte Damen und Herren, ich fahre täglich mit dem Fahrrad zur Arbeit, aber leider gibt es in unserer Stadt zu wenige sichere Fahrradwege. Ich möchte vorschlagen, im Zentrum neue Radwege zu bauen. Außerdem wäre es sinnvoll, mehr Fahrradparkplätze am Bahnhof einzurichten. Mit freundlichen Grüßen, Jasur.",
+  },
+];
+
+export function findEssayTopicById(id: string): EssayTopic | null {
+  return ESSAY_TOPICS.find((t) => t.id === id) ?? null;
+}

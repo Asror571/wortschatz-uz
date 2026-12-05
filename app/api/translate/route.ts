@@ -1,12 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import {
+  callLlmJson,
+  LlmRateLimitError,
+  LlmUnavailableError,
+  LlmValidationError,
+} from "@/packages/api-client";
 
-const schema = z.object({
-  text: z.string().min(1).max(1500),
+const requestSchema = z.object({
+  text: z.string().trim().min(1).max(1500),
   direction: z.enum(["uz-de", "de-uz"]).default("uz-de"),
   style: z
     .enum(["natural", "formal_sie", "informal_du", "exam_goethe"])
     .default("natural"),
+});
+
+const aiTranslateOutputSchema = z.object({
+  translation: z.string().min(1),
+  noteUz: z.string().default(""),
+  alternatives: z.array(z.string()).default([]),
+  grammarBreakdownUz: z
+    .array(
+      z.object({
+        part: z.string().min(1),
+        roleUz: z.string().min(1),
+        explanationUz: z.string().min(1),
+      }),
+    )
+    .default([]),
 });
 
 const STYLE_LABELS: Record<string, string> = {
@@ -16,94 +37,95 @@ const STYLE_LABELS: Record<string, string> = {
   exam_goethe: "Goethe / telc yozma imtihon uslubi",
 };
 
+function buildOfflineFallback(
+  text: string,
+  direction: "uz-de" | "de-uz",
+  style: string,
+) {
+  const styleTip =
+    style === "formal_sie"
+      ? "Rasmiy nemis tilida 'Sie' (bosh harfda) va muloyim iboralar ishlatiladi."
+      : style === "informal_du"
+        ? "Norasmiy uslubda 'du' va qisqa kundalik iboralar mos keladi."
+        : style === "exam_goethe"
+          ? "Goethe/telc imtihonida aniq bog‘lovchilar (weil, obwohl, deshalb) va to‘liq gap tuzilmasi baholanadi."
+          : "Nemis gapida fe’l (Verb) odatda 2-o‘rinda turadi (V2 qoidasi).";
+
+  return {
+    translation:
+      direction === "uz-de"
+        ? `[DE · ${STYLE_LABELS[style]}] ${text}`
+        : `[UZ · ${STYLE_LABELS[style]}] ${text}`,
+    noteUz: `${styleTip} (To‘liq neyron tarjima uchun serverda LLM API kaliti ulanadi.)`,
+    alternatives: [],
+    grammarBreakdownUz: [
+      {
+        part: text.split(/\s+/).slice(0, 3).join(" "),
+        roleUz: "Gap bo‘lagi / So‘z tartibi",
+        explanationUz:
+          "Nemis darak gaplarida tuslangan fe’l doimo 2-o‘rinda keladi; ega (Nominativ) odatda 1-o‘rinda turadi.",
+      },
+      {
+        part: "Kelishiklar (N/A/D/G)",
+        roleUz: "Grammatik eslatma",
+        explanationUz:
+          "To‘g‘ridan-to‘g‘ri to‘ldiruvchi Akkusativ (den/die/das), kimga/qayerda ma’nosi esa Dativ (dem/der/dem) da bo‘ladi.",
+      },
+    ],
+    source: "preview" as const,
+  };
+}
+
 export async function POST(request: NextRequest) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const parsed = schema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Tarjima uchun matn kiriting (max 1500 belgi)." },
-        { status: 400 },
-      );
-    }
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Noto‘g‘ri so‘rov formati." }, { status: 400 });
+  }
 
-    const { text, direction, style } = parsed.data;
-    const apiKey = process.env.OPENAI_API_KEY;
+  const parsed = requestSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Tarjima uchun matn kiriting (max 1500 belgi)." },
+      { status: 400 },
+    );
+  }
 
-    if (apiKey) {
-      try {
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            model: process.env.LUMMEO_GRADING_MODEL ?? "gpt-4o-mini",
-            temperature: 0.25,
-            response_format: { type: "json_object" },
-            messages: [
-              {
-                role: "system",
-                content:
-                  'You are Lummeo AI Translator between Uzbek (Latin) and German. Return STRICT JSON: { "translation": "...", "noteUz": "1-2 short sentences in Uzbek explaining grammar/register choice", "alternatives": ["...", "..."] }.',
-              },
-              {
-                role: "user",
-                content: `Direction: ${direction}\nStyle: ${STYLE_LABELS[style]}\nText:\n${text}`,
-              },
-            ],
-          }),
-          signal: AbortSignal.timeout(15000),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            choices?: Array<{ message?: { content?: string } }>;
-          };
-          const raw = data.choices?.[0]?.message?.content;
-          if (raw) {
-            const parsedJson = JSON.parse(raw) as {
-              translation?: string;
-              noteUz?: string;
-              alternatives?: string[];
-            };
-            if (parsedJson.translation) {
-              return NextResponse.json({
-                translation: parsedJson.translation,
-                noteUz: parsedJson.noteUz ?? "",
-                alternatives: parsedJson.alternatives ?? [],
-                source: "ai",
-              });
-            }
-          }
-        }
-      } catch {
-        // graceful fallback below
-      }
-    }
+  const { text, direction, style } = parsed.data;
+  const userKey =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
 
-    // Helpful offline/preview fallback when OPENAI_API_KEY is not configured
-    const styleTip =
-      style === "formal_sie"
-        ? "Rasmiy nemis tilida 'Sie' (bosh harfda) va muloyim 'Könnten Sie bitte...' iboralari ishlatiladi."
-        : style === "informal_du"
-          ? "Norasmiy uslubda 'du' va qisqa kundalik iboralar (Hallo, kannst du...) mos keladi."
-          : style === "exam_goethe"
-            ? "Goethe/telc imtihonida aniq bog‘lovchilar (weil, obwohl, deshalb) va to‘liq gap tuzilmasi baholanadi."
-            : "Tabiiy kundalik nemis nutqida qisqa, ravon jumlalar ishlatiladi.";
+  try {
+    const result = await callLlmJson({
+      schema: aiTranslateOutputSchema,
+      userKey: `translate:${userKey}`,
+      temperature: 0.2,
+      systemPrompt:
+        'You are Lummeo AI Translator between Uzbek (Latin) and German. Return STRICT JSON: { "translation": string, "noteUz": string, "alternatives": string[], "grammarBreakdownUz": [{ "part": string, "roleUz": string, "explanationUz": string }] }. In grammarBreakdownUz explain German cases (Nominativ/Akkusativ/Dativ/Genitiv), word order (V2/Nebensatz), and verb forms clearly in Uzbek Latin.',
+      userPrompt: `Direction: ${direction}\nStyle: ${STYLE_LABELS[style]}\nText:\n${text}`,
+    });
 
     return NextResponse.json({
-      translation:
-        direction === "uz-de"
-          ? `[${STYLE_LABELS[style]}] ${text}`
-          : `[O‘zbekcha · ${STYLE_LABELS[style]}] ${text}`,
-      noteUz: `${styleTip} (To‘liq neyron tarjima uchun serverda OPENAI_API_KEY ulanadi.)`,
-      alternatives: [],
-      source: "preview",
+      ...result.data,
+      cached: result.cached,
+      source: "ai",
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof LlmRateLimitError) {
+      return NextResponse.json({ error: err.message }, { status: 429 });
+    }
+    if (err instanceof LlmUnavailableError) {
+      return NextResponse.json(buildOfflineFallback(text, direction, style));
+    }
+    if (err instanceof LlmValidationError) {
+      return NextResponse.json(
+        { error: "AI javobini tahlil qilib bo‘lmadi. Qayta urinib ko‘ring." },
+        { status: 502 },
+      );
+    }
     return NextResponse.json(
-      { error: "Tarjimada xatolik yuz berdi." },
+      { error: "Tarjimada kutilmagan xatolik yuz berdi." },
       { status: 500 },
     );
   }

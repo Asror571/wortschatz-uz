@@ -23,11 +23,20 @@ const config = createNextIntlPlugin("./i18n/request.ts")({
         ],
       },
       {
-        source: "/speak",
+        source: "/(speak|speaking|tests)",
         headers: [
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(self), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/search",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(self), geolocation=()",
           },
         ],
       },

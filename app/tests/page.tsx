@@ -1,5 +1,5 @@
-import { TestsClient } from "@/components/tests/tests-client";
+import { LevelTestsHub } from "@/components/tests/level-tests-hub";
 
 export default function TestsPage() {
-  return <TestsClient />;
+  return <LevelTestsHub />;
 }

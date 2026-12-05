@@ -1,0 +1,394 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useLearning } from "@/components/learning/provider";
+import { Shell } from "@/components/learning/shell";
+import {
+  ACHIEVEMENT_RULES,
+  evaluateNewAchievements,
+  type LeagueTier,
+  type RankedLeaderboardRow,
+} from "@/packages/gamification";
+import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
+import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
+import {
+  Badge,
+  Input,
+  LumiMascot,
+  LummeoButton,
+  LummeoCard,
+  Modal,
+  ProgressBar,
+  SegmentedControl,
+  StreakChip,
+  Toast,
+  XpChip,
+} from "@/components/lummeo";
+
+export function ProfileHub() {
+  const { catalog } = useLearning();
+  const isGuest = !catalog?.user;
+
+  const [displayName, setDisplayName] = useState(
+    catalog?.user?.display_name ?? "Mehmon",
+  );
+  const [editOpen, setEditOpen] = useState(false);
+  const [league, setLeague] = useState<LeagueTier>("Bronza");
+  const [board, setBoard] = useState<{
+    top: RankedLeaderboardRow[];
+    pinnedUser: RankedLeaderboardRow | null;
+  }>({ top: [], pinnedUser: null });
+
+  const [streakDays, setStreakDays] = useState(4);
+  const [freezes, setFreezes] = useState(1);
+  const [streakLostDemo, setStreakLostDemo] = useState(false);
+  const [dailyGoalMin, setDailyGoalMin] = useState(10);
+  const [todayMin] = useState(7);
+
+  const [unlockedSlugs, setUnlockedSlugs] = useState<string[]>([]);
+  const [celebratingSlug, setCelebratingSlug] = useState<string | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const wordsCount = loadSavedSearchWords().length;
+    const lessonsCount = Object.keys(loadRoadmapProgress()).length;
+
+    const newly = evaluateNewAchievements(
+      {
+        streakDays,
+        learnedWordsCount: wordsCount,
+        articlesCorrectCount: wordsCount * 2,
+        essaysSubmittedCount: 1,
+        lessonsCompletedCount: Math.max(1, lessonsCount),
+        perfectLessonsCount: lessonsCount > 0 ? 1 : 0,
+      },
+      [],
+    );
+    queueMicrotask(() => setUnlockedSlugs(newly.map((a) => a.slug)));
+  }, [streakDays]);
+
+  useEffect(() => {
+    fetch(
+      `/api/leaderboard?league=${encodeURIComponent(league)}&myName=${encodeURIComponent(displayName)}&myXp=210`,
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.top) {
+          setBoard({ top: data.top, pinnedUser: data.pinnedUser ?? null });
+        }
+      })
+      .catch(() => {});
+  }, [league, displayName]);
+
+  const activeAchievement =
+    ACHIEVEMENT_RULES.find((a) => a.slug === celebratingSlug) ?? null;
+
+  return (
+    <Shell>
+      <div className="mx-auto max-w-5xl space-y-6 pb-12">
+        {toastMsg && (
+          <Toast
+            tone="success"
+            title={toastMsg}
+            onDismiss={() => setToastMsg(null)}
+          />
+        )}
+
+        {/* Guest prompt banner */}
+        {isGuest && (
+          <LummeoCard
+            padding="md"
+            variant="tinted"
+            className="flex flex-wrap items-center justify-between gap-4"
+          >
+            <div className="flex items-center gap-3">
+              <LumiMascot pose="wave" size={64} />
+              <div>
+                <p className="font-display text-base font-bold text-[var(--lm-ink)]">
+                  Mehmon rejimidasiz
+                </p>
+                <p className="text-xs text-[var(--lm-ink-secondary)]">
+                  XP, seriya va saqlangan so‘zlaringizni barcha qurilmalarda
+                  saqlash uchun bepul hisob yarating.
+                </p>
+              </div>
+            </div>
+            <Link href="/login">
+              <LummeoButton size="sm">Hisob yaratish</LummeoButton>
+            </Link>
+          </LummeoCard>
+        )}
+
+        {/* Profile Header + Share Progress Card */}
+        <LummeoCard padding="lg" className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="grid size-16 place-items-center rounded-full bg-[#4F46E5] font-display text-2xl font-extrabold text-white">
+              {displayName.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <h1 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
+                {displayName}
+              </h1>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <StreakChip days={streakDays} />
+                <XpChip xp={1240} />
+                <Badge tone="indigo">{league} ligasi</Badge>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <LummeoButton
+              size="sm"
+              variant="secondary"
+              onClick={() => setEditOpen(true)}
+            >
+              ✏️ Profilni tahrirlash
+            </LummeoButton>
+            <LummeoButton
+              size="sm"
+              variant="amber"
+              onClick={() => {
+                if (typeof navigator !== "undefined" && navigator.clipboard) {
+                  void navigator.clipboard.writeText(
+                    `Lummeo: ${displayName} — ${streakDays} kunlik seriya, 1240 XP! https://wortschatz-uz.vercel.app`,
+                  );
+                }
+                setToastMsg("Natija kartasi nusxalandi! Do‘stlaringiz bilan ulashing.");
+              }}
+            >
+              📤 Natijani ulashish
+            </LummeoButton>
+            <Link href="/notifications">
+              <LummeoButton size="sm" variant="ghost">
+                🔔 Bildirishnomalar
+              </LummeoButton>
+            </Link>
+          </div>
+        </LummeoCard>
+
+        {/* Daily Goal & Streak Screen (Freeze + Lost/Restore state) */}
+        <div className="grid gap-4 md:grid-cols-2">
+          <LummeoCard padding="md" className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
+                🎯 Kunlik maqsad
+              </h2>
+              <span className="font-mono text-xs font-bold text-[var(--lm-primary)]">
+                {todayMin} / {dailyGoalMin} daqiqa
+              </span>
+            </div>
+            <ProgressBar
+              value={Math.min(100, Math.round((todayMin / dailyGoalMin) * 100))}
+              tone="primary"
+            />
+            <div className="flex gap-1.5 pt-1">
+              {[5, 10, 20, 30].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setDailyGoalMin(m)}
+                  className={`min-h-[36px] flex-1 rounded-xl border text-xs font-bold cursor-pointer ${
+                    dailyGoalMin === m
+                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
+                  }`}
+                >
+                  {m} daq
+                </button>
+              ))}
+            </div>
+          </LummeoCard>
+
+          <LummeoCard padding="md" className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
+                🔥 Seriya va Muzlatkich (Freeze)
+              </h2>
+              <Badge tone="amber">❄️ {freezes} ta muzlatkich</Badge>
+            </div>
+            {streakLostDemo ? (
+              <div className="flex items-center justify-between gap-2 rounded-[14px] bg-[var(--lm-danger-soft)] p-3">
+                <p className="text-xs font-bold text-[var(--lm-danger)]">
+                  Seriya uzildi! Muzlatkich bilan tiklang.
+                </p>
+                <LummeoButton
+                  size="sm"
+                  variant="amber"
+                  disabled={freezes <= 0}
+                  onClick={() => {
+                    setFreezes((f) => Math.max(0, f - 1));
+                    setStreakLostDemo(false);
+                    setStreakDays((d) => Math.max(1, d));
+                    setToastMsg("Seriyangiz muvaffaqiyatli tiklandi! 🔥");
+                  }}
+                >
+                  Tiklash (❄️ 1)
+                </LummeoButton>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs text-[var(--lm-ink-secondary)]">
+                  Seriyangiz faol: <strong>{streakDays} kun</strong>. 1 kun o‘tkazib
+                  yuborsangiz, muzlatkich uni himoya qiladi.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStreakLostDemo(true)}
+                  className="shrink-0 text-[11px] font-bold text-[var(--lm-ink-muted)] hover:underline cursor-pointer"
+                >
+                  Tiklashni sinash
+                </button>
+              </div>
+            )}
+          </LummeoCard>
+        </div>
+
+        {/* Badges & Achievements Carousel */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
+              🏅 Yutuqlar va Nishonlar ({unlockedSlugs.length}/{ACHIEVEMENT_RULES.length})
+            </h2>
+            <Link
+              href="/stats"
+              className="text-xs font-bold text-[var(--lm-primary)] hover:underline"
+            >
+              Batafsil statistika →
+            </Link>
+          </div>
+          <div className="flex gap-3 overflow-x-auto pb-2">
+            {ACHIEVEMENT_RULES.map((ach) => {
+              const unlocked = unlockedSlugs.includes(ach.slug);
+              return (
+                <button
+                  key={ach.slug}
+                  type="button"
+                  onClick={() => setCelebratingSlug(ach.slug)}
+                  className={`flex min-w-[180px] shrink-0 flex-col items-center rounded-[20px] border p-4 text-center transition-transform hover:-translate-y-0.5 cursor-pointer ${
+                    unlocked
+                      ? "border-[var(--lm-amber)]/50 bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)]"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] opacity-65"
+                  }`}
+                >
+                  <span className="text-3xl" aria-hidden="true">
+                    {ach.icon}
+                  </span>
+                  <p className="mt-2 font-display text-sm font-bold text-[var(--lm-ink)]">
+                    {ach.titleUz}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[var(--lm-ink-muted)]">
+                    +{ach.xpReward} XP
+                  </p>
+                  <Badge tone={unlocked ? "success" : "neutral"} className="mt-2">
+                    {unlocked ? "Ochilgan ✓" : "Jarayonda"}
+                  </Badge>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Weekly Leaderboard (Bronza / Kumush / Oltin, Top 20, Current User Pinned) */}
+        <LummeoCard padding="md" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
+                🏆 Haftalik reyting (Top 20)
+              </h2>
+              <p className="text-xs text-[var(--lm-ink-muted)]">
+                Har dushanba yangilanadi · Top 3 keyingi ligaga ko‘tariladi
+              </p>
+            </div>
+            <SegmentedControl<LeagueTier>
+              value={league}
+              onChange={setLeague}
+              options={[
+                { value: "Bronza", label: "🥉 Bronza" },
+                { value: "Kumush", label: "🥈 Kumush" },
+                { value: "Oltin", label: "🥇 Oltin" },
+              ]}
+            />
+          </div>
+
+          <div className="divide-y divide-[var(--lm-border)]">
+            {board.top.map((row) => (
+              <div
+                key={row.userId}
+                className={`flex items-center justify-between gap-3 px-3 py-2.5 ${
+                  row.isCurrentUser
+                    ? "rounded-xl bg-[var(--lm-primary-soft)] font-bold"
+                    : ""
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-7 text-center font-mono text-sm font-bold text-[var(--lm-ink-muted)]">
+                    #{row.rank}
+                  </span>
+                  <span className="text-sm font-bold text-[var(--lm-ink)]">
+                    {row.displayName} {row.isCurrentUser ? "(Siz)" : ""}
+                  </span>
+                </div>
+                <span className="font-mono text-sm font-bold text-[var(--lm-primary)]">
+                  {row.weeklyXp} XP
+                </span>
+              </div>
+            ))}
+          </div>
+        </LummeoCard>
+      </div>
+
+      {/* Edit Profile Modal */}
+      <Modal
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        title="Profilni tahrirlash"
+        footer={
+          <>
+            <LummeoButton variant="ghost" onClick={() => setEditOpen(false)}>
+              Bekor
+            </LummeoButton>
+            <LummeoButton
+              onClick={() => {
+                setEditOpen(false);
+                setToastMsg("Profil ma’lumotlari saqlandi ✓");
+              }}
+            >
+              Saqlash
+            </LummeoButton>
+          </>
+        }
+      >
+        <Input
+          label="Ko‘rinadigan ism"
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value)}
+        />
+      </Modal>
+
+      {/* Achievement Unlocked Popup with Confetti */}
+      <Modal
+        open={Boolean(activeAchievement)}
+        onClose={() => setCelebratingSlug(null)}
+        title={activeAchievement ? `${activeAchievement.icon} ${activeAchievement.titleUz}` : ""}
+        description={activeAchievement?.descriptionUz}
+        footer={
+          <LummeoButton fullWidth onClick={() => setCelebratingSlug(null)}>
+            Ajoyib!
+          </LummeoButton>
+        }
+      >
+        <div className="flex flex-col items-center text-center space-y-2 py-2">
+          <div className="text-2xl tracking-widest" aria-hidden="true">
+            🎉 ✨ 🎊
+          </div>
+          <LumiMascot pose="trophy" size={100} />
+          {activeAchievement && (
+            <Badge tone="amber">+{activeAchievement.xpReward} XP mukofot</Badge>
+          )}
+        </div>
+      </Modal>
+    </Shell>
+  );
+}

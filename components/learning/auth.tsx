@@ -9,6 +9,7 @@ import { useOnboarding } from "@/lib/onboarding/store";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { Shell } from "./shell";
 import { EmailAuth } from "./email-auth";
+import { PhoneOtpAuth } from "./phone-otp-auth";
 import { AuthFrame, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
 import { useLearning } from "./provider";
@@ -38,7 +39,7 @@ export function Login({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(failed);
   async function start(
-    provider: "google" | "telegram",
+    provider: "google" | "telegram" | "apple",
     intent: "login" | "link" = "login",
   ) {
     setBusy(true);
@@ -232,6 +233,24 @@ export function Login({
               </span>
               {t("google")}
             </Button>
+            <Button
+              variant="outline"
+              className="min-h-14 gap-3 rounded-xl text-base"
+              disabled={busy}
+              onClick={() => void start("apple")}
+            >
+              <span aria-hidden="true" className="text-lg">
+                
+              </span>
+              Apple orqali kirish
+            </Button>
+            <PhoneOtpAuth />
+            <Link
+              href="/onboarding"
+              className="flex min-h-12 items-center justify-center rounded-xl border border-[var(--ds-border)] px-4 text-sm font-bold text-[var(--ds-ink)] hover:bg-[var(--ds-pale)]"
+            >
+              Mehmon sifatida davom etish
+            </Link>
             {email ? <EmailAuth /> : null}
             {!google && !telegram ? (
               <p

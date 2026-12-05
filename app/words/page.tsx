@@ -1,5 +1,7 @@
-import { Dictionary } from "@/components/learning/dictionary";
+import { MyWordsHub } from "@/components/my-words/my-words-hub";
+
 export const dynamic = "force-dynamic";
-export default function Page() {
-  return <Dictionary />;
+
+export default function WordsPage() {
+  return <MyWordsHub />;
 }

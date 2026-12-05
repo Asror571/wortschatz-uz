@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
 import { BrandLogo, BrandMark } from "@/components/design/brand";
+import { LummeoShowcase } from "@/stories/lummeo.stories";
 
 const SWATCHES = [
   { name: "Indigo", hex: "#4338CA", bg: "bg-[#4338CA]" },
@@ -188,6 +189,11 @@ export default function DevComponentsPage() {
               </Button>
             </div>
           </div>
+        </section>
+
+        {/* 05 / Phase 1 Figma Soft 3D UI Kit */}
+        <section className="pt-4">
+          <LummeoShowcase />
         </section>
       </div>
     </Shell>

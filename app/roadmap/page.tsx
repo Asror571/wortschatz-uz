@@ -1,5 +1,5 @@
-import { RoadmapClient } from "@/components/learning/roadmap-client";
+import { RoadmapPath } from "@/components/roadmap/roadmap-path";
 
 export default function RoadmapPage() {
-  return <RoadmapClient />;
+  return <RoadmapPath />;
 }

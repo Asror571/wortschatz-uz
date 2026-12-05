@@ -1,7 +1,7 @@
 import { PageMetrics } from "@/components/preferences/metrics";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
-import { Nunito } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans, Rubik } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
@@ -12,11 +12,26 @@ import { LearningProvider } from "@/components/learning/provider";
 import { TelegramMiniAppProvider } from "@/components/telegram/tma-provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { XpFeedbackOverlay } from "@/components/xp/xp-feedback";
-const uiFont = Nunito({
+
+const displayFont = Rubik({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+});
+
+const uiFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-ui",
   display: "swap",
-  weight: ["400", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const monoFont = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
 });
 export const viewport: Viewport = {
   width: "device-width",
@@ -43,8 +58,9 @@ export default async function RootLayout({
 }) {
   const jar = await cookies();
   const locale = await getLocale();
+  const rawTheme = jar.get("wortschatz_theme")?.value;
   const theme =
-    jar.get("wortschatz_theme")?.value === "dark" ? "dark" : "light";
+    rawTheme === "dark" || rawTheme === "system" ? rawTheme : "light";
   return (
     <html
       lang={locale}
@@ -53,7 +69,9 @@ export default async function RootLayout({
         jar.get("wortschatz_effects")?.value === "off" ? "off" : "on"
       }
     >
-      <body className={uiFont.variable}>
+      <body
+        className={`${displayFont.variable} ${uiFont.variable} ${monoFont.variable}`}
+      >
         <Script
           src="https://telegram.org/js/telegram-web-app.js"
           strategy="beforeInteractive"
