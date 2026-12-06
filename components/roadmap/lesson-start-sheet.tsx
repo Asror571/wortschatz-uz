@@ -11,6 +11,7 @@ import {
   LockedItem,
   LumiMascot,
   LummeoButton,
+  LummeoIcon,
 } from "@/components/lummeo";
 
 export interface LessonStartSheetProps {
@@ -78,9 +79,10 @@ export function LessonStartSheet({
           <button
             type="button"
             onClick={() => onToggleDownload(lesson.id)}
-            className="min-h-[36px] rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:text-[var(--lm-primary)] cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:text-[var(--lm-primary)] cursor-pointer"
           >
-            {downloaded ? "✓ Oflayn yuklangan" : "⬇ Oflayn yuklash"}
+            <LummeoIcon name={downloaded ? "check" : "download"} className="size-3.5" />
+            {downloaded ? "Oflayn yuklangan" : "Oflayn yuklash"}
           </button>
         </div>
 
@@ -121,8 +123,9 @@ export function LessonStartSheet({
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div className="rounded-[16px] border-2 border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] p-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[var(--lm-ink)]">
-                    🎮 O‘ynash
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
+                    <LummeoIcon name="play" className="size-4 text-[var(--lm-primary)]" />
+                    O‘ynash
                   </span>
                   <Badge tone="indigo">Majburiy</Badge>
                 </div>
@@ -142,14 +145,15 @@ export function LessonStartSheet({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[var(--lm-ink)]">
-                    ✍️ AI Insho
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
+                    <LummeoIcon name="pen" className="size-4 text-[var(--lm-amber)]" />
+                    Insho mashqi
                   </span>
                   <Badge tone="neutral">Ixtiyoriy</Badge>
                 </div>
                 <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
                   {includeEssay
-                    ? "Dars oxirida qisqa nemischa insho qo‘shiladi ✓"
+                    ? "Dars oxirida qisqa nemischa insho qo‘shiladi"
                     : "Qo‘shimcha yozma mashqni yoqish uchun bosing"}
                 </p>
               </button>
@@ -165,13 +169,19 @@ export function LessonStartSheet({
                   selected={directions.includes("lesen")}
                   onClick={() => toggleDirection("lesen")}
                 >
-                  📖 Lesen (O‘qish)
+                  <span className="inline-flex items-center gap-1.5">
+                    <LummeoIcon name="book" className="size-3.5" />
+                    Lesen (O‘qish)
+                  </span>
                 </Chip>
                 <Chip
                   selected={directions.includes("hoeren")}
                   onClick={() => toggleDirection("hoeren")}
                 >
-                  🎧 Hören (Tinglash)
+                  <span className="inline-flex items-center gap-1.5">
+                    <LummeoIcon name="headphones" className="size-3.5" />
+                    Hören (Tinglash)
+                  </span>
                 </Chip>
               </div>
             </div>

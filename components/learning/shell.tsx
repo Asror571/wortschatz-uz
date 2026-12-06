@@ -1,18 +1,17 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
 import { BrandLogo, BrandMark } from "@/components/design/brand";
-import { CommandPalette, PageTransition } from "@/components/lummeo";
+import { CommandPalette, LummeoIcon, PageTransition } from "@/components/lummeo";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
-import { isBillingEnabled } from "@/lib/billing/entitlements";
 
 const navigation: {
   href: string;
@@ -22,9 +21,9 @@ const navigation: {
   badgeDot?: boolean;
 }[] = [
   { href: "/", label: "home", uzLabel: "Asosiy", icon: "home" },
-  { href: "/words", label: "dictionary", uzLabel: "So‘zlarim", icon: "cards" },
   { href: "/search", label: "search", uzLabel: "Qidirish", icon: "search" },
   { href: "/roadmap", label: "roadmap", uzLabel: "Yo‘l xaritasi", icon: "book" },
+  { href: "/words", label: "dictionary", uzLabel: "So‘zlarim", icon: "cards" },
   { href: "/profile", label: "profileNav", uzLabel: "Profil", icon: "user" },
 ];
 
@@ -34,9 +33,8 @@ const desktopExtraNavigation: {
   icon: IconName;
   badgeDot?: boolean;
 }[] = [
-  { href: "/games", label: "O‘yinlar", icon: "grid", badgeDot: true },
-  { href: "/tests", label: "Daraja testlari", icon: "check" },
-  { href: "/stats", label: "Statistika", icon: "chart" },
+  { href: "/a0", label: "0 dan boshlash (A0)", icon: "spark" },
+  { href: "/tests", label: "Daraja testi", icon: "check" },
   { href: "/settings", label: "Sozlamalar", icon: "settings" },
 ];
 
@@ -50,9 +48,9 @@ function isTabActive(href: string, path: string): boolean {
     return (
       path.startsWith("/roadmap") ||
       path.startsWith("/lesson") ||
-      path.startsWith("/study") ||
-      path.startsWith("/a0")
+      path.startsWith("/study")
     );
+  if (href === "/a0") return path.startsWith("/a0");
   if (href === "/games")
     return (
       path === "/games" || path.startsWith("/games/") || path === "/articles"
@@ -66,10 +64,6 @@ function isTabActive(href: string, path: string): boolean {
   if (href === "/profile")
     return path === "/login" || path === "/profile";
   return path.startsWith(href);
-}
-
-function setLocaleCookie(nextLocale: string) {
-  document.cookie = `wortschatz_locale=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
 function setThemeCookie(nextTheme: string) {
@@ -86,15 +80,8 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
-  const router = useRouter();
-  const currentLocale = useLocale();
   const { catalog, events, articlePending, stale, refresh, states, now } =
     useLearning();
-
-  const switchLocale = (nextLocale: string) => {
-    setLocaleCookie(nextLocale);
-    router.refresh();
-  };
 
   const focus = path === "/study/session";
 
@@ -186,43 +173,73 @@ export function Shell({
   const breadcrumb = useMemo(() => {
     if (path === "/") {
       return {
-        title: "Bosh sahifa",
-        subtitle: "Nemis tiliga bir qadam yaqinroq",
+        title: "Asosiy",
+        subtitle: "Bugungi dars va qidiruv",
+      };
+    }
+    if (path.startsWith("/search") || path.startsWith("/de/")) {
+      return {
+        title: "Qidirish",
+        subtitle: "Nemischa–O‘zbekcha lug‘at va tarjimon",
+      };
+    }
+    if (path.startsWith("/roadmap") || path.startsWith("/lesson")) {
+      return {
+        title: "Yo‘l xaritasi",
+        subtitle: "A0 dan C1 gacha bosqichma-bosqich darslar",
+      };
+    }
+    if (path.startsWith("/a0")) {
+      return {
+        title: "0 dan boshlash (A0)",
+        subtitle: "Alifbo va eng kerakli 100 so‘z",
       };
     }
     if (path.startsWith("/words")) {
       return {
-        title: "Lug‘at",
-        subtitle: "Barcha so‘zlar va qidiruv",
+        title: "So‘zlarim",
+        subtitle: "Saqlangan so‘zlar va takrorlash",
       };
     }
-    if (path.startsWith("/study")) {
+    if (path.startsWith("/tests") || path === "/mock-exams") {
       return {
-        title: "O‘rganish",
-        subtitle: "Darslar va mashg‘ulotlar",
+        title: "Daraja testi",
+        subtitle: "A1–B2 mashq va diagnostika",
       };
     }
-    if (path.startsWith("/games")) {
+    if (path.startsWith("/essay")) {
       return {
-        title: "O‘yinlar",
-        subtitle: "Interaktiv mashqlar va viktorina",
+        title: "Insho tekshiruvi",
+        subtitle: "Yozma mashq va xatolar tahlili",
       };
     }
-    if (path === "/mock-exams") {
+    if (path.startsWith("/speaking")) {
       return {
-        title: "Mock Imtihonlar",
-        subtitle: "Goethe / ÖSD / telc formatlari",
+        title: "Talaffuz mashqi",
+        subtitle: "Ovozli gapirish va tekshirish",
       };
     }
-    if (path.startsWith("/profile") || path === "/progress") {
+    if (path.startsWith("/stats") || path === "/progress") {
+      return {
+        title: "Statistika",
+        subtitle: "Haftalik natijalar va faollik",
+      };
+    }
+    if (path.startsWith("/settings")) {
+      return {
+        title: "Sozlamalar",
+        subtitle: "Til, mavzu va kunlik maqsad",
+      };
+    }
+    if (path.startsWith("/profile")) {
       return {
         title: "Profil",
-        subtitle: "Mening natijalarim va statistika",
+        subtitle: "Natijalar, yutuqlar va reyting",
       };
     }
     return {
       title: "Lummeo",
-      subtitle: "Nemis tili platformasi",
+      subtitle: "Nemis tilini oson o‘rganing",
     };
   }, [path]);
 
@@ -332,97 +349,14 @@ export function Shell({
             </nav>
           </div>
 
-          {/* Bottom Sidebar Widgets (Motivation Card + UI Kit Link + User Profile) */}
-          <div className="flex flex-col gap-3 pt-4 mt-6">
-            {/* Motivation Card */}
-            <div className="hidden lg:block rounded-2xl border border-[var(--line)] bg-[var(--soft)] p-4">
-              <p className="text-xs font-extrabold text-[var(--text)]">
-                Har kuni biroz yaxshiroq.
-              </p>
-              <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
-                Kichik qadamlar katta natijalarga olib boradi.
-              </p>
-              <p className="mt-2.5 flex items-center gap-1.5 text-xs font-bold text-[var(--indigo)]">
-                <span className="size-1.5 rounded-full bg-[#F59E0B]" />
-                Siz uddalaysiz!
-              </p>
-            </div>
-
-            <Link
-              href="/a0"
-              title="0 dan boshlash (A0 → A1)"
-              aria-label="0 dan boshlash (A0 → A1)"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
-            >
-              <span className="hidden lg:inline">0 dan boshlash (A0)</span>
-              <Icon name="book" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
-
-            <Link
-              href="/hoeren"
-              title="Hören (A1–C2)"
-              aria-label="Hören (A1–C2)"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
-            >
-              <span className="hidden lg:inline">Hören (A1–C2)</span>
-              <Icon name="sound" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
-
-            <Link
-              href="/ai-translate"
-              title="AI tarjimon (DE ↔ UZ)"
-              aria-label="AI tarjimon (DE ↔ UZ)"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
-            >
-              <span className="hidden lg:inline">AI tarjimon</span>
-              <Icon name="spark" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
-
-            <Link
-              href="/top-words"
-              title="Top 3000 nemis so‘zi"
-              aria-label="Top 3000 nemis so‘zi"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
-            >
-              <span className="hidden lg:inline">Top 3000 so‘z</span>
-              <Icon name="spark" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
-
-            <Link
-              href="/roadmap-vote"
-              title="Roadmap va So‘rov"
-              aria-label="Roadmap va So‘rov"
-              className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl px-2.5 py-2 text-xs font-bold text-[var(--text)] hover:bg-[var(--soft)] hover:text-[var(--indigo)] transition-colors"
-            >
-              <span className="hidden lg:inline">Roadmap &amp; So‘rov</span>
-              <Icon name="grid" className="size-4 lg:hidden" />
-              <Icon name="arrow" className="hidden lg:block size-3.5" />
-            </Link>
-
-            {isBillingEnabled() && (
-              <Link
-                href="/premium"
-                title="Lummeo Premium"
-                aria-label="Lummeo Premium"
-                className="flex min-h-11 items-center justify-center lg:justify-between rounded-xl bg-[#FEF3C7]/70 px-2.5 py-2 text-xs font-extrabold text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
-              >
-                <span className="hidden lg:inline">⚡ Lummeo Premium</span>
-                <span className="lg:hidden">⚡</span>
-                <Icon name="arrow" className="hidden lg:block size-3.5" />
-              </Link>
-            )}
-
-            {/* User Profile Card at Bottom */}
+          {/* Bottom Sidebar Profile */}
+          <div className="flex flex-col gap-2 pt-4 mt-6">
             <Link
               href="/profile"
               title={userName}
               className="flex min-h-11 items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
-              <div className="size-10 rounded-full bg-[#4338CA] text-white flex items-center justify-center text-sm font-black shrink-0">
+              <div className="size-10 rounded-full bg-[#4F46E5] text-white flex items-center justify-center text-sm font-black shrink-0">
                 {userName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden lg:block min-w-0 flex-1">
@@ -430,7 +364,7 @@ export function Shell({
                   {userName}
                 </p>
                 <p className="truncate text-xs text-[var(--muted)]">
-                  A1 · Boshlang‘ich
+                  Profilni ko‘rish
                 </p>
               </div>
               <Icon
@@ -486,39 +420,21 @@ export function Shell({
 
               {/* Streak Capsule */}
               <Link
-                href="/progress"
+                href="/stats"
                 className="flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-3 py-1.5 text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
               >
-                <span>🔥</span>
+                <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
                 <span>{streak} kun</span>
               </Link>
 
               {/* XP Capsule */}
               <Link
-                href="/progress"
+                href="/stats"
                 className="hidden sm:flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-extrabold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
               >
-                <span className="text-amber-500">⚡</span>
+                <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
                 <span>{xp.toLocaleString()} XP</span>
               </Link>
-
-              {/* Language Switcher Pill (UZ / RU / EN) */}
-              <div className="hidden sm:flex items-center gap-0.5 rounded-full border border-[var(--line)] bg-[var(--card)] p-1 text-xs font-bold">
-                {(["uz", "ru", "en"] as const).map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => switchLocale(code)}
-                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 uppercase leading-none transition-colors ${
-                      currentLocale === code
-                        ? "bg-[#4338CA] text-white"
-                        : "text-[var(--muted)] hover:text-[var(--text)]"
-                    }`}
-                  >
-                    {code}
-                  </button>
-                ))}
-              </div>
 
               {/* Theme Toggle Button (44x44px) */}
               <button

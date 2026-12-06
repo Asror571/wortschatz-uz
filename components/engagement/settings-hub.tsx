@@ -13,6 +13,7 @@ import {
   Badge,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Modal,
   SegmentedControl,
   Textarea,
@@ -108,8 +109,11 @@ export function SettingsHub() {
     <Shell>
       <div className="mx-auto max-w-3xl space-y-6 pb-12">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-            ⚙️ Sozlamalar
+          <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+            <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+              <LummeoIcon name="settings" className="size-5" />
+            </span>
+            Sozlamalar
           </h1>
           <p className="text-sm text-[var(--lm-ink-secondary)]">
             Mavzu, til, audio, oflayn yuklamalar, ma’lumotlar eksporti va hisob
@@ -210,8 +214,8 @@ export function SettingsHub() {
               value={settings.speechSpeed}
               onChange={(v) => updateSetting("speechSpeed", v)}
               options={[
-                { value: "0.75", label: "🐢 0.75x Sekin" },
-                { value: "1.0", label: "🔊 1.0x Oddiy" },
+                { value: "0.75", label: "0.75x Sekin" },
+                { value: "1.0", label: "1.0x Oddiy" },
               ]}
             />
           </div>
@@ -219,23 +223,26 @@ export function SettingsHub() {
           <div className="grid gap-2 sm:grid-cols-3">
             {(
               [
-                ["sound", "🔊 Ovoz effektlari"],
-                ["haptics", "📳 Vibratsiya (Haptics)"],
-                ["autoplayAudio", "▶ Avto-audio"],
+                ["sound", "volume", "Ovoz effektlari"],
+                ["haptics", "vibrate", "Vibratsiya"],
+                ["autoplayAudio", "play", "Avto-audio"],
               ] as const
-            ).map(([key, label]) => (
+            ).map(([key, icon, label]) => (
               <button
                 key={key}
                 type="button"
                 aria-pressed={settings[key]}
                 onClick={() => updateSetting(key, !settings[key])}
-                className={`min-h-[48px] rounded-[14px] border px-3 text-xs font-bold cursor-pointer ${
+                className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold cursor-pointer ${
                   settings[key]
                     ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
                     : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)]"
                 }`}
               >
-                {label}: {settings[key] ? "Yoqilgan" : "O‘chiq"}
+                <LummeoIcon name={icon} className="size-4" />
+                <span>
+                  {label}: {settings[key] ? "Yoqilgan" : "O‘chiq"}
+                </span>
               </button>
             ))}
           </div>
@@ -244,8 +251,9 @@ export function SettingsHub() {
         {/* Offline Downloads Manager */}
         <LummeoCard padding="md" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              ⬇ Oflayn yuklamalar ({downloads.length})
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="download" className="size-4 text-[var(--lm-primary)]" />
+              Oflayn yuklamalar ({downloads.length})
             </h2>
             <Link
               href="/roadmap"
@@ -291,21 +299,24 @@ export function SettingsHub() {
             <a
               href="/api/account/export"
               download="lummeo-export.json"
-              className="inline-flex min-h-[44px] items-center rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)]"
             >
-              📦 Ma’lumotlarni eksport (JSON)
+              <LummeoIcon name="download" className="size-4" />
+              Ma’lumotlarni eksport (JSON)
             </a>
             <Link
               href="/roadmap-vote"
-              className="inline-flex min-h-[44px] items-center rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]"
             >
-              🗳️ Roadmap va So‘rov (Ovoz berish)
+              <LummeoIcon name="vote" className="size-4" />
+              Roadmap va So‘rov
             </Link>
             <Link
               href="/privacy"
-              className="inline-flex min-h-[44px] items-center rounded-[14px] border border-[var(--lm-border)] px-4 text-xs font-bold text-[var(--lm-ink-secondary)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border)] px-4 text-xs font-bold text-[var(--lm-ink-secondary)]"
             >
-              🔒 Maxfiylik siyosati
+              <LummeoIcon name="shield" className="size-4" />
+              Maxfiylik siyosati
             </Link>
           </div>
 

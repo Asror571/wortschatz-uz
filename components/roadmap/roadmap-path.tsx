@@ -23,6 +23,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   OfflineBanner,
   ProgressBar,
   Toast,
@@ -178,7 +179,8 @@ export function RoadmapPath() {
                 variant="amber"
                 onClick={jumpToTodaysLesson}
               >
-                🎯 Bugungi dars
+                <LummeoIcon name="target" className="size-4" />
+                Bugungi dars
               </LummeoButton>
             </div>
           </div>
@@ -251,15 +253,17 @@ export function RoadmapPath() {
                         : "active";
 
                 const nodeIcon =
-                  lesson.kind === "chest"
-                    ? "🎁"
-                    : lesson.kind === "checkpoint"
-                      ? "🏆"
-                      : st === "completed"
-                        ? "✓"
-                        : st === "locked"
-                          ? "🔒"
-                          : String(lesson.number);
+                  lesson.kind === "chest" ? (
+                    <LummeoIcon name="gift" className="size-6" />
+                  ) : lesson.kind === "checkpoint" ? (
+                    <LummeoIcon name="trophy" className="size-6" />
+                  ) : st === "completed" ? (
+                    <LummeoIcon name="check" className="size-6" />
+                  ) : st === "locked" ? (
+                    <LummeoIcon name="lock" className="size-5" />
+                  ) : (
+                    String(lesson.number)
+                  );
 
                 return (
                   <div

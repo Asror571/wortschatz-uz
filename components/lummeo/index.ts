@@ -1,4 +1,5 @@
 export { LumiMascot, type LumiPose, type LumiMascotProps } from "./lumi-mascot";
+export { LummeoIcon, type LummeoIconName } from "./icons";
 export {
   LummeoButton,
   LummeoCard,

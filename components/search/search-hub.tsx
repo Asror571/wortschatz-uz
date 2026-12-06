@@ -12,6 +12,7 @@ import {
   ErrorState,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   SearchField,
   SegmentedControl,
   Skeleton,
@@ -55,7 +56,6 @@ export function SearchHub() {
   const [activeTool, setActiveTool] = useState<TranslatorTool>(null);
   const [voiceWarning, setVoiceWarning] = useState<string | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
-  const [tookMs, setTookMs] = useState<number | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -94,7 +94,6 @@ export function SearchHub() {
       if (!trimmed) {
         setResults([]);
         setStatus("empty");
-        setTookMs(null);
         return;
       }
 
@@ -110,10 +109,8 @@ export function SearchHub() {
         }
         const data = (await res.json()) as {
           results: RichSearchResult[];
-          tookMs?: number;
         };
         setResults(data.results ?? []);
-        setTookMs(typeof data.tookMs === "number" ? data.tookMs : null);
         setStatus(data.results.length > 0 ? "results" : "no_result");
       } catch (err) {
         if ((err as { name?: string })?.name === "AbortError") return;
@@ -387,19 +384,19 @@ export function SearchHub() {
                 {[
                   {
                     id: "sentence" as const,
-                    icon: "✨",
-                    title: "AI Gaplar",
-                    sub: "Tarjima + grammatik tahlil",
+                    icon: "sparkles" as const,
+                    title: "Gap tarjimasi",
+                    sub: "Tarjima va grammatik tahlil",
                   },
                   {
                     id: "image" as const,
-                    icon: "📷",
+                    icon: "camera" as const,
                     title: "Rasmdan",
                     sub: "Matnni skanerlab tarjima",
                   },
                   {
                     id: "voice" as const,
-                    icon: "🎙️",
+                    icon: "mic" as const,
                     title: "Ovozli",
                     sub: "Gapiring → tarjima va audio",
                   },
@@ -417,10 +414,13 @@ export function SearchHub() {
                         setActiveTool(tool.id);
                       }
                     }}
-                    className="flex flex-col gap-1.5"
+                    className="flex flex-col gap-2"
                   >
-                    <span className="text-2xl" aria-hidden="true">
-                      {tool.icon}
+                    <span
+                      className="grid size-10 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                      aria-hidden="true"
+                    >
+                      <LummeoIcon name={tool.icon} className="size-5" />
                     </span>
                     <p className="font-display text-sm font-bold text-[var(--lm-ink)]">
                       {tool.title}
@@ -453,7 +453,10 @@ export function SearchHub() {
                   <div className="flex flex-wrap gap-2">
                     {recent.map((qItem) => (
                       <Chip key={qItem} onClick={() => setQuery(qItem)}>
-                        🕘 {qItem}
+                        <span className="inline-flex items-center gap-1.5">
+                          <LummeoIcon name="clock" className="size-3.5 text-[var(--lm-ink-muted)]" />
+                          {qItem}
+                        </span>
                       </Chip>
                     ))}
                   </div>
@@ -517,9 +520,6 @@ export function SearchHub() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs text-[var(--lm-ink-muted)]">
                 <span>{results.length} ta natija topildi</span>
-                {tookMs !== null && (
-                  <span className="font-mono">{tookMs} ms</span>
-                )}
               </div>
               {results.map((item) => {
                 const active = selectedWord?.id === item.id;
@@ -552,9 +552,13 @@ export function SearchHub() {
                     </div>
                     <span
                       aria-hidden="true"
-                      className="text-lg text-[var(--lm-ink-muted)]"
+                      className="text-[var(--lm-ink-muted)]"
                     >
-                      {isWordSaved(item) ? "★" : "›"}
+                      {isWordSaved(item) ? (
+                        <LummeoIcon name="starFilled" className="size-4 text-[var(--lm-amber)]" />
+                      ) : (
+                        <LummeoIcon name="chevronRight" className="size-4" />
+                      )}
                     </span>
                   </button>
                 );
@@ -568,7 +572,7 @@ export function SearchHub() {
               pose="think"
               title="So‘z topilmadi, AI so‘rang"
               description={`“${query.trim()}” bazadan topilmadi. AI lug‘at orqali uning ma’nosi, artikli va misollarini darhol topamiz.`}
-              actionLabel={aiBusy ? "AI qidirmoqda..." : "✨ AI dan so‘rash"}
+              actionLabel={aiBusy ? "AI qidirmoqda..." : "AI dan so‘rash"}
               onAction={() => void askAiForMissingWord()}
             />
           )}
@@ -615,14 +619,16 @@ export function SearchHub() {
                   variant="secondary"
                   onClick={() => setActiveTool("sentence")}
                 >
-                  ✨ AI Gaplar
+                  <LummeoIcon name="sparkles" className="size-4" />
+                  Gap tarjimasi
                 </LummeoButton>
                 <LummeoButton
                   size="sm"
                   variant="secondary"
                   onClick={() => setActiveTool("image")}
                 >
-                  📷 Rasmdan
+                  <LummeoIcon name="camera" className="size-4" />
+                  Rasmdan
                 </LummeoButton>
               </div>
             </LummeoCard>

@@ -23,6 +23,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
   Textarea,
   Toast,
@@ -287,10 +288,13 @@ export function LevelTestsHub() {
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-                  📝 Daraja testlari (A1–B2)
+                <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+                  <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                    <LummeoIcon name="clipboard" className="size-5" />
+                  </span>
+                  Daraja testlari (A1–B2)
                 </h1>
-                <p className="text-sm text-[var(--lm-ink-secondary)]">
+                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
                   4 ko‘nikma bo‘yicha mashq testlari va moslashuvchan daraja
                   aniqlash testi
                 </p>
@@ -304,7 +308,8 @@ export function LevelTestsHub() {
                     setMode("placement");
                   }}
                 >
-                  🧭 Daraja aniqlash testi
+                  <LummeoIcon name="compass" className="size-4" />
+                  Daraja aniqlash testi
                 </LummeoButton>
                 <LummeoButton
                   variant="primary"
@@ -336,28 +341,28 @@ export function LevelTestsHub() {
                 [
                   {
                     id: "hoeren" as const,
-                    icon: "🎧",
+                    icon: "headphones" as const,
                     title: "Hören (Tinglash)",
                     meta: "2 topshiriq · 10 daqiqa · max 2 marta eshitish",
                     desc: "Dialog va e’lonlarni tinglab savollarga javob bering.",
                   },
                   {
                     id: "lesen" as const,
-                    icon: "📖",
+                    icon: "book" as const,
                     title: "Lesen (O‘qish)",
                     meta: "2 topshiriq · 15 daqiqa · yonma-yon ko‘rinish",
                     desc: "Xat, e’lon va qisqa maqolalarni tushunish.",
                   },
                   {
                     id: "schreiben" as const,
-                    icon: "✍️",
+                    icon: "pen" as const,
                     title: "Schreiben (Yozish)",
                     meta: "1 insho · 15 daqiqa · AI rubrika",
                     desc: "AI insho baholash mezonlari bilan tekshiriladi.",
                   },
                   {
                     id: "sprechen" as const,
-                    icon: "🎙️",
+                    icon: "mic" as const,
                     title: "Sprechen (Gapirish)",
                     meta: "1 nutq · 5 daqiqa · talaffuz tahlili",
                     desc: "Mikrofon orqali gapiring va so‘zma-so‘z aniqlikni ko‘ring.",
@@ -371,8 +376,11 @@ export function LevelTestsHub() {
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-2xl" aria-hidden="true">
-                        {sk.icon}
+                      <span
+                        className="grid size-10 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                        aria-hidden="true"
+                      >
+                        <LummeoIcon name={sk.icon} className="size-5" />
                       </span>
                       <Badge tone="indigo">{selectedLevel}</Badge>
                     </div>
@@ -476,8 +484,9 @@ export function LevelTestsHub() {
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-4">
               <div className="flex items-center gap-2">
                 <Badge tone="indigo">{selectedLevel} Test</Badge>
-                <span className="font-mono text-sm font-bold text-[var(--lm-primary)]">
-                  ⏱ {Math.floor(secondsLeft / 60)}:
+                <span className="inline-flex items-center gap-1 font-mono text-sm font-bold text-[var(--lm-primary)]">
+                  <LummeoIcon name="clock" className="size-4" />
+                  {Math.floor(secondsLeft / 60)}:
                   {String(secondsLeft % 60).padStart(2, "0")}
                 </span>
               </div>
@@ -516,9 +525,13 @@ export function LevelTestsHub() {
                       : [...prev, key],
                   );
                 }}
-                className="min-h-[38px] rounded-xl border border-[var(--lm-border)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--lm-border)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] cursor-pointer"
               >
-                {flagged.includes(`step-${stepIdx}`) ? "🚩 Belgilangan" : "⚑ Qayta ko‘rish"}
+                <LummeoIcon
+                  name="flag"
+                  className={`size-3.5 ${flagged.includes(`step-${stepIdx}`) ? "text-[var(--lm-amber)]" : ""}`}
+                />
+                {flagged.includes(`step-${stepIdx}`) ? "Belgilangan" : "Qayta ko‘rish"}
               </button>
             </div>
 
@@ -535,7 +548,7 @@ export function LevelTestsHub() {
                   >
                     {q.passageDe && (
                       <LummeoCard padding="md" className="space-y-2">
-                        <Badge tone="indigo">📖 Lesen matni</Badge>
+                        <Badge tone="indigo">Lesen matni</Badge>
                         <p className="text-[15px] leading-7 text-[var(--lm-ink)]">
                           {q.passageDe}
                         </p>
@@ -556,7 +569,8 @@ export function LevelTestsHub() {
                               playGermanAudio(q.audioTextDe!, "normal");
                             }}
                           >
-                            {plays >= 2 ? "Limit tugadi (2/2)" : `🔊 Tinglash (${plays}/2)`}
+                            <LummeoIcon name="volume" className="size-4" />
+                            {plays >= 2 ? "Limit tugadi (2/2)" : `Tinglash (${plays}/2)`}
                           </LummeoButton>
                           <span className="text-xs text-[var(--lm-ink-muted)]">
                             Test rejimi: max 2 marta
@@ -597,7 +611,7 @@ export function LevelTestsHub() {
             ) : activeSkills.includes("schreiben") &&
               stepIdx === activeObjectiveQuestions.length ? (
               <LummeoCard padding="md" className="space-y-4">
-                <Badge tone="amber">✍️ Schreiben ({selectedLevel})</Badge>
+                <Badge tone="amber">Schreiben ({selectedLevel})</Badge>
                 <p className="font-display text-base font-bold text-[var(--lm-ink)]">
                   {ESSAY_TOPICS[0].promptDe}
                 </p>
@@ -611,7 +625,7 @@ export function LevelTestsHub() {
               </LummeoCard>
             ) : (
               <LummeoCard padding="md" className="space-y-4">
-                <Badge tone="indigo">🎙️ Sprechen ({selectedLevel})</Badge>
+                <Badge tone="indigo">Sprechen ({selectedLevel})</Badge>
                 <p className="font-display text-base font-bold text-[var(--lm-ink)]">
                   “Hallo, ich heiße Timur. Ich wohne in Taschkent.”
                 </p>
@@ -715,15 +729,17 @@ export function LevelTestsHub() {
                     <a
                       href={`/api/tests/certificate?name=${encodeURIComponent(learnerName)}&level=${finalResult.estimatedLevel}&score=${finalResult.overall}&code=${finalResult.certCode}&date=${finalResult.date}`}
                       download={`lummeo-${finalResult.certCode}.svg`}
-                      className="inline-flex min-h-[44px] items-center rounded-[14px] bg-[var(--lm-primary)] px-4 text-xs font-bold text-white"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] bg-[var(--lm-primary)] px-4 text-xs font-bold text-white"
                     >
-                      ⬇ Sertifikatni yuklab olish
+                      <LummeoIcon name="download" className="size-4" />
+                      Sertifikatni yuklab olish
                     </a>
                     <Link
                       href={`/tests/verify/${finalResult.certCode}?name=${encodeURIComponent(learnerName)}&level=${finalResult.estimatedLevel}&score=${finalResult.overall}&date=${finalResult.date}`}
-                      className="inline-flex min-h-[44px] items-center rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)]"
                     >
-                      🔗 Tekshirish havolasi
+                      <LummeoIcon name="link" className="size-4" />
+                      Tekshirish havolasi
                     </Link>
                   </div>
                 </div>

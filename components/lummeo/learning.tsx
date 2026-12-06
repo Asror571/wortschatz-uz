@@ -4,6 +4,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import type { GermanArticle } from "@/packages/ui-tokens";
 import { ArticleChip, Badge, StreakChip, XpChip } from "./primitives";
+import { LummeoIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
 /* ProgressBar (continuous + segmented)                                       */
@@ -226,7 +227,7 @@ export function WordCard({
               }}
               className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)] cursor-pointer"
             >
-              🔊
+              <LummeoIcon name="volume" className="size-4" />
             </button>
           ) : null}
           {onToggleSave ? (
@@ -245,7 +246,7 @@ export function WordCard({
                   : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)]",
               )}
             >
-              {saved ? "★" : "☆"}
+              <LummeoIcon name={saved ? "starFilled" : "star"} className="size-4" />
             </button>
           ) : null}
         </div>
@@ -323,10 +324,20 @@ export function HexNode({
           />
         </svg>
         <span
-          className="relative z-10 text-xl font-bold"
+          className="relative z-10 flex items-center justify-center text-lg font-bold"
           style={{ color: palette.text }}
         >
-          {icon ?? (status === "completed" ? "✓" : status === "locked" ? "🔒" : status === "milestone" ? "★" : "▶")}
+          {icon ?? (
+            status === "completed" ? (
+              <LummeoIcon name="check" className="size-6" />
+            ) : status === "locked" ? (
+              <LummeoIcon name="lock" className="size-5" />
+            ) : status === "milestone" ? (
+              <LummeoIcon name="trophy" className="size-5" />
+            ) : (
+              <LummeoIcon name="play" className="size-5" />
+            )
+          )}
         </span>
       </div>
       <div className="flex flex-col items-center text-center">

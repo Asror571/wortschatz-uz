@@ -3,6 +3,7 @@
 import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 import type { ThemeMode } from "@/packages/ui-tokens";
+import { LummeoIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
 /* Input                                                                      */
@@ -310,9 +311,9 @@ export function ThemeSwitcher({
       }}
       className={className}
       options={[
-        { value: "light", label: "Yorug‘", icon: <span aria-hidden="true">☀️</span> },
-        { value: "dark", label: "Qorong‘i", icon: <span aria-hidden="true">🌙</span> },
-        { value: "system", label: "Avto", icon: <span aria-hidden="true">💻</span> },
+        { value: "light", label: "Yorug‘", icon: <LummeoIcon name="sun" className="size-4" /> },
+        { value: "dark", label: "Qorong‘i", icon: <LummeoIcon name="moon" className="size-4" /> },
+        { value: "system", label: "Avto", icon: <LummeoIcon name="monitor" className="size-4" /> },
       ]}
     />
   );

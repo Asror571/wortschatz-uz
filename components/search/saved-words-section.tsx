@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArticleChip, Badge, LummeoCard } from "@/components/lummeo";
+import { ArticleChip, Badge, LummeoCard, LummeoIcon } from "@/components/lummeo";
 import {
   loadSavedSearchWords,
   toggleSavedSearchWord,
@@ -29,8 +29,9 @@ export function SavedWordsSection() {
       className="mt-6 space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-          ★ Saqlangan so‘zlarim ({items.length})
+        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+          <LummeoIcon name="starFilled" className="size-4 text-[var(--lm-amber)]" />
+          Saqlangan so‘zlarim ({items.length})
         </h2>
         <Link
           href="/search"
@@ -54,7 +55,7 @@ export function SavedWordsSection() {
                   {w.lemma}
                 </span>
                 <Badge tone={w.mastered ? "success" : "indigo"}>
-                  {w.mastered ? "Yodlangan" : `Box ${w.box}`}
+                  {w.mastered ? "Yodlangan" : "O‘rganilmoqda"}
                 </Badge>
               </div>
               <p className="mt-1 truncate text-xs font-medium text-[var(--lm-ink-secondary)]">
@@ -64,7 +65,10 @@ export function SavedWordsSection() {
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {w.groups.map((g) => (
                     <Badge key={g} tone="neutral">
-                      📁 {g}
+                      <span className="inline-flex items-center gap-1">
+                        <LummeoIcon name="folder" className="size-3" />
+                        {g}
+                      </span>
                     </Badge>
                   ))}
                 </div>
@@ -80,9 +84,9 @@ export function SavedWordsSection() {
                     "normal",
                   )
                 }
-                className="grid size-9 min-h-[44px] min-w-[44px] place-items-center rounded-xl bg-[var(--lm-surface-muted)] cursor-pointer"
+                className="grid size-9 min-h-[44px] min-w-[44px] place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)] cursor-pointer"
               >
-                🔊
+                <LummeoIcon name="volume" className="size-4" />
               </button>
               <button
                 type="button"
@@ -93,7 +97,7 @@ export function SavedWordsSection() {
                 }}
                 className="grid size-9 min-h-[44px] min-w-[44px] place-items-center rounded-xl text-[var(--lm-amber)] hover:bg-[var(--lm-amber-soft)] cursor-pointer"
               >
-                ★
+                <LummeoIcon name="starFilled" className="size-4" />
               </button>
             </div>
           </LummeoCard>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { buildDueReminderPayload } from "@/packages/srs";
-import { Badge, LummeoButton, LummeoCard } from "@/components/lummeo";
+import { Badge, LummeoButton, LummeoCard, LummeoIcon } from "@/components/lummeo";
 
 interface NotificationItem {
   id: string;
@@ -17,7 +17,7 @@ interface NotificationItem {
 const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   {
     id: "n1",
-    titleUz: "Takrorlash vaqti! ✨",
+    titleUz: "Takrorlash vaqti!",
     bodyUz: "Bugun 6 ta nemischa so‘z sizni kutmoqda. 3 daqiqa ajrating!",
     kind: "reminder",
     timeLabel: "Bugun, 19:00",
@@ -25,7 +25,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: "n2",
-    titleUz: "🔥 Seriyangizni saqlab qoling",
+    titleUz: "Seriyangizni saqlab qoling",
     bodyUz: "4 kunlik seriyangiz davom etmoqda. Bugungi 10 daqiqalik maqsadga yaqinsiz!",
     kind: "streak",
     timeLabel: "Kecha",
@@ -33,7 +33,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: "n3",
-    titleUz: "🌱 Yangi yutuq: Birinchi qadam",
+    titleUz: "Yangi yutuq: Birinchi qadam",
     bodyUz: "Ilk darsingizni yakunlab +25 XP oldingiz!",
     kind: "achievement",
     timeLabel: "2 kun oldin",
@@ -50,10 +50,13 @@ export function NotificationCenter() {
       <div className="mx-auto max-w-3xl space-y-6 pb-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
-              🔔 Bildirishnomalar markazi
+            <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold text-[var(--lm-ink)]">
+              <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                <LummeoIcon name="bell" className="size-5" />
+              </span>
+              Bildirishnomalar markazi
             </h1>
-            <p className="text-sm text-[var(--lm-ink-secondary)]">
+            <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
               Eslatmalar, seriya ogohlantirishlari va yutuq xabarlari
             </p>
           </div>
@@ -70,8 +73,9 @@ export function NotificationCenter() {
 
         {/* Live Push Notification Preview */}
         <LummeoCard padding="md" variant="tinted" className="space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--lm-primary)]">
-            📱 Push bildirishnoma ko‘rinishi (Preview)
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--lm-primary)]">
+            <LummeoIcon name="smartphone" className="size-3.5" />
+            Push bildirishnoma ko‘rinishi
           </p>
           <div className="flex items-start gap-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5 shadow-[var(--lm-shadow-card)]">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#4F46E5] font-display text-base font-extrabold text-white">

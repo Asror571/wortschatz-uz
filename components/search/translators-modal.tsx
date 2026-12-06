@@ -5,6 +5,7 @@ import {
   ArticleChip,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Modal,
   SegmentedControl,
   Textarea,
@@ -158,10 +159,10 @@ export function TranslatorsModal({
 
   const title =
     tool === "sentence"
-      ? "✨ AI Gaplarni tarjima"
+      ? "Gaplarni tarjima qilish"
       : tool === "image"
-        ? "📷 Rasmdan tarjima (OCR)"
-        : "🎙️ Ovozli tarjima";
+        ? "Rasmdan tarjima"
+        : "Ovozli tarjima";
 
   return (
     <Modal
@@ -224,9 +225,9 @@ export function TranslatorsModal({
                         "normal",
                       )
                     }
-                    className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl bg-[var(--lm-surface)] cursor-pointer"
+                    className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer"
                   >
-                    🔊
+                    <LummeoIcon name="volume" className="size-4" />
                   </button>
                 </div>
                 {sentenceResult.noteUz ? (
@@ -239,8 +240,9 @@ export function TranslatorsModal({
               {sentenceResult.grammarBreakdownUz &&
                 sentenceResult.grammarBreakdownUz.length > 0 && (
                   <div className="space-y-2">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                      🧠 AI tushuntirish (kelishik, so‘z tartibi, fe’l)
+                    <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                      <LummeoIcon name="sparkles" className="size-3.5 text-[var(--lm-primary)]" />
+                      Grammatik tahlil (kelishik, so‘z tartibi, fe’l)
                     </p>
                     {sentenceResult.grammarBreakdownUz.map((g, i) => (
                       <div
@@ -271,8 +273,13 @@ export function TranslatorsModal({
       {tool === "image" && (
         <div className="space-y-4">
           <label className="flex min-h-[96px] cursor-pointer flex-col items-center justify-center rounded-[18px] border-2 border-dashed border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] p-4 text-center hover:border-[var(--lm-primary)]">
-            <span className="text-2xl" aria-hidden="true">📷</span>
-            <span className="mt-1 text-sm font-bold text-[var(--lm-ink)]">
+            <span
+              className="grid size-10 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+              aria-hidden="true"
+            >
+              <LummeoIcon name="camera" className="size-5" />
+            </span>
+            <span className="mt-2 text-sm font-bold text-[var(--lm-ink)]">
               Rasm tanlang yoki kameradan oling
             </span>
             <span className="text-xs text-[var(--lm-ink-muted)]">
@@ -454,7 +461,8 @@ export function TranslatorsModal({
                     playGermanAudio(voiceResult.germanTextForTts, "normal")
                   }
                 >
-                  🔊 Oddiy eshitish
+                  <LummeoIcon name="volume" className="size-4" />
+                  Oddiy eshitish
                 </LummeoButton>
                 <LummeoButton
                   size="sm"
@@ -463,7 +471,8 @@ export function TranslatorsModal({
                     playGermanAudio(voiceResult.germanTextForTts, "slow")
                   }
                 >
-                  🐢 Sekin eshitish
+                  <LummeoIcon name="slow" className="size-4" />
+                  Sekin eshitish
                 </LummeoButton>
               </div>
             </LummeoCard>

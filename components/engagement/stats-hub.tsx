@@ -5,6 +5,7 @@ import { Shell } from "@/components/learning/shell";
 import {
   Badge,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
   SegmentedControl,
 } from "@/components/lummeo";
@@ -49,10 +50,13 @@ export function StatsHub() {
       <div className="mx-auto max-w-5xl space-y-6 pb-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-              📊 Statistika va tahlil
+            <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+              <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                <LummeoIcon name="chart" className="size-5" />
+              </span>
+              Statistika va tahlil
             </h1>
-            <p className="text-sm text-[var(--lm-ink-secondary)]">
+            <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
               XP dinamikasi, o‘rganilgan so‘zlar, ko‘nikmalar aniqligi va seriya
               xaritasi
             </p>
@@ -90,8 +94,9 @@ export function StatsHub() {
         {/* XP Bar Chart + Learned Words Curve */}
         <div className="grid gap-4 lg:grid-cols-2">
           <LummeoCard padding="md" className="space-y-4">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              ⚡ XP grafigi
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="bolt" className="size-4 text-[#F59E0B]" />
+              XP grafigi
             </h2>
             <div className="flex h-44 items-end justify-between gap-2 pt-2">
               {series.map((pt) => {
@@ -115,8 +120,9 @@ export function StatsHub() {
           </LummeoCard>
 
           <LummeoCard padding="md" className="space-y-4">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              📈 O‘rganilgan so‘zlar egri chizig‘i
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="trending" className="size-4 text-[var(--lm-success)]" />
+              O‘rganilgan so‘zlar o‘sishi
             </h2>
             <svg viewBox="0 0 320 140" className="h-44 w-full" role="img" aria-label="O‘rganilgan so‘zlar o‘sishi">
               <defs>
@@ -144,8 +150,9 @@ export function StatsHub() {
         {/* Accuracy by Skill + 28-Day Streak Heatmap */}
         <div className="grid gap-4 lg:grid-cols-2">
           <LummeoCard padding="md" className="space-y-3">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              🎯 Ko‘nikmalar bo‘yicha aniqlik
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="target" className="size-4 text-[var(--lm-primary)]" />
+              Ko‘nikmalar bo‘yicha aniqlik
             </h2>
             {[
               { name: "Lesen (O‘qish)", pct: 91 },
@@ -164,8 +171,9 @@ export function StatsHub() {
           </LummeoCard>
 
           <LummeoCard padding="md" className="space-y-3">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              🔥 28 kunlik seriya xaritasi
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="flame" className="size-4 text-[#F59E0B]" />
+              28 kunlik seriya xaritasi
             </h2>
             <div className="grid grid-cols-7 gap-2">
               {HEATMAP_28.map((intensity, idx) => (
@@ -190,8 +198,9 @@ export function StatsHub() {
         {/* Weak Words + Level Milestones */}
         <div className="grid gap-4 lg:grid-cols-2">
           <LummeoCard padding="md" className="space-y-3">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              ⚠️ Qiyin so‘zlar (takrorlash tavsiya etiladi)
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="alert" className="size-4 text-[var(--lm-danger)]" />
+              Qiyin so‘zlar (takrorlash tavsiya etiladi)
             </h2>
             <div className="flex flex-wrap gap-2">
               {["die Zeitung", "das Mädchen", "der Bahnhof", "obwohl", "entscheiden"].map(
@@ -205,11 +214,12 @@ export function StatsHub() {
           </LummeoCard>
 
           <LummeoCard padding="md" className="space-y-3">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              🏁 Daraja bosqichlari
+            <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="flag" className="size-4 text-[var(--lm-primary)]" />
+              Daraja bosqichlari
             </h2>
             <div className="flex flex-wrap gap-2">
-              <Badge tone="success">A0 · Yakunlandi ✓</Badge>
+              <Badge tone="success">A0 · Yakunlandi</Badge>
               <Badge tone="indigo">A1 · 45% jarayonda</Badge>
               <Badge tone="neutral">A2 · Keyingi</Badge>
               <Badge tone="neutral">B1 · Keyingi</Badge>

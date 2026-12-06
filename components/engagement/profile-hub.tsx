@@ -18,6 +18,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Modal,
   ProgressBar,
   SegmentedControl,
@@ -153,7 +154,8 @@ export function ProfileHub() {
               variant="secondary"
               onClick={() => setEditOpen(true)}
             >
-              ✏️ Profilni tahrirlash
+              <LummeoIcon name="edit" className="size-4" />
+              Profilni tahrirlash
             </LummeoButton>
             <LummeoButton
               size="sm"
@@ -161,17 +163,19 @@ export function ProfileHub() {
               onClick={() => {
                 if (typeof navigator !== "undefined" && navigator.clipboard) {
                   void navigator.clipboard.writeText(
-                    `Lummeo: ${displayName} — ${streakDays} kunlik seriya, 1240 XP! https://wortschatz-uz.vercel.app`,
+                    `Lummeo: ${displayName} — ${streakDays} kunlik seriya, ${totalXp} XP! https://wortschatz-uz.vercel.app`,
                   );
                 }
                 setToastMsg("Natija kartasi nusxalandi! Do‘stlaringiz bilan ulashing.");
               }}
             >
-              📤 Natijani ulashish
+              <LummeoIcon name="share" className="size-4" />
+              Natijani ulashish
             </LummeoButton>
             <Link href="/notifications">
               <LummeoButton size="sm" variant="ghost">
-                🔔 Bildirishnomalar
+                <LummeoIcon name="bell" className="size-4" />
+                Bildirishnomalar
               </LummeoButton>
             </Link>
           </div>
@@ -181,8 +185,9 @@ export function ProfileHub() {
         <div className="grid gap-4 md:grid-cols-2">
           <LummeoCard padding="md" className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-                🎯 Kunlik maqsad
+              <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+                <LummeoIcon name="target" className="size-4 text-[var(--lm-primary)]" />
+                Kunlik maqsad
               </h2>
               <span className="font-mono text-xs font-bold text-[var(--lm-primary)]">
                 {todayMin} / {dailyGoalMin} daqiqa
@@ -212,10 +217,16 @@ export function ProfileHub() {
 
           <LummeoCard padding="md" className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-                🔥 Seriya va Muzlatkich (Freeze)
+              <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+                <LummeoIcon name="flame" className="size-4 text-[#F59E0B]" />
+                Seriya va Muzlatkich
               </h2>
-              <Badge tone="amber">❄️ {freezes} ta muzlatkich</Badge>
+              <Badge tone="amber">
+                <span className="inline-flex items-center gap-1">
+                  <LummeoIcon name="snowflake" className="size-3.5" />
+                  {freezes} ta muzlatkich
+                </span>
+              </Badge>
             </div>
             {streakLostDemo ? (
               <div className="flex items-center justify-between gap-2 rounded-[14px] bg-[var(--lm-danger-soft)] p-3">
@@ -230,10 +241,11 @@ export function ProfileHub() {
                     setFreezes((f) => Math.max(0, f - 1));
                     setStreakLostDemo(false);
                     setStreakDays((d) => Math.max(1, d));
-                    setToastMsg("Seriyangiz muvaffaqiyatli tiklandi! 🔥");
+                    setToastMsg("Seriyangiz muvaffaqiyatli tiklandi!");
                   }}
                 >
-                  Tiklash (❄️ 1)
+                  <LummeoIcon name="snowflake" className="size-3.5" />
+                  Tiklash (1)
                 </LummeoButton>
               </div>
             ) : (
@@ -257,8 +269,9 @@ export function ProfileHub() {
         {/* Badges & Achievements Carousel */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-              🏅 Yutuqlar va Nishonlar ({unlockedSlugs.length}/{ACHIEVEMENT_RULES.length})
+            <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="award" className="size-5 text-[var(--lm-amber)]" />
+              Yutuqlar va Nishonlar ({unlockedSlugs.length}/{ACHIEVEMENT_RULES.length})
             </h2>
             <Link
               href="/stats"
@@ -281,8 +294,15 @@ export function ProfileHub() {
                       : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] opacity-65"
                   }`}
                 >
-                  <span className="text-3xl" aria-hidden="true">
-                    {ach.icon}
+                  <span
+                    className={`grid size-12 place-items-center rounded-2xl ${
+                      unlocked
+                        ? "bg-[var(--lm-amber-soft)] text-[var(--lm-amber)]"
+                        : "bg-[var(--lm-surface)] text-[var(--lm-ink-muted)]"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <LummeoIcon name={unlocked ? "trophy" : "award"} className="size-6" />
                   </span>
                   <p className="mt-2 font-display text-sm font-bold text-[var(--lm-ink)]">
                     {ach.titleUz}
@@ -291,7 +311,7 @@ export function ProfileHub() {
                     +{ach.xpReward} XP
                   </p>
                   <Badge tone={unlocked ? "success" : "neutral"} className="mt-2">
-                    {unlocked ? "Ochilgan ✓" : "Jarayonda"}
+                    {unlocked ? "Ochilgan" : "Jarayonda"}
                   </Badge>
                 </button>
               );
@@ -303,8 +323,9 @@ export function ProfileHub() {
         <LummeoCard padding="md" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-                🏆 Haftalik reyting (Top 20)
+              <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+                <LummeoIcon name="trophy" className="size-5 text-[var(--lm-amber)]" />
+                Haftalik reyting (Top 20)
               </h2>
               <p className="text-xs text-[var(--lm-ink-muted)]">
                 Har dushanba yangilanadi · Top 3 keyingi ligaga ko‘tariladi
@@ -314,9 +335,9 @@ export function ProfileHub() {
               value={league}
               onChange={setLeague}
               options={[
-                { value: "Bronza", label: "🥉 Bronza" },
-                { value: "Kumush", label: "🥈 Kumush" },
-                { value: "Oltin", label: "🥇 Oltin" },
+                { value: "Bronza", label: "Bronza" },
+                { value: "Kumush", label: "Kumush" },
+                { value: "Oltin", label: "Oltin" },
               ]}
             />
           </div>
@@ -376,11 +397,11 @@ export function ProfileHub() {
         />
       </Modal>
 
-      {/* Achievement Unlocked Popup with Confetti */}
+      {/* Achievement Unlocked Popup */}
       <Modal
         open={Boolean(activeAchievement)}
         onClose={() => setCelebratingSlug(null)}
-        title={activeAchievement ? `${activeAchievement.icon} ${activeAchievement.titleUz}` : ""}
+        title={activeAchievement ? activeAchievement.titleUz : ""}
         description={activeAchievement?.descriptionUz}
         footer={
           <LummeoButton fullWidth onClick={() => setCelebratingSlug(null)}>
@@ -389,9 +410,6 @@ export function ProfileHub() {
         }
       >
         <div className="flex flex-col items-center text-center space-y-2 py-2">
-          <div className="text-2xl tracking-widest" aria-hidden="true">
-            🎉 ✨ 🎊
-          </div>
           <LumiMascot pose="trophy" size={100} />
           {activeAchievement && (
             <Badge tone="amber">+{activeAchievement.xpReward} XP mukofot</Badge>

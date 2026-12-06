@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { PageMetrics } from "@/components/preferences/metrics";
+import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
 import { Geist_Mono, Plus_Jakarta_Sans, Rubik } from "next/font/google";
@@ -83,6 +85,9 @@ export default async function RootLayout({
               <RegisterServiceWorker />
               <XpFeedbackOverlay />
               <Experience>
+                <Suspense fallback={null}>
+                  <PostHogProvider />
+                </Suspense>
                 <PageMetrics />
                 {children}
               </Experience>

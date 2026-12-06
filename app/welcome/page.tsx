@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleChip, Badge, LumiMascot, LummeoButton, LummeoCard } from "@/components/lummeo";
+import { ArticleChip, Badge, LumiMascot, LummeoButton, LummeoCard, LummeoIcon } from "@/components/lummeo";
 
 export const metadata: Metadata = {
   title: "Lummeo — O‘zbek tilida eng qulay nemis tili platformasi (100% bepul)",
@@ -87,7 +87,8 @@ export default function WelcomeLandingPage() {
               </Link>
               <Link href="/search">
                 <LummeoButton size="lg" variant="secondary">
-                  🔎 Lug‘atni sinab ko‘rish
+                  <LummeoIcon name="search" className="size-4" />
+                  Lug‘atni sinab ko‘rish
                 </LummeoButton>
               </Link>
             </div>
@@ -103,9 +104,9 @@ export default function WelcomeLandingPage() {
               bilan chiqing.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
-              <Badge tone="indigo">🔥 Kunlik seriya</Badge>
-              <Badge tone="success">🎧 Oddiy & sekin audio</Badge>
-              <Badge tone="amber">✍️ AI Insho</Badge>
+              <Badge tone="indigo">Kunlik seriya</Badge>
+              <Badge tone="success">Oddiy va sekin audio</Badge>
+              <Badge tone="amber">AI Insho</Badge>
             </div>
           </LummeoCard>
         </section>
@@ -114,29 +115,32 @@ export default function WelcomeLandingPage() {
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              icon: "🌱",
+              icon: "sprout" as const,
               title: "0 dan boshlash (A0)",
               desc: "Alifbo, ä ö ü ß talaffuzi va 5 so‘zli yumshoq darslar.",
             },
             {
-              icon: "🔎",
-              title: "Aqlli lug‘at & AI",
+              icon: "search" as const,
+              title: "Aqlli lug‘at va AI",
               desc: "DE↔UZ tezkor qidiruv, grammatika jadvali va rasmdan tarjima.",
             },
             {
-              icon: "🃏",
-              title: "Leitner takrorlash",
-              desc: "3D flip kartochkalar bilan so‘zlarni umrbod eslab qoling.",
+              icon: "cards" as const,
+              title: "Kartochkalar bilan takrorlash",
+              desc: "Qulay flip kartochkalar bilan so‘zlarni umrbod eslab qoling.",
             },
             {
-              icon: "📝",
+              icon: "clipboard" as const,
               title: "4 ko‘nikma testlari",
               desc: "Hören, Lesen, Schreiben va Sprechen bo‘yicha taxminiy daraja.",
             },
           ].map((f) => (
-            <LummeoCard key={f.title} padding="md" className="space-y-2">
-              <span className="text-3xl" aria-hidden="true">
-                {f.icon}
+            <LummeoCard key={f.title} padding="md" className="space-y-3">
+              <span
+                className="grid size-11 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                aria-hidden="true"
+              >
+                <LummeoIcon name={f.icon} className="size-5" />
               </span>
               <h2 className="font-display text-base font-bold">{f.title}</h2>
               <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">

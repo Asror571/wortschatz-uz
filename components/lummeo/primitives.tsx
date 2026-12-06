@@ -3,6 +3,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { getArticleMeta, type GermanArticle } from "@/packages/ui-tokens";
+import { LummeoIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
 /* Button (Primary 3D / Secondary / Amber / Ghost / Destructive)              */
@@ -297,7 +298,7 @@ export function StreakChip({
         className,
       )}
     >
-      <span aria-hidden="true">🔥</span>
+      <LummeoIcon name="flame" className="size-4 text-[#F59E0B]" />
       <span className="font-mono">{days}</span>
     </span>
   );
@@ -318,7 +319,7 @@ export function XpChip({
         className,
       )}
     >
-      <span aria-hidden="true">⚡</span>
+      <LummeoIcon name="bolt" className="size-4 text-[var(--lm-primary)]" />
       <span className="font-mono">{xp.toLocaleString("en-US")} XP</span>
     </span>
   );

@@ -18,6 +18,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
   Toast,
 } from "@/components/lummeo";
@@ -124,7 +125,7 @@ export function A0Phase6Hub() {
               <div>
                 <p className="font-display text-sm font-bold text-[var(--lm-ink)]">
                   {a1Unlocked
-                    ? "🎉 A1 darajasi Yo‘l xaritasida ochildi!"
+                    ? "A1 darajasi Yo‘l xaritasida ochildi!"
                     : "A0 yo‘lingiz: shoshilmasdan o‘rganing"}
                 </p>
                 <p className="text-xs text-[var(--lm-ink-muted)]">
@@ -169,7 +170,8 @@ export function A0Phase6Hub() {
                       variant="primary"
                       onClick={() => setView("alphabet")}
                     >
-                      🔤 Alifbo va “Tovushni top” mashqini ochish
+                      <LummeoIcon name="book" className="size-4" />
+                      Alifbo va “Tovushni top” mashqini ochish
                     </LummeoButton>
                   ) : (
                     <div className="grid gap-2.5 sm:grid-cols-2">
@@ -274,7 +276,7 @@ export function A0Phase6Hub() {
                     </span>
                   </p>
                   <p className="text-xs text-[var(--lm-ink-secondary)]">
-                    👄 Og‘iz holati: {selectedLetter.mouthTipUz}
+                    Og‘iz holati: {selectedLetter.mouthTipUz}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <Badge tone="indigo">
@@ -285,7 +287,8 @@ export function A0Phase6Hub() {
                       variant="secondary"
                       onClick={() => playGermanAudio(selectedLetter.exampleDe, "slow")}
                     >
-                      🔊 Eshitish
+                      <LummeoIcon name="volume" className="size-4" />
+                      Eshitish
                     </LummeoButton>
                   </div>
                 </div>
@@ -295,8 +298,9 @@ export function A0Phase6Hub() {
             {/* Mini Quiz: "Tovushni top" */}
             <LummeoCard padding="md" className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-base font-bold text-[var(--lm-ink)]">
-                  🎧 Mini mashq: “Tovushni top”
+                <h3 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
+                  <LummeoIcon name="headphones" className="size-4 text-[var(--lm-primary)]" />
+                  Mini mashq: “Tovushni top”
                 </h3>
                 <span className="font-mono text-xs text-[var(--lm-ink-muted)]">
                   {soundQuizIdx + 1} / {SOUND_QUIZ_ITEMS.length}
@@ -309,7 +313,8 @@ export function A0Phase6Hub() {
                   playGermanAudio(SOUND_QUIZ_ITEMS[soundQuizIdx].audioWord, "slow")
                 }
               >
-                🔊 Tovushni eshitish
+                <LummeoIcon name="volume" className="size-4" />
+                Tovushni eshitish
               </LummeoButton>
 
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -320,12 +325,12 @@ export function A0Phase6Hub() {
                     onClick={() => {
                       const expected = SOUND_QUIZ_ITEMS[soundQuizIdx].answer;
                       if (opt === expected) {
-                        setSoundQuizMsg("Barakalla! To‘g‘ri topdingiz ✨");
+                        setSoundQuizMsg("Barakalla! To‘g‘ri topdingiz.");
                         if (soundQuizIdx + 1 < SOUND_QUIZ_ITEMS.length) {
                           setSoundQuizIdx((i) => i + 1);
                         } else {
                           markA0ItemDone("a0-alphabet");
-                          setSoundQuizMsg("Ajoyib! Alifbo bo‘limi yakunlandi 🎉");
+                          setSoundQuizMsg("Ajoyib! Alifbo bo‘limi yakunlandi.");
                         }
                       } else {
                         setSoundQuizMsg(
@@ -372,8 +377,9 @@ export function A0Phase6Hub() {
 
                 {/* Always-visible Uzbek explanation & hint */}
                 <div className="w-full rounded-[16px] border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)] p-3.5 text-left">
-                  <p className="text-xs font-bold text-[#B45309] dark:text-[#FCD34D]">
-                    💡 {activeLesson.words[wordIdx].hintUz}
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B45309] dark:text-[#FCD34D]">
+                    <LummeoIcon name="lightbulb" className="size-3.5" />
+                    {activeLesson.words[wordIdx].hintUz}
                   </p>
                   <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
                     {activeLesson.words[wordIdx].explanationUz}
@@ -391,7 +397,8 @@ export function A0Phase6Hub() {
                     )
                   }
                 >
-                  🔊 Sekin eshitish
+                  <LummeoIcon name="volume" className="size-4" />
+                  Sekin eshitish
                 </LummeoButton>
 
                 <LummeoButton
@@ -426,8 +433,9 @@ export function A0Phase6Hub() {
                   </div>
                 </div>
 
-                <p className="rounded-xl bg-[var(--lm-amber-soft)] px-3 py-2 text-xs font-semibold text-[#92400E] dark:text-[#FCD34D]">
-                  💡 Yordam: {activeLesson.words[wordIdx].hintUz}
+                <p className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--lm-amber-soft)] px-3 py-2 text-xs font-semibold text-[#92400E] dark:text-[#FCD34D]">
+                  <LummeoIcon name="lightbulb" className="size-3.5" />
+                  Yordam: {activeLesson.words[wordIdx].hintUz}
                 </p>
 
                 <div className="grid gap-2">
@@ -437,7 +445,7 @@ export function A0Phase6Hub() {
                       title={opt.translationUz}
                       onClick={() => {
                         if (opt.id === activeLesson.words[wordIdx].id) {
-                          setGentleFeedback("Ajoyib! Zo‘r ketayapsiz ✨");
+                          setGentleFeedback("Ajoyib! Zo‘r ketayapsiz.");
                           if (wordIdx + 1 < activeLesson.words.length) {
                             setWordIdx((i) => i + 1);
                           } else {

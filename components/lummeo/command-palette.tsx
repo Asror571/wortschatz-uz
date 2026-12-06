@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { LummeoIcon, type LummeoIconName } from "./icons";
 
 interface CommandItem {
   id: string;
@@ -10,26 +11,22 @@ interface CommandItem {
   subtitle: string;
   href: string;
   keywords: string;
-  icon: string;
+  icon: LummeoIconName;
 }
 
 const COMMAND_ITEMS: CommandItem[] = [
-  { id: "home", title: "Asosiy", subtitle: "Bosh sahifa va kunlik reja", href: "/", keywords: "asosiy home bosh sahifa", icon: "🏠" },
-  { id: "search", title: "Lug‘at va Qidiruv", subtitle: "Nemischa ↔ O‘zbekcha aqlli qidiruv", href: "/search", keywords: "search qidirish lugat soz dictionary", icon: "🔎" },
-  { id: "words", title: "So‘zlarim", subtitle: "Saqlangan so‘zlar va guruhlar", href: "/words", keywords: "my words sozlarim saved", icon: "📚" },
-  { id: "roadmap", title: "Yo‘l xaritasi", subtitle: "A0 → B2 darslar xaritasi", href: "/roadmap", keywords: "roadmap yol xaritasi dars", icon: "🗺️" },
-  { id: "a0", title: "0 dan boshlash (A0)", subtitle: "Alifbo, talaffuz va ilk 150 so‘z", href: "/a0", keywords: "a0 alifbo nol boshlangich", icon: "🌱" },
-  { id: "games", title: "O‘yinlar", subtitle: "Artikl, imlo va rasmli mashqlar", href: "/games", keywords: "games oyinlar artikl sprint", icon: "🎮" },
-  { id: "tests", title: "Daraja testlari", subtitle: "A1–B2 4 ko‘nikma va placement test", href: "/tests", keywords: "tests imtihon cefr placement", icon: "📝" },
-  { id: "listening", title: "Tinglash (Hören)", subtitle: "Dialoglar va audio mashqlar", href: "/listening", keywords: "listening horen tinglash audio", icon: "🎧" },
-  { id: "ai-translate", title: "AI Tarjimon", subtitle: "Kontekstli tarjima va grammatika tahlili", href: "/ai-translate", keywords: "ai translate tarjima", icon: "✨" },
-  { id: "top-words", title: "Top so‘zlar", subtitle: "Eng ko‘p ishlatiladigan nemis so‘zlari", href: "/top-words", keywords: "top words eng kop", icon: "🏆" },
-  { id: "articles", title: "Artikllar (der / die / das)", subtitle: "Jins qoidalari va mashqlar", href: "/articles", keywords: "articles der die das artikl", icon: "🔷" },
-  { id: "vocabulary", title: "Mavzuli lug‘at", subtitle: "Kategoriyalar bo‘yicha so‘z to‘plamlari", href: "/vocabulary", keywords: "vocabulary mavzu kategoriyalar", icon: "🗂️" },
-  { id: "stats", title: "Statistika", subtitle: "Seriya, XP va o‘sish grafigi", href: "/stats", keywords: "stats statistika progress", icon: "📊" },
-  { id: "profile", title: "Profil", subtitle: "Shaxsiy kabinet va yutuqlar", href: "/profile", keywords: "profile profil hisob", icon: "👤" },
-  { id: "settings", title: "Sozlamalar", subtitle: "Mavzu, til va eslatmalar", href: "/settings", keywords: "settings sozlamalar theme dark", icon: "⚙️" },
-  { id: "roadmap-vote", title: "Takliflar va ovoz berish", subtitle: "Yangi funksiyalar uchun ovoz bering", href: "/roadmap-vote", keywords: "vote roadmap taklif", icon: "🗳️" },
+  { id: "home", title: "Asosiy", subtitle: "Bosh sahifa", href: "/", keywords: "asosiy home bosh sahifa", icon: "home" },
+  { id: "search", title: "Qidirish", subtitle: "Nemischa ↔ O‘zbekcha lug‘at", href: "/search", keywords: "search qidirish lugat soz dictionary", icon: "search" },
+  { id: "roadmap", title: "Yo‘l xaritasi", subtitle: "A0 → C1 darslar", href: "/roadmap", keywords: "roadmap yol xaritasi dars", icon: "map" },
+  { id: "words", title: "So‘zlarim", subtitle: "Saqlangan so‘zlar va kartochkalar", href: "/words", keywords: "my words sozlarim saved flashcards", icon: "cards" },
+  { id: "a0", title: "0 dan boshlash (A0)", subtitle: "Alifbo va ilk so‘zlar", href: "/a0", keywords: "a0 alifbo nol boshlangich", icon: "graduation" },
+  { id: "tests", title: "Daraja testi", subtitle: "A1–B2 va daraja aniqlash", href: "/tests", keywords: "tests imtihon cefr placement", icon: "check" },
+  { id: "ai-essay", title: "AI Insho", subtitle: "Yozish mashqi va tekshiruv", href: "/ai-essay", keywords: "ai essay insho schreiben", icon: "pen" },
+  { id: "speaking", title: "Sprechen", subtitle: "Talaffuz va gapirish", href: "/speaking", keywords: "speaking sprechen talaffuz", icon: "mic" },
+  { id: "vocabulary", title: "Lug‘at kutubxonasi", subtitle: "Mavzular, Top 3000, Artikllar", href: "/vocabulary", keywords: "vocabulary mavzu kategoriyalar artikl", icon: "book" },
+  { id: "profile", title: "Profil", subtitle: "Yutuqlar va reyting", href: "/profile", keywords: "profile profil hisob", icon: "user" },
+  { id: "stats", title: "Statistika", subtitle: "XP va o‘sish grafigi", href: "/stats", keywords: "stats statistika progress", icon: "chart" },
+  { id: "settings", title: "Sozlamalar", subtitle: "Mavzu, til va eslatmalar", href: "/settings", keywords: "settings sozlamalar theme dark", icon: "settings" },
 ];
 
 export function CommandPalette({
@@ -108,7 +105,7 @@ export function CommandPalette({
         className="w-full max-w-lg overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-overlay)]"
       >
         <div className="flex items-center gap-3 border-b border-[var(--lm-border)] px-4 py-3">
-          <span aria-hidden="true" className="text-base">🔎</span>
+          <LummeoIcon name="search" className="size-4 text-[var(--lm-ink-muted)]" />
           <input
             ref={inputRef}
             type="search"
@@ -143,16 +140,15 @@ export function CommandPalette({
                     : "text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)]",
                 )}
               >
-                <span aria-hidden="true" className="text-lg">{item.icon}</span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--lm-surface-muted)]">
+                  <LummeoIcon name={item.icon} className="size-4" />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold">{item.title}</p>
                   <p className="truncate text-xs text-[var(--lm-ink-muted)]">
                     {item.subtitle}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-[var(--lm-ink-muted)]">
-                  {item.href}
-                </span>
               </button>
             ))
           ) : (
@@ -164,7 +160,7 @@ export function CommandPalette({
               }}
               className="flex min-h-[48px] w-full items-center gap-3 rounded-[14px] bg-[var(--lm-primary-soft)] px-3.5 py-2.5 text-left text-sm font-bold text-[var(--lm-primary)] cursor-pointer"
             >
-              <span>🔎</span>
+              <LummeoIcon name="search" className="size-4" />
               <span>“{query.trim()}” so‘zini lug‘atdan qidirish</span>
             </button>
           )}

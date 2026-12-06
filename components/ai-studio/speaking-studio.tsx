@@ -12,6 +12,7 @@ import {
   Chip,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Textarea,
   Toast,
 } from "@/components/lummeo";
@@ -105,8 +106,11 @@ export function SpeakingStudio() {
     <Shell>
       <div className="mx-auto max-w-4xl space-y-6 pb-12">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-            🎙️ Sprechen (Talaffuz va Gapirish)
+          <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+            <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+              <LummeoIcon name="mic" className="size-5" />
+            </span>
+            Talaffuz va Gapirish (Sprechen)
           </h1>
           <p className="text-sm text-[var(--lm-ink-secondary)]">
             Vorstellen, Bitten va Planen mashqlari · Har bir so‘z bo‘yicha
@@ -171,7 +175,8 @@ export function SpeakingStudio() {
               variant="secondary"
               onClick={() => playGermanAudio(selectedTask.targetSentenceDe, "slow")}
             >
-              🔊 Namunani eshitish
+              <LummeoIcon name="volume" className="size-4" />
+              Namunani eshitish
             </LummeoButton>
           </div>
 
@@ -185,7 +190,8 @@ export function SpeakingStudio() {
               variant={recording ? "destructive" : "primary"}
               onClick={() => void toggleRecording()}
             >
-              {recording ? "⏹ To‘xtatish" : "🎙️ Ovoz yozish"}
+              <LummeoIcon name={recording ? "stop" : "mic"} className="size-4" />
+              {recording ? "To‘xtatish" : "Ovoz yozish"}
             </LummeoButton>
 
             <VoiceInputButton
@@ -257,9 +263,24 @@ export function SpeakingStudio() {
                 Natija: {result.overallScore}%
               </h3>
               <div className="flex gap-1.5 text-[11px] font-bold">
-                <Chip selected={false}>🟢 Aniq</Chip>
-                <Chip selected={false}>🟡 O‘rtacha</Chip>
-                <Chip selected={false}>🔴 Qayta mashq</Chip>
+                <Chip selected={false}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-[#22A06B]" />
+                    Aniq
+                  </span>
+                </Chip>
+                <Chip selected={false}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-[#F59E0B]" />
+                    O‘rtacha
+                  </span>
+                </Chip>
+                <Chip selected={false}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-[#F4607A]" />
+                    Qayta mashq
+                  </span>
+                </Chip>
               </div>
             </div>
 

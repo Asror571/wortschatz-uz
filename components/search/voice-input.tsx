@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { LummeoIcon } from "@/components/lummeo";
 import { cn } from "@/lib/utils";
 
 interface SpeechRecognitionEventLike {
@@ -106,7 +107,7 @@ export function VoiceInputButton({
         className,
       )}
     >
-      🎙️
+      <LummeoIcon name="mic" className="size-5" />
     </button>
   );
 }

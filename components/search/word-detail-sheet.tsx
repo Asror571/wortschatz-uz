@@ -10,6 +10,7 @@ import {
   Input,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Modal,
   SegmentedControl,
   Textarea,
@@ -117,7 +118,7 @@ export function WordDetailContent({
             onClick={onClose}
             className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
           >
-            ✕
+            <LummeoIcon name="close" className="size-5" />
           </button>
         ) : null}
       </div>
@@ -135,7 +136,8 @@ export function WordDetailContent({
             )
           }
         >
-          🔊 Oddiy
+          <LummeoIcon name="volume" className="size-4" />
+          Oddiy
         </LummeoButton>
         <LummeoButton
           size="sm"
@@ -147,7 +149,8 @@ export function WordDetailContent({
             )
           }
         >
-          🐢 Sekin
+          <LummeoIcon name="slow" className="size-4" />
+          Sekin
         </LummeoButton>
         <LummeoButton
           size="sm"
@@ -157,11 +160,12 @@ export function WordDetailContent({
             setToastMsg(
               saved
                 ? "So‘z saqlanganlardan olib tashlandi"
-                : "“So‘zlarim” ro‘yxatiga saqlandi (Box 0)",
+                : "“So‘zlarim” ro‘yxatiga saqlandi",
             );
           }}
         >
-          {saved ? "★ Saqlangan" : "☆ Saqlash"}
+          <LummeoIcon name={saved ? "starFilled" : "star"} className="size-4" />
+          {saved ? "Saqlangan" : "Saqlash"}
         </LummeoButton>
       </div>
 
@@ -218,8 +222,9 @@ export function WordDetailContent({
 
           {/* Memory tip */}
           <div className="rounded-[16px] border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)] p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
-              💡 Eslab qolish siri
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+              <LummeoIcon name="lightbulb" className="size-3.5" />
+              Eslab qolish siri
             </p>
             <p className="mt-1 text-sm text-[var(--lm-ink)]">
               {word.memoryTipUz}
@@ -249,9 +254,9 @@ export function WordDetailContent({
                     type="button"
                     aria-label="Misolni eshitish"
                     onClick={() => playGermanAudio(ex.de, "normal")}
-                    className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-sm cursor-pointer"
+                    className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer"
                   >
-                    🔊
+                    <LummeoIcon name="volume" className="size-4" />
                   </button>
                 </div>
               ))}
@@ -398,9 +403,9 @@ export function WordDetailContent({
                   type="button"
                   aria-label={`${col.de} birikmasini eshitish`}
                   onClick={() => playGermanAudio(col.de, "normal")}
-                  className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] cursor-pointer"
+                  className="grid size-10 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer"
                 >
-                  🔊
+                  <LummeoIcon name="volume" className="size-4" />
                 </button>
               </div>
             ))
@@ -419,7 +424,8 @@ export function WordDetailContent({
           variant="secondary"
           onClick={() => setGroupOpen(true)}
         >
-          📁 Guruhga qo‘shish
+          <LummeoIcon name="folder" className="size-4" />
+          Guruhga qo‘shish
         </LummeoButton>
         <LummeoButton
           size="sm"
@@ -427,18 +433,20 @@ export function WordDetailContent({
           onClick={() => {
             onToggleMastered();
             setToastMsg(
-              mastered ? "Yodlangan holati bekor qilindi" : "Yodlangan deb belgilandi ✓",
+              mastered ? "Yodlangan holati bekor qilindi" : "Yodlangan deb belgilandi",
             );
           }}
         >
-          {mastered ? "✓ Yodlangan" : "Yodlandi"}
+          <LummeoIcon name="check" className="size-4" />
+          {mastered ? "Yodlangan" : "Yodlandi"}
         </LummeoButton>
         <LummeoButton
           size="sm"
           variant="ghost"
           onClick={() => setReportOpen(true)}
         >
-          🚩 Xato xabar berish
+          <LummeoIcon name="flag" className="size-4" />
+          Xato xabar berish
         </LummeoButton>
       </div>
 

@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { LumiMascot, type LumiPose } from "./lumi-mascot";
 import { LummeoButton } from "./primitives";
+import { LummeoIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
 /* BottomSheet                                                                */
@@ -341,7 +342,7 @@ export function OfflineBanner({
       )}
     >
       <span className="flex items-center gap-2">
-        <span aria-hidden="true">📡</span>
+        <LummeoIcon name="wifiOff" className="size-4 shrink-0" />
         <span>{message}</span>
       </span>
       {onRetry ? (
@@ -385,9 +386,9 @@ export function LockedItem({
       <div className="flex items-center gap-3 min-w-0">
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-border)] text-base"
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-border)] text-[var(--lm-ink-muted)]"
         >
-          🧭
+          <LummeoIcon name="lock" className="size-4" />
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-[var(--lm-ink)]">

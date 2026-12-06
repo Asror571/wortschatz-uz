@@ -36,6 +36,7 @@ import {
   Input,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   Modal,
   Textarea,
   Toast,
@@ -224,7 +225,7 @@ export function MyWordsHub() {
               So‘zlarim
             </h1>
             <p className="text-sm text-[var(--lm-ink-secondary)]">
-              Leitner takrorlash tizimi, guruhlar va 3D kartochkalar
+              Saqlangan so‘zlaringizni guruhlang va kartochkalar bilan takrorlang
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -233,14 +234,16 @@ export function MyWordsHub() {
               variant="secondary"
               onClick={() => setImportModalOpen(true)}
             >
-              📋 Ro‘yxatdan import
+              <LummeoIcon name="upload" className="size-4" />
+              Ro‘yxatdan import
             </LummeoButton>
             <LummeoButton
               size="sm"
               variant="primary"
               onClick={startDailyReview}
             >
-              ⚡ Mashq qilish ({dailyQueue.dueCount || savedWords.length})
+              <LummeoIcon name="bolt" className="size-4" />
+              Mashq qilish ({dailyQueue.dueCount || savedWords.length})
             </LummeoButton>
           </div>
         </div>
@@ -254,26 +257,26 @@ export function MyWordsHub() {
         )}
 
         {/* 3 CONNECTED PIPELINE CARDS (O'rganilyapti -> O'rganildi -> Unutilmaydi) */}
-        <section aria-label="Leitner bosqichlari" className="grid gap-3 md:grid-cols-3">
+        <section aria-label="Takrorlash bosqichlari" className="grid gap-3 md:grid-cols-3">
           {[
             {
               key: "organilyapti",
               title: "O‘rganilyapti",
-              sub: "Box 0–1 · Har kuni",
+              sub: "Har kuni takrorlanadi",
               count: stageSummary.organilyapti,
               accent: "border-l-4 border-l-[#F59E0B]",
             },
             {
               key: "organildi",
               title: "O‘rganildi",
-              sub: "Box 2 · 3–4 kunda",
+              sub: "3–4 kunda takrorlanadi",
               count: stageSummary.organildi,
               accent: "border-l-4 border-l-[#4F46E5]",
             },
             {
               key: "unutilmaydi",
               title: "Unutilmaydi",
-              sub: `Box 3 · 7–14 kunda (${stageSummary.mastered} yodlandi)`,
+              sub: `Mustahkam yodlangan (${stageSummary.mastered})`,
               count: stageSummary.unutilmaydi,
               accent: "border-l-4 border-l-[#22A06B]",
             },
@@ -300,8 +303,9 @@ export function MyWordsHub() {
         <LummeoCard padding="md" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-sm font-bold text-[var(--lm-ink)]">
-                📅 Takrorlash taqvimi · Bugun: {calendar[0]?.dueCount ?? dailyQueue.dueCount} ta so‘z
+              <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
+                <LummeoIcon name="calendar" className="size-4 text-[var(--lm-primary)]" />
+                Takrorlash taqvimi · Bugun: {calendar[0]?.dueCount ?? dailyQueue.dueCount} ta so‘z
               </p>
               <p className="text-xs text-[var(--lm-ink-muted)]">
                 Keyingi 7 kunlik takrorlash rejasi
@@ -310,9 +314,10 @@ export function MyWordsHub() {
             <button
               type="button"
               onClick={() => void requestWebReminderPermission()}
-              className="min-h-[38px] rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 text-xs font-bold text-[var(--lm-primary)] cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 text-xs font-bold text-[var(--lm-primary)] cursor-pointer"
             >
-              🔔 Eslatmani yoqish
+              <LummeoIcon name="bell" className="size-3.5" />
+              Eslatmani yoqish
             </button>
           </div>
           <div className="grid grid-cols-7 gap-1.5">
@@ -343,8 +348,9 @@ export function MyWordsHub() {
             className="flex flex-wrap items-center justify-between gap-3 border-[var(--lm-danger)]/35 bg-[var(--lm-danger-soft)]"
           >
             <div>
-              <p className="font-display text-base font-bold text-[var(--lm-ink)]">
-                🎯 Xatolar ustida ishlash ({difficultWords.length} ta qiyin so‘z)
+              <p className="inline-flex items-center gap-1.5 font-display text-base font-bold text-[var(--lm-ink)]">
+                <LummeoIcon name="target" className="size-4 text-[var(--lm-danger)]" />
+                Xatolar ustida ishlash ({difficultWords.length} ta qiyin so‘z)
               </p>
               <p className="text-xs text-[var(--lm-ink-secondary)]">
                 2+ marta xato qilingan so‘zlarni alohida mustahkamlang.
@@ -363,8 +369,9 @@ export function MyWordsHub() {
         {/* GROUPS SECTION */}
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-              📁 So‘z guruhlari ({groups.length})
+            <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+              <LummeoIcon name="folder" className="size-4 text-[var(--lm-primary)]" />
+              So‘z guruhlari ({groups.length})
             </h2>
             <LummeoButton
               size="sm"
@@ -376,7 +383,8 @@ export function MyWordsHub() {
                 setGroupModalOpen(true);
               }}
             >
-              + Yangi guruh
+              <LummeoIcon name="plus" className="size-4" />
+              Yangi guruh
             </LummeoButton>
           </div>
 
@@ -416,9 +424,9 @@ export function MyWordsHub() {
                         setGroupColor(grp.color);
                         setGroupModalOpen(true);
                       }}
-                      className="grid size-9 min-h-[36px] min-w-[36px] place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-xs cursor-pointer"
+                      className="grid size-9 min-h-[36px] min-w-[36px] place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] cursor-pointer"
                     >
-                      ✏️
+                      <LummeoIcon name="edit" className="size-4" />
                     </button>
                     <button
                       type="button"
@@ -428,9 +436,9 @@ export function MyWordsHub() {
                         setActiveGroupId(null);
                         setToastMsg("Guruh o‘chirildi");
                       }}
-                      className="grid size-9 min-h-[36px] min-w-[36px] place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-xs cursor-pointer"
+                      className="grid size-9 min-h-[36px] min-w-[36px] place-items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-danger)] cursor-pointer"
                     >
-                      🗑
+                      <LummeoIcon name="trash" className="size-4" />
                     </button>
                   </>
                 )}
@@ -475,7 +483,7 @@ export function MyWordsHub() {
               >
                 <option value="recent">Oxirgi qo‘shilgan</option>
                 <option value="alpha">Alifbo (A–Z)</option>
-                <option value="box">Leitner qutisi</option>
+                <option value="box">Yodlash darajasi</option>
               </select>
 
               {visibleWords.length > 0 && (
@@ -490,7 +498,8 @@ export function MyWordsHub() {
                     )
                   }
                 >
-                  🃏 Flashcards ({selectedIds.length || visibleWords.length})
+                  <LummeoIcon name="cards" className="size-4" />
+                  Kartochkalar ({selectedIds.length || visibleWords.length})
                 </LummeoButton>
               )}
             </div>
@@ -583,7 +592,7 @@ export function MyWordsHub() {
                             {w.lemma}
                           </span>
                           <Badge tone={w.mastered ? "success" : "indigo"}>
-                            {w.mastered ? "Yodlangan" : `Box ${w.box}`}
+                            {w.mastered ? "Yodlangan" : "O‘rganilmoqda"}
                           </Badge>
                         </div>
                         <p className="mt-1 truncate text-xs font-medium text-[var(--lm-ink-secondary)]">
@@ -600,9 +609,9 @@ export function MyWordsHub() {
                           "normal",
                         )
                       }
-                      className="grid size-9 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] cursor-pointer"
+                      className="grid size-9 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)] cursor-pointer"
                     >
-                      🔊
+                      <LummeoIcon name="volume" className="size-4" />
                     </button>
                   </LummeoCard>
                 );
@@ -616,7 +625,8 @@ export function MyWordsHub() {
               href="/vocabulary"
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--lm-primary)] hover:underline"
             >
-              📚 Mavzular, Top 3000, Artikllar va Imtihon so‘zlari (Redemittel) →
+              <LummeoIcon name="book" className="size-4" />
+              Mavzular, Top 3000 va Artikllar bo‘limi →
             </Link>
           </div>
         </section>

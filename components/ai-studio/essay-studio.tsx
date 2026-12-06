@@ -11,6 +11,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
   SegmentedControl,
   Textarea,
@@ -187,8 +188,11 @@ export function EssayStudio() {
       <div className="mx-auto max-w-4xl space-y-6 pb-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-              ✍️ AI Insho (Schreiben)
+            <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+              <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                <LummeoIcon name="pen" className="size-5" />
+              </span>
+              Insho tekshiruvi (Schreiben)
             </h1>
             <p className="text-sm text-[var(--lm-ink-secondary)]">
               Darajangizga mos tekshiruv, xatolarni ajratib ko‘rsatish va o‘zbekcha
@@ -312,8 +316,9 @@ export function EssayStudio() {
             {/* History */}
             {history.length > 0 && (
               <div className="space-y-3 pt-2">
-                <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-                  🕘 Avvalgi insholarim ({history.length})
+                <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+                  <LummeoIcon name="clock" className="size-4 text-[var(--lm-primary)]" />
+                  Avvalgi insholarim ({history.length})
                 </h2>
                 <div className="grid gap-2.5">
                   {history.slice(0, 5).map((h) => (
@@ -414,7 +419,8 @@ export function EssayStudio() {
               disabled={text.trim().length < selectedTopic.minChars}
               onClick={() => void submitEssay()}
             >
-              ✨ AI bilan tekshirish
+              <LummeoIcon name="sparkles" className="size-4" />
+              AI bilan tekshirish
             </LummeoButton>
           </div>
         )}
@@ -448,7 +454,8 @@ export function EssayStudio() {
                     setActiveBubble(null);
                   }}
                 >
-                  ✏️ Qayta yozish
+                  <LummeoIcon name="edit" className="size-4" />
+                  Qayta yozish
                 </LummeoButton>
               </div>
 
@@ -559,8 +566,9 @@ export function EssayStudio() {
 
             {result.grammar_tips_uz.length > 0 && (
               <LummeoCard padding="md" className="space-y-2">
-                <p className="text-sm font-bold text-[var(--lm-ink)]">
-                  💡 Grammatik tavsiyalar
+                <p className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
+                  <LummeoIcon name="lightbulb" className="size-4 text-[var(--lm-amber)]" />
+                  Grammatik tavsiyalar
                 </p>
                 <ul className="list-disc space-y-1 pl-5 text-xs leading-5 text-[var(--lm-ink-secondary)]">
                   {result.grammar_tips_uz.map((tip, i) => (

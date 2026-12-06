@@ -9,6 +9,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
 } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
@@ -72,7 +73,7 @@ export function FlashcardMode({
         </h2>
         <p className="text-sm text-[var(--lm-ink-secondary)]">
           {words.length} ta kartochkadan <strong>{knownCount}</strong> tasini
-          bildingiz. Leitner qutilari yangilandi.
+          bildingiz. Takrorlash jadvali yangilandi.
         </p>
         <LummeoButton size="lg" fullWidth onClick={onClose}>
           So‘zlarimga qaytish
@@ -150,7 +151,9 @@ export function FlashcardMode({
             ) : null}
             <div className="mt-4 flex gap-2">
               <Badge tone="neutral">{current.cefr}</Badge>
-              <Badge tone="indigo">Box {current.box}</Badge>
+              <Badge tone="indigo">
+                {current.mastered ? "Yodlangan" : "Takrorlash"}
+              </Badge>
             </div>
             <button
               type="button"
@@ -163,9 +166,10 @@ export function FlashcardMode({
                   "normal",
                 );
               }}
-              className="mt-4 min-h-[44px] rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-4 text-sm font-bold text-[var(--lm-primary)] cursor-pointer"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-4 text-sm font-bold text-[var(--lm-primary)] cursor-pointer"
             >
-              🔊 Eshitish
+              <LummeoIcon name="volume" className="size-4" />
+              Eshitish
             </button>
           </div>
 
@@ -197,14 +201,15 @@ export function FlashcardMode({
           size="lg"
           onClick={() => grade(false)}
         >
-          ← Yana (Box 1)
+          Yana takrorlash
         </LummeoButton>
         <LummeoButton
           variant="primary"
           size="lg"
           onClick={() => grade(true)}
         >
-          Bilaman ✓ →
+          <LummeoIcon name="check" className="size-4" />
+          Bilaman
         </LummeoButton>
       </div>
     </div>
