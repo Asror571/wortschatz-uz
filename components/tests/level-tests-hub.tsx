@@ -845,7 +845,7 @@ export function LevelTestsHub() {
                       {finalResult.diagnostics.weakTopics.map((wt) => (
                         <div
                           key={wt.topicId}
-                          className="flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/40 bg-[#FFFBEB]/70 p-3.5 dark:bg-[#3F2D16]/40"
+                          className="flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/40 bg-[var(--lm-surface-muted)] p-3.5"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-2">
@@ -860,7 +860,7 @@ export function LevelTestsHub() {
                           </div>
                           <Link
                             href={wt.reviewHref}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--lm-primary)] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--indigo)] hover:underline"
                           >
                             {wt.reviewCtaUz}
                             <LummeoIcon name="arrowRight" className="size-3.5" />

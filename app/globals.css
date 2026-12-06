@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 @import "../packages/ui-tokens/css-vars.css";
 @import "./design-tokens.css";
 @import "./design-system.css";
