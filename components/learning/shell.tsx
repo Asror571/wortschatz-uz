@@ -39,7 +39,7 @@ const desktopExtraNavigation: {
 ];
 
 function isTabActive(href: string, path: string): boolean {
-  if (href === "/") return path === "/";
+  if (href === "/") return path === "/" || path === "/tg";
   if (href === "/words")
     return path.startsWith("/words") || path.startsWith("/vocabulary");
   if (href === "/search")
@@ -466,7 +466,7 @@ export function Shell({
           className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
             immersive
               ? "py-4 max-w-[900px]"
-              : "py-6 pb-28 md:py-8 md:pb-12 max-w-[1440px]"
+              : "py-5 pb-[calc(96px+env(safe-area-inset-bottom))] md:py-8 md:pb-12 max-w-[1440px]"
           }`}
         >
           {/* Pending merge alert */}
@@ -547,11 +547,11 @@ export function Shell({
         </div>
       </div>
 
-      {/* MOBILE FLOATING BOTTOM TAB BAR (Phones < 768px) */}
+      {/* MOBILE FLOATING BOTTOM TAB BAR (Phones < 768px & Telegram Mini App) */}
       {!immersive && (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 grid grid-cols-5 gap-1 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-glass)] backdrop-blur-lg p-1.5 md:hidden shadow-[var(--lm-shadow-floating)]"
+          className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 grid grid-cols-5 gap-1 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-glass)] backdrop-blur-lg p-1.5 md:hidden shadow-[var(--lm-shadow-floating)] touch-manipulation"
         >
           {navigation.map(({ href, uzLabel, icon, badgeDot }) => {
             const active = isTabActive(href, path);

@@ -4,6 +4,7 @@ import {
   GERMAN_ENRICHMENT,
   type WordEnrichment,
 } from "@/lib/search/german-search";
+import { ALL_ROADMAP_LESSONS } from "@/lib/roadmap/curriculum";
 import {
   prepareSearchIndex,
   searchPreparedIndex,
@@ -230,6 +231,34 @@ for (const entry of [...CORE_EXTRA_WORDS, ...GERMAN_ENRICHMENT]) {
   const key = entry.lemma.toLowerCase();
   if (!ALL_ENRICHED.has(key)) {
     ALL_ENRICHED.set(key, entry);
+  }
+}
+
+// Merge every Roadmap A0–C1 curriculum word into the search dictionary
+const POS_UZ: Record<string, WordEnrichment["pos"]> = {
+  noun: "Ot (Nomen)",
+  verb: "Fe’l (Verb)",
+  adj: "Sifat (Adjektiv)",
+  phrase: "Ibora (Ausdruck)",
+};
+for (const lesson of ALL_ROADMAP_LESSONS) {
+  for (const w of lesson.words) {
+    const key = w.lemma.toLowerCase();
+    if (!ALL_ENRICHED.has(key)) {
+      ALL_ENRICHED.set(key, {
+        lemma: w.lemma,
+        article: w.article ?? undefined,
+        pos: POS_UZ[w.pos] ?? "Ibora (Ausdruck)",
+        cefr: w.level === "A0" ? "A1" : w.level,
+        status: "reviewed",
+        uzbek: w.translationUz,
+        ipa: w.ipa,
+        examples: [{ de: w.exampleDe, uz: w.exampleUz }],
+        collocations: [],
+        synonyms: [],
+        antonyms: [],
+      });
+    }
   }
 }
 

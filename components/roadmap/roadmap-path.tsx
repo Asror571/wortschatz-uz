@@ -145,7 +145,7 @@ export function RoadmapPath() {
   return (
     <Shell>
       <div className="mx-auto max-w-3xl space-y-6 pb-10">
-        {/* Top Controls: Level Dropdown + % complete + Bugungi dars */}
+        {/* Top Controls: Touch-friendly Level Pills + % complete + Bugungi dars */}
         <LummeoCard padding="md" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -157,32 +157,41 @@ export function RoadmapPath() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="sr-only" htmlFor="roadmap-level-select">
-                Daraja tanlash
-              </label>
-              <select
-                id="roadmap-level-select"
-                value={level}
-                onChange={(e) => setLevel(e.target.value as CefrLevelCode)}
-                className="min-h-[44px] rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-3.5 text-sm font-bold text-[var(--lm-ink)] cursor-pointer"
-              >
-                {LEVELS.map((lv) => (
-                  <option key={lv} value={lv}>
-                    {lv} daraja
-                  </option>
-                ))}
-              </select>
+            <LummeoButton
+              size="sm"
+              variant="amber"
+              onClick={jumpToTodaysLesson}
+            >
+              <LummeoIcon name="target" className="size-4" />
+              Bugungi dars
+            </LummeoButton>
+          </div>
 
-              <LummeoButton
-                size="sm"
-                variant="amber"
-                onClick={jumpToTodaysLesson}
-              >
-                <LummeoIcon name="target" className="size-4" />
-                Bugungi dars
-              </LummeoButton>
-            </div>
+          {/* 1-tap Mobile & Desktop CEFR Level Selector */}
+          <div
+            role="tablist"
+            aria-label="Daraja tanlash"
+            className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+          >
+            {LEVELS.map((lv) => {
+              const active = level === lv;
+              return (
+                <button
+                  key={lv}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setLevel(lv)}
+                  className={`min-h-[44px] min-w-[54px] shrink-0 rounded-2xl border px-3.5 text-sm font-bold transition-all active:scale-95 cursor-pointer touch-manipulation ${
+                    active
+                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white shadow-xs"
+                      : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]/50"
+                  }`}
+                >
+                  {lv}
+                </button>
+              );
+            })}
           </div>
 
           <div className="space-y-1.5">
@@ -235,12 +244,12 @@ export function RoadmapPath() {
                 const rec = progressMap[lesson.id];
                 const isDownloaded = downloadedIds.includes(lesson.id);
 
-                // Gentle winding S-curve offset
+                // Gentle winding S-curve offset (mobile-safe)
                 const offsetClass =
                   idx % 4 === 1
-                    ? "translate-x-10 sm:translate-x-14"
+                    ? "translate-x-5 sm:translate-x-12"
                     : idx % 4 === 3
-                      ? "-translate-x-10 sm:-translate-x-14"
+                      ? "-translate-x-5 sm:-translate-x-12"
                       : "";
 
                 const hexStatus =

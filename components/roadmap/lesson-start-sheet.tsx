@@ -86,6 +86,26 @@ export function LessonStartSheet({
           </button>
         </div>
 
+        {/* Vocabulary preview pills */}
+        {lesson.words.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {lesson.words.slice(0, 6).map((w) => (
+              <span
+                key={w.id}
+                className="rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--lm-ink)]"
+              >
+                {w.article ? `${w.article} ` : ""}
+                {w.lemma}
+              </span>
+            ))}
+            {lesson.words.length > 6 && (
+              <span className="rounded-xl bg-[var(--lm-primary-soft)] px-2.5 py-1 text-xs font-bold text-[var(--lm-primary)]">
+                +{lesson.words.length - 6} so‘z
+              </span>
+            )}
+          </div>
+        )}
+
         {/* LOCKED VARIANT */}
         {status === "locked" ? (
           <div className="space-y-4">
