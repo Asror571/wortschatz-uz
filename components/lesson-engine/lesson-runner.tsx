@@ -20,6 +20,10 @@ import {
   isLessonPassed,
 } from "@/packages/gamification";
 import {
+  enqueueWrongWordsForSrs,
+  recordLearningActivity,
+} from "@/lib/retention/streak-xp-srs";
+import {
   ArticleChip,
   Badge,
   LumiMascot,
@@ -121,6 +125,9 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         activityKind: "lesson",
       });
       saveLessonCompletionLocal(lesson.id, accuracy, stars, xp.cappedTotal);
+      recordLearningActivity({ xpEarned: xp.cappedTotal });
+      const missedItems = lesson.words.filter((w) => nextWrongs.includes(w.id));
+      enqueueWrongWordsForSrs(missedItems);
       clearAutosavedSession(lesson.id);
       void flushPendingLessonEvents();
       setElapsedSec(Math.max(1, Math.round((Date.now() - startedAtMs) / 1000)));

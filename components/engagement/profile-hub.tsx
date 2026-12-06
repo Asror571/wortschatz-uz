@@ -12,6 +12,7 @@ import {
 } from "@/packages/gamification";
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
 import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
+import { loadRetentionSnapshot } from "@/lib/retention/streak-xp-srs";
 import {
   Badge,
   Input,
@@ -53,29 +54,48 @@ export function ProfileHub() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const wordsCount = loadSavedSearchWords().length;
-    const progressRecords = Object.values(loadRoadmapProgress());
-    const lessonsCount = progressRecords.length;
-    const computedXp = wordsCount * 10 + lessonsCount * 35;
-    const activeStreak = lessonsCount > 0 || wordsCount > 0 ? 1 : 0;
+    const syncProfile = () => {
+      const wordsCount = loadSavedSearchWords().length;
+      const progressRecords = Object.values(loadRoadmapProgress());
+      const lessonsCount = progressRecords.length;
+      const retention = loadRetentionSnapshot();
+      const computedXp = Math.max(
+        wordsCount * 10 + lessonsCount * 35,
+        retention.totalXp,
+      );
+      const activeStreak = Math.max(
+        retention.streak,
+        lessonsCount > 0 || wordsCount > 0 ? 1 : 0,
+      );
 
-    const newly = evaluateNewAchievements(
-      {
-        streakDays: activeStreak,
-        learnedWordsCount: wordsCount,
-        articlesCorrectCount: wordsCount,
-        essaysSubmittedCount: 0,
-        lessonsCompletedCount: lessonsCount,
-        perfectLessonsCount: progressRecords.filter((r) => r.bestScore === 100).length,
-      },
-      [],
-    );
-    queueMicrotask(() => {
+      const newly = evaluateNewAchievements(
+        {
+          streakDays: activeStreak,
+          learnedWordsCount: wordsCount,
+          articlesCorrectCount: wordsCount,
+          essaysSubmittedCount: 0,
+          lessonsCompletedCount: Math.max(lessonsCount, retention.todayLessons),
+          perfectLessonsCount: progressRecords.filter((r) => r.bestScore === 100)
+            .length,
+        },
+        [],
+      );
       setTotalXp(computedXp);
       setStreakDays(activeStreak);
-      setTodayMin(Math.min(dailyGoalMin, lessonsCount * 5 + Math.min(5, wordsCount)));
+      setFreezes(retention.freezes);
+      setTodayMin(
+        Math.min(
+          dailyGoalMin,
+          retention.todayLessons * 5 + Math.min(5, wordsCount),
+        ),
+      );
       setUnlockedSlugs(newly.map((a) => a.slug));
-    });
+    };
+
+    queueMicrotask(syncProfile);
+    window.addEventListener("lummeo:retention-updated", syncProfile);
+    return () =>
+      window.removeEventListener("lummeo:retention-updated", syncProfile);
   }, [dailyGoalMin]);
 
   useEffect(() => {

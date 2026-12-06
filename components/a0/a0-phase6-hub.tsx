@@ -6,6 +6,7 @@ import { Shell } from "@/components/learning/shell";
 import a0CurriculumRaw from "@/data/a0_curriculum.json";
 import { A0_ALPHABET, type A0AlphabetLetter } from "@/lib/a0/phase6-curriculum";
 import { saveLessonCompletionLocal } from "@/lib/roadmap/progress-store";
+import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 import { evaluateGermanTyping } from "@/packages/gamification";
 import {
   AnswerOption,
@@ -223,6 +224,7 @@ export function A0Phase6Hub() {
     };
     setProgress(updated);
     saveA0Progress(updated);
+    recordLearningActivity({ xpEarned: alreadyDone ? 10 : 25 });
 
     // Sync with Roadmap A0 progress
     saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25);

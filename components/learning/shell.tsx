@@ -12,6 +12,10 @@ import { CommandPalette, LummeoIcon, PageTransition } from "@/components/lummeo"
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
+import {
+  getLocalSrsDueCount,
+  loadRetentionSnapshot,
+} from "@/lib/retention/streak-xp-srs";
 
 const navigation: {
   href: string;
@@ -85,7 +89,32 @@ export function Shell({
 
   const focus = path === "/study/session";
 
-  // Streak calculation
+  // Live local retention (Streak + XP + real SRS due count across A0, Roadmap, So‘zlarim)
+  const [localRetention, setLocalRetention] = useState({
+    streak: 0,
+    totalXp: 0,
+    srsDue: 0,
+  });
+
+  useEffect(() => {
+    const syncLocal = () => {
+      const snap = loadRetentionSnapshot();
+      setLocalRetention({
+        streak: snap.streak,
+        totalXp: snap.totalXp,
+        srsDue: getLocalSrsDueCount(),
+      });
+    };
+    queueMicrotask(syncLocal);
+    window.addEventListener("lummeo:retention-updated", syncLocal);
+    window.addEventListener("lummeo:saved-words-updated", syncLocal);
+    return () => {
+      window.removeEventListener("lummeo:retention-updated", syncLocal);
+      window.removeEventListener("lummeo:saved-words-updated", syncLocal);
+    };
+  }, []);
+
+  // Streak calculation (combines server + live local activity)
   const activeDays = useMemo(
     () =>
       catalog?.user
@@ -94,8 +123,8 @@ export function Shell({
     [catalog, events],
   );
   const streak = useMemo(
-    () => currentStreak(activeDays, new Date(now)),
-    [activeDays, now],
+    () => Math.max(currentStreak(activeDays, new Date(now)), localRetention.streak),
+    [activeDays, now, localRetention.streak],
   );
 
   const xpQuery = useQuery<{ totalXp: number }>({
@@ -111,7 +140,7 @@ export function Shell({
 
   const xp = useMemo(() => {
     if (catalog?.user && typeof xpQuery.data?.totalXp === "number") {
-      return xpQuery.data.totalXp;
+      return Math.max(xpQuery.data.totalXp, localRetention.totalXp);
     }
     const learnedCount =
       catalog?.words.filter((w) => {
@@ -120,15 +149,16 @@ export function Shell({
           st && (st.mastered || st.box > 1 || st.correct_streak > 0),
         );
       }).length ?? 0;
-    return (
-      learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT
-    );
+    const computed =
+      learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT;
+    return Math.max(computed, localRetention.totalXp);
   }, [
     catalog?.user,
     catalog?.words,
     states,
     events.length,
     xpQuery.data?.totalXp,
+    localRetention.totalXp,
   ]);
 
   // Theme toggle state (light / dark / system) + Command Palette (Cmd/Ctrl+K)
@@ -164,10 +194,13 @@ export function Shell({
     .sort()
     .join(" / ");
 
-  const due =
-    catalog?.words.filter(
-      (w) => states[w.id] && Date.parse(states[w.id].due_at) <= now,
-    ).length ?? 0;
+  const due = useMemo(() => {
+    const serverDue =
+      catalog?.words.filter(
+        (w) => states[w.id] && Date.parse(states[w.id].due_at) <= now,
+      ).length ?? 0;
+    return Math.max(serverDue, localRetention.srsDue);
+  }, [catalog?.words, states, now, localRetention.srsDue]);
 
   // Breadcrumbs text based on current route
   const breadcrumb = useMemo(() => {
