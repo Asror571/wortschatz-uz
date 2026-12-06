@@ -318,6 +318,13 @@ export function SettingsHub() {
               <LummeoIcon name="shield" className="size-4" />
               Maxfiylik siyosati
             </Link>
+            <Link
+              href="/about"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border)] px-4 text-xs font-bold text-[var(--lm-ink-secondary)]"
+            >
+              <LummeoIcon name="book" className="size-4" />
+              Ilova haqida
+            </Link>
           </div>
 
           <div className="space-y-2 pt-2">
