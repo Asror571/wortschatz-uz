@@ -150,9 +150,9 @@ export function CleanHome() {
         {/* SECONDARY PRACTICE STRIP */}
         <section aria-label="Qo‘shimcha mashqlar" className="grid gap-3 sm:grid-cols-3">
           {[
+            { href: "/tutor", icon: "sparkles" as const, title: "AI Repetitor", sub: "Grammatika va rolli suhbat" },
             { href: "/ai-essay", icon: "pen" as const, title: "AI Insho", sub: "Yozma xatolarni tekshirish" },
             { href: "/speaking", icon: "mic" as const, title: "Sprechen", sub: "Talaffuz mashqi" },
-            { href: "/vocabulary", icon: "book" as const, title: "Lug‘at kutubxonasi", sub: "Mavzular va artikllar" },
           ].map((extra) => (
             <Link key={extra.href} href={extra.href} className="block">
               <LummeoCard

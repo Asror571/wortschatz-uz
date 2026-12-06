@@ -240,7 +240,13 @@ export function Shell({
         subtitle: "A1–B2 mashq va diagnostika",
       };
     }
-    if (path.startsWith("/essay")) {
+    if (path.startsWith("/tutor")) {
+      return {
+        title: "AI Repetitor",
+        subtitle: "Grammatika savollari va rolli suhbat",
+      };
+    }
+    if (path.startsWith("/essay") || path.startsWith("/ai-essay")) {
       return {
         title: "Insho tekshiruvi",
         subtitle: "Yozma mashq va xatolar tahlili",
