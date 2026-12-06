@@ -1,9 +1,7 @@
+import a1CurriculumRaw from "@/data/a1_curriculum.json";
 import {
   A0_FAMILY_HOME_WORDS,
   A0_GREETINGS_WORDS,
-  A1_CITY_TRANSPORT_WORDS,
-  A1_FAMILY_FRIENDS_WORDS,
-  A1_FOOD_SHOPPING_WORDS,
   A2_HEALTH_TRAVEL_WORDS,
   A2_WORK_CAREER_WORDS,
   A2_WORK_LISTENING,
@@ -362,6 +360,37 @@ function makeStandardActivities(
   return base;
 }
 
+interface RawA1Unit {
+  id: string;
+  level: "A1";
+  order: number;
+  titleUz: string;
+  titleDe: string;
+  descriptionUz: string;
+  lessons: Array<{
+    id: string;
+    number: number;
+    unitId: string;
+    level: "A1";
+    titleUz: string;
+    titleDe: string;
+    kind: "lesson" | "chest" | "checkpoint";
+    wordCount: number;
+    estimatedMinutes: number;
+    words: LessonWordItem[];
+  }>;
+}
+
+const A1_JSON_UNITS: RoadmapUnit[] = (
+  (a1CurriculumRaw as { units: RawA1Unit[] }).units ?? []
+).map((u) => ({
+  ...u,
+  lessons: u.lessons.map((l) => ({
+    ...l,
+    activities: makeStandardActivities(l.id, l.number === 1),
+  })),
+}));
+
 export const ROADMAP_UNITS: RoadmapUnit[] = [
   {
     id: "a0-u1",
@@ -412,107 +441,7 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
       },
     ],
   },
-  {
-    id: "a1-u1",
-    level: "A1",
-    order: 1,
-    titleUz: "1-bo‘lim: Kundalik hayot va tanishuv",
-    titleDe: "Einheit 1: Alltag & Kennenlernen",
-    descriptionUz: "Salomlashish, artikllar, oila, ovqatlanish va shahar transporti.",
-    lessons: [
-      {
-        id: "a1-u1-l1",
-        number: 1,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "Dars 1: Ilk so‘zlar va artikllar",
-        titleDe: "Lektion 1: Erste Wörter",
-        kind: "lesson",
-        wordCount: LESSON_1_WORDS.length,
-        estimatedMinutes: 6,
-        words: LESSON_1_WORDS,
-        activities: makeStandardActivities("a1-u1-l1", true),
-      },
-      {
-        id: "a1-u1-l2",
-        number: 2,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "Dars 2: Oila va do‘stlar",
-        titleDe: "Lektion 2: Familie & Freunde",
-        kind: "lesson",
-        wordCount: A1_FAMILY_FRIENDS_WORDS.length,
-        estimatedMinutes: 6,
-        words: A1_FAMILY_FRIENDS_WORDS,
-        activities: makeStandardActivities("a1-u1-l2"),
-      },
-      {
-        id: "a1-u1-l3",
-        number: 3,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "Dars 3: Ovqatlanish va xarid",
-        titleDe: "Lektion 3: Essen & Einkaufen",
-        kind: "lesson",
-        wordCount: A1_FOOD_SHOPPING_WORDS.length,
-        estimatedMinutes: 6,
-        words: A1_FOOD_SHOPPING_WORDS,
-        activities: makeStandardActivities("a1-u1-l3"),
-      },
-      {
-        id: "a1-u1-l4",
-        number: 4,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "Dars 4: Shahar va transport",
-        titleDe: "Lektion 4: Stadt & Verkehr",
-        kind: "lesson",
-        wordCount: A1_CITY_TRANSPORT_WORDS.length,
-        estimatedMinutes: 7,
-        words: A1_CITY_TRANSPORT_WORDS,
-        activities: makeStandardActivities("a1-u1-l4"),
-      },
-      {
-        id: "a1-u1-chest-5",
-        number: 5,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "Xazina sandig‘i (+25 XP)",
-        titleDe: "Bonus-Truhe",
-        kind: "chest",
-        wordCount: 6,
-        estimatedMinutes: 3,
-        words: [...A1_FOOD_SHOPPING_WORDS.slice(0, 3), ...A1_CITY_TRANSPORT_WORDS.slice(0, 3)],
-        activities: [
-          {
-            id: "a1-chest-5-q",
-            type: "quiz_de_uz",
-            titleUz: "Tezkor bonus mashq",
-            required: true,
-            config: { questionCount: 4 },
-          },
-        ],
-      },
-      {
-        id: "a1-u1-cp",
-        number: 6,
-        unitId: "a1-u1",
-        level: "A1",
-        titleUz: "1-bo‘lim nazorat testi",
-        titleDe: "Einheit 1 Checkpoint",
-        kind: "checkpoint",
-        wordCount: 10,
-        estimatedMinutes: 8,
-        words: [
-          ...LESSON_1_WORDS.slice(0, 3),
-          ...A1_FAMILY_FRIENDS_WORDS.slice(0, 3),
-          ...A1_FOOD_SHOPPING_WORDS.slice(0, 2),
-          ...A1_CITY_TRANSPORT_WORDS.slice(0, 2),
-        ],
-        activities: makeStandardActivities("a1-u1-cp"),
-      },
-    ],
-  },
+  ...A1_JSON_UNITS,
   {
     id: "a2-u1",
     level: "A2",

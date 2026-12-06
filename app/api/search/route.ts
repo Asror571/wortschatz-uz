@@ -4,6 +4,7 @@ import {
   GERMAN_ENRICHMENT,
   type WordEnrichment,
 } from "@/lib/search/german-search";
+import a0CurriculumRaw from "@/data/a0_curriculum.json";
 import { ALL_ROADMAP_LESSONS } from "@/lib/roadmap/curriculum";
 import {
   prepareSearchIndex,
@@ -258,6 +259,43 @@ for (const lesson of ALL_ROADMAP_LESSONS) {
         synonyms: [],
         antonyms: [],
       });
+    }
+  }
+}
+
+// Merge every A0 JSON curriculum word into the search dictionary as well
+for (const sec of (
+  a0CurriculumRaw as {
+    sections: Array<{
+      lessons: Array<{
+        words: Array<{
+          lemma: string;
+          article: "der" | "die" | "das" | null;
+          translationUz: string;
+          exampleDe: string;
+          exampleUz: string;
+        }>;
+      }>;
+    }>;
+  }
+).sections) {
+  for (const ls of sec.lessons) {
+    for (const w of ls.words) {
+      const key = w.lemma.toLowerCase();
+      if (!ALL_ENRICHED.has(key)) {
+        ALL_ENRICHED.set(key, {
+          lemma: w.lemma,
+          article: w.article ?? undefined,
+          pos: w.article ? "Ot (Nomen)" : "Ibora (Ausdruck)",
+          cefr: "A1",
+          status: "reviewed",
+          uzbek: w.translationUz,
+          examples: [{ de: w.exampleDe, uz: w.exampleUz }],
+          collocations: [],
+          synonyms: [],
+          antonyms: [],
+        });
+      }
     }
   }
 }
