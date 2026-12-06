@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { trackRetentionReturnIfDue } from "@/lib/analytics/lummeo-analytics";
 
 interface PostHogClient {
   init?: (key: string, config: Record<string, unknown>) => void;
@@ -47,6 +48,10 @@ export function PostHogProvider() {
       document.head.appendChild(script);
     }
   }, [pathname]);
+
+  useEffect(() => {
+    trackRetentionReturnIfDue();
+  }, []);
 
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_POSTHOG_KEY) return;

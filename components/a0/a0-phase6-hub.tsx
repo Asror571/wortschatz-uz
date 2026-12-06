@@ -7,6 +7,7 @@ import a0CurriculumRaw from "@/data/a0_curriculum.json";
 import { A0_ALPHABET, type A0AlphabetLetter } from "@/lib/a0/phase6-curriculum";
 import { saveLessonCompletionLocal } from "@/lib/roadmap/progress-store";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
+import { trackLummeoEvent } from "@/lib/analytics/lummeo-analytics";
 import { evaluateGermanTyping } from "@/packages/gamification";
 import {
   AnswerOption,
@@ -205,6 +206,10 @@ export function A0Phase6Hub() {
     setMatchedIds([]);
     setTypedAnswer("");
     setTypingChecked(null);
+    trackLummeoEvent({
+      name: "lesson_started",
+      props: { lesson_id: lesson.id, level: "A0" },
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -224,7 +229,18 @@ export function A0Phase6Hub() {
     };
     setProgress(updated);
     saveA0Progress(updated);
-    recordLearningActivity({ xpEarned: alreadyDone ? 10 : 25 });
+    const retention = recordLearningActivity({ xpEarned: alreadyDone ? 10 : 25 });
+    trackLummeoEvent({
+      name: "lesson_completed",
+      props: { lesson_id: lesson.id, score: 100, stars: 3, offline: !navigator.onLine },
+    });
+    trackLummeoEvent({
+      name: "streak_continued",
+      props: {
+        streak_days: retention.streak,
+        freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
+      },
+    });
 
     // Sync with Roadmap A0 progress
     saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25);

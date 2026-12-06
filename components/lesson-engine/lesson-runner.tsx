@@ -23,6 +23,7 @@ import {
   enqueueWrongWordsForSrs,
   recordLearningActivity,
 } from "@/lib/retention/streak-xp-srs";
+import { trackLummeoEvent } from "@/lib/analytics/lummeo-analytics";
 import {
   ArticleChip,
   Badge,
@@ -67,8 +68,12 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
   const [resumedBanner, setResumedBanner] = useState(false);
   const [mistakePracticeMode, setMistakePracticeMode] = useState(false);
 
-  // Resume interrupted session if autosaved state exists
+  // Resume interrupted session if autosaved state exists + log lesson_started
   useEffect(() => {
+    trackLummeoEvent({
+      name: "lesson_started",
+      props: { lesson_id: lesson.id, level: lesson.level },
+    });
     const saved = loadAutosavedSession(lesson.id);
     if (saved && saved.activityIndex > 0 && saved.activityIndex < activeSequence.length) {
       queueMicrotask(() => {
@@ -80,7 +85,7 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         setResumedBanner(true);
       });
     }
-  }, [lesson.id, activeSequence.length]);
+  }, [lesson.id, lesson.level, activeSequence.length]);
 
   const currentActivity = activeSequence[activityIdx];
 
@@ -94,6 +99,18 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
     setCorrectCount(nextCorrect);
     setTotalAnswered(nextTotal);
     setWrongWordIds(nextWrongs);
+
+    if (currentActivity) {
+      trackLummeoEvent({
+        name: "exercise_answered",
+        props: {
+          lesson_id: lesson.id,
+          activity_type: currentActivity.type,
+          correct: outcome.correct,
+          total: outcome.total,
+        },
+      });
+    }
 
     if (mistakePracticeMode) {
       setMistakePracticeMode(false);
@@ -125,7 +142,23 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         activityKind: "lesson",
       });
       saveLessonCompletionLocal(lesson.id, accuracy, stars, xp.cappedTotal);
-      recordLearningActivity({ xpEarned: xp.cappedTotal });
+      const retention = recordLearningActivity({ xpEarned: xp.cappedTotal });
+      trackLummeoEvent({
+        name: "lesson_completed",
+        props: {
+          lesson_id: lesson.id,
+          score: accuracy,
+          stars,
+          offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
+        },
+      });
+      trackLummeoEvent({
+        name: "streak_continued",
+        props: {
+          streak_days: retention.streak,
+          freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
+        },
+      });
       const missedItems = lesson.words.filter((w) => nextWrongs.includes(w.id));
       enqueueWrongWordsForSrs(missedItems);
       clearAutosavedSession(lesson.id);

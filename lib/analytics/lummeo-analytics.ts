@@ -3,6 +3,12 @@ export type LummeoAnalyticsEvent =
   | { name: "onboarding_completed"; props: { level: string; goal: string; daily_minutes: number } }
   | { name: "lesson_started"; props: { lesson_id: string; level: string } }
   | { name: "lesson_completed"; props: { lesson_id: string; score: number; stars: number; offline: boolean } }
+  | { name: "exercise_answered"; props: { lesson_id: string; activity_type: string; correct: number; total: number } }
+  | { name: "streak_continued"; props: { streak_days: number; freeze_used: boolean } }
+  | { name: "d1_return"; props: { days_since_first: number } }
+  | { name: "d7_return"; props: { days_since_first: number } }
+  | { name: "d30_return"; props: { days_since_first: number } }
+  | { name: "referral_sent"; props: { channel: "telegram" | "copy" } }
   | { name: "search_executed"; props: { direction: "auto" | "de" | "uz"; result_count: number; took_ms: number } }
   | { name: "search_no_result"; props: { direction: "auto" | "de" | "uz"; length: number } }
   | { name: "essay_checked"; props: { level: string; score: number; word_count: number } }
@@ -46,5 +52,43 @@ export function trackLummeoEvent(event: LummeoAnalyticsEvent): void {
     }
   } catch {
     // Analytics must never break user flows
+  }
+}
+
+const FIRST_SEEN_KEY = "lummeo_first_seen_iso";
+const RETURN_SENT_KEY = "lummeo_return_milestones_sent";
+
+/**
+ * Silently tracks D1 / D7 / D30 retention returns once per milestone (no PII).
+ */
+export function trackRetentionReturnIfDue(now: Date = new Date()): void {
+  if (typeof window === "undefined") return;
+  try {
+    const existing = window.localStorage.getItem(FIRST_SEEN_KEY);
+    if (!existing) {
+      window.localStorage.setItem(FIRST_SEEN_KEY, now.toISOString());
+      return;
+    }
+    const diffDays = Math.floor(
+      (now.getTime() - Date.parse(existing)) / 86_400_000,
+    );
+    if (!Number.isFinite(diffDays) || diffDays < 1) return;
+
+    const sentRaw = window.localStorage.getItem(RETURN_SENT_KEY);
+    const sent: string[] = sentRaw ? (JSON.parse(sentRaw) as string[]) : [];
+
+    const checkMilestone = (day: 1 | 7 | 30, name: "d1_return" | "d7_return" | "d30_return") => {
+      if (diffDays >= day && !sent.includes(name)) {
+        trackLummeoEvent({ name, props: { days_since_first: diffDays } });
+        sent.push(name);
+      }
+    };
+
+    checkMilestone(1, "d1_return");
+    checkMilestone(7, "d7_return");
+    checkMilestone(30, "d30_return");
+    window.localStorage.setItem(RETURN_SENT_KEY, JSON.stringify(sent));
+  } catch {
+    // ignore storage errors
   }
 }
