@@ -324,7 +324,7 @@ export function HexNode({
           />
         </svg>
         <span
-          className="relative z-10 flex items-center justify-center text-lg font-bold"
+          className="absolute inset-0 z-10 flex items-center justify-center pb-1 text-lg font-bold"
           style={{ color: palette.text }}
         >
           {icon ?? (
