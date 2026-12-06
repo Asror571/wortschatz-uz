@@ -1,5 +1,9 @@
 import a1CurriculumRaw from "@/data/a1_curriculum.json";
 import {
+  generateVariedLessonActivities,
+  type MiniDialogBlock,
+} from "@/lib/lesson-engine/exercise-generator";
+import {
   A0_FAMILY_HOME_WORDS,
   A0_GREETINGS_WORDS,
   A2_HEALTH_TRAVEL_WORDS,
@@ -24,6 +28,8 @@ export type ActivityType =
   | "quiz_typing"
   | "quiz_gap_fill"
   | "article_game"
+  | "sentence_builder"
+  | "mini_dialog"
   | "reading"
   | "listening"
   | "essay";
@@ -79,6 +85,7 @@ export interface LessonActivityConfig {
     testMode?: boolean;
     reading?: ReadingBlock;
     listening?: ListeningBlock;
+    miniDialog?: MiniDialogBlock;
     essayPromptDe?: string;
     essayPromptUz?: string;
   };
@@ -387,7 +394,11 @@ const A1_JSON_UNITS: RoadmapUnit[] = (
   ...u,
   lessons: u.lessons.map((l) => ({
     ...l,
-    activities: makeStandardActivities(l.id, l.number === 1),
+    activities: generateVariedLessonActivities(l.id, l.words, {
+      includeFullSuite: l.number === 1,
+      reading: LESSON_1_READING,
+      listening: LESSON_1_LISTENING,
+    }),
   })),
 }));
 

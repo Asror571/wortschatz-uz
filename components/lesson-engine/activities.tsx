@@ -25,6 +25,10 @@ import {
 } from "@/components/lummeo";
 import { GermanKeyboardBar } from "@/components/search/german-keyboard-bar";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
+import {
+  MiniDialogActivity,
+  SentenceBuilderActivity,
+} from "./new-activities";
 
 export interface ActivityOutcome {
   correct: number;
@@ -1071,6 +1075,21 @@ export function ActivityRenderer({
       );
     case "article_game":
       return <ArticleGameActivity words={words} onComplete={onComplete} />;
+    case "sentence_builder":
+      return (
+        <SentenceBuilderActivity
+          words={words}
+          questionCount={activity.config?.questionCount ?? 3}
+          onComplete={onComplete}
+        />
+      );
+    case "mini_dialog":
+      return activity.config?.miniDialog ? (
+        <MiniDialogActivity
+          dialog={activity.config.miniDialog}
+          onComplete={onComplete}
+        />
+      ) : null;
     case "reading":
       return activity.config?.reading ? (
         <ReadingActivity block={activity.config.reading} onComplete={onComplete} />
