@@ -1,0 +1,4130 @@
+{
+  "level": "A0",
+  "sections": [
+    {
+      "id": "a0-s01-alifbo",
+      "order": 1,
+      "titleUz": "Nemis alifbosi va talaffuz",
+      "subtitleUz": "Umlautlar (ä, ö, ü), ß, ch, sch, ei/ie, eu/äu",
+      "icon": "book",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s01-alifbo-l1",
+          "number": 1,
+          "titleUz": "Umlautlar: ä, ö, ü",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s01-alifbo-l1-w1",
+              "lemma": "Äpfel",
+              "article": "die",
+              "translationUz": "olmalar",
+              "pronunciationUz": "‘ep-fel’ — ‘ä’ yumshoq ‘e’ kabi",
+              "exampleDe": "Die Äpfel sind süß.",
+              "exampleUz": "Olmalar shirin."
+            },
+            {
+              "id": "a0-s01-alifbo-l1-w2",
+              "lemma": "Öl",
+              "article": "das",
+              "translationUz": "yog‘",
+              "pronunciationUz": "‘o‘l’ — lablarni yumaloqlab ‘o‘’",
+              "exampleDe": "Das Öl steht in der Küche.",
+              "exampleUz": "Yog‘ oshxonada turibdi."
+            },
+            {
+              "id": "a0-s01-alifbo-l1-w3",
+              "lemma": "über",
+              "article": null,
+              "translationUz": "ustida, haqida",
+              "pronunciationUz": "‘yu-ber’ — yumshoq ‘u’",
+              "exampleDe": "Wir sprechen über Deutsch.",
+              "exampleUz": "Biz nemis tili haqida gaplashamiz."
+            },
+            {
+              "id": "a0-s01-alifbo-l1-w4",
+              "lemma": "schön",
+              "article": null,
+              "translationUz": "chiroyli",
+              "pronunciationUz": "‘sho‘n’ — ‘sch’ = ‘sh’, ‘ö’ = ‘o‘’",
+              "exampleDe": "Das Wetter ist schön.",
+              "exampleUz": "Ob-havo chiroyli."
+            },
+            {
+              "id": "a0-s01-alifbo-l1-w5",
+              "lemma": "grün",
+              "article": null,
+              "translationUz": "yashil",
+              "pronunciationUz": "‘gryun’ — lablarni cho‘zib ‘u’",
+              "exampleDe": "Der Baum ist grün.",
+              "exampleUz": "Daraxt yashil."
+            }
+          ]
+        },
+        {
+          "id": "a0-s01-alifbo-l2",
+          "number": 2,
+          "titleUz": "ß (Eszett) va uzun unlilar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s01-alifbo-l2-w1",
+              "lemma": "Straße",
+              "article": "die",
+              "translationUz": "ko‘cha",
+              "pronunciationUz": "‘shtra-se’ — ‘ß’ uzun unlidan keyin ‘s’",
+              "exampleDe": "Die Straße ist breit.",
+              "exampleUz": "Ko‘cha keng."
+            },
+            {
+              "id": "a0-s01-alifbo-l2-w2",
+              "lemma": "groß",
+              "article": null,
+              "translationUz": "katta",
+              "pronunciationUz": "‘gros’ — uzun ‘o’ + qattiq ‘s’",
+              "exampleDe": "Das Haus ist groß.",
+              "exampleUz": "Uy katta."
+            },
+            {
+              "id": "a0-s01-alifbo-l2-w3",
+              "lemma": "heißen",
+              "article": null,
+              "translationUz": "nomlanmoq, ismi bo‘lmoq",
+              "pronunciationUz": "‘hay-sen’ — ‘ei’ = ‘ay’, ‘ß’ = ‘s’",
+              "exampleDe": "Ich heiße Timur.",
+              "exampleUz": "Mening ismim Timur."
+            },
+            {
+              "id": "a0-s01-alifbo-l2-w4",
+              "lemma": "Fuß",
+              "article": "der",
+              "translationUz": "oyoq (tovon)",
+              "pronunciationUz": "‘fus’ — uzun ‘u’ + ‘s’",
+              "exampleDe": "Mein Fuß tut weh.",
+              "exampleUz": "Oyog‘im og‘riyapti."
+            },
+            {
+              "id": "a0-s01-alifbo-l2-w5",
+              "lemma": "süß",
+              "article": null,
+              "translationUz": "shirin",
+              "pronunciationUz": "‘zyus’ — ‘s’ boshida ‘z’, ‘ß’ = ‘s’",
+              "exampleDe": "Der Tee ist süß.",
+              "exampleUz": "Choy shirin."
+            }
+          ]
+        },
+        {
+          "id": "a0-s01-alifbo-l3",
+          "number": 3,
+          "titleUz": "Birikmalar: ch va sch",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s01-alifbo-l3-w1",
+              "lemma": "Schule",
+              "article": "die",
+              "translationUz": "maktab",
+              "pronunciationUz": "‘shu-le’ — ‘sch’ har doim ‘sh’",
+              "exampleDe": "Die Schule beginnt um acht.",
+              "exampleUz": "Maktab sakkizda boshlanadi."
+            },
+            {
+              "id": "a0-s01-alifbo-l3-w2",
+              "lemma": "Buch",
+              "article": "das",
+              "translationUz": "kitob",
+              "pronunciationUz": "‘bux’ — ‘u’ dan keyin ‘ch’ = ‘x’",
+              "exampleDe": "Ich lese ein Buch.",
+              "exampleUz": "Men kitob o‘qiyapman."
+            },
+            {
+              "id": "a0-s01-alifbo-l3-w3",
+              "lemma": "Milch",
+              "article": "die",
+              "translationUz": "sut",
+              "pronunciationUz": "‘milx’ — yumshoq ‘x’ tovushi",
+              "exampleDe": "Die Milch ist frisch.",
+              "exampleUz": "Sut yangi."
+            },
+            {
+              "id": "a0-s01-alifbo-l3-w4",
+              "lemma": "Tisch",
+              "article": "der",
+              "translationUz": "stol",
+              "pronunciationUz": "‘tish’ — ‘sch’ = ‘sh’",
+              "exampleDe": "Der Tisch ist neu.",
+              "exampleUz": "Stol yangi."
+            },
+            {
+              "id": "a0-s01-alifbo-l3-w5",
+              "lemma": "ich",
+              "article": null,
+              "translationUz": "men",
+              "pronunciationUz": "‘ix’ — yumshoq ‘x’",
+              "exampleDe": "Ich lerne Deutsch.",
+              "exampleUz": "Men nemis tilini o‘rganyapman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s01-alifbo-l4",
+          "number": 4,
+          "titleUz": "Diftonglar: ei va ie",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s01-alifbo-l4-w1",
+              "lemma": "eins",
+              "article": null,
+              "translationUz": "bir (1)",
+              "pronunciationUz": "‘ayns’ — ‘ei’ har doim ‘ay’",
+              "exampleDe": "Eins, zwei, drei.",
+              "exampleUz": "Bir, ikki, uch."
+            },
+            {
+              "id": "a0-s01-alifbo-l4-w2",
+              "lemma": "mein",
+              "article": null,
+              "translationUz": "mening",
+              "pronunciationUz": "‘mayn’ — ‘ei’ = ‘ay’",
+              "exampleDe": "Das ist mein Buch.",
+              "exampleUz": "Bu mening kitobim."
+            },
+            {
+              "id": "a0-s01-alifbo-l4-w3",
+              "lemma": "hier",
+              "article": null,
+              "translationUz": "bu yerda",
+              "pronunciationUz": "‘hir’ — ‘ie’ uzun ‘i’ o‘qiladi",
+              "exampleDe": "Ich wohne hier.",
+              "exampleUz": "Men shu yerda yashayman."
+            },
+            {
+              "id": "a0-s01-alifbo-l4-w4",
+              "lemma": "Liebe",
+              "article": "die",
+              "translationUz": "sevgi, mehr",
+              "pronunciationUz": "‘li-be’ — ‘ie’ uzun ‘i’",
+              "exampleDe": "Liebe und Frieden.",
+              "exampleUz": "Mehr va tinchlik."
+            },
+            {
+              "id": "a0-s01-alifbo-l4-w5",
+              "lemma": "Zeit",
+              "article": "die",
+              "translationUz": "vaqt",
+              "pronunciationUz": "‘tsayt’ — ‘z’ = ‘ts’, ‘ei’ = ‘ay’",
+              "exampleDe": "Ich habe Zeit.",
+              "exampleUz": "Mening vaqtim bor."
+            }
+          ]
+        },
+        {
+          "id": "a0-s01-alifbo-l5",
+          "number": 5,
+          "titleUz": "Diftonglar: eu, äu va st/sp",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s01-alifbo-l5-w1",
+              "lemma": "Freund",
+              "article": "der",
+              "translationUz": "do‘st",
+              "pronunciationUz": "‘froynd’ — ‘eu’ = ‘oy’",
+              "exampleDe": "Er ist mein Freund.",
+              "exampleUz": "U mening do‘stim."
+            },
+            {
+              "id": "a0-s01-alifbo-l5-w2",
+              "lemma": "Häuser",
+              "article": "die",
+              "translationUz": "uylar",
+              "pronunciationUz": "‘hoy-zer’ — ‘äu’ ham ‘oy’",
+              "exampleDe": "Die Häuser sind hoch.",
+              "exampleUz": "Uylar baland."
+            },
+            {
+              "id": "a0-s01-alifbo-l5-w3",
+              "lemma": "Stadt",
+              "article": "die",
+              "translationUz": "shahar",
+              "pronunciationUz": "‘shtat’ — boshida ‘st’ = ‘sht’",
+              "exampleDe": "Die Stadt ist modern.",
+              "exampleUz": "Shahar zamonaviy."
+            },
+            {
+              "id": "a0-s01-alifbo-l5-w4",
+              "lemma": "Sport",
+              "article": "der",
+              "translationUz": "sport",
+              "pronunciationUz": "‘shport’ — boshida ‘sp’ = ‘shp’",
+              "exampleDe": "Ich mache gern Sport.",
+              "exampleUz": "Men sport bilan shug‘ullanishni yaxshi ko‘raman."
+            },
+            {
+              "id": "a0-s01-alifbo-l5-w5",
+              "lemma": "Deutsch",
+              "article": null,
+              "translationUz": "nemis tili",
+              "pronunciationUz": "‘doych’ — ‘eu’ = ‘oy’, ‘tsch’ = ‘ch’",
+              "exampleDe": "Deutsch macht Spaß.",
+              "exampleUz": "Nemis tili qiziqarli."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s02-salomlashish",
+      "order": 2,
+      "titleUz": "Salomlashish va xayrlashish",
+      "subtitleUz": "Hallo, Guten Tag, Danke, Tschüss",
+      "icon": "sparkles",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s02-salomlashish-l1",
+          "number": 1,
+          "titleUz": "Asosiy salomlashish",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s02-salomlashish-l1-w1",
+              "lemma": "Hallo",
+              "article": null,
+              "translationUz": "salom",
+              "pronunciationUz": "‘ha-lo’ — do‘stona salom",
+              "exampleDe": "Hallo, wie geht es dir?",
+              "exampleUz": "Salom, ishlaring qalay?"
+            },
+            {
+              "id": "a0-s02-salomlashish-l1-w2",
+              "lemma": "Guten Morgen",
+              "article": null,
+              "translationUz": "xayrli tong",
+              "pronunciationUz": "‘gu-ten mor-gen’ — ertalab",
+              "exampleDe": "Guten Morgen, Frau Klein!",
+              "exampleUz": "Xayrli tong, Klayn xonim!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l1-w3",
+              "lemma": "Guten Tag",
+              "article": null,
+              "translationUz": "xayrli kun",
+              "pronunciationUz": "‘gu-ten tak’ — kunduzi",
+              "exampleDe": "Guten Tag, Herr Weber!",
+              "exampleUz": "Xayrli kun, Veber janoblari!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l1-w4",
+              "lemma": "Guten Abend",
+              "article": null,
+              "translationUz": "xayrli kech",
+              "pronunciationUz": "‘gu-ten a-bend’ — kechqurun",
+              "exampleDe": "Guten Abend zusammen!",
+              "exampleUz": "Hammaga xayrli kech!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l1-w5",
+              "lemma": "Gute Nacht",
+              "article": null,
+              "translationUz": "xayrli tun",
+              "pronunciationUz": "‘gu-te naxt’ — uxlashdan oldin",
+              "exampleDe": "Gute Nacht, schlaf gut!",
+              "exampleUz": "Xayrli tun, yaxshi uxla!"
+            }
+          ]
+        },
+        {
+          "id": "a0-s02-salomlashish-l2",
+          "number": 2,
+          "titleUz": "Xayrlashish iboralari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s02-salomlashish-l2-w1",
+              "lemma": "Tschüss",
+              "article": null,
+              "translationUz": "xayr (norasmiy)",
+              "pronunciationUz": "‘chyus’ — do‘stlar bilan",
+              "exampleDe": "Tschüss, bis morgen!",
+              "exampleUz": "Xayr, ertagacha!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l2-w2",
+              "lemma": "Auf Wiedersehen",
+              "article": null,
+              "translationUz": "ko‘rishguncha (rasmiy)",
+              "pronunciationUz": "‘auf vi-der-ze-en’",
+              "exampleDe": "Auf Wiedersehen, Herr Müller!",
+              "exampleUz": "Ko‘rishguncha, Myuller janoblari!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l2-w3",
+              "lemma": "Bis bald",
+              "article": null,
+              "translationUz": "tez orada ko‘rishguncha",
+              "pronunciationUz": "‘bis bald’",
+              "exampleDe": "Bis bald, mein Freund!",
+              "exampleUz": "Tez orada ko‘rishguncha, do‘stim!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l2-w4",
+              "lemma": "Bis morgen",
+              "article": null,
+              "translationUz": "ertagacha",
+              "pronunciationUz": "‘bis mor-gen’",
+              "exampleDe": "Bis morgen in der Schule!",
+              "exampleUz": "Ertaga maktabda ko‘rishguncha!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l2-w5",
+              "lemma": "Mach’s gut",
+              "article": null,
+              "translationUz": "omon bo‘l",
+              "pronunciationUz": "‘maxs gut’ — iliq xayrlashuv",
+              "exampleDe": "Mach’s gut und viel Erfolg!",
+              "exampleUz": "Omon bo‘l va omad!"
+            }
+          ]
+        },
+        {
+          "id": "a0-s02-salomlashish-l3",
+          "number": 3,
+          "titleUz": "Xushmuomalalik so‘zlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s02-salomlashish-l3-w1",
+              "lemma": "Danke",
+              "article": null,
+              "translationUz": "rahmat",
+              "pronunciationUz": "‘dan-ke’",
+              "exampleDe": "Danke für alles!",
+              "exampleUz": "Barchasi uchun rahmat!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l3-w2",
+              "lemma": "Vielen Dank",
+              "article": null,
+              "translationUz": "katta rahmat",
+              "pronunciationUz": "‘fi-len dank’ — ‘v’ = ‘f’",
+              "exampleDe": "Vielen Dank für Ihre Hilfe.",
+              "exampleUz": "Yordamingiz uchun katta rahmat."
+            },
+            {
+              "id": "a0-s02-salomlashish-l3-w3",
+              "lemma": "Bitte",
+              "article": null,
+              "translationUz": "iltimos / arzimaydi",
+              "pronunciationUz": "‘bi-te’",
+              "exampleDe": "Ein Wasser, bitte.",
+              "exampleUz": "Iltimos, bir suv."
+            },
+            {
+              "id": "a0-s02-salomlashish-l3-w4",
+              "lemma": "Entschuldigung",
+              "article": "die",
+              "translationUz": "kechirasiz",
+              "pronunciationUz": "‘ent-shul-di-gung’",
+              "exampleDe": "Entschuldigung, wo ist das Zentrum?",
+              "exampleUz": "Kechirasiz, markaz qayerda?"
+            },
+            {
+              "id": "a0-s02-salomlashish-l3-w5",
+              "lemma": "Gerne",
+              "article": null,
+              "translationUz": "bajonidil, arzimaydi",
+              "pronunciationUz": "‘ger-ne’",
+              "exampleDe": "Danke! — Sehr gerne!",
+              "exampleUz": "Rahmat! — Arzimaydi!"
+            }
+          ]
+        },
+        {
+          "id": "a0-s02-salomlashish-l4",
+          "number": 4,
+          "titleUz": "Hol-ahvol so‘rash",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s02-salomlashish-l4-w1",
+              "lemma": "Wie geht es dir?",
+              "article": null,
+              "translationUz": "ishlaring qalay?",
+              "pronunciationUz": "‘vi get es dir’",
+              "exampleDe": "Hallo! Wie geht es dir?",
+              "exampleUz": "Salom! Ishlaring qalay?"
+            },
+            {
+              "id": "a0-s02-salomlashish-l4-w2",
+              "lemma": "Gut",
+              "article": null,
+              "translationUz": "yaxshi",
+              "pronunciationUz": "‘gut’",
+              "exampleDe": "Mir geht es gut, danke.",
+              "exampleUz": "Men yaxshiman, rahmat."
+            },
+            {
+              "id": "a0-s02-salomlashish-l4-w3",
+              "lemma": "Sehr gut",
+              "article": null,
+              "translationUz": "juda yaxshi",
+              "pronunciationUz": "‘zer gut’",
+              "exampleDe": "Es geht mir sehr gut!",
+              "exampleUz": "Men juda yaxshiman!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l4-w4",
+              "lemma": "Es geht",
+              "article": null,
+              "translationUz": "yomon emas, bo‘ladi",
+              "pronunciationUz": "‘es get’",
+              "exampleDe": "Danke, es geht.",
+              "exampleUz": "Rahmat, yomon emas."
+            },
+            {
+              "id": "a0-s02-salomlashish-l4-w5",
+              "lemma": "Und dir?",
+              "article": null,
+              "translationUz": "o‘zing-chi?",
+              "pronunciationUz": "‘und dir’",
+              "exampleDe": "Mir geht es gut. Und dir?",
+              "exampleUz": "Men yaxshiman. O‘zing-chi?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s02-salomlashish-l5",
+          "number": 5,
+          "titleUz": "Ha, yo‘q va qisqa javoblar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s02-salomlashish-l5-w1",
+              "lemma": "Ja",
+              "article": null,
+              "translationUz": "ha",
+              "pronunciationUz": "‘ya’ — ‘j’ = ‘y’",
+              "exampleDe": "Ja, das stimmt.",
+              "exampleUz": "Ha, bu to‘g‘ri."
+            },
+            {
+              "id": "a0-s02-salomlashish-l5-w2",
+              "lemma": "Nein",
+              "article": null,
+              "translationUz": "yo‘q",
+              "pronunciationUz": "‘nayn’",
+              "exampleDe": "Nein, danke.",
+              "exampleUz": "Yo‘q, rahmat."
+            },
+            {
+              "id": "a0-s02-salomlashish-l5-w3",
+              "lemma": "Vielleicht",
+              "article": null,
+              "translationUz": "balki",
+              "pronunciationUz": "‘fi-layxt’",
+              "exampleDe": "Vielleicht komme ich morgen.",
+              "exampleUz": "Balki ertaga kelarman."
+            },
+            {
+              "id": "a0-s02-salomlashish-l5-w4",
+              "lemma": "Klar",
+              "article": null,
+              "translationUz": "albatta, tushunarli",
+              "pronunciationUz": "‘klar’",
+              "exampleDe": "Klar, kein Problem!",
+              "exampleUz": "Albatta, muammo yo‘q!"
+            },
+            {
+              "id": "a0-s02-salomlashish-l5-w5",
+              "lemma": "Willkommen",
+              "article": null,
+              "translationUz": "xush kelibsiz",
+              "pronunciationUz": "‘vil-ko-men’",
+              "exampleDe": "Herzlich willkommen!",
+              "exampleUz": "Xush kelibsiz!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s03-tanishuv",
+      "order": 3,
+      "titleUz": "O‘zini tanishtirish",
+      "subtitleUz": "Ich heiße…, Ich komme aus Usbekistan",
+      "icon": "user",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s03-tanishuv-l1",
+          "number": 1,
+          "titleUz": "Ism va familiya",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s03-tanishuv-l1-w1",
+              "lemma": "Name",
+              "article": "der",
+              "translationUz": "ism",
+              "pronunciationUz": "‘na-me’",
+              "exampleDe": "Mein Name ist Aziz.",
+              "exampleUz": "Mening ismim Aziz."
+            },
+            {
+              "id": "a0-s03-tanishuv-l1-w2",
+              "lemma": "Vorname",
+              "article": "der",
+              "translationUz": "ism (shaxsiy)",
+              "pronunciationUz": "‘for-na-me’",
+              "exampleDe": "Wie ist Ihr Vorname?",
+              "exampleUz": "Ismingiz nima?"
+            },
+            {
+              "id": "a0-s03-tanishuv-l1-w3",
+              "lemma": "Nachname",
+              "article": "der",
+              "translationUz": "familiya",
+              "pronunciationUz": "‘nax-na-me’",
+              "exampleDe": "Mein Nachname ist Karimov.",
+              "exampleUz": "Familiyam Karimov."
+            },
+            {
+              "id": "a0-s03-tanishuv-l1-w4",
+              "lemma": "heißen",
+              "article": null,
+              "translationUz": "ismi bo‘lmoq",
+              "pronunciationUz": "‘hay-sen’",
+              "exampleDe": "Ich heiße Malika.",
+              "exampleUz": "Mening ismim Malika."
+            },
+            {
+              "id": "a0-s03-tanishuv-l1-w5",
+              "lemma": "sein",
+              "article": null,
+              "translationUz": "bo‘lmoq",
+              "pronunciationUz": "‘zayn’",
+              "exampleDe": "Ich bin Student.",
+              "exampleUz": "Men talabaman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s03-tanishuv-l2",
+          "number": 2,
+          "titleUz": "Mamlakat va shahar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s03-tanishuv-l2-w1",
+              "lemma": "Land",
+              "article": "das",
+              "translationUz": "mamlakat",
+              "pronunciationUz": "‘land’",
+              "exampleDe": "Usbekistan ist mein Land.",
+              "exampleUz": "O‘zbekiston mening vatanim."
+            },
+            {
+              "id": "a0-s03-tanishuv-l2-w2",
+              "lemma": "Usbekistan",
+              "article": null,
+              "translationUz": "O‘zbekiston",
+              "pronunciationUz": "‘uz-be-kis-tan’",
+              "exampleDe": "Ich komme aus Usbekistan.",
+              "exampleUz": "Men O‘zbekistondanman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l2-w3",
+              "lemma": "Deutschland",
+              "article": null,
+              "translationUz": "Germaniya",
+              "pronunciationUz": "‘doych-land’",
+              "exampleDe": "Ich möchte nach Deutschland reisen.",
+              "exampleUz": "Germaniyaga sayohat qilmoqchiman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l2-w4",
+              "lemma": "kommen",
+              "article": null,
+              "translationUz": "kelmoq",
+              "pronunciationUz": "‘ko-men’",
+              "exampleDe": "Woher kommst du?",
+              "exampleUz": "Qayerdansan?"
+            },
+            {
+              "id": "a0-s03-tanishuv-l2-w5",
+              "lemma": "wohnen",
+              "article": null,
+              "translationUz": "yashamoq",
+              "pronunciationUz": "‘vo-nen’",
+              "exampleDe": "Ich wohne in Taschkent.",
+              "exampleUz": "Men Toshkentda yashayman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s03-tanishuv-l3",
+          "number": 3,
+          "titleUz": "Tillar va muloqot",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s03-tanishuv-l3-w1",
+              "lemma": "Sprache",
+              "article": "die",
+              "translationUz": "til",
+              "pronunciationUz": "‘shpra-xe’",
+              "exampleDe": "Welche Sprache sprichst du?",
+              "exampleUz": "Qaysi tilda gapirasan?"
+            },
+            {
+              "id": "a0-s03-tanishuv-l3-w2",
+              "lemma": "sprechen",
+              "article": null,
+              "translationUz": "gapirmoq",
+              "pronunciationUz": "‘shpre-xen’",
+              "exampleDe": "Ich spreche Usbekisch und Deutsch.",
+              "exampleUz": "Men o‘zbek va nemis tillarida gapiraman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l3-w3",
+              "lemma": "lernen",
+              "article": null,
+              "translationUz": "o‘rganmoq",
+              "pronunciationUz": "‘ler-nen’",
+              "exampleDe": "Ich lerne jeden Tag Deutsch.",
+              "exampleUz": "Men har kuni nemis tilini o‘rganaman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l3-w4",
+              "lemma": "verstehen",
+              "article": null,
+              "translationUz": "tushunmoq",
+              "pronunciationUz": "‘fer-shte-en’",
+              "exampleDe": "Ich verstehe das gut.",
+              "exampleUz": "Men buni yaxshi tushunaman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l3-w5",
+              "lemma": "langsam",
+              "article": null,
+              "translationUz": "sekin",
+              "pronunciationUz": "‘lang-zam’",
+              "exampleDe": "Sprechen Sie bitte langsam.",
+              "exampleUz": "Iltimos, sekinroq gapiring."
+            }
+          ]
+        },
+        {
+          "id": "a0-s03-tanishuv-l4",
+          "number": 4,
+          "titleUz": "Yosh va qiziqishlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s03-tanishuv-l4-w1",
+              "lemma": "Alter",
+              "article": "das",
+              "translationUz": "yosh",
+              "pronunciationUz": "‘al-ter’",
+              "exampleDe": "Wie alt bist du?",
+              "exampleUz": "Yoshing nechada?"
+            },
+            {
+              "id": "a0-s03-tanishuv-l4-w2",
+              "lemma": "Jahr",
+              "article": "das",
+              "translationUz": "yil",
+              "pronunciationUz": "‘yar’",
+              "exampleDe": "Ich bin zwanzig Jahre alt.",
+              "exampleUz": "Men yigirma yoshdaman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l4-w3",
+              "lemma": "Hobby",
+              "article": "das",
+              "translationUz": "sevimli mashg‘ulot",
+              "pronunciationUz": "‘ho-bi’",
+              "exampleDe": "Mein Hobby ist Lesen.",
+              "exampleUz": "Sevimli mashg‘ulotim kitob o‘qish."
+            },
+            {
+              "id": "a0-s03-tanishuv-l4-w4",
+              "lemma": "Musik",
+              "article": "die",
+              "translationUz": "musiqa",
+              "pronunciationUz": "‘mu-zik’",
+              "exampleDe": "Ich höre gern Musik.",
+              "exampleUz": "Musiqa tinglashni yaxshi ko‘raman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l4-w5",
+              "lemma": "gern",
+              "article": null,
+              "translationUz": "jon deb, yaxshi ko‘rib",
+              "pronunciationUz": "‘gern’",
+              "exampleDe": "Ich lerne gern Sprachen.",
+              "exampleUz": "Tillar o‘rganishni yaxshi ko‘raman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s03-tanishuv-l5",
+          "number": 5,
+          "titleUz": "O‘qish va kasb",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s03-tanishuv-l5-w1",
+              "lemma": "Student",
+              "article": "der",
+              "translationUz": "talaba",
+              "pronunciationUz": "‘shtu-dent’",
+              "exampleDe": "Er ist Student.",
+              "exampleUz": "U talaba."
+            },
+            {
+              "id": "a0-s03-tanishuv-l5-w2",
+              "lemma": "Lehrer",
+              "article": "der",
+              "translationUz": "o‘qituvchi",
+              "pronunciationUz": "‘le-rer’",
+              "exampleDe": "Unser Lehrer hilft uns.",
+              "exampleUz": "O‘qituvchimiz bizga yordam beradi."
+            },
+            {
+              "id": "a0-s03-tanishuv-l5-w3",
+              "lemma": "Arbeit",
+              "article": "die",
+              "translationUz": "ish",
+              "pronunciationUz": "‘ar-bayt’",
+              "exampleDe": "Die Arbeit ist interessant.",
+              "exampleUz": "Ish qiziqarli."
+            },
+            {
+              "id": "a0-s03-tanishuv-l5-w4",
+              "lemma": "arbeiten",
+              "article": null,
+              "translationUz": "ishlamoq",
+              "pronunciationUz": "‘ar-bay-ten’",
+              "exampleDe": "Ich arbeite als Programmierer.",
+              "exampleUz": "Men dasturchi bo‘lib ishlayman."
+            },
+            {
+              "id": "a0-s03-tanishuv-l5-w5",
+              "lemma": "Adresse",
+              "article": "die",
+              "translationUz": "manzil",
+              "pronunciationUz": "‘a-dre-se’",
+              "exampleDe": "Wie ist deine Adresse?",
+              "exampleUz": "Manziling qanday?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s04-sonlar-20",
+      "order": 4,
+      "titleUz": "Sonlar 0–20",
+      "subtitleUz": "Null dan zwanzig gacha sanash",
+      "icon": "grid",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s04-sonlar-20-l1",
+          "number": 1,
+          "titleUz": "Sonlar 0–4",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s04-sonlar-20-l1-w1",
+              "lemma": "null",
+              "article": null,
+              "translationUz": "nol (0)",
+              "pronunciationUz": "‘nul’",
+              "exampleDe": "Null Fehler im Test!",
+              "exampleUz": "Testda nol xato!"
+            },
+            {
+              "id": "a0-s04-sonlar-20-l1-w2",
+              "lemma": "eins",
+              "article": null,
+              "translationUz": "bir (1)",
+              "pronunciationUz": "‘ayns’",
+              "exampleDe": "Ich habe eins.",
+              "exampleUz": "Menda bitta bor."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l1-w3",
+              "lemma": "zwei",
+              "article": null,
+              "translationUz": "ikki (2)",
+              "pronunciationUz": "‘tsvay’",
+              "exampleDe": "Zwei Tassen Tee, bitte.",
+              "exampleUz": "Iltimos, ikki chashka choy."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l1-w4",
+              "lemma": "drei",
+              "article": null,
+              "translationUz": "uch (3)",
+              "pronunciationUz": "‘dray’",
+              "exampleDe": "Ich lerne drei Wörter.",
+              "exampleUz": "Men uchta so‘z o‘rganyapman."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l1-w5",
+              "lemma": "vier",
+              "article": null,
+              "translationUz": "to‘rt (4)",
+              "pronunciationUz": "‘fir’",
+              "exampleDe": "Vier Personen am Tisch.",
+              "exampleUz": "Stolda to‘rt kishi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s04-sonlar-20-l2",
+          "number": 2,
+          "titleUz": "Sonlar 5–9",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s04-sonlar-20-l2-w1",
+              "lemma": "fünf",
+              "article": null,
+              "translationUz": "besh (5)",
+              "pronunciationUz": "‘fyunf’",
+              "exampleDe": "Fünf Minuten Pause.",
+              "exampleUz": "Besh daqiqa tanaffus."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l2-w2",
+              "lemma": "sechs",
+              "article": null,
+              "translationUz": "olti (6)",
+              "pronunciationUz": "‘zeks’",
+              "exampleDe": "Um sechs Uhr morgens.",
+              "exampleUz": "Ertalab soat oltida."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l2-w3",
+              "lemma": "sieben",
+              "article": null,
+              "translationUz": "yetti (7)",
+              "pronunciationUz": "‘zi-ben’",
+              "exampleDe": "Sieben Tage in der Woche.",
+              "exampleUz": "Haftada yetti kun."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l2-w4",
+              "lemma": "acht",
+              "article": null,
+              "translationUz": "sakkiz (8)",
+              "pronunciationUz": "‘axt’",
+              "exampleDe": "Der Kurs beginnt um acht.",
+              "exampleUz": "Kurs sakkizda boshlanadi."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l2-w5",
+              "lemma": "neun",
+              "article": null,
+              "translationUz": "to‘qqiz (9)",
+              "pronunciationUz": "‘noyn’",
+              "exampleDe": "Ich habe neun Bücher.",
+              "exampleUz": "Menda to‘qqizta kitob bor."
+            }
+          ]
+        },
+        {
+          "id": "a0-s04-sonlar-20-l3",
+          "number": 3,
+          "titleUz": "Sonlar 10–14",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s04-sonlar-20-l3-w1",
+              "lemma": "zehn",
+              "article": null,
+              "translationUz": "o‘n (10)",
+              "pronunciationUz": "‘tsen’",
+              "exampleDe": "Zehn Minuten pro Tag.",
+              "exampleUz": "Kuniga o‘n daqiqa."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l3-w2",
+              "lemma": "elf",
+              "article": null,
+              "translationUz": "o‘n bir (11)",
+              "pronunciationUz": "‘elf’",
+              "exampleDe": "Elf Spieler im Team.",
+              "exampleUz": "Jamoada o‘n bir o‘yinchi."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l3-w3",
+              "lemma": "zwölf",
+              "article": null,
+              "translationUz": "o‘n ikki (12)",
+              "pronunciationUz": "‘tsvo‘lf’",
+              "exampleDe": "Zwölf Monate im Jahr.",
+              "exampleUz": "Yilda o‘n ikki oy."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l3-w4",
+              "lemma": "dreizehn",
+              "article": null,
+              "translationUz": "o‘n uch (13)",
+              "pronunciationUz": "‘dray-tsen’",
+              "exampleDe": "Nummer dreizehn.",
+              "exampleUz": "O‘n uchinchi raqam."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l3-w5",
+              "lemma": "vierzehn",
+              "article": null,
+              "translationUz": "o‘n to‘rt (14)",
+              "pronunciationUz": "‘fir-tsen’",
+              "exampleDe": "Vierzehn Tage Urlaub.",
+              "exampleUz": "O‘n to‘rt kun ta’til."
+            }
+          ]
+        },
+        {
+          "id": "a0-s04-sonlar-20-l4",
+          "number": 4,
+          "titleUz": "Sonlar 15–19",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s04-sonlar-20-l4-w1",
+              "lemma": "fünfzehn",
+              "article": null,
+              "translationUz": "o‘n besh (15)",
+              "pronunciationUz": "‘fyunf-tsen’",
+              "exampleDe": "Fünfzehn Euro, bitte.",
+              "exampleUz": "O‘n besh yevro, iltimos."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l4-w2",
+              "lemma": "sechzehn",
+              "article": null,
+              "translationUz": "o‘n olti (16)",
+              "pronunciationUz": "‘zex-tsen’ (‘s’ tushadi)",
+              "exampleDe": "Er ist sechzehn Jahre alt.",
+              "exampleUz": "U o‘n olti yoshda."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l4-w3",
+              "lemma": "siebzehn",
+              "article": null,
+              "translationUz": "o‘n yetti (17)",
+              "pronunciationUz": "‘zib-tsen’ (‘en’ tushadi)",
+              "exampleDe": "Siebzehn Seiten lesen.",
+              "exampleUz": "O‘n yetti bet o‘qish."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l4-w4",
+              "lemma": "achtzehn",
+              "article": null,
+              "translationUz": "o‘n sakkiz (18)",
+              "pronunciationUz": "‘axt-tsen’",
+              "exampleDe": "Ab achtzehn Jahren.",
+              "exampleUz": "O‘n sakkiz yoshdan."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l4-w5",
+              "lemma": "neunzehn",
+              "article": null,
+              "translationUz": "o‘n to‘qqiz (19)",
+              "pronunciationUz": "‘noyn-tsen’",
+              "exampleDe": "Neunzehn Punkte.",
+              "exampleUz": "O‘n to‘qqiz ball."
+            }
+          ]
+        },
+        {
+          "id": "a0-s04-sonlar-20-l5",
+          "number": 5,
+          "titleUz": "Yigirma va sanash so‘zlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s04-sonlar-20-l5-w1",
+              "lemma": "zwanzig",
+              "article": null,
+              "translationUz": "yigirma (20)",
+              "pronunciationUz": "‘tsvan-tsig’",
+              "exampleDe": "Zwanzig neue Wörter.",
+              "exampleUz": "Yigirmata yangi so‘z."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l5-w2",
+              "lemma": "Zahl",
+              "article": "die",
+              "translationUz": "son, raqam",
+              "pronunciationUz": "‘tsal’",
+              "exampleDe": "Welche Zahl ist das?",
+              "exampleUz": "Bu qaysi raqam?"
+            },
+            {
+              "id": "a0-s04-sonlar-20-l5-w3",
+              "lemma": "Nummer",
+              "article": "die",
+              "translationUz": "raqam (telefon/xona)",
+              "pronunciationUz": "‘nu-mer’",
+              "exampleDe": "Wie ist deine Nummer?",
+              "exampleUz": "Raqaming nechchi?"
+            },
+            {
+              "id": "a0-s04-sonlar-20-l5-w4",
+              "lemma": "zählen",
+              "article": null,
+              "translationUz": "sanamoq",
+              "pronunciationUz": "‘tse-len’",
+              "exampleDe": "Ich kann bis zwanzig zählen.",
+              "exampleUz": "Men yigirmagacha sanay olaman."
+            },
+            {
+              "id": "a0-s04-sonlar-20-l5-w5",
+              "lemma": "viel",
+              "article": null,
+              "translationUz": "ko‘p",
+              "pronunciationUz": "‘fil’",
+              "exampleDe": "Ich habe viel Zeit.",
+              "exampleUz": "Menda ko‘p vaqt bor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s05-sonlar-100",
+      "order": 5,
+      "titleUz": "Sonlar 20–100",
+      "subtitleUz": "O‘nliklar, narxlar va telefon raqamlari",
+      "icon": "chart",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s05-sonlar-100-l1",
+          "number": 1,
+          "titleUz": "O‘nliklar: 30–60",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s05-sonlar-100-l1-w1",
+              "lemma": "dreißig",
+              "article": null,
+              "translationUz": "o‘ttiz (30)",
+              "pronunciationUz": "‘dray-sig’ (‘ß’ bilan yoziladi)",
+              "exampleDe": "Der Monat hat dreißig Tage.",
+              "exampleUz": "Oyda o‘ttiz kun bor."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l1-w2",
+              "lemma": "vierzig",
+              "article": null,
+              "translationUz": "qirq (40)",
+              "pronunciationUz": "‘fir-tsig’",
+              "exampleDe": "Vierzig Minuten Fahrt.",
+              "exampleUz": "Qirq daqiqalik yo‘l."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l1-w3",
+              "lemma": "fünfzig",
+              "article": null,
+              "translationUz": "ellik (50)",
+              "pronunciationUz": "‘fyunf-tsig’",
+              "exampleDe": "Fünfzig Prozent Rabatt.",
+              "exampleUz": "Ellik foiz chegirma."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l1-w4",
+              "lemma": "sechzig",
+              "article": null,
+              "translationUz": "oltmish (60)",
+              "pronunciationUz": "‘zex-tsig’",
+              "exampleDe": "Eine Stunde hat sechzig Minuten.",
+              "exampleUz": "Bir soatda oltmish daqiqa bor."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l1-w5",
+              "lemma": "siebzig",
+              "article": null,
+              "translationUz": "yetmish (70)",
+              "pronunciationUz": "‘zib-tsig’",
+              "exampleDe": "Mein Opa ist siebzig.",
+              "exampleUz": "Bobom yetmish yoshda."
+            }
+          ]
+        },
+        {
+          "id": "a0-s05-sonlar-100-l2",
+          "number": 2,
+          "titleUz": "O‘nliklar: 80–1000",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s05-sonlar-100-l2-w1",
+              "lemma": "achtzig",
+              "article": null,
+              "translationUz": "sakson (80)",
+              "pronunciationUz": "‘axt-tsig’",
+              "exampleDe": "Achtzig Kilometer pro Stunde.",
+              "exampleUz": "Soatiga sakson kilometr."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l2-w2",
+              "lemma": "neunzig",
+              "article": null,
+              "translationUz": "to‘qson (90)",
+              "pronunciationUz": "‘noyn-tsig’",
+              "exampleDe": "Neunzig Prozent richtig!",
+              "exampleUz": "To‘qson foiz to‘g‘ri!"
+            },
+            {
+              "id": "a0-s05-sonlar-100-l2-w3",
+              "lemma": "hundert",
+              "article": null,
+              "translationUz": "yuz (100)",
+              "pronunciationUz": "‘hun-dert’",
+              "exampleDe": "Ich kenne hundert Wörter.",
+              "exampleUz": "Men yuzta so‘zni bilaman."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l2-w4",
+              "lemma": "tausend",
+              "article": null,
+              "translationUz": "ming (1000)",
+              "pronunciationUz": "‘tau-zend’",
+              "exampleDe": "Tausend Dank!",
+              "exampleUz": "Ming bor rahmat!"
+            },
+            {
+              "id": "a0-s05-sonlar-100-l2-w5",
+              "lemma": "Prozent",
+              "article": "das",
+              "translationUz": "foiz (%)",
+              "pronunciationUz": "‘pro-tsent’",
+              "exampleDe": "Hundert Prozent kostenlos.",
+              "exampleUz": "Yuz foiz bepul."
+            }
+          ]
+        },
+        {
+          "id": "a0-s05-sonlar-100-l3",
+          "number": 3,
+          "titleUz": "Qo‘shma sonlar (21, 35...)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s05-sonlar-100-l3-w1",
+              "lemma": "einundzwanzig",
+              "article": null,
+              "translationUz": "yigirma bir (21)",
+              "pronunciationUz": "bir + va + yigirma",
+              "exampleDe": "Ich bin einundzwanzig.",
+              "exampleUz": "Men yigirma bir yoshdaman."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l3-w2",
+              "lemma": "fünfundzwanzig",
+              "article": null,
+              "translationUz": "yigirma besh (25)",
+              "pronunciationUz": "besh + va + yigirma",
+              "exampleDe": "Das kostet fünfundzwanzig Euro.",
+              "exampleUz": "Bu yigirma besh yevro turadi."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l3-w3",
+              "lemma": "dreiunddreißig",
+              "article": null,
+              "translationUz": "o‘ttiz uch (33)",
+              "pronunciationUz": "uch + va + o‘ttiz",
+              "exampleDe": "Seite dreiunddreißig.",
+              "exampleUz": "O‘ttiz uchinchi sahifa."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l3-w4",
+              "lemma": "fünfundvierzig",
+              "article": null,
+              "translationUz": "qirq besh (45)",
+              "pronunciationUz": "besh + va + qirq",
+              "exampleDe": "Die Stunde dauert fünfundvierzig Minuten.",
+              "exampleUz": "Dars qirq besh daqiqa davom etadi."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l3-w5",
+              "lemma": "neunundneunzig",
+              "article": null,
+              "translationUz": "to‘qson to‘qqiz (99)",
+              "pronunciationUz": "to‘qqiz + va + to‘qson",
+              "exampleDe": "Neunundneunzig Cent.",
+              "exampleUz": "To‘qson to‘qqiz sent."
+            }
+          ]
+        },
+        {
+          "id": "a0-s05-sonlar-100-l4",
+          "number": 4,
+          "titleUz": "Pul va narxlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s05-sonlar-100-l4-w1",
+              "lemma": "Euro",
+              "article": "der",
+              "translationUz": "yevro",
+              "pronunciationUz": "‘oy-ro’",
+              "exampleDe": "Das Buch kostet zehn Euro.",
+              "exampleUz": "Kitob o‘n yevro turadi."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l4-w2",
+              "lemma": "Cent",
+              "article": "der",
+              "translationUz": "sent",
+              "pronunciationUz": "‘sent’",
+              "exampleDe": "Fünfzig Cent zurück.",
+              "exampleUz": "Ellik sent qaytim."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l4-w3",
+              "lemma": "Preis",
+              "article": "der",
+              "translationUz": "narx",
+              "pronunciationUz": "‘prays’",
+              "exampleDe": "Der Preis ist gut.",
+              "exampleUz": "Narxi yaxshi."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l4-w4",
+              "lemma": "kosten",
+              "article": null,
+              "translationUz": "turmoq (narx)",
+              "pronunciationUz": "‘kos-ten’",
+              "exampleDe": "Wie viel kostet das?",
+              "exampleUz": "Bu qancha turadi?"
+            },
+            {
+              "id": "a0-s05-sonlar-100-l4-w5",
+              "lemma": "billig",
+              "article": null,
+              "translationUz": "arzon",
+              "pronunciationUz": "‘bi-lig’",
+              "exampleDe": "Das Ticket ist billig.",
+              "exampleUz": "Chipta arzon."
+            }
+          ]
+        },
+        {
+          "id": "a0-s05-sonlar-100-l5",
+          "number": 5,
+          "titleUz": "Tartib sonlar (1-, 2-, 3-)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s05-sonlar-100-l5-w1",
+              "lemma": "erste",
+              "article": null,
+              "translationUz": "birinchi",
+              "pronunciationUz": "‘er-ste’",
+              "exampleDe": "Heute ist der erste Tag.",
+              "exampleUz": "Bugun birinchi kun."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l5-w2",
+              "lemma": "zweite",
+              "article": null,
+              "translationUz": "ikkinchi",
+              "pronunciationUz": "‘tsvay-te’",
+              "exampleDe": "Das ist die zweite Lektion.",
+              "exampleUz": "Bu ikkinchi dars."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l5-w3",
+              "lemma": "dritte",
+              "article": null,
+              "translationUz": "uchinchi",
+              "pronunciationUz": "‘dri-te’",
+              "exampleDe": "Im dritten Stock.",
+              "exampleUz": "Uchinchi qavatda."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l5-w4",
+              "lemma": "teuer",
+              "article": null,
+              "translationUz": "qimmat",
+              "pronunciationUz": "‘toy-er’",
+              "exampleDe": "Das Handy ist teuer.",
+              "exampleUz": "Telefon qimmat."
+            },
+            {
+              "id": "a0-s05-sonlar-100-l5-w5",
+              "lemma": "wenig",
+              "article": null,
+              "translationUz": "kam, oz",
+              "pronunciationUz": "‘ve-nig’",
+              "exampleDe": "Ich habe wenig Geld dabei.",
+              "exampleUz": "Yonimdagi pul oz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s06-artikllar",
+      "order": 6,
+      "titleUz": "Der / die / das: artikllar asoslari",
+      "subtitleUz": "Erkak, ayol va o‘rta jins qoidalari",
+      "icon": "cards",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s06-artikllar-l1",
+          "number": 1,
+          "titleUz": "der (erkak jinsi ■)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s06-artikllar-l1-w1",
+              "lemma": "Mann",
+              "article": "der",
+              "translationUz": "erkak kishi",
+              "pronunciationUz": "‘der man’",
+              "exampleDe": "Der Mann liest.",
+              "exampleUz": "Erkak kishi o‘qiyapti."
+            },
+            {
+              "id": "a0-s06-artikllar-l1-w2",
+              "lemma": "Tag",
+              "article": "der",
+              "translationUz": "kun",
+              "pronunciationUz": "‘der tak’",
+              "exampleDe": "Der Tag ist sonnig.",
+              "exampleUz": "Kun quyoshli."
+            },
+            {
+              "id": "a0-s06-artikllar-l1-w3",
+              "lemma": "Apfel",
+              "article": "der",
+              "translationUz": "olma",
+              "pronunciationUz": "‘der ap-fel’",
+              "exampleDe": "Der Apfel ist rot.",
+              "exampleUz": "Olma qizil."
+            },
+            {
+              "id": "a0-s06-artikllar-l1-w4",
+              "lemma": "Stuhl",
+              "article": "der",
+              "translationUz": "stul",
+              "pronunciationUz": "‘der shtul’",
+              "exampleDe": "Der Stuhl ist bequem.",
+              "exampleUz": "Stul qulay."
+            },
+            {
+              "id": "a0-s06-artikllar-l1-w5",
+              "lemma": "Hund",
+              "article": "der",
+              "translationUz": "it",
+              "pronunciationUz": "‘der hund’",
+              "exampleDe": "Der Hund ist freundlich.",
+              "exampleUz": "It do‘stona."
+            }
+          ]
+        },
+        {
+          "id": "a0-s06-artikllar-l2",
+          "number": 2,
+          "titleUz": "die (ayol jinsi ▲)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s06-artikllar-l2-w1",
+              "lemma": "Frau",
+              "article": "die",
+              "translationUz": "ayol kishi",
+              "pronunciationUz": "‘di frau’",
+              "exampleDe": "Die Frau arbeitet hier.",
+              "exampleUz": "Ayol kishi shu yerda ishlaydi."
+            },
+            {
+              "id": "a0-s06-artikllar-l2-w2",
+              "lemma": "Sonne",
+              "article": "die",
+              "translationUz": "quyosh",
+              "pronunciationUz": "‘di zo-ne’ (-e ko‘pincha die)",
+              "exampleDe": "Die Sonne scheint.",
+              "exampleUz": "Quyosh porlayapti."
+            },
+            {
+              "id": "a0-s06-artikllar-l2-w3",
+              "lemma": "Blume",
+              "article": "die",
+              "translationUz": "gul",
+              "pronunciationUz": "‘di blu-me’ (-e = die)",
+              "exampleDe": "Die Blume duftet gut.",
+              "exampleUz": "Gul xushbo‘y hid taratadi."
+            },
+            {
+              "id": "a0-s06-artikllar-l2-w4",
+              "lemma": "Lampe",
+              "article": "die",
+              "translationUz": "chiroq (lampa)",
+              "pronunciationUz": "‘di lam-pe’",
+              "exampleDe": "Die Lampe ist hell.",
+              "exampleUz": "Chiroq yorug‘."
+            },
+            {
+              "id": "a0-s06-artikllar-l2-w5",
+              "lemma": "Katze",
+              "article": "die",
+              "translationUz": "mushuk",
+              "pronunciationUz": "‘di kat-se’",
+              "exampleDe": "Die Katze schläft.",
+              "exampleUz": "Mushuk uxlayapti."
+            }
+          ]
+        },
+        {
+          "id": "a0-s06-artikllar-l3",
+          "number": 3,
+          "titleUz": "das (o‘rta jins ●)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s06-artikllar-l3-w1",
+              "lemma": "Kind",
+              "article": "das",
+              "translationUz": "bola",
+              "pronunciationUz": "‘das kind’",
+              "exampleDe": "Das Kind lacht.",
+              "exampleUz": "Bola kulyapti."
+            },
+            {
+              "id": "a0-s06-artikllar-l3-w2",
+              "lemma": "Auto",
+              "article": "das",
+              "translationUz": "mashina",
+              "pronunciationUz": "‘das au-to’",
+              "exampleDe": "Das Auto ist schnell.",
+              "exampleUz": "Mashina tez."
+            },
+            {
+              "id": "a0-s06-artikllar-l3-w3",
+              "lemma": "Mädchen",
+              "article": "das",
+              "translationUz": "qiz bola",
+              "pronunciationUz": "‘das med-xen’ (-chen har doim das)",
+              "exampleDe": "Das Mädchen singt.",
+              "exampleUz": "Qiz bola kuylayapti."
+            },
+            {
+              "id": "a0-s06-artikllar-l3-w4",
+              "lemma": "Fenster",
+              "article": "das",
+              "translationUz": "deraza",
+              "pronunciationUz": "‘das fen-ster’",
+              "exampleDe": "Das Fenster ist offen.",
+              "exampleUz": "Deraza ochiq."
+            },
+            {
+              "id": "a0-s06-artikllar-l3-w5",
+              "lemma": "Handy",
+              "article": "das",
+              "translationUz": "mobil telefon",
+              "pronunciationUz": "‘das hen-di’",
+              "exampleDe": "Das Handy ist neu.",
+              "exampleUz": "Telefon yangi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s06-artikllar-l4",
+          "number": 4,
+          "titleUz": "Noaniq artikl: ein / eine",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s06-artikllar-l4-w1",
+              "lemma": "ein",
+              "article": null,
+              "translationUz": "bir (der / das uchun)",
+              "pronunciationUz": "‘ayn’",
+              "exampleDe": "Das ist ein Buch.",
+              "exampleUz": "Bu bitta kitob."
+            },
+            {
+              "id": "a0-s06-artikllar-l4-w2",
+              "lemma": "eine",
+              "article": null,
+              "translationUz": "bir (die uchun)",
+              "pronunciationUz": "‘ay-ne’",
+              "exampleDe": "Das ist eine Tasche.",
+              "exampleUz": "Bu bitta sumka."
+            },
+            {
+              "id": "a0-s06-artikllar-l4-w3",
+              "lemma": "kein",
+              "article": null,
+              "translationUz": "yo‘q, emas (der / das)",
+              "pronunciationUz": "‘kayn’",
+              "exampleDe": "Ich habe kein Auto.",
+              "exampleUz": "Mening mashinam yo‘q."
+            },
+            {
+              "id": "a0-s06-artikllar-l4-w4",
+              "lemma": "keine",
+              "article": null,
+              "translationUz": "yo‘q, emas (die / ko‘plik)",
+              "pronunciationUz": "‘kay-ne’",
+              "exampleDe": "Ich habe keine Zeit.",
+              "exampleUz": "Mening vaqtim yo‘q."
+            },
+            {
+              "id": "a0-s06-artikllar-l4-w5",
+              "lemma": "Tasche",
+              "article": "die",
+              "translationUz": "sumka",
+              "pronunciationUz": "‘di ta-she’",
+              "exampleDe": "Eine kleine Tasche.",
+              "exampleUz": "Kichkina sumka."
+            }
+          ]
+        },
+        {
+          "id": "a0-s06-artikllar-l5",
+          "number": 5,
+          "titleUz": "Ko‘plikda har doim die",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s06-artikllar-l5-w1",
+              "lemma": "Bücher",
+              "article": "die",
+              "translationUz": "kitoblar",
+              "pronunciationUz": "‘di byu-xer’",
+              "exampleDe": "Die Bücher sind interessant.",
+              "exampleUz": "Kitoblar qiziqarli."
+            },
+            {
+              "id": "a0-s06-artikllar-l5-w2",
+              "lemma": "Kinder",
+              "article": "die",
+              "translationUz": "bolalar",
+              "pronunciationUz": "‘di kin-der’",
+              "exampleDe": "Die Kinder spielen draußen.",
+              "exampleUz": "Bolalar tashqarida o‘ynayapti."
+            },
+            {
+              "id": "a0-s06-artikllar-l5-w3",
+              "lemma": "Tage",
+              "article": "die",
+              "translationUz": "kunlar",
+              "pronunciationUz": "‘di ta-ge’",
+              "exampleDe": "Die Tage werden länger.",
+              "exampleUz": "Kunlar uzaymoqda."
+            },
+            {
+              "id": "a0-s06-artikllar-l5-w4",
+              "lemma": "Freunde",
+              "article": "die",
+              "translationUz": "do‘stlar",
+              "pronunciationUz": "‘di froyn-de’",
+              "exampleDe": "Meine Freunde kommen heute.",
+              "exampleUz": "Bugun do‘stlarim keladi."
+            },
+            {
+              "id": "a0-s06-artikllar-l5-w5",
+              "lemma": "Wörter",
+              "article": "die",
+              "translationUz": "so‘zlar",
+              "pronunciationUz": "‘di vo‘r-ter’",
+              "exampleDe": "Ich lerne neue Wörter.",
+              "exampleUz": "Men yangi so‘zlar o‘rganyapman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s07-oila",
+      "order": 7,
+      "titleUz": "Oila a’zolari",
+      "subtitleUz": "Ota-ona, aka-uka, opa-singil va qarindoshlar",
+      "icon": "user",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s07-oila-l1",
+          "number": 1,
+          "titleUz": "Ota-ona va farzand",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s07-oila-l1-w1",
+              "lemma": "Familie",
+              "article": "die",
+              "translationUz": "oila",
+              "pronunciationUz": "‘fa-mi-li-ye’",
+              "exampleDe": "Meine Familie ist groß.",
+              "exampleUz": "Mening oilam katta."
+            },
+            {
+              "id": "a0-s07-oila-l1-w2",
+              "lemma": "Mutter",
+              "article": "die",
+              "translationUz": "ona",
+              "pronunciationUz": "‘mu-ter’",
+              "exampleDe": "Meine Mutter ist Ärztin.",
+              "exampleUz": "Onam shifokor."
+            },
+            {
+              "id": "a0-s07-oila-l1-w3",
+              "lemma": "Vater",
+              "article": "der",
+              "translationUz": "ota",
+              "pronunciationUz": "‘fa-ter’ (‘v’ = ‘f’)",
+              "exampleDe": "Mein Vater arbeitet im Büro.",
+              "exampleUz": "Otam ofisda ishlaydi."
+            },
+            {
+              "id": "a0-s07-oila-l1-w4",
+              "lemma": "Eltern",
+              "article": "die",
+              "translationUz": "ota-ona (ko‘plik)",
+              "pronunciationUz": "‘el-tern’",
+              "exampleDe": "Meine Eltern wohnen in Buchara.",
+              "exampleUz": "Ota-onam Buxoroda yashaydi."
+            },
+            {
+              "id": "a0-s07-oila-l1-w5",
+              "lemma": "Sohn",
+              "article": "der",
+              "translationUz": "o‘g‘il farzand",
+              "pronunciationUz": "‘zon’",
+              "exampleDe": "Ihr Sohn geht in die Schule.",
+              "exampleUz": "Ularning o‘g‘li maktabga boradi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s07-oila-l2",
+          "number": 2,
+          "titleUz": "Aka-uka va opa-singil",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s07-oila-l2-w1",
+              "lemma": "Tochter",
+              "article": "die",
+              "translationUz": "qiz farzand",
+              "pronunciationUz": "‘tox-ter’",
+              "exampleDe": "Unsere Tochter lernt Klavier.",
+              "exampleUz": "Qizimiz pianino o‘rganyapti."
+            },
+            {
+              "id": "a0-s07-oila-l2-w2",
+              "lemma": "Bruder",
+              "article": "der",
+              "translationUz": "aka / uka",
+              "pronunciationUz": "‘bru-der’",
+              "exampleDe": "Mein Bruder ist zwanzig.",
+              "exampleUz": "Akam yigirma yoshda."
+            },
+            {
+              "id": "a0-s07-oila-l2-w3",
+              "lemma": "Schwester",
+              "article": "die",
+              "translationUz": "opa / singil",
+              "pronunciationUz": "‘shves-ter’",
+              "exampleDe": "Ich habe eine Schwester.",
+              "exampleUz": "Mening bitta opam bor."
+            },
+            {
+              "id": "a0-s07-oila-l2-w4",
+              "lemma": "Geschwister",
+              "article": "die",
+              "translationUz": "aka-uka va opa-singillar",
+              "pronunciationUz": "‘ge-shvis-ter’",
+              "exampleDe": "Hast du Geschwister?",
+              "exampleUz": "Aka-uka yoki opa-singillaring bormi?"
+            },
+            {
+              "id": "a0-s07-oila-l2-w5",
+              "lemma": "Baby",
+              "article": "das",
+              "translationUz": "chaqaloq",
+              "pronunciationUz": "‘bey-bi’",
+              "exampleDe": "Das Baby schläft ruhig.",
+              "exampleUz": "Chaqaloq tinch uxlayapti."
+            }
+          ]
+        },
+        {
+          "id": "a0-s07-oila-l3",
+          "number": 3,
+          "titleUz": "Bobo va buvi",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s07-oila-l3-w1",
+              "lemma": "Opa",
+              "article": "der",
+              "translationUz": "bobo",
+              "pronunciationUz": "‘o-pa’",
+              "exampleDe": "Mein Opa erzählt Geschichten.",
+              "exampleUz": "Bobom hikoyalar aytib beradi."
+            },
+            {
+              "id": "a0-s07-oila-l3-w2",
+              "lemma": "Oma",
+              "article": "die",
+              "translationUz": "buvi",
+              "pronunciationUz": "‘o-ma’",
+              "exampleDe": "Meine Oma bäckt leckeren Kuchen.",
+              "exampleUz": "Buvim mazali pirog pishiradi."
+            },
+            {
+              "id": "a0-s07-oila-l3-w3",
+              "lemma": "Großeltern",
+              "article": "die",
+              "translationUz": "bobo va buvi",
+              "pronunciationUz": "‘gros-el-tern’",
+              "exampleDe": "Wir besuchen die Großeltern.",
+              "exampleUz": "Biz bobo-buvimiznikiga boramiz."
+            },
+            {
+              "id": "a0-s07-oila-l3-w4",
+              "lemma": "Onkel",
+              "article": "der",
+              "translationUz": "amaki / tog‘a",
+              "pronunciationUz": "‘on-kel’",
+              "exampleDe": "Mein Onkel wohnt in Berlin.",
+              "exampleUz": "Amakim Berlinda yashaydi."
+            },
+            {
+              "id": "a0-s07-oila-l3-w5",
+              "lemma": "Tante",
+              "article": "die",
+              "translationUz": "xola / amma",
+              "pronunciationUz": "‘tan-te’",
+              "exampleDe": "Meine Tante kocht sehr gut.",
+              "exampleUz": "Xolam juda mazali pishiradi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s07-oila-l4",
+          "number": 4,
+          "titleUz": "Turmush o‘rtoq va do‘stlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s07-oila-l4-w1",
+              "lemma": "Ehemann",
+              "article": "der",
+              "translationUz": "turmush o‘rtoq (er)",
+              "pronunciationUz": "‘e-e-man’",
+              "exampleDe": "Ihr Ehemann ist Ingenieur.",
+              "exampleUz": "Uning turmush o‘rtog‘i muhandis."
+            },
+            {
+              "id": "a0-s07-oila-l4-w2",
+              "lemma": "Ehefrau",
+              "article": "die",
+              "translationUz": "turmush o‘rtoq (xotin)",
+              "pronunciationUz": "‘e-e-frau’",
+              "exampleDe": "Seine Ehefrau spricht Deutsch.",
+              "exampleUz": "Uning rafiqasi nemischa gapiradi."
+            },
+            {
+              "id": "a0-s07-oila-l4-w3",
+              "lemma": "Freundin",
+              "article": "die",
+              "translationUz": "dugona",
+              "pronunciationUz": "‘froyn-din’",
+              "exampleDe": "Sie ist meine beste Freundin.",
+              "exampleUz": "U mening eng yaqin dugonam."
+            },
+            {
+              "id": "a0-s07-oila-l4-w4",
+              "lemma": "Nachbar",
+              "article": "der",
+              "translationUz": "qo‘shni",
+              "pronunciationUz": "‘nax-bar’",
+              "exampleDe": "Unser Nachbar ist sehr nett.",
+              "exampleUz": "Qo‘shnimiz juda yaxshi odam."
+            },
+            {
+              "id": "a0-s07-oila-l4-w5",
+              "lemma": "Gast",
+              "article": "der",
+              "translationUz": "mehmon",
+              "pronunciationUz": "‘gast’",
+              "exampleDe": "Heute kommt ein Gast.",
+              "exampleUz": "Bugun mehmon keladi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s07-oila-l5",
+          "number": 5,
+          "titleUz": "Oila haqida sifatlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s07-oila-l5-w1",
+              "lemma": "jung",
+              "article": null,
+              "translationUz": "yosh",
+              "pronunciationUz": "‘yung’",
+              "exampleDe": "Meine Schwester ist noch jung.",
+              "exampleUz": "Singlim hali yosh."
+            },
+            {
+              "id": "a0-s07-oila-l5-w2",
+              "lemma": "alt",
+              "article": null,
+              "translationUz": "katta yoshli / eski",
+              "pronunciationUz": "‘alt’",
+              "exampleDe": "Wie alt ist dein Bruder?",
+              "exampleUz": "Akang necha yoshda?"
+            },
+            {
+              "id": "a0-s07-oila-l5-w3",
+              "lemma": "nett",
+              "article": null,
+              "translationUz": "mehribon, yoqimli",
+              "pronunciationUz": "‘net’",
+              "exampleDe": "Deine Familie ist sehr nett.",
+              "exampleUz": "Oilang juda mehribon."
+            },
+            {
+              "id": "a0-s07-oila-l5-w4",
+              "lemma": "glücklich",
+              "article": null,
+              "translationUz": "baxtli",
+              "pronunciationUz": "‘glyuk-lix’",
+              "exampleDe": "Wir sind zusammen glücklich.",
+              "exampleUz": "Biz birga baxtlimiz."
+            },
+            {
+              "id": "a0-s07-oila-l5-w5",
+              "lemma": "zusammen",
+              "article": null,
+              "translationUz": "birgalikda",
+              "pronunciationUz": "‘tsu-za-men’",
+              "exampleDe": "Wir essen zusammen.",
+              "exampleUz": "Biz birga ovqatlanamiz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s08-ranglar",
+      "order": 8,
+      "titleUz": "Ranglar",
+      "subtitleUz": "Asosiy ranglar va kundalik tasvirlar",
+      "icon": "sparkles",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s08-ranglar-l1",
+          "number": 1,
+          "titleUz": "Asosiy 5 rang",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s08-ranglar-l1-w1",
+              "lemma": "rot",
+              "article": null,
+              "translationUz": "qizil",
+              "pronunciationUz": "‘rot’",
+              "exampleDe": "Der Apfel ist rot.",
+              "exampleUz": "Olma qizil."
+            },
+            {
+              "id": "a0-s08-ranglar-l1-w2",
+              "lemma": "blau",
+              "article": null,
+              "translationUz": "ko‘k",
+              "pronunciationUz": "‘blau’",
+              "exampleDe": "Der Himmel ist blau.",
+              "exampleUz": "Osmon ko‘k."
+            },
+            {
+              "id": "a0-s08-ranglar-l1-w3",
+              "lemma": "grün",
+              "article": null,
+              "translationUz": "yashil",
+              "pronunciationUz": "‘gryun’",
+              "exampleDe": "Das Gras ist grün.",
+              "exampleUz": "O‘t yashil."
+            },
+            {
+              "id": "a0-s08-ranglar-l1-w4",
+              "lemma": "gelb",
+              "article": null,
+              "translationUz": "sariq",
+              "pronunciationUz": "‘gelb’",
+              "exampleDe": "Die Banane ist gelb.",
+              "exampleUz": "Banan sariq."
+            },
+            {
+              "id": "a0-s08-ranglar-l1-w5",
+              "lemma": "weiß",
+              "article": null,
+              "translationUz": "oq",
+              "pronunciationUz": "‘vays’",
+              "exampleDe": "Der Schnee ist weiß.",
+              "exampleUz": "Qor oq."
+            }
+          ]
+        },
+        {
+          "id": "a0-s08-ranglar-l2",
+          "number": 2,
+          "titleUz": "Qora, kulrang va jigarrang",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s08-ranglar-l2-w1",
+              "lemma": "schwarz",
+              "article": null,
+              "translationUz": "qora",
+              "pronunciationUz": "‘shvarts’",
+              "exampleDe": "Ich trinke schwarzen Kaffee.",
+              "exampleUz": "Men qora qahva ichaman."
+            },
+            {
+              "id": "a0-s08-ranglar-l2-w2",
+              "lemma": "grau",
+              "article": null,
+              "translationUz": "kulrang",
+              "pronunciationUz": "‘grau’",
+              "exampleDe": "Heute ist der Himmel grau.",
+              "exampleUz": "Bugun osmon kulrang."
+            },
+            {
+              "id": "a0-s08-ranglar-l2-w3",
+              "lemma": "braun",
+              "article": null,
+              "translationUz": "jigarrang",
+              "pronunciationUz": "‘braun’",
+              "exampleDe": "Der Tisch ist braun.",
+              "exampleUz": "Stol jigarrang."
+            },
+            {
+              "id": "a0-s08-ranglar-l2-w4",
+              "lemma": "orange",
+              "article": null,
+              "translationUz": "to‘q sariq (apelsin rang)",
+              "pronunciationUz": "‘o-ranj’",
+              "exampleDe": "Die Orange ist orange.",
+              "exampleUz": "Apelsin to‘q sariq."
+            },
+            {
+              "id": "a0-s08-ranglar-l2-w5",
+              "lemma": "rosa",
+              "article": null,
+              "translationUz": "pushti",
+              "pronunciationUz": "‘ro-za’",
+              "exampleDe": "Die Blume ist rosa.",
+              "exampleUz": "Gul pushti."
+            }
+          ]
+        },
+        {
+          "id": "a0-s08-ranglar-l3",
+          "number": 3,
+          "titleUz": "Yorqin va to‘q ranglar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s08-ranglar-l3-w1",
+              "lemma": "lila",
+              "article": null,
+              "translationUz": "binafsha",
+              "pronunciationUz": "‘li-la’",
+              "exampleDe": "Lummeo ist blau und lila.",
+              "exampleUz": "Lummeo ko‘k va binafsha rangda."
+            },
+            {
+              "id": "a0-s08-ranglar-l3-w2",
+              "lemma": "hell",
+              "article": null,
+              "translationUz": "och, yorug‘",
+              "pronunciationUz": "‘hel’",
+              "exampleDe": "Das Zimmer ist hell.",
+              "exampleUz": "Xona yorug‘."
+            },
+            {
+              "id": "a0-s08-ranglar-l3-w3",
+              "lemma": "dunkel",
+              "article": null,
+              "translationUz": "to‘q, qorong‘i",
+              "pronunciationUz": "‘dun-kel’",
+              "exampleDe": "Ich mag dunkelblau.",
+              "exampleUz": "Menga to‘q ko‘k yoqadi."
+            },
+            {
+              "id": "a0-s08-ranglar-l3-w4",
+              "lemma": "bunt",
+              "article": null,
+              "translationUz": "rang-barang",
+              "pronunciationUz": "‘bunt’",
+              "exampleDe": "Das Bild ist bunt.",
+              "exampleUz": "Rasm rang-barang."
+            },
+            {
+              "id": "a0-s08-ranglar-l3-w5",
+              "lemma": "Farbe",
+              "article": "die",
+              "translationUz": "rang",
+              "pronunciationUz": "‘far-be’",
+              "exampleDe": "Was ist deine Lieblingsfarbe?",
+              "exampleUz": "Sevimli ranging qaysi?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s08-ranglar-l4",
+          "number": 4,
+          "titleUz": "Kiyim va ranglar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s08-ranglar-l4-w1",
+              "lemma": "Hemd",
+              "article": "das",
+              "translationUz": "ko‘ylak",
+              "pronunciationUz": "‘hemd’",
+              "exampleDe": "Das Hemd ist weiß.",
+              "exampleUz": "Ko‘ylak oq."
+            },
+            {
+              "id": "a0-s08-ranglar-l4-w2",
+              "lemma": "Hose",
+              "article": "die",
+              "translationUz": "shim",
+              "pronunciationUz": "‘ho-ze’",
+              "exampleDe": "Die Hose ist schwarz.",
+              "exampleUz": "Shim qora."
+            },
+            {
+              "id": "a0-s08-ranglar-l4-w3",
+              "lemma": "Jacke",
+              "article": "die",
+              "translationUz": "kurtka",
+              "pronunciationUz": "‘ya-ke’",
+              "exampleDe": "Meine Jacke ist blau.",
+              "exampleUz": "Kurtkam ko‘k."
+            },
+            {
+              "id": "a0-s08-ranglar-l4-w4",
+              "lemma": "Schuh",
+              "article": "der",
+              "translationUz": "poyabzal, tufli",
+              "pronunciationUz": "‘shu’",
+              "exampleDe": "Die Schuhe sind braun.",
+              "exampleUz": "Poyabzallar jigarrang."
+            },
+            {
+              "id": "a0-s08-ranglar-l4-w5",
+              "lemma": "Kleid",
+              "article": "das",
+              "translationUz": "ko‘ylak (ayollar)",
+              "pronunciationUz": "‘klayd’",
+              "exampleDe": "Das Kleid ist rot.",
+              "exampleUz": "Ko‘ylak qizil."
+            }
+          ]
+        },
+        {
+          "id": "a0-s08-ranglar-l5",
+          "number": 5,
+          "titleUz": "Tabiat ranglari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s08-ranglar-l5-w1",
+              "lemma": "Himmel",
+              "article": "der",
+              "translationUz": "osmon",
+              "pronunciationUz": "‘hi-mel’",
+              "exampleDe": "Der Himmel ist klar.",
+              "exampleUz": "Osmon musaffo."
+            },
+            {
+              "id": "a0-s08-ranglar-l5-w2",
+              "lemma": "Baum",
+              "article": "der",
+              "translationUz": "daraxt",
+              "pronunciationUz": "‘baum’",
+              "exampleDe": "Der Baum ist hoch.",
+              "exampleUz": "Daraxt baland."
+            },
+            {
+              "id": "a0-s08-ranglar-l5-w3",
+              "lemma": "Meer",
+              "article": "das",
+              "translationUz": "dengiz",
+              "pronunciationUz": "‘mer’",
+              "exampleDe": "Das Meer ist tiefblau.",
+              "exampleUz": "Dengiz to‘q ko‘k."
+            },
+            {
+              "id": "a0-s08-ranglar-l5-w4",
+              "lemma": "Gold",
+              "article": "das",
+              "translationUz": "oltin",
+              "pronunciationUz": "‘gold’",
+              "exampleDe": "Die Medaille ist aus Gold.",
+              "exampleUz": "Medal oltindan."
+            },
+            {
+              "id": "a0-s08-ranglar-l5-w5",
+              "lemma": "Silber",
+              "article": "das",
+              "translationUz": "kumush",
+              "pronunciationUz": "‘zil-ber’",
+              "exampleDe": "Die Uhr ist aus Silber.",
+              "exampleUz": "Soat kumushdan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s09-kundalik",
+      "order": 9,
+      "titleUz": "Kundalik narsalar",
+      "subtitleUz": "Uy, maktab va ishxonadagi zarur buyumlar",
+      "icon": "home",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s09-kundalik-l1",
+          "number": 1,
+          "titleUz": "Uy va xonalar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s09-kundalik-l1-w1",
+              "lemma": "Wohnung",
+              "article": "die",
+              "translationUz": "kvartira",
+              "pronunciationUz": "‘vo-nung’",
+              "exampleDe": "Die Wohnung ist gemütlich.",
+              "exampleUz": "Kvartira shinam."
+            },
+            {
+              "id": "a0-s09-kundalik-l1-w2",
+              "lemma": "Küche",
+              "article": "die",
+              "translationUz": "oshxona",
+              "pronunciationUz": "‘kyu-xe’",
+              "exampleDe": "Wir kochen in der Küche.",
+              "exampleUz": "Biz oshxonada ovqat pishiramiz."
+            },
+            {
+              "id": "a0-s09-kundalik-l1-w3",
+              "lemma": "Bett",
+              "article": "das",
+              "translationUz": "karavot",
+              "pronunciationUz": "‘bet’",
+              "exampleDe": "Das Bett ist weich.",
+              "exampleUz": "Karavot yumshoq."
+            },
+            {
+              "id": "a0-s09-kundalik-l1-w4",
+              "lemma": "Tür",
+              "article": "die",
+              "translationUz": "eshik",
+              "pronunciationUz": "‘tyur’",
+              "exampleDe": "Bitte mach die Tür zu.",
+              "exampleUz": "Iltimos, eshikni yop."
+            },
+            {
+              "id": "a0-s09-kundalik-l1-w5",
+              "lemma": "Schlüssel",
+              "article": "der",
+              "translationUz": "kalit",
+              "pronunciationUz": "‘shlyu-sel’",
+              "exampleDe": "Wo ist mein Schlüssel?",
+              "exampleUz": "Kalitim qayerda?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s09-kundalik-l2",
+          "number": 2,
+          "titleUz": "Maktab va o‘quv qurollari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s09-kundalik-l2-w1",
+              "lemma": "Stift",
+              "article": "der",
+              "translationUz": "ruchka / qalam",
+              "pronunciationUz": "‘shtift’",
+              "exampleDe": "Hast du einen Stift?",
+              "exampleUz": "Senda ruchka bormi?"
+            },
+            {
+              "id": "a0-s09-kundalik-l2-w2",
+              "lemma": "Heft",
+              "article": "das",
+              "translationUz": "daftar",
+              "pronunciationUz": "‘heft’",
+              "exampleDe": "Ich schreibe ins Heft.",
+              "exampleUz": "Men daftarga yozyapman."
+            },
+            {
+              "id": "a0-s09-kundalik-l2-w3",
+              "lemma": "Papier",
+              "article": "das",
+              "translationUz": "qog‘oz",
+              "pronunciationUz": "‘pa-pir’",
+              "exampleDe": "Ein Blatt Papier, bitte.",
+              "exampleUz": "Iltimos, bir varaq qog‘oz."
+            },
+            {
+              "id": "a0-s09-kundalik-l2-w4",
+              "lemma": "Rucksack",
+              "article": "der",
+              "translationUz": "ryukzak",
+              "pronunciationUz": "‘ruk-zak’",
+              "exampleDe": "Mein Rucksack ist schwer.",
+              "exampleUz": "Ryukzagim og‘ir."
+            },
+            {
+              "id": "a0-s09-kundalik-l2-w5",
+              "lemma": "Tafel",
+              "article": "die",
+              "translationUz": "doska",
+              "pronunciationUz": "‘ta-fel’",
+              "exampleDe": "Der Lehrer schreibt an die Tafel.",
+              "exampleUz": "O‘qituvchi doskaga yozyapti."
+            }
+          ]
+        },
+        {
+          "id": "a0-s09-kundalik-l3",
+          "number": 3,
+          "titleUz": "Texnika va ishxona",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s09-kundalik-l3-w1",
+              "lemma": "Computer",
+              "article": "der",
+              "translationUz": "kompyuter",
+              "pronunciationUz": "‘kom-pyu-ter’",
+              "exampleDe": "Ich arbeite am Computer.",
+              "exampleUz": "Men kompyuterda ishlayman."
+            },
+            {
+              "id": "a0-s09-kundalik-l3-w2",
+              "lemma": "Laptop",
+              "article": "der",
+              "translationUz": "noutbuk",
+              "pronunciationUz": "‘lep-top’",
+              "exampleDe": "Mein Laptop ist leicht.",
+              "exampleUz": "Noutbugim yengil."
+            },
+            {
+              "id": "a0-s09-kundalik-l3-w3",
+              "lemma": "Uhr",
+              "article": "die",
+              "translationUz": "soat",
+              "pronunciationUz": "‘ur’",
+              "exampleDe": "Die Uhr hängt an der Wand.",
+              "exampleUz": "Soat devorda osilib turibdi."
+            },
+            {
+              "id": "a0-s09-kundalik-l3-w4",
+              "lemma": "Brille",
+              "article": "die",
+              "translationUz": "ko‘zoynak",
+              "pronunciationUz": "‘bri-le’",
+              "exampleDe": "Er trägt eine Brille.",
+              "exampleUz": "U ko‘zoynak taqadi."
+            },
+            {
+              "id": "a0-s09-kundalik-l3-w5",
+              "lemma": "Geld",
+              "article": "das",
+              "translationUz": "pul",
+              "pronunciationUz": "‘geld’",
+              "exampleDe": "Geld allein macht nicht glücklich.",
+              "exampleUz": "Faqat pul baxt bermaydi."
+            }
+          ]
+        },
+        {
+          "id": "a0-s09-kundalik-l4",
+          "number": 4,
+          "titleUz": "Oshxona buyumlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s09-kundalik-l4-w1",
+              "lemma": "Tasse",
+              "article": "die",
+              "translationUz": "chashka, finjon",
+              "pronunciationUz": "‘ta-se’",
+              "exampleDe": "Eine Tasse Kaffee.",
+              "exampleUz": "Bir chashka qahva."
+            },
+            {
+              "id": "a0-s09-kundalik-l4-w2",
+              "lemma": "Glas",
+              "article": "das",
+              "translationUz": "stakan",
+              "pronunciationUz": "‘glas’",
+              "exampleDe": "Ein Glas Wasser, bitte.",
+              "exampleUz": "Iltimos, bir stakan suv."
+            },
+            {
+              "id": "a0-s09-kundalik-l4-w3",
+              "lemma": "Teller",
+              "article": "der",
+              "translationUz": "likopcha",
+              "pronunciationUz": "‘te-ler’",
+              "exampleDe": "Der Teller ist sauber.",
+              "exampleUz": "Likopcha toza."
+            },
+            {
+              "id": "a0-s09-kundalik-l4-w4",
+              "lemma": "Löffel",
+              "article": "der",
+              "translationUz": "qoshiq",
+              "pronunciationUz": "‘lo‘-fel’",
+              "exampleDe": "Ich brauche einen Löffel.",
+              "exampleUz": "Menga qoshiq kerak."
+            },
+            {
+              "id": "a0-s09-kundalik-l4-w5",
+              "lemma": "Messer",
+              "article": "das",
+              "translationUz": "pichoq",
+              "pronunciationUz": "‘me-ser’",
+              "exampleDe": "Das Messer ist scharf.",
+              "exampleUz": "Pichoq o‘tkir."
+            }
+          ]
+        },
+        {
+          "id": "a0-s09-kundalik-l5",
+          "number": 5,
+          "titleUz": "Kundalik sifatlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s09-kundalik-l5-w1",
+              "lemma": "neu",
+              "article": null,
+              "translationUz": "yangi",
+              "pronunciationUz": "‘noy’",
+              "exampleDe": "Das Buch ist ganz neu.",
+              "exampleUz": "Kitob yap-yangi."
+            },
+            {
+              "id": "a0-s09-kundalik-l5-w2",
+              "lemma": "klein",
+              "article": null,
+              "translationUz": "kichik",
+              "pronunciationUz": "‘klayn’",
+              "exampleDe": "Das Zimmer ist klein, aber schön.",
+              "exampleUz": "Xona kichik, lekin chiroyli."
+            },
+            {
+              "id": "a0-s09-kundalik-l5-w3",
+              "lemma": "sauber",
+              "article": null,
+              "translationUz": "toza",
+              "pronunciationUz": "‘zau-ber’",
+              "exampleDe": "Die Küche ist sauber.",
+              "exampleUz": "Oshxona toza."
+            },
+            {
+              "id": "a0-s09-kundalik-l5-w4",
+              "lemma": "wichtig",
+              "article": null,
+              "translationUz": "muhim",
+              "pronunciationUz": "‘vix-tig’",
+              "exampleDe": "Dieses Wort ist wichtig.",
+              "exampleUz": "Bu so‘z muhim."
+            },
+            {
+              "id": "a0-s09-kundalik-l5-w5",
+              "lemma": "einfach",
+              "article": null,
+              "translationUz": "oson, oddiy",
+              "pronunciationUz": "‘ayn-fax’",
+              "exampleDe": "Die Übung ist einfach.",
+              "exampleUz": "Mashq oson."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s10-ovqat",
+      "order": 10,
+      "titleUz": "Oziq-ovqat va ichimliklar",
+      "subtitleUz": "Nonushta, meva-sabzavot va restoran",
+      "icon": "gift",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s10-ovqat-l1",
+          "number": 1,
+          "titleUz": "Nonushta mahsulotlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s10-ovqat-l1-w1",
+              "lemma": "Brot",
+              "article": "das",
+              "translationUz": "non",
+              "pronunciationUz": "‘brot’",
+              "exampleDe": "Frisches Brot schmeckt gut.",
+              "exampleUz": "Yangi non mazali."
+            },
+            {
+              "id": "a0-s10-ovqat-l1-w2",
+              "lemma": "Butter",
+              "article": "die",
+              "translationUz": "sariyog‘",
+              "pronunciationUz": "‘bu-ter’",
+              "exampleDe": "Brot mit Butter und Honig.",
+              "exampleUz": "Sariyog‘ va asalli non."
+            },
+            {
+              "id": "a0-s10-ovqat-l1-w3",
+              "lemma": "Käse",
+              "article": "der",
+              "translationUz": "pishloq",
+              "pronunciationUz": "‘ke-ze’",
+              "exampleDe": "Ich esse gern Käse.",
+              "exampleUz": "Pishloq yeyishni yaxshi ko‘raman."
+            },
+            {
+              "id": "a0-s10-ovqat-l1-w4",
+              "lemma": "Ei",
+              "article": "das",
+              "translationUz": "tuxum",
+              "pronunciationUz": "‘ay’",
+              "exampleDe": "Zum Frühstück esse ich ein Ei.",
+              "exampleUz": "Nonushtaga bitta tuxum yeyman."
+            },
+            {
+              "id": "a0-s10-ovqat-l1-w5",
+              "lemma": "Honig",
+              "article": "der",
+              "translationUz": "asal",
+              "pronunciationUz": "‘ho-nig’",
+              "exampleDe": "Der Honig ist aus den Bergen.",
+              "exampleUz": "Asal tog‘dan."
+            }
+          ]
+        },
+        {
+          "id": "a0-s10-ovqat-l2",
+          "number": 2,
+          "titleUz": "Ichimliklar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s10-ovqat-l2-w1",
+              "lemma": "Wasser",
+              "article": "das",
+              "translationUz": "suv",
+              "pronunciationUz": "‘va-ser’",
+              "exampleDe": "Stilles Wasser, bitte.",
+              "exampleUz": "Iltimos, gazsiz suv."
+            },
+            {
+              "id": "a0-s10-ovqat-l2-w2",
+              "lemma": "Tee",
+              "article": "der",
+              "translationUz": "choy",
+              "pronunciationUz": "‘te’",
+              "exampleDe": "Ich trinke grünen Tee.",
+              "exampleUz": "Men ko‘k choy ichaman."
+            },
+            {
+              "id": "a0-s10-ovqat-l2-w3",
+              "lemma": "Kaffee",
+              "article": "der",
+              "translationUz": "qahva",
+              "pronunciationUz": "‘ka-fe’",
+              "exampleDe": "Ein Kaffee mit Milch.",
+              "exampleUz": "Sutli qahva."
+            },
+            {
+              "id": "a0-s10-ovqat-l2-w4",
+              "lemma": "Saft",
+              "article": "der",
+              "translationUz": "sharbat",
+              "pronunciationUz": "‘zaft’",
+              "exampleDe": "Apfelsaft ist sehr lecker.",
+              "exampleUz": "Olma sharbati juda mazali."
+            },
+            {
+              "id": "a0-s10-ovqat-l2-w5",
+              "lemma": "trinken",
+              "article": null,
+              "translationUz": "ichmoq",
+              "pronunciationUz": "‘trin-ken’",
+              "exampleDe": "Was möchtest du trinken?",
+              "exampleUz": "Nima ichishni xohlaysan?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s10-ovqat-l3",
+          "number": 3,
+          "titleUz": "Meva va sabzavotlar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s10-ovqat-l3-w1",
+              "lemma": "Obst",
+              "article": "das",
+              "translationUz": "meva",
+              "pronunciationUz": "‘obst’",
+              "exampleDe": "Obst ist sehr gesund.",
+              "exampleUz": "Meva juda foydali."
+            },
+            {
+              "id": "a0-s10-ovqat-l3-w2",
+              "lemma": "Banane",
+              "article": "die",
+              "translationUz": "banan",
+              "pronunciationUz": "‘ba-na-ne’",
+              "exampleDe": "Die Banane ist süß.",
+              "exampleUz": "Banan shirin."
+            },
+            {
+              "id": "a0-s10-ovqat-l3-w3",
+              "lemma": "Tomate",
+              "article": "die",
+              "translationUz": "pomidor",
+              "pronunciationUz": "‘to-ma-te’",
+              "exampleDe": "Rote Tomaten für den Salat.",
+              "exampleUz": "Salat uchun qizil pomidorlar."
+            },
+            {
+              "id": "a0-s10-ovqat-l3-w4",
+              "lemma": "Kartoffel",
+              "article": "die",
+              "translationUz": "kartoshka",
+              "pronunciationUz": "‘kar-to-fel’",
+              "exampleDe": "Wir kochen Kartoffeln.",
+              "exampleUz": "Biz kartoshka pishiryapmiz."
+            },
+            {
+              "id": "a0-s10-ovqat-l3-w5",
+              "lemma": "Salat",
+              "article": "der",
+              "translationUz": "salat",
+              "pronunciationUz": "‘za-lat’",
+              "exampleDe": "Ein frischer Salat, bitte.",
+              "exampleUz": "Iltimos, yangi salat."
+            }
+          ]
+        },
+        {
+          "id": "a0-s10-ovqat-l4",
+          "number": 4,
+          "titleUz": "Tushlik va kechki ovqat",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s10-ovqat-l4-w1",
+              "lemma": "Suppe",
+              "article": "die",
+              "translationUz": "sho‘rva",
+              "pronunciationUz": "‘zu-pe’",
+              "exampleDe": "Die Suppe ist warm.",
+              "exampleUz": "Sho‘rva issiq."
+            },
+            {
+              "id": "a0-s10-ovqat-l4-w2",
+              "lemma": "Reis",
+              "article": "der",
+              "translationUz": "guruch",
+              "pronunciationUz": "‘rays’",
+              "exampleDe": "Plov wird mit Reis gekocht.",
+              "exampleUz": "Osh guruch bilan pishiriladi."
+            },
+            {
+              "id": "a0-s10-ovqat-l4-w3",
+              "lemma": "Fleisch",
+              "article": "das",
+              "translationUz": "go‘sht",
+              "pronunciationUz": "‘flaysh’",
+              "exampleDe": "Das Fleisch ist zart.",
+              "exampleUz": "Go‘sht yumshoq."
+            },
+            {
+              "id": "a0-s10-ovqat-l4-w4",
+              "lemma": "Fisch",
+              "article": "der",
+              "translationUz": "baliq",
+              "pronunciationUz": "‘fish’",
+              "exampleDe": "Am Freitag essen wir Fisch.",
+              "exampleUz": "Juma kuni baliq yeymiz."
+            },
+            {
+              "id": "a0-s10-ovqat-l4-w5",
+              "lemma": "essen",
+              "article": null,
+              "translationUz": "yemoq",
+              "pronunciationUz": "‘e-sen’",
+              "exampleDe": "Ich esse gern Obst.",
+              "exampleUz": "Meva yeyishni yaxshi ko‘raman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s10-ovqat-l5",
+          "number": 5,
+          "titleUz": "Restoran va kafe",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s10-ovqat-l5-w1",
+              "lemma": "Restaurant",
+              "article": "das",
+              "translationUz": "restoran",
+              "pronunciationUz": "‘res-to-ran’",
+              "exampleDe": "Das Restaurant ist voll.",
+              "exampleUz": "Restoran to‘la."
+            },
+            {
+              "id": "a0-s10-ovqat-l5-w2",
+              "lemma": "Speisekarte",
+              "article": "die",
+              "translationUz": "menyu (taomnoma)",
+              "pronunciationUz": "‘shpay-ze-kar-te’",
+              "exampleDe": "Die Speisekarte, bitte!",
+              "exampleUz": "Iltimos, menyuni bering!"
+            },
+            {
+              "id": "a0-s10-ovqat-l5-w3",
+              "lemma": "Rechnung",
+              "article": "die",
+              "translationUz": "hisob (chek)",
+              "pronunciationUz": "‘rex-nung’",
+              "exampleDe": "Zahlen, bitte! Die Rechnung.",
+              "exampleUz": "Hisobni keltiring, iltimos."
+            },
+            {
+              "id": "a0-s10-ovqat-l5-w4",
+              "lemma": "lecker",
+              "article": null,
+              "translationUz": "mazali",
+              "pronunciationUz": "‘le-ker’",
+              "exampleDe": "Das Essen war sehr lecker.",
+              "exampleUz": "Ovqat juda mazali edi."
+            },
+            {
+              "id": "a0-s10-ovqat-l5-w5",
+              "lemma": "Hunger",
+              "article": "der",
+              "translationUz": "ochlik",
+              "pronunciationUz": "‘hun-ger’",
+              "exampleDe": "Ich habe großen Hunger.",
+              "exampleUz": "Qornim juda ochdi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s11-kunlar",
+      "order": 11,
+      "titleUz": "Hafta kunlari, oylar va fasllar",
+      "subtitleUz": "Montag–Sonntag, oylar va to‘rt fasl",
+      "icon": "calendar",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s11-kunlar-l1",
+          "number": 1,
+          "titleUz": "Ish kunlari (Du–Ju)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s11-kunlar-l1-w1",
+              "lemma": "Montag",
+              "article": "der",
+              "translationUz": "dushanba",
+              "pronunciationUz": "‘mon-tak’",
+              "exampleDe": "Am Montag beginnt die Woche.",
+              "exampleUz": "Dushanbada hafta boshlanadi."
+            },
+            {
+              "id": "a0-s11-kunlar-l1-w2",
+              "lemma": "Dienstag",
+              "article": "der",
+              "translationUz": "seshanba",
+              "pronunciationUz": "‘dins-tak’",
+              "exampleDe": "Am Dienstag habe ich Deutschkurs.",
+              "exampleUz": "Seshanbada nemis tili kursim bor."
+            },
+            {
+              "id": "a0-s11-kunlar-l1-w3",
+              "lemma": "Mittwoch",
+              "article": "der",
+              "translationUz": "chorshanba",
+              "pronunciationUz": "‘mit-vox’",
+              "exampleDe": "Mittwoch ist die Mitte der Woche.",
+              "exampleUz": "Chorshanba haftaning o‘rtasi."
+            },
+            {
+              "id": "a0-s11-kunlar-l1-w4",
+              "lemma": "Donnerstag",
+              "article": "der",
+              "translationUz": "payshanba",
+              "pronunciationUz": "‘do-ners-tak’",
+              "exampleDe": "Am Donnerstag treffe ich Freunde.",
+              "exampleUz": "Payshanbada do‘stlarim bilan uchrashaman."
+            },
+            {
+              "id": "a0-s11-kunlar-l1-w5",
+              "lemma": "Freitag",
+              "article": "der",
+              "translationUz": "juma",
+              "pronunciationUz": "‘fray-tak’",
+              "exampleDe": "Endlich ist Freitag!",
+              "exampleUz": "Nihoyat juma!"
+            }
+          ]
+        },
+        {
+          "id": "a0-s11-kunlar-l2",
+          "number": 2,
+          "titleUz": "Dam olish kunlari va hafta",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s11-kunlar-l2-w1",
+              "lemma": "Samstag",
+              "article": "der",
+              "translationUz": "shanba",
+              "pronunciationUz": "‘zams-tak’",
+              "exampleDe": "Am Samstag gehe ich auf den Markt.",
+              "exampleUz": "Shanbada bozorga boraman."
+            },
+            {
+              "id": "a0-s11-kunlar-l2-w2",
+              "lemma": "Sonntag",
+              "article": "der",
+              "translationUz": "yakshanba",
+              "pronunciationUz": "‘zon-tak’",
+              "exampleDe": "Am Sonntag ruhen wir uns aus.",
+              "exampleUz": "Yakshanbada dam olamiz."
+            },
+            {
+              "id": "a0-s11-kunlar-l2-w3",
+              "lemma": "Woche",
+              "article": "die",
+              "translationUz": "hafta",
+              "pronunciationUz": "‘vo-xe’",
+              "exampleDe": "Eine Woche hat sieben Tage.",
+              "exampleUz": "Bir haftada yetti kun bor."
+            },
+            {
+              "id": "a0-s11-kunlar-l2-w4",
+              "lemma": "Wochenende",
+              "article": "das",
+              "translationUz": "dam olish kunlari",
+              "pronunciationUz": "‘vo-xen-en-de’",
+              "exampleDe": "Schönes Wochenende!",
+              "exampleUz": "Dam olish kunlaringiz xayrli o‘tsin!"
+            },
+            {
+              "id": "a0-s11-kunlar-l2-w5",
+              "lemma": "heute",
+              "article": null,
+              "translationUz": "bugun",
+              "pronunciationUz": "‘hoy-te’",
+              "exampleDe": "Heute ist ein guter Tag.",
+              "exampleUz": "Bugun yaxshi kun."
+            }
+          ]
+        },
+        {
+          "id": "a0-s11-kunlar-l3",
+          "number": 3,
+          "titleUz": "To‘rt fasl",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s11-kunlar-l3-w1",
+              "lemma": "Frühling",
+              "article": "der",
+              "translationUz": "bahor",
+              "pronunciationUz": "‘fryu-ling’",
+              "exampleDe": "Im Frühling blühen die Bäume.",
+              "exampleUz": "Bahorda daraxtlar gullaydi."
+            },
+            {
+              "id": "a0-s11-kunlar-l3-w2",
+              "lemma": "Sommer",
+              "article": "der",
+              "translationUz": "yoz",
+              "pronunciationUz": "‘zo-mer’",
+              "exampleDe": "Im Sommer ist es heiß.",
+              "exampleUz": "Yozda issiq bo‘ladi."
+            },
+            {
+              "id": "a0-s11-kunlar-l3-w3",
+              "lemma": "Herbst",
+              "article": "der",
+              "translationUz": "kuz",
+              "pronunciationUz": "‘herbst’",
+              "exampleDe": "Im Herbst fallen die Blätter.",
+              "exampleUz": "Kuzda barglar to‘kiladi."
+            },
+            {
+              "id": "a0-s11-kunlar-l3-w4",
+              "lemma": "Winter",
+              "article": "der",
+              "translationUz": "qish",
+              "pronunciationUz": "‘vin-ter’",
+              "exampleDe": "Im Winter schneit es.",
+              "exampleUz": "Qishda qor yog‘adi."
+            },
+            {
+              "id": "a0-s11-kunlar-l3-w5",
+              "lemma": "Wetter",
+              "article": "das",
+              "translationUz": "ob-havo",
+              "pronunciationUz": "‘ve-ter’",
+              "exampleDe": "Wie ist das Wetter heute?",
+              "exampleUz": "Bugun ob-havo qanday?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s11-kunlar-l4",
+          "number": 4,
+          "titleUz": "Yilning birinchi oylari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s11-kunlar-l4-w1",
+              "lemma": "Januar",
+              "article": "der",
+              "translationUz": "yanvar",
+              "pronunciationUz": "‘ya-nu-ar’",
+              "exampleDe": "Im Januar ist es kalt.",
+              "exampleUz": "Yanvarda sovuq bo‘ladi."
+            },
+            {
+              "id": "a0-s11-kunlar-l4-w2",
+              "lemma": "Februar",
+              "article": "der",
+              "translationUz": "fevral",
+              "pronunciationUz": "‘fe-bru-ar’",
+              "exampleDe": "Der Februar ist kurz.",
+              "exampleUz": "Fevral qisqa oy."
+            },
+            {
+              "id": "a0-s11-kunlar-l4-w3",
+              "lemma": "März",
+              "article": "der",
+              "translationUz": "mart",
+              "pronunciationUz": "‘merts’",
+              "exampleDe": "Im März feiern wir Nawruz.",
+              "exampleUz": "Martda Navro‘zni nishonlaymiz."
+            },
+            {
+              "id": "a0-s11-kunlar-l4-w4",
+              "lemma": "April",
+              "article": "der",
+              "translationUz": "aprel",
+              "pronunciationUz": "‘a-pril’",
+              "exampleDe": "Im April regnet es oft.",
+              "exampleUz": "Aprelda tez-tez yomg‘ir yog‘adi."
+            },
+            {
+              "id": "a0-s11-kunlar-l4-w5",
+              "lemma": "Mai",
+              "article": "der",
+              "translationUz": "may",
+              "pronunciationUz": "‘may’",
+              "exampleDe": "Der Mai ist warm und grün.",
+              "exampleUz": "May iliq va yashil."
+            }
+          ]
+        },
+        {
+          "id": "a0-s11-kunlar-l5",
+          "number": 5,
+          "titleUz": "Kecha, bugun, ertaga",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s11-kunlar-l5-w1",
+              "lemma": "gestern",
+              "article": null,
+              "translationUz": "kecha",
+              "pronunciationUz": "‘ges-tern’",
+              "exampleDe": "Gestern war Sonntag.",
+              "exampleUz": "Kecha yakshanba edi."
+            },
+            {
+              "id": "a0-s11-kunlar-l5-w2",
+              "lemma": "morgen",
+              "article": null,
+              "translationUz": "ertaga",
+              "pronunciationUz": "‘mor-gen’",
+              "exampleDe": "Morgen lerne ich weiter.",
+              "exampleUz": "Ertaga davom ettiraman."
+            },
+            {
+              "id": "a0-s11-kunlar-l5-w3",
+              "lemma": "Monat",
+              "article": "der",
+              "translationUz": "oy",
+              "pronunciationUz": "‘mo-nat’",
+              "exampleDe": "Welcher Monat ist jetzt?",
+              "exampleUz": "Hozir qaysi oy?"
+            },
+            {
+              "id": "a0-s11-kunlar-l5-w4",
+              "lemma": "Oktober",
+              "article": "der",
+              "translationUz": "oktabr",
+              "pronunciationUz": "‘ok-to-ber’",
+              "exampleDe": "Im Oktober ist es mild.",
+              "exampleUz": "Oktabrda ob-havo mo‘tadil."
+            },
+            {
+              "id": "a0-s11-kunlar-l5-w5",
+              "lemma": "Dezember",
+              "article": "der",
+              "translationUz": "dekabr",
+              "pronunciationUz": "‘de-tsem-ber’",
+              "exampleDe": "Im Dezember beginnt der Winter.",
+              "exampleUz": "Dekabrda qish boshlanadi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s12-vaqt",
+      "order": 12,
+      "titleUz": "Vaqt va soat",
+      "subtitleUz": "Soat nechchi? Kun qismlari va reja",
+      "icon": "clock",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s12-vaqt-l1",
+          "number": 1,
+          "titleUz": "Kun qismlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s12-vaqt-l1-w1",
+              "lemma": "Morgen",
+              "article": "der",
+              "translationUz": "tong, ertalab",
+              "pronunciationUz": "‘mor-gen’",
+              "exampleDe": "Am Morgen trinke ich Tee.",
+              "exampleUz": "Ertalab choy ichaman."
+            },
+            {
+              "id": "a0-s12-vaqt-l1-w2",
+              "lemma": "Mittag",
+              "article": "der",
+              "translationUz": "tush payti",
+              "pronunciationUz": "‘mi-tak’",
+              "exampleDe": "Um zwölf Uhr ist Mittag.",
+              "exampleUz": "Soat o‘n ikkida tush payti."
+            },
+            {
+              "id": "a0-s12-vaqt-l1-w3",
+              "lemma": "Nachmittag",
+              "article": "der",
+              "translationUz": "tushdan keyin",
+              "pronunciationUz": "‘nax-mi-tak’",
+              "exampleDe": "Am Nachmittag mache ich Hausaufgaben.",
+              "exampleUz": "Tushdan keyin uy vazifasini qilaman."
+            },
+            {
+              "id": "a0-s12-vaqt-l1-w4",
+              "lemma": "Abend",
+              "article": "der",
+              "translationUz": "kechqurun",
+              "pronunciationUz": "‘a-bend’",
+              "exampleDe": "Am Abend lese ich ein Buch.",
+              "exampleUz": "Kechqurun kitob o‘qiyman."
+            },
+            {
+              "id": "a0-s12-vaqt-l1-w5",
+              "lemma": "Nacht",
+              "article": "die",
+              "translationUz": "tun",
+              "pronunciationUz": "‘naxt’",
+              "exampleDe": "In der Nacht ist es ruhig.",
+              "exampleUz": "Tunda hamma yoq tinch."
+            }
+          ]
+        },
+        {
+          "id": "a0-s12-vaqt-l2",
+          "number": 2,
+          "titleUz": "Soat birliklari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s12-vaqt-l2-w1",
+              "lemma": "Stunde",
+              "article": "die",
+              "translationUz": "soat (davomiylik)",
+              "pronunciationUz": "‘shtun-de’",
+              "exampleDe": "Ich lerne eine Stunde.",
+              "exampleUz": "Men bir soat o‘qiyman."
+            },
+            {
+              "id": "a0-s12-vaqt-l2-w2",
+              "lemma": "Minute",
+              "article": "die",
+              "translationUz": "daqiqa",
+              "pronunciationUz": "‘mi-nu-te’",
+              "exampleDe": "Warte bitte fünf Minuten.",
+              "exampleUz": "Iltimos, besh daqiqa kut."
+            },
+            {
+              "id": "a0-s12-vaqt-l2-w3",
+              "lemma": "Sekunde",
+              "article": "die",
+              "translationUz": "soniya",
+              "pronunciationUz": "‘ze-kun-de’",
+              "exampleDe": "Einen Moment, eine Sekunde!",
+              "exampleUz": "Bir soniya!"
+            },
+            {
+              "id": "a0-s12-vaqt-l2-w4",
+              "lemma": "Uhr",
+              "article": "die",
+              "translationUz": "soat (vaqt aytishda)",
+              "pronunciationUz": "‘ur’",
+              "exampleDe": "Es ist zehn Uhr.",
+              "exampleUz": "Soat o‘n."
+            },
+            {
+              "id": "a0-s12-vaqt-l2-w5",
+              "lemma": "spät",
+              "article": null,
+              "translationUz": "kech",
+              "pronunciationUz": "‘shpet’",
+              "exampleDe": "Wie spät ist es?",
+              "exampleUz": "Soat nechchi bo‘ldi?"
+            }
+          ]
+        },
+        {
+          "id": "a0-s12-vaqt-l3",
+          "number": 3,
+          "titleUz": "Soatni aytish",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s12-vaqt-l3-w1",
+              "lemma": "halb",
+              "article": null,
+              "translationUz": "yarim",
+              "pronunciationUz": "‘halb’",
+              "exampleDe": "Es ist halb acht (7:30).",
+              "exampleUz": "Soat yetti yarim."
+            },
+            {
+              "id": "a0-s12-vaqt-l3-w2",
+              "lemma": "Viertel",
+              "article": "das",
+              "translationUz": "chorak (15 daq)",
+              "pronunciationUz": "‘fir-tel’",
+              "exampleDe": "Es ist Viertel nach neun.",
+              "exampleUz": "Soat to‘qqizdan o‘n besh daqiqa o‘tdi."
+            },
+            {
+              "id": "a0-s12-vaqt-l3-w3",
+              "lemma": "vor",
+              "article": null,
+              "translationUz": "kam / oldin",
+              "pronunciationUz": "‘for’",
+              "exampleDe": "Fünf vor zwölf.",
+              "exampleUz": "O‘n ikkiga besh daqiqa kam."
+            },
+            {
+              "id": "a0-s12-vaqt-l3-w4",
+              "lemma": "nach",
+              "article": null,
+              "translationUz": "o‘tganda / keyin",
+              "pronunciationUz": "‘nax’",
+              "exampleDe": "Zehn nach acht.",
+              "exampleUz": "Sakkizdan o‘n daqiqa o‘tdi."
+            },
+            {
+              "id": "a0-s12-vaqt-l3-w5",
+              "lemma": "genau",
+              "article": null,
+              "translationUz": "aniq, roppa-rosa",
+              "pronunciationUz": "‘ge-nau’",
+              "exampleDe": "Es ist genau neun Uhr.",
+              "exampleUz": "Soat roppa-rosa to‘qqiz."
+            }
+          ]
+        },
+        {
+          "id": "a0-s12-vaqt-l4",
+          "number": 4,
+          "titleUz": "Tez-tezlik so‘zlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s12-vaqt-l4-w1",
+              "lemma": "immer",
+              "article": null,
+              "translationUz": "har doim",
+              "pronunciationUz": "‘i-mer’",
+              "exampleDe": "Ich übe immer morgens.",
+              "exampleUz": "Men har doim ertalab mashq qilaman."
+            },
+            {
+              "id": "a0-s12-vaqt-l4-w2",
+              "lemma": "oft",
+              "article": null,
+              "translationUz": "tez-tez",
+              "pronunciationUz": "‘oft’",
+              "exampleDe": "Wir sprechen oft Deutsch.",
+              "exampleUz": "Biz tez-tez nemischa gaplashamiz."
+            },
+            {
+              "id": "a0-s12-vaqt-l4-w3",
+              "lemma": "manchmal",
+              "article": null,
+              "translationUz": "ba’zan",
+              "pronunciationUz": "‘manx-mal’",
+              "exampleDe": "Manchmal schaue ich Filme.",
+              "exampleUz": "Ba’zan filmlar ko‘raman."
+            },
+            {
+              "id": "a0-s12-vaqt-l4-w4",
+              "lemma": "selten",
+              "article": null,
+              "translationUz": "kamdan-kam",
+              "pronunciationUz": "‘zel-ten’",
+              "exampleDe": "Er kommt selten zu spät.",
+              "exampleUz": "U kamdan-kam kechikadi."
+            },
+            {
+              "id": "a0-s12-vaqt-l4-w5",
+              "lemma": "nie",
+              "article": null,
+              "translationUz": "hech qachon",
+              "pronunciationUz": "‘ni’",
+              "exampleDe": "Gib nie auf!",
+              "exampleUz": "Hech qachon taslim bo‘lma!"
+            }
+          ]
+        },
+        {
+          "id": "a0-s12-vaqt-l5",
+          "number": 5,
+          "titleUz": "Kun tartibi fe’llari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s12-vaqt-l5-w1",
+              "lemma": "aufstehen",
+              "article": null,
+              "translationUz": "uyg‘onmoq, turmoq",
+              "pronunciationUz": "‘auf-shte-en’",
+              "exampleDe": "Ich stehe um sieben Uhr auf.",
+              "exampleUz": "Men soat yettida turaman."
+            },
+            {
+              "id": "a0-s12-vaqt-l5-w2",
+              "lemma": "beginnen",
+              "article": null,
+              "translationUz": "boshlanmoq",
+              "pronunciationUz": "‘be-gi-nen’",
+              "exampleDe": "Der Unterricht beginnt um neun.",
+              "exampleUz": "Dars to‘qqizda boshlanadi."
+            },
+            {
+              "id": "a0-s12-vaqt-l5-w3",
+              "lemma": "schlafen",
+              "article": null,
+              "translationUz": "uxlamoq",
+              "pronunciationUz": "‘shla-fen’",
+              "exampleDe": "Ich schlafe acht Stunden.",
+              "exampleUz": "Men sakkiz soat uxlayman."
+            },
+            {
+              "id": "a0-s12-vaqt-l5-w4",
+              "lemma": "früh",
+              "article": null,
+              "translationUz": "erta",
+              "pronunciationUz": "‘fryu’",
+              "exampleDe": "Ich stehe früh auf.",
+              "exampleUz": "Men erta turaman."
+            },
+            {
+              "id": "a0-s12-vaqt-l5-w5",
+              "lemma": "jetzt",
+              "article": null,
+              "translationUz": "hozir",
+              "pronunciationUz": "‘yetst’",
+              "exampleDe": "Jetzt beginne ich die Lektion.",
+              "exampleUz": "Hozir darsni boshlayman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s13-fellar",
+      "order": 13,
+      "titleUz": "Eng oddiy fe’llar (sein, haben, mögen)",
+      "subtitleUz": "Kundalik hayotda eng ko‘p ishlatiladigan fe’llar",
+      "icon": "bolt",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s13-fellar-l1",
+          "number": 1,
+          "titleUz": "sein (bo‘lmoq) tuslanishi",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s13-fellar-l1-w1",
+              "lemma": "ich bin",
+              "article": null,
+              "translationUz": "men (...man)",
+              "pronunciationUz": "‘ix bin’",
+              "exampleDe": "Ich bin bereit.",
+              "exampleUz": "Men tayyorman."
+            },
+            {
+              "id": "a0-s13-fellar-l1-w2",
+              "lemma": "du bist",
+              "article": null,
+              "translationUz": "sen (...san)",
+              "pronunciationUz": "‘du bist’",
+              "exampleDe": "Du bist sehr fleißig.",
+              "exampleUz": "Sen juda tirishqoqsang."
+            },
+            {
+              "id": "a0-s13-fellar-l1-w3",
+              "lemma": "er ist",
+              "article": null,
+              "translationUz": "u (...dir — erkak)",
+              "pronunciationUz": "‘er ist’",
+              "exampleDe": "Er ist mein Freund.",
+              "exampleUz": "U mening do‘stim."
+            },
+            {
+              "id": "a0-s13-fellar-l1-w4",
+              "lemma": "wir sind",
+              "article": null,
+              "translationUz": "biz (...miz)",
+              "pronunciationUz": "‘vir zind’",
+              "exampleDe": "Wir sind in Taschkent.",
+              "exampleUz": "Biz Toshkentdamiz."
+            },
+            {
+              "id": "a0-s13-fellar-l1-w5",
+              "lemma": "Sie sind",
+              "article": null,
+              "translationUz": "Siz (...siz — rasmiy)",
+              "pronunciationUz": "‘zi zind’",
+              "exampleDe": "Sie sind sehr freundlich.",
+              "exampleUz": "Siz juda xushmuomalasiz."
+            }
+          ]
+        },
+        {
+          "id": "a0-s13-fellar-l2",
+          "number": 2,
+          "titleUz": "haben (ega bo‘lmoq) tuslanishi",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s13-fellar-l2-w1",
+              "lemma": "haben",
+              "article": null,
+              "translationUz": "ega bo‘lmoq",
+              "pronunciationUz": "‘ha-ben’",
+              "exampleDe": "Ich habe eine Idee.",
+              "exampleUz": "Menda bir g‘oya bor."
+            },
+            {
+              "id": "a0-s13-fellar-l2-w2",
+              "lemma": "ich habe",
+              "article": null,
+              "translationUz": "menda bor",
+              "pronunciationUz": "‘ix ha-be’",
+              "exampleDe": "Ich habe ein Buch.",
+              "exampleUz": "Menda kitob bor."
+            },
+            {
+              "id": "a0-s13-fellar-l2-w3",
+              "lemma": "du hast",
+              "article": null,
+              "translationUz": "senda bor",
+              "pronunciationUz": "‘du hast’",
+              "exampleDe": "Hast du heute Zeit?",
+              "exampleUz": "Bugun vaqting bormi?"
+            },
+            {
+              "id": "a0-s13-fellar-l2-w4",
+              "lemma": "er hat",
+              "article": null,
+              "translationUz": "unda bor",
+              "pronunciationUz": "‘er hat’",
+              "exampleDe": "Er hat zwei Brüder.",
+              "exampleUz": "Uning ikkita akasi bor."
+            },
+            {
+              "id": "a0-s13-fellar-l2-w5",
+              "lemma": "wir haben",
+              "article": null,
+              "translationUz": "bizda bor",
+              "pronunciationUz": "‘vir ha-ben’",
+              "exampleDe": "Wir haben heute Deutsch.",
+              "exampleUz": "Bugun nemis tili darsimiz bor."
+            }
+          ]
+        },
+        {
+          "id": "a0-s13-fellar-l3",
+          "number": 3,
+          "titleUz": "mögen va möchten (yoqtirmoq / xohlamoq)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s13-fellar-l3-w1",
+              "lemma": "mögen",
+              "article": null,
+              "translationUz": "yoqtirmoq",
+              "pronunciationUz": "‘mo‘-gen’",
+              "exampleDe": "Ich mag grünen Tee.",
+              "exampleUz": "Men ko‘k choyni yoqtiraman."
+            },
+            {
+              "id": "a0-s13-fellar-l3-w2",
+              "lemma": "ich mag",
+              "article": null,
+              "translationUz": "menga yoqadi",
+              "pronunciationUz": "‘ix mak’",
+              "exampleDe": "Ich mag diese Sprache.",
+              "exampleUz": "Menga bu til yoqadi."
+            },
+            {
+              "id": "a0-s13-fellar-l3-w3",
+              "lemma": "möchten",
+              "article": null,
+              "translationUz": "xohlamoq (muloyim)",
+              "pronunciationUz": "‘mo‘x-ten’",
+              "exampleDe": "Ich möchte Deutsch lernen.",
+              "exampleUz": "Men nemis tilini o‘rganmoqchiman."
+            },
+            {
+              "id": "a0-s13-fellar-l3-w4",
+              "lemma": "wollen",
+              "article": null,
+              "translationUz": "xohlamoq (qat’iy)",
+              "pronunciationUz": "‘vo-len’",
+              "exampleDe": "Wir wollen gut sprechen.",
+              "exampleUz": "Biz yaxshi gapirishni xohlaymiz."
+            },
+            {
+              "id": "a0-s13-fellar-l3-w5",
+              "lemma": "können",
+              "article": null,
+              "translationUz": "qila olmoq",
+              "pronunciationUz": "‘ko‘-nen’",
+              "exampleDe": "Ich kann schon lesen.",
+              "exampleUz": "Men allaqachon o‘qiy olaman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s13-fellar-l4",
+          "number": 4,
+          "titleUz": "Harakat fe’llari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s13-fellar-l4-w1",
+              "lemma": "gehen",
+              "article": null,
+              "translationUz": "bormoq, yurmoq",
+              "pronunciationUz": "‘ge-en’",
+              "exampleDe": "Ich gehe in den Park.",
+              "exampleUz": "Men bog‘ga boryapman."
+            },
+            {
+              "id": "a0-s13-fellar-l4-w2",
+              "lemma": "fahren",
+              "article": null,
+              "translationUz": "transportda bormoq",
+              "pronunciationUz": "‘fa-ren’",
+              "exampleDe": "Wir fahren mit dem Zug.",
+              "exampleUz": "Biz poyezdda boramiz."
+            },
+            {
+              "id": "a0-s13-fellar-l4-w3",
+              "lemma": "machen",
+              "article": null,
+              "translationUz": "qilmoq, bajarmoq",
+              "pronunciationUz": "‘ma-xen’",
+              "exampleDe": "Was machst du heute?",
+              "exampleUz": "Bugun nima qilyapsan?"
+            },
+            {
+              "id": "a0-s13-fellar-l4-w4",
+              "lemma": "sehen",
+              "article": null,
+              "translationUz": "ko‘rmoq",
+              "pronunciationUz": "‘ze-en’",
+              "exampleDe": "Ich sehe das Haus.",
+              "exampleUz": "Men uyni ko‘ryapman."
+            },
+            {
+              "id": "a0-s13-fellar-l4-w5",
+              "lemma": "hören",
+              "article": null,
+              "translationUz": "eshitmoq, tinglamoq",
+              "pronunciationUz": "‘ho‘-ren’",
+              "exampleDe": "Ich höre ein Audio.",
+              "exampleUz": "Men audio tinglayapman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s13-fellar-l5",
+          "number": 5,
+          "titleUz": "O‘qish va yozish fe’llari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s13-fellar-l5-w1",
+              "lemma": "lesen",
+              "article": null,
+              "translationUz": "o‘qimoq",
+              "pronunciationUz": "‘le-zen’",
+              "exampleDe": "Sie liest gern Bücher.",
+              "exampleUz": "U kitob o‘qishni yaxshi ko‘radi."
+            },
+            {
+              "id": "a0-s13-fellar-l5-w2",
+              "lemma": "schreiben",
+              "article": null,
+              "translationUz": "yozmoq",
+              "pronunciationUz": "‘shray-ben’",
+              "exampleDe": "Ich schreibe einen Satz.",
+              "exampleUz": "Men bir gap yozyapman."
+            },
+            {
+              "id": "a0-s13-fellar-l5-w3",
+              "lemma": "fragen",
+              "article": null,
+              "translationUz": "so‘ramoq",
+              "pronunciationUz": "‘fra-gen’",
+              "exampleDe": "Darf ich etwas fragen?",
+              "exampleUz": "Bir narsa so‘rasam maylimi?"
+            },
+            {
+              "id": "a0-s13-fellar-l5-w4",
+              "lemma": "antworten",
+              "article": null,
+              "translationUz": "javob bermoq",
+              "pronunciationUz": "‘ant-vor-ten’",
+              "exampleDe": "Bitte antworte kurz.",
+              "exampleUz": "Iltimos, qisqa javob ber."
+            },
+            {
+              "id": "a0-s13-fellar-l5-w5",
+              "lemma": "üben",
+              "article": null,
+              "translationUz": "mashq qilmoq",
+              "pronunciationUz": "‘yu-ben’",
+              "exampleDe": "Ich übe jeden Tag.",
+              "exampleUz": "Men har kuni mashq qilaman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s14-gaplar",
+      "order": 14,
+      "titleUz": "Oddiy gap tuzish",
+      "subtitleUz": "Fe’l har doim 2-o‘rinda: Ich bin…, Ich habe…",
+      "icon": "pen",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s14-gaplar-l1",
+          "number": 1,
+          "titleUz": "Darak gap (Fe’l 2-o‘rinda)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s14-gaplar-l1-w1",
+              "lemma": "Satz",
+              "article": "der",
+              "translationUz": "gap",
+              "pronunciationUz": "‘zats’",
+              "exampleDe": "Das ist ein kurzer Satz.",
+              "exampleUz": "Bu qisqa gap."
+            },
+            {
+              "id": "a0-s14-gaplar-l1-w2",
+              "lemma": "und",
+              "article": null,
+              "translationUz": "va",
+              "pronunciationUz": "‘und’",
+              "exampleDe": "Ich lese und schreibe.",
+              "exampleUz": "Men o‘qiyman va yozaman."
+            },
+            {
+              "id": "a0-s14-gaplar-l1-w3",
+              "lemma": "aber",
+              "article": null,
+              "translationUz": "lekin, ammo",
+              "pronunciationUz": "‘a-ber’",
+              "exampleDe": "Es ist schwer, aber interessant.",
+              "exampleUz": "Bu qiyin, lekin qiziqarli."
+            },
+            {
+              "id": "a0-s14-gaplar-l1-w4",
+              "lemma": "oder",
+              "article": null,
+              "translationUz": "yoki",
+              "pronunciationUz": "‘o-der’",
+              "exampleDe": "Kaffee oder Tee?",
+              "exampleUz": "Qahvami yoki choy?"
+            },
+            {
+              "id": "a0-s14-gaplar-l1-w5",
+              "lemma": "auch",
+              "article": null,
+              "translationUz": "ham, shuningdek",
+              "pronunciationUz": "‘aux’",
+              "exampleDe": "Ich lerne auch Englisch.",
+              "exampleUz": "Men ingliz tilini ham o‘rganyapman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s14-gaplar-l2",
+          "number": 2,
+          "titleUz": "Inkor gap: nicht va kein",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s14-gaplar-l2-w1",
+              "lemma": "nicht",
+              "article": null,
+              "translationUz": "emas (fe’l/sifat inkori)",
+              "pronunciationUz": "‘nixt’",
+              "exampleDe": "Das ist nicht schwer.",
+              "exampleUz": "Bu qiyin emas."
+            },
+            {
+              "id": "a0-s14-gaplar-l2-w2",
+              "lemma": "kein",
+              "article": null,
+              "translationUz": "yo‘q (ot inkori)",
+              "pronunciationUz": "‘kayn’",
+              "exampleDe": "Das ist kein Problem.",
+              "exampleUz": "Bu muammo emas."
+            },
+            {
+              "id": "a0-s14-gaplar-l2-w3",
+              "lemma": "Problem",
+              "article": "das",
+              "translationUz": "muammo",
+              "pronunciationUz": "‘pro-blem’",
+              "exampleDe": "Kein Problem!",
+              "exampleUz": "Muammo yo‘q!"
+            },
+            {
+              "id": "a0-s14-gaplar-l2-w4",
+              "lemma": "richtig",
+              "article": null,
+              "translationUz": "to‘g‘ri",
+              "pronunciationUz": "‘rix-tig’",
+              "exampleDe": "Deine Antwort ist richtig.",
+              "exampleUz": "Javobing to‘g‘ri."
+            },
+            {
+              "id": "a0-s14-gaplar-l2-w5",
+              "lemma": "falsch",
+              "article": null,
+              "translationUz": "noto‘g‘ri",
+              "pronunciationUz": "‘falsh’",
+              "exampleDe": "Das ist nicht falsch.",
+              "exampleUz": "Bu noto‘g‘ri emas."
+            }
+          ]
+        },
+        {
+          "id": "a0-s14-gaplar-l3",
+          "number": 3,
+          "titleUz": "O‘rin-joy predloglari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s14-gaplar-l3-w1",
+              "lemma": "in",
+              "article": null,
+              "translationUz": "ichida, -da",
+              "pronunciationUz": "‘in’",
+              "exampleDe": "Ich bin in der Schule.",
+              "exampleUz": "Men maktabdaman."
+            },
+            {
+              "id": "a0-s14-gaplar-l3-w2",
+              "lemma": "auf",
+              "article": null,
+              "translationUz": "ustida",
+              "pronunciationUz": "‘auf’",
+              "exampleDe": "Das Heft liegt auf dem Tisch.",
+              "exampleUz": "Daftar stol ustida."
+            },
+            {
+              "id": "a0-s14-gaplar-l3-w3",
+              "lemma": "mit",
+              "article": null,
+              "translationUz": "bilan",
+              "pronunciationUz": "‘mit’",
+              "exampleDe": "Ich lerne mit Lummeo.",
+              "exampleUz": "Men Lummeo bilan o‘rganyapman."
+            },
+            {
+              "id": "a0-s14-gaplar-l3-w4",
+              "lemma": "aus",
+              "article": null,
+              "translationUz": "-dan (kelib chiqish)",
+              "pronunciationUz": "‘aus’",
+              "exampleDe": "Er kommt aus Samarkand.",
+              "exampleUz": "U Samarqanddan."
+            },
+            {
+              "id": "a0-s14-gaplar-l3-w5",
+              "lemma": "nach",
+              "article": null,
+              "translationUz": "-ga (shahar/uyga)",
+              "pronunciationUz": "‘nax’",
+              "exampleDe": "Ich gehe nach Hause.",
+              "exampleUz": "Men uyga ketyapman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s14-gaplar-l4",
+          "number": 4,
+          "titleUz": "Egalik olmoshlari",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s14-gaplar-l4-w1",
+              "lemma": "mein",
+              "article": null,
+              "translationUz": "mening",
+              "pronunciationUz": "‘mayn’",
+              "exampleDe": "Das ist mein Handy.",
+              "exampleUz": "Bu mening telefonim."
+            },
+            {
+              "id": "a0-s14-gaplar-l4-w2",
+              "lemma": "dein",
+              "article": null,
+              "translationUz": "sening",
+              "pronunciationUz": "‘dayn’",
+              "exampleDe": "Wo ist dein Buch?",
+              "exampleUz": "Kitobing qayerda?"
+            },
+            {
+              "id": "a0-s14-gaplar-l4-w3",
+              "lemma": "sein",
+              "article": null,
+              "translationUz": "uning (erkak)",
+              "pronunciationUz": "‘zayn’",
+              "exampleDe": "Das ist sein Fahrrad.",
+              "exampleUz": "Bu uning velosipedi."
+            },
+            {
+              "id": "a0-s14-gaplar-l4-w4",
+              "lemma": "ihr",
+              "article": null,
+              "translationUz": "uning (ayol) / ularning",
+              "pronunciationUz": "‘ir’",
+              "exampleDe": "Das ist ihr Zimmer.",
+              "exampleUz": "Bu uning xonasi."
+            },
+            {
+              "id": "a0-s14-gaplar-l4-w5",
+              "lemma": "unser",
+              "article": null,
+              "translationUz": "bizning",
+              "pronunciationUz": "‘un-zer’",
+              "exampleDe": "Unser Kurs ist toll.",
+              "exampleUz": "Bizning kursimiz ajoyib."
+            }
+          ]
+        },
+        {
+          "id": "a0-s14-gaplar-l5",
+          "number": 5,
+          "titleUz": "Kundalik foydali iboralar",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s14-gaplar-l5-w1",
+              "lemma": "Ich bin bereit",
+              "article": null,
+              "translationUz": "Men tayyorman",
+              "pronunciationUz": "‘ix bin be-rayt’",
+              "exampleDe": "Ich bin bereit für den Test.",
+              "exampleUz": "Men testga tayyorman."
+            },
+            {
+              "id": "a0-s14-gaplar-l5-w2",
+              "lemma": "Ich habe Zeit",
+              "article": null,
+              "translationUz": "Mening vaqtim bor",
+              "pronunciationUz": "‘ix ha-be tsayt’",
+              "exampleDe": "Heute habe ich Zeit.",
+              "exampleUz": "Bugun vaqtim bor."
+            },
+            {
+              "id": "a0-s14-gaplar-l5-w3",
+              "lemma": "Ich verstehe",
+              "article": null,
+              "translationUz": "Men tushunaman",
+              "pronunciationUz": "‘ix fer-shte-e’",
+              "exampleDe": "Ja, jetzt verstehe ich!",
+              "exampleUz": "Ha, endi tushundim!"
+            },
+            {
+              "id": "a0-s14-gaplar-l5-w4",
+              "lemma": "Noch einmal",
+              "article": null,
+              "translationUz": "Yana bir marta",
+              "pronunciationUz": "‘nox ayn-mal’",
+              "exampleDe": "Bitte noch einmal langsam.",
+              "exampleUz": "Iltimos, yana bir marta sekin."
+            },
+            {
+              "id": "a0-s14-gaplar-l5-w5",
+              "lemma": "Alles klar",
+              "article": null,
+              "translationUz": "Hammasi tushunarli",
+              "pronunciationUz": "‘a-les klar’",
+              "exampleDe": "Alles klar, danke!",
+              "exampleUz": "Hammasi tushunarli, rahmat!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a0-s15-savollar",
+      "order": 15,
+      "titleUz": "Savol so‘zlari (W-Fragen)",
+      "subtitleUz": "Wer, Was, Wo, Wie, Wann, Warum",
+      "icon": "compass",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "a0-s15-savollar-l1",
+          "number": 1,
+          "titleUz": "Wer va Was (Kim? Nima?)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s15-savollar-l1-w1",
+              "lemma": "Wer?",
+              "article": null,
+              "translationUz": "Kim?",
+              "pronunciationUz": "‘ver’",
+              "exampleDe": "Wer ist das?",
+              "exampleUz": "Bu kim?"
+            },
+            {
+              "id": "a0-s15-savollar-l1-w2",
+              "lemma": "Was?",
+              "article": null,
+              "translationUz": "Nima?",
+              "pronunciationUz": "‘vas’",
+              "exampleDe": "Was machst du gern?",
+              "exampleUz": "Nima qilishni yaxshi ko‘rasan?"
+            },
+            {
+              "id": "a0-s15-savollar-l1-w3",
+              "lemma": "Frage",
+              "article": "die",
+              "translationUz": "savol",
+              "pronunciationUz": "‘fra-ge’",
+              "exampleDe": "Ich habe eine Frage.",
+              "exampleUz": "Mening savolim bor."
+            },
+            {
+              "id": "a0-s15-savollar-l1-w4",
+              "lemma": "Antwort",
+              "article": "die",
+              "translationUz": "javob",
+              "pronunciationUz": "‘ant-vort’",
+              "exampleDe": "Das ist eine gute Antwort.",
+              "exampleUz": "Bu yaxshi javob."
+            },
+            {
+              "id": "a0-s15-savollar-l1-w5",
+              "lemma": "Beispiel",
+              "article": "das",
+              "translationUz": "misol",
+              "pronunciationUz": "‘bay-shpil’",
+              "exampleDe": "Zum Beispiel: der Apfel.",
+              "exampleUz": "Masalan: olma."
+            }
+          ]
+        },
+        {
+          "id": "a0-s15-savollar-l2",
+          "number": 2,
+          "titleUz": "Wo, Woher, Wohin (Qayerda? Qayerdan? Qayerga?)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s15-savollar-l2-w1",
+              "lemma": "Wo?",
+              "article": null,
+              "translationUz": "Qayerda?",
+              "pronunciationUz": "‘vo’",
+              "exampleDe": "Wo wohnst du?",
+              "exampleUz": "Qayerda yashaysan?"
+            },
+            {
+              "id": "a0-s15-savollar-l2-w2",
+              "lemma": "Woher?",
+              "article": null,
+              "translationUz": "Qayerdan?",
+              "pronunciationUz": "‘vo-her’",
+              "exampleDe": "Woher kommen Sie?",
+              "exampleUz": "Qayerdansiz?"
+            },
+            {
+              "id": "a0-s15-savollar-l2-w3",
+              "lemma": "Wohin?",
+              "article": null,
+              "translationUz": "Qayerga?",
+              "pronunciationUz": "‘vo-hin’",
+              "exampleDe": "Wohin gehst du jetzt?",
+              "exampleUz": "Hozir qayerga ketyapsan?"
+            },
+            {
+              "id": "a0-s15-savollar-l2-w4",
+              "lemma": "dort",
+              "article": null,
+              "translationUz": "u yerda",
+              "pronunciationUz": "‘dort’",
+              "exampleDe": "Der Bahnhof ist dort.",
+              "exampleUz": "Vokzal u yerda."
+            },
+            {
+              "id": "a0-s15-savollar-l2-w5",
+              "lemma": "links",
+              "article": null,
+              "translationUz": "chapda",
+              "pronunciationUz": "‘links’",
+              "exampleDe": "Die Apotheke ist links.",
+              "exampleUz": "Dorixona chapda."
+            }
+          ]
+        },
+        {
+          "id": "a0-s15-savollar-l3",
+          "number": 3,
+          "titleUz": "Wie va Wie viel (Qanday? Qancha?)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s15-savollar-l3-w1",
+              "lemma": "Wie?",
+              "article": null,
+              "translationUz": "Qanday? Qanaqa?",
+              "pronunciationUz": "‘vi’",
+              "exampleDe": "Wie heißt das auf Deutsch?",
+              "exampleUz": "Bu nemischada nima deyiladi?"
+            },
+            {
+              "id": "a0-s15-savollar-l3-w2",
+              "lemma": "Wie viel?",
+              "article": null,
+              "translationUz": "Qancha?",
+              "pronunciationUz": "‘vi fil’",
+              "exampleDe": "Wie viel kostet das Brot?",
+              "exampleUz": "Non qancha turadi?"
+            },
+            {
+              "id": "a0-s15-savollar-l3-w3",
+              "lemma": "Wie lange?",
+              "article": null,
+              "translationUz": "Qancha vaqt?",
+              "pronunciationUz": "‘vi lan-ge’",
+              "exampleDe": "Wie lange lernst du schon?",
+              "exampleUz": "Qanchadan beri o‘rganyapsan?"
+            },
+            {
+              "id": "a0-s15-savollar-l3-w4",
+              "lemma": "rechts",
+              "article": null,
+              "translationUz": "o‘ngda",
+              "pronunciationUz": "‘rexts’",
+              "exampleDe": "Das Café ist rechts.",
+              "exampleUz": "Kafe o‘ngda."
+            },
+            {
+              "id": "a0-s15-savollar-l3-w5",
+              "lemma": "nah",
+              "article": null,
+              "translationUz": "yaqin",
+              "pronunciationUz": "‘na’",
+              "exampleDe": "Die Haltestelle ist sehr nah.",
+              "exampleUz": "Bekat juda yaqin."
+            }
+          ]
+        },
+        {
+          "id": "a0-s15-savollar-l4",
+          "number": 4,
+          "titleUz": "Wann va Warum (Qachon? Nima uchun?)",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s15-savollar-l4-w1",
+              "lemma": "Wann?",
+              "article": null,
+              "translationUz": "Qachon?",
+              "pronunciationUz": "‘van’",
+              "exampleDe": "Wann beginnt der Film?",
+              "exampleUz": "Film qachon boshlanadi?"
+            },
+            {
+              "id": "a0-s15-savollar-l4-w2",
+              "lemma": "Warum?",
+              "article": null,
+              "translationUz": "Nima uchun? Nega?",
+              "pronunciationUz": "‘va-rum’",
+              "exampleDe": "Warum lernst du Deutsch?",
+              "exampleUz": "Nima uchun nemis tilini o‘rganyapsan?"
+            },
+            {
+              "id": "a0-s15-savollar-l4-w3",
+              "lemma": "weil",
+              "article": null,
+              "translationUz": "chunki",
+              "pronunciationUz": "‘vayl’",
+              "exampleDe": "Weil ich in Deutschland studieren möchte.",
+              "exampleUz": "Chunki Germaniyada o‘qimoqchiman."
+            },
+            {
+              "id": "a0-s15-savollar-l4-w4",
+              "lemma": "Ziel",
+              "article": "das",
+              "translationUz": "maqsad",
+              "pronunciationUz": "‘tsil’",
+              "exampleDe": "Mein Ziel ist das B1-Zertifikat.",
+              "exampleUz": "Maqsadim B1 sertifikati."
+            },
+            {
+              "id": "a0-s15-savollar-l4-w5",
+              "lemma": "Zukunft",
+              "article": "die",
+              "translationUz": "kelajak",
+              "pronunciationUz": "‘tsu-kunft’",
+              "exampleDe": "Ich plane meine Zukunft.",
+              "exampleUz": "Kelajagimni rejalashtiryapman."
+            }
+          ]
+        },
+        {
+          "id": "a0-s15-savollar-l5",
+          "number": 5,
+          "titleUz": "A0 Yakuniy mustahkamlash",
+          "estimatedMinutes": 3,
+          "words": [
+            {
+              "id": "a0-s15-savollar-l5-w1",
+              "lemma": "geschafft",
+              "article": null,
+              "translationUz": "uddaladim!",
+              "pronunciationUz": "‘ge-shaft’",
+              "exampleDe": "Super, du hast A0 geschafft!",
+              "exampleUz": "Zo‘r, sen A0 ni uddalading!"
+            },
+            {
+              "id": "a0-s15-savollar-l5-w2",
+              "lemma": "weiter",
+              "article": null,
+              "translationUz": "oldinga, davom etib",
+              "pronunciationUz": "‘vay-ter’",
+              "exampleDe": "Jetzt geht es mit A1 weiter.",
+              "exampleUz": "Endi A1 bilan davom etamiz."
+            },
+            {
+              "id": "a0-s15-savollar-l5-w3",
+              "lemma": "Erfolg",
+              "article": "der",
+              "translationUz": "muvaffaqiyat",
+              "pronunciationUz": "‘er-folk’",
+              "exampleDe": "Viel Erfolg beim Lernen!",
+              "exampleUz": "O‘qishda katta omad!"
+            },
+            {
+              "id": "a0-s15-savollar-l5-w4",
+              "lemma": "Schritt",
+              "article": "der",
+              "translationUz": "qadam",
+              "pronunciationUz": "‘shrit’",
+              "exampleDe": "Schritt für Schritt zum Ziel.",
+              "exampleUz": "Qadamma-qadam maqsad sari."
+            },
+            {
+              "id": "a0-s15-savollar-l5-w5",
+              "lemma": "stolz",
+              "article": null,
+              "translationUz": "faxrlanadigan",
+              "pronunciationUz": "‘shtolts’",
+              "exampleDe": "Du kannst stolz auf dich sein!",
+              "exampleUz": "O‘zing bilan faxrlansang arziydi!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

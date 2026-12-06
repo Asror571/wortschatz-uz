@@ -445,9 +445,35 @@ export function TypingActivity({
   const [checked, setChecked] = useState<ReturnType<typeof evaluateGermanTyping> | null>(null);
   const [scoreSum, setScoreSum] = useState(0);
   const [wrongWordIds, setWrongWordIds] = useState<string[]>([]);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const actionRef = React.useRef<HTMLDivElement>(null);
 
   const word = items[idx];
   if (!word) return null;
+
+  const expectedAnswer = word.article ? `${word.article} ${word.lemma}` : word.lemma;
+
+  function insertAtCursor(char: string) {
+    const el = inputRef.current;
+    if (!el) {
+      setAnswer((a) => a + char);
+      return;
+    }
+    const start = el.selectionStart ?? answer.length;
+    const end = el.selectionEnd ?? answer.length;
+    const nextVal = answer.slice(0, start) + char + answer.slice(end);
+    setAnswer(nextVal);
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start + char.length, start + char.length);
+    });
+  }
+
+  function keepActionVisible() {
+    window.setTimeout(() => {
+      actionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 180);
+  }
 
   function check() {
     const res = evaluateGermanTyping(answer, word.lemma, {
@@ -500,9 +526,11 @@ export function TypingActivity({
       </LummeoCard>
 
       <Input
+        ref={inputRef}
         label="Javobingiz"
         value={answer}
         disabled={Boolean(checked)}
+        onFocus={keepActionVisible}
         onChange={(e) => setAnswer(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !checked && answer.trim()) check();
@@ -510,35 +538,40 @@ export function TypingActivity({
         placeholder="Masalan: der Apfel"
       />
 
-      <GermanKeyboardBar onInsert={(ch) => setAnswer((a) => a + ch)} />
+      <GermanKeyboardBar
+        expectedAnswer={expectedAnswer}
+        onInsert={insertAtCursor}
+      />
 
-      {!checked ? (
-        <LummeoButton
-          size="lg"
-          fullWidth
-          disabled={!answer.trim()}
-          onClick={check}
-        >
-          Tekshirish
-        </LummeoButton>
-      ) : (
-        <div className="space-y-3">
-          <Toast
-            tone={checked.accepted ? "success" : "error"}
-            title={
-              checked.accepted
-                ? checked.credit === 1
-                  ? "To‘g‘ri!"
-                  : "Qisman to‘g‘ri (0.75 ball)"
-                : `To‘g‘ri javob: ${checked.expectedDisplay}`
-            }
-            description={checked.warningsUz.join(" · ") || undefined}
-          />
-          <LummeoButton size="lg" fullWidth onClick={next}>
-            Keyingi →
+      <div ref={actionRef}>
+        {!checked ? (
+          <LummeoButton
+            size="lg"
+            fullWidth
+            disabled={!answer.trim()}
+            onClick={check}
+          >
+            Tekshirish
           </LummeoButton>
-        </div>
-      )}
+        ) : (
+          <div className="space-y-3">
+            <Toast
+              tone={checked.accepted ? "success" : "error"}
+              title={
+                checked.accepted
+                  ? checked.credit === 1
+                    ? "To‘g‘ri!"
+                    : "Qisman to‘g‘ri (0.75 ball)"
+                  : `To‘g‘ri javob: ${checked.expectedDisplay}`
+              }
+              description={checked.warningsUz.join(" · ") || undefined}
+            />
+            <LummeoButton size="lg" fullWidth onClick={next}>
+              Keyingi →
+            </LummeoButton>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

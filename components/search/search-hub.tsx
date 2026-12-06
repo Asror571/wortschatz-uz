@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import type { RichSearchResult } from "@/app/api/search/route";
@@ -18,7 +18,6 @@ import {
   Skeleton,
   Toast,
 } from "@/components/lummeo";
-import { GermanKeyboardBar } from "./german-keyboard-bar";
 import { VoiceInputButton } from "./voice-input";
 import {
   WordDetailContent,
@@ -56,8 +55,6 @@ export function SearchHub() {
   const [activeTool, setActiveTool] = useState<TranslatorTool>(null);
   const [voiceWarning, setVoiceWarning] = useState<string | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
-
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // Hydrate local recent searches + saved words + synced recent searches
   useEffect(() => {
@@ -142,22 +139,6 @@ export function SearchHub() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: word.lemma, direction }),
     }).catch(() => {});
-  }
-
-  function insertGermanChar(char: string) {
-    const el = inputRef.current;
-    if (!el) {
-      setQuery((prev) => prev + char);
-      return;
-    }
-    const start = el.selectionStart ?? query.length;
-    const end = el.selectionEnd ?? query.length;
-    const next = query.slice(0, start) + char + query.slice(end);
-    setQuery(next);
-    requestAnimationFrame(() => {
-      el.focus();
-      el.setSelectionRange(start + char.length, start + char.length);
-    });
   }
 
   async function askAiForMissingWord() {
@@ -348,7 +329,6 @@ export function SearchHub() {
           <div className="flex items-center gap-2">
             <div className="flex-1">
               <SearchField
-                ref={inputRef}
                 value={query}
                 onChange={setQuery}
                 placeholder="So‘z yozing: hallo, strasse, olma..."
@@ -364,9 +344,6 @@ export function SearchHub() {
               onUnsupported={(msg) => setVoiceWarning(msg)}
             />
           </div>
-
-          {/* Keyboard Helper Row (ä ö ü ß) */}
-          <GermanKeyboardBar onInsert={insertGermanChar} />
 
           {voiceWarning ? (
             <Toast

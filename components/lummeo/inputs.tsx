@@ -37,9 +37,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ) : null}
         <div
           className={cn(
-            "flex min-h-[48px] items-center gap-2 rounded-[16px] border bg-[var(--lm-surface)] px-3.5 transition-colors focus-within:ring-2 focus-within:ring-[var(--lm-focus)]",
+            "flex min-h-[48px] items-center gap-2 rounded-[16px] border bg-[var(--lm-surface)] px-3.5 transition-all focus-within:border-[var(--lm-primary)] focus-within:ring-2 focus-within:ring-[var(--lm-primary)]/20",
             error
-              ? "border-[var(--lm-danger)]"
+              ? "border-[var(--lm-danger)] focus-within:border-[var(--lm-danger)] focus-within:ring-[var(--lm-danger)]/20"
               : "border-[var(--lm-border-strong)]",
             className,
           )}
@@ -49,7 +49,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             aria-invalid={Boolean(error) || undefined}
-            className="w-full min-h-[44px] bg-transparent text-[15px] text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] focus:outline-none"
+            className="w-full min-h-[44px] bg-transparent text-[15px] text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] !outline-none focus:!outline-none focus-visible:!outline-none"
             {...props}
           />
           {rightSlot}
@@ -94,7 +94,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
     return (
       <div
         className={cn(
-          "flex min-h-[48px] items-center gap-2.5 rounded-[16px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-3.5 shadow-[var(--lm-shadow-card)] focus-within:ring-2 focus-within:ring-[var(--lm-focus)]",
+          "flex min-h-[48px] items-center gap-2.5 rounded-[16px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-3.5 shadow-[var(--lm-shadow-card)] transition-all focus-within:border-[var(--lm-primary)] focus-within:ring-2 focus-within:ring-[var(--lm-primary)]/20",
           className,
         )}
       >
@@ -119,7 +119,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full min-h-[44px] bg-transparent text-[15px] text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] focus:outline-none"
+          className="w-full min-h-[44px] bg-transparent text-[15px] text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] !outline-none focus:!outline-none focus-visible:!outline-none"
           {...props}
         />
         {value ? (
@@ -130,9 +130,9 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
               onChange("");
               onClear?.();
             }}
-            className="grid size-8 min-h-[32px] place-items-center rounded-full text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] hover:text-[var(--lm-ink)]"
+            className="grid size-8 min-h-[32px] place-items-center rounded-full text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
           >
-            ✕
+            <LummeoIcon name="x" className="size-4" />
           </button>
         ) : shortcutHint ? (
           <kbd className="hidden sm:inline-flex items-center rounded-lg border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--lm-ink-muted)]">
@@ -198,7 +198,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           value={value}
           aria-invalid={Boolean(error) || overLimit || undefined}
           className={cn(
-            "min-h-[120px] w-full rounded-[16px] border bg-[var(--lm-surface)] p-3.5 text-[15px] leading-6 text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--lm-focus)]",
+            "min-h-[120px] w-full rounded-[16px] border bg-[var(--lm-surface)] p-3.5 text-[15px] leading-6 text-[var(--lm-ink)] placeholder:text-[var(--lm-ink-muted)] !outline-none focus:!outline-none focus-visible:!outline-none focus:border-[var(--lm-primary)] focus:ring-2 focus:ring-[var(--lm-primary)]/20",
             error || overLimit
               ? "border-[var(--lm-danger)]"
               : "border-[var(--lm-border-strong)]",
