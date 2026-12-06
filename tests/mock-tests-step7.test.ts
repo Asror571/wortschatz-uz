@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
+import {
+  analyzeMockWeakTopics,
+  getEssayTopicForLevel,
+  getMockQuestionsForLevel,
+  MOCK_OBJECTIVE_QUESTIONS,
+  MOCK_SPEAKING_TASKS,
+  type MockExamLevel,
+} from "@/lib/tests/mock-exam-bank";
+import { GET as getReadinessReportSvg } from "@/app/api/tests/certificate/route";
+
+describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report", () => {
+  it("provides 3 Hören + 3 Lesen original questions, Schreiben, and Sprechen for every level A1–B2", () => {
+    const levels: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
+    for (const lv of levels) {
+      const hoeren = getMockQuestionsForLevel(lv, ["hoeren"]);
+      const lesen = getMockQuestionsForLevel(lv, ["lesen"]);
+      expect(hoeren).toHaveLength(3);
+      expect(lesen).toHaveLength(3);
+
+      const essay = getEssayTopicForLevel(lv);
+      expect(essay.level).toBe(lv);
+      expect(MOCK_SPEAKING_TASKS[lv].targetDe.length).toBeGreaterThan(15);
+    }
+
+    const usedIndices = new Set(MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex));
+    expect(usedIndices.size).toBe(4);
+  });
+
+  it("identifies weak topics (<70%) and provides actionable Uzbek review links", () => {
+    const a1Qs = getMockQuestionsForLevel("A1", ["hoeren", "lesen"]);
+    // Answer only xarid_kundalik questions right, miss vaqt_transport & sogliq_uchrashuv
+    const answers: Record<string, number> = {};
+    for (const q of a1Qs) {
+      if (q.topicId === "xarid_kundalik") {
+        answers[q.id] = q.correctIndex;
+      } else {
+        answers[q.id] = (q.correctIndex + 1) % q.options.length;
+      }
+    }
+
+    const summary = analyzeMockWeakTopics({
+      questions: a1Qs,
+      answers,
+      activeSkills: ["hoeren", "lesen", "schreiben", "sprechen"],
+      schreibenScore: 55,
+      sprechenScore: 88,
+    });
+
+    const weakIds = summary.weakTopics.map((t) => t.topicId);
+    const strongIds = summary.strongTopics.map((t) => t.topicId);
+
+    expect(weakIds).toContain("vaqt_transport");
+    expect(weakIds).toContain("yozma_ifoda");
+    expect(strongIds).toContain("xarid_kundalik");
+    expect(strongIds).toContain("ogzaki_talaffuz");
+
+    for (const wt of summary.weakTopics) {
+      expect(wt.reviewHref.startsWith("/")).toBe(true);
+      expect(wt.adviceUz.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("renders shareable SVG 'Lummeo tayyorgarlik hisoboti' with explicit non-official disclaimer and 4-skill breakdown", async () => {
+    const req = new NextRequest(
+      "https://wortschatz-uz.vercel.app/api/tests/certificate?name=Sardor&level=B1&score=78&code=LM-TEST-2026&date=2026-12-06&h=67&l=100&w=72&s=74",
+    );
+    const res = await getReadinessReportSvg(req);
+    expect(res.status).toBe(200);
+    const svg = await res.text();
+
+    expect(svg).toContain("Lummeo tayyorgarlik hisoboti");
+    expect(svg).toContain("B1 (taxminiy daraja)");
+    expect(svg).toContain("rasmiy Goethe/ÖSD/telc imtihoni emas");
+    expect(svg).toContain("Hören");
+    expect(svg).toContain("67%");
+    expect(svg).toContain("Lesen");
+    expect(svg).toContain("100%");
+    expect(svg).toContain("Schreiben");
+    expect(svg).toContain("Sprechen");
+  });
+});

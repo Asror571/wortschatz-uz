@@ -109,6 +109,22 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     sampleAnswerDe:
       "Sehr geehrte Damen und Herren, ich fahre täglich mit dem Fahrrad zur Arbeit, aber leider gibt es in unserer Stadt zu wenige sichere Fahrradwege. Ich möchte vorschlagen, im Zentrum neue Radwege zu bauen. Außerdem wäre es sinnvoll, mehr Fahrradparkplätze am Bahnhof einzurichten. Mit freundlichen Grüßen, Jasur.",
   },
+  {
+    id: "b2-task1-ki-bildung",
+    level: "B2",
+    taskType: "Task 1",
+    titleUz: "Ta’limda raqamli texnologiyalar — Tahliliy fikr",
+    promptDe:
+      "Diskutieren Sie in einem Forumsbeitrag den Einsatz digitaler Lernplattformen im Sprachunterricht: Nennen Sie Chancen und Risiken und begründen Sie Ihren Standpunkt mit Beispielen.",
+    promptUz:
+      "Til o‘rganishda raqamli platformalarning o‘rni haqida tahliliy fikr yozing: imkoniyatlar, xavflar va o‘z nuqtayi nazaringizni misollar bilan asoslang.",
+    minChars: 30,
+    targetMinWords: 110,
+    targetMaxWords: 160,
+    hintWords: ["Einerseits", "andererseits", "Darüber hinaus", "Meines Erachtens", "Zusammenfassend lässt sich sagen"],
+    sampleAnswerDe:
+      "Digitale Lernplattformen gewinnen im modernen Sprachunterricht immer mehr an Bedeutung. Einerseits ermöglichen sie flexibles und individuelles Lernen unabhängig vom Wohnort. Darüber hinaus erhalten Lernende sofortiges Feedback zu ihren Übungen. Andererseits besteht das Risiko, dass die mündliche Kommunikation in der Gruppe zu kurz kommt. Meines Erachtens ist eine Kombination aus digitalem Training und echten Gesprächen am effektivsten.",
+  },
 ];
 
 export function findEssayTopicById(id: string): EssayTopic | null {

@@ -1,5 +1,5 @@
-import { PremiumClient } from "@/components/billing/premium-client";
+import { redirect } from "next/navigation";
 
 export default function PremiumPage() {
-  return <PremiumClient />;
+  redirect("/");
 }

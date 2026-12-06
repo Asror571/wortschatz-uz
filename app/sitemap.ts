@@ -15,7 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tests",
     "/tests/placement",
     "/tests/cefr",
-    "/premium",
+    "/roadmap",
+    "/tutor",
+    "/about",
     "/privacy",
     "/terms",
   ].map((p) => ({
