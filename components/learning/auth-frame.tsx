@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { BrandLogo, BrandMark } from "@/components/design/brand";
+import { BrandMark } from "@/components/design/brand";
 import { ArticleChip, LummeoIcon } from "@/components/lummeo";
 import { useThemeMode } from "@/lib/preferences/use-theme-mode";
 
@@ -147,11 +147,8 @@ export function AuthFrame({
           </button>
         </div>
 
-        <div className="mx-auto my-auto w-full max-w-[460px] py-6">
+        <div className="mx-auto my-auto w-full max-w-[460px] py-4 sm:py-6">
           <div className="rounded-[28px] border border-[#E7E5DF] bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#14132B]">
-            <div className="mb-6 flex items-center justify-between lg:hidden">
-              <BrandLogo compact />
-            </div>
             {children}
           </div>
         </div>

@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   clearPanelEntered,
@@ -47,23 +46,23 @@ describe("Landing page, Light/Dark theme & strict auth-gated panel flow", () => 
 
   it("enforces login/registration without any guest bypass on landing, auth, and onboarding", () => {
     const landingSrc = readFileSync(
-      resolve(process.cwd(), "components/landing/landing-page.tsx"),
+      new URL("../components/landing/landing-page.tsx", import.meta.url),
       "utf8",
     );
     const authSrc = readFileSync(
-      resolve(process.cwd(), "components/learning/auth.tsx"),
+      new URL("../components/learning/auth.tsx", import.meta.url),
       "utf8",
     );
     const authFrameSrc = readFileSync(
-      resolve(process.cwd(), "components/learning/auth-frame.tsx"),
+      new URL("../components/learning/auth-frame.tsx", import.meta.url),
       "utf8",
     );
     const homePageSrc = readFileSync(
-      resolve(process.cwd(), "app/page.tsx"),
+      new URL("../app/page.tsx", import.meta.url),
       "utf8",
     );
     const onboardingSrc = readFileSync(
-      resolve(process.cwd(), "components/onboarding/flow.tsx"),
+      new URL("../components/onboarding/flow.tsx", import.meta.url),
       "utf8",
     );
 
