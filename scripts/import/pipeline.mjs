@@ -34,6 +34,69 @@ function parseArgs(argv) {
   return args;
 }
 
+async function generateUzbekDraftWithOpenAi(entry, exampleDe) {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    return {
+      translation_uz: entry.englishGloss
+        ? `[DRAFT] ${entry.englishGloss}`
+        : `[DRAFT] ${entry.lemma}`,
+      pronunciation_uz: entry.ipa ?? "",
+      example_uz: exampleDe ? "[DRAFT] O‘zbekcha tarjima tekshirilmoqda" : "",
+    };
+  }
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env.LUMMEO_LLM_MODEL ?? "gpt-4o-mini",
+      temperature: 0.2,
+      max_tokens: 220,
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content:
+            'You are a German-Uzbek lexicographer. Return strict JSON only: {"translation_uz":"...","pronunciation_uz":"...","example_uz":"..."} using clean Uzbek Latin script (o‘, g‘).',
+        },
+        {
+          role: "user",
+          content: `German word: "${entry.article ? `${entry.article} ` : ""}${entry.lemma}" (English gloss: "${entry.englishGloss}"). Example: "${exampleDe || ""}".`,
+        },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    return {
+      translation_uz: `[DRAFT] ${entry.englishGloss || entry.lemma}`,
+      pronunciation_uz: entry.ipa ?? "",
+      example_uz: "",
+    };
+  }
+
+  try {
+    const payload = await res.json();
+    const raw = payload?.choices?.[0]?.message?.content ?? "{}";
+    const parsed = JSON.parse(raw);
+    return {
+      translation_uz: String(parsed.translation_uz ?? `[DRAFT] ${entry.lemma}`),
+      pronunciation_uz: String(parsed.pronunciation_uz ?? entry.ipa ?? ""),
+      example_uz: String(parsed.example_uz ?? ""),
+    };
+  } catch {
+    return {
+      translation_uz: `[DRAFT] ${entry.englishGloss || entry.lemma}`,
+      pronunciation_uz: entry.ipa ?? "",
+      example_uz: "",
+    };
+  }
+}
+
 async function generateUzbekDraftWithClaude(entry, exampleDe) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
@@ -150,15 +213,17 @@ async function run() {
     const exampleDe = examples[0]?.de ?? "";
 
     const draftText =
-      translateMode === "claude"
-        ? await generateUzbekDraftWithClaude(entry, exampleDe)
-        : {
-            translation_uz: entry.englishGloss
-              ? `[DRAFT] ${entry.englishGloss}`
-              : `[DRAFT] ${entry.lemma}`,
-            pronunciation_uz: entry.ipa ?? "",
-            example_uz: exampleDe ? "[DRAFT] Tarjima kutilmoqda" : "",
-          };
+      translateMode === "openai" || (translateMode === "auto" && process.env.OPENAI_API_KEY)
+        ? await generateUzbekDraftWithOpenAi(entry, exampleDe)
+        : translateMode === "claude"
+          ? await generateUzbekDraftWithClaude(entry, exampleDe)
+          : {
+              translation_uz: entry.englishGloss
+                ? `[DRAFT] ${entry.englishGloss}`
+                : `[DRAFT] ${entry.lemma}`,
+              pronunciation_uz: entry.ipa ?? "",
+              example_uz: exampleDe ? "[DRAFT] Tarjima kutilmoqda" : "",
+            };
 
     const audioUrl =
       entry.commonsAudio ??

@@ -10,6 +10,9 @@ const querySchema = z.object({
   direction: z.enum(["both", "de", "uz"]).default("both"),
 });
 
+const aiLookupCache = new Map<string, WordEnrichment>();
+const MAX_LOOKUP_CACHE = 300;
+
 function guessArticleRuleUz(word: string): {
   article?: "der" | "die" | "das";
   noteUz: string;
@@ -54,6 +57,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ entry: localHit, source: "curated" });
     }
 
+    const cacheKey = `${parsed.data.direction}:${q.toLowerCase()}`;
+    const cachedAi = aiLookupCache.get(cacheKey);
+    if (cachedAi) {
+      return NextResponse.json({ entry: cachedAi, source: "ai_cache" });
+    }
+
     const apiKey = process.env.OPENAI_API_KEY;
     if (apiKey) {
       try {
@@ -64,8 +73,12 @@ export async function POST(request: NextRequest) {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            model: process.env.LUMMEO_GRADING_MODEL ?? "gpt-4o-mini",
+            model:
+              process.env.LUMMEO_LLM_MODEL ??
+              process.env.LUMMEO_GRADING_MODEL ??
+              "gpt-4o-mini",
             temperature: 0.2,
+            max_tokens: 450,
             response_format: { type: "json_object" },
             messages: [
               {
@@ -89,8 +102,14 @@ export async function POST(request: NextRequest) {
           if (raw) {
             const aiEntry = JSON.parse(raw) as WordEnrichment;
             if (aiEntry?.lemma && aiEntry?.uzbek) {
+              const enriched: WordEnrichment = { ...aiEntry, status: "draft" };
+              if (aiLookupCache.size >= MAX_LOOKUP_CACHE) {
+                const oldest = aiLookupCache.keys().next().value;
+                if (oldest) aiLookupCache.delete(oldest);
+              }
+              aiLookupCache.set(cacheKey, enriched);
               return NextResponse.json({
-                entry: { ...aiEntry, status: "draft" },
+                entry: enriched,
                 source: "ai",
               });
             }

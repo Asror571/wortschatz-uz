@@ -122,6 +122,7 @@ export function LevelTestsHub() {
   const [secondsLeft, setSecondsLeft] = useState(900);
   const [learnerName, setLearnerName] = useState("Lummeo O‘quvchisi");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const [finishing, setFinishing] = useState(false);
 
   // Placement state
   const [placementState, setPlacementState] = useState(() =>
@@ -187,78 +188,114 @@ export function LevelTestsHub() {
     setMode("skill_test");
   }
 
-  function finishSkillTest() {
-    const hoerenQs = activeObjectiveQuestions.filter((q) => q.skill === "hoeren");
-    const lesenQs = activeObjectiveQuestions.filter((q) => q.skill === "lesen");
+  async function finishSkillTest() {
+    if (finishing) return;
+    setFinishing(true);
+    try {
+      const hoerenQs = activeObjectiveQuestions.filter((q) => q.skill === "hoeren");
+      const lesenQs = activeObjectiveQuestions.filter((q) => q.skill === "lesen");
 
-    const scoreSection = (qs: MockObjectiveQuestion[]) =>
-      qs.length === 0
-        ? 0
-        : Math.round(
-            (qs.filter((q) => answers[q.id] === q.correctIndex).length / qs.length) *
-              100,
-          );
+      const scoreSection = (qs: MockObjectiveQuestion[]) =>
+        qs.length === 0
+          ? 0
+          : Math.round(
+              (qs.filter((q) => answers[q.id] === q.correctIndex).length / qs.length) *
+                100,
+            );
 
-    const hoerenScore = activeSkills.includes("hoeren") ? scoreSection(hoerenQs) : 0;
-    const lesenScore = activeSkills.includes("lesen") ? scoreSection(lesenQs) : 0;
-    const schreibenScore = activeSkills.includes("schreiben")
-      ? writingText.trim().length >= activeEssayTopic.minChars
-        ? evaluateEssayHeuristic(writingText.trim(), activeEssayTopic).overall_score
-        : 25
-      : 0;
-    const sprechenScore = activeSkills.includes("sprechen")
-      ? speakingText.trim().length > 0
-        ? evaluateSpeakingTranscript(
-            speakingText.trim(),
-            activeSpeakingTask.targetDe,
-          ).overallScore
-        : 25
-      : 0;
+      const hoerenScore = activeSkills.includes("hoeren") ? scoreSection(hoerenQs) : 0;
+      const lesenScore = activeSkills.includes("lesen") ? scoreSection(lesenQs) : 0;
 
-    const skillScores: Record<MockSkillKind, number> = {
-      hoeren: hoerenScore,
-      lesen: lesenScore,
-      schreiben: schreibenScore,
-      sprechen: sprechenScore,
-    };
+      let schreibenScore = 0;
+      if (activeSkills.includes("schreiben")) {
+        const trimmedWriting = writingText.trim();
+        if (trimmedWriting.length >= activeEssayTopic.minChars) {
+          let aiScore: number | null = null;
+          try {
+            const res = await fetch("/api/tests/grade-writing", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                level: selectedLevel,
+                promptUz: activeEssayTopic.promptUz,
+                situationDe: activeEssayTopic.promptDe,
+                text: trimmedWriting,
+                targetWordsMin: activeEssayTopic.targetMinWords,
+              }),
+            });
+            if (res.ok) {
+              const data = (await res.json()) as { rubric?: { scorePct?: number } };
+              if (typeof data.rubric?.scorePct === "number") {
+                aiScore = Math.round(data.rubric.scorePct);
+              }
+            }
+          } catch {
+            // fallback to local heuristic below
+          }
+          schreibenScore =
+            aiScore ??
+            evaluateEssayHeuristic(trimmedWriting, activeEssayTopic).overall_score;
+        } else {
+          schreibenScore = 25;
+        }
+      }
 
-    const activeValues = activeSkills.map((k) => skillScores[k]);
-    const overall =
-      activeValues.length > 0
-        ? Math.round(activeValues.reduce((a, b) => a + b, 0) / activeValues.length)
+      const sprechenScore = activeSkills.includes("sprechen")
+        ? speakingText.trim().length > 0
+          ? evaluateSpeakingTranscript(
+              speakingText.trim(),
+              activeSpeakingTask.targetDe,
+            ).overallScore
+          : 25
         : 0;
 
-    const LEVEL_ORDER: PlacementCefrLevel[] = ["A0", "A1", "A2", "B1", "B2"];
-    const testedIdx = LEVEL_ORDER.indexOf(selectedLevel);
-    const estimatedLevel: PlacementCefrLevel =
-      overall >= 60
-        ? selectedLevel
-        : LEVEL_ORDER[Math.max(0, testedIdx - 1)];
+      const skillScores: Record<MockSkillKind, number> = {
+        hoeren: hoerenScore,
+        lesen: lesenScore,
+        schreiben: schreibenScore,
+        sprechen: sprechenScore,
+      };
 
-    const diagnostics = analyzeMockWeakTopics({
-      questions: activeObjectiveQuestions,
-      answers,
-      activeSkills,
-      schreibenScore: activeSkills.includes("schreiben") ? schreibenScore : undefined,
-      sprechenScore: activeSkills.includes("sprechen") ? sprechenScore : undefined,
-    });
+      const activeValues = activeSkills.map((k) => skillScores[k]);
+      const overall =
+        activeValues.length > 0
+          ? Math.round(activeValues.reduce((a, b) => a + b, 0) / activeValues.length)
+          : 0;
 
-    recordLearningActivity({ xpEarned: 25, lessonIncrement: 1 });
+      const LEVEL_ORDER: PlacementCefrLevel[] = ["A0", "A1", "A2", "B1", "B2"];
+      const testedIdx = LEVEL_ORDER.indexOf(selectedLevel);
+      const estimatedLevel: PlacementCefrLevel =
+        overall >= 60
+          ? selectedLevel
+          : LEVEL_ORDER[Math.max(0, testedIdx - 1)];
 
-    setFinalResult({
-      overall,
-      estimatedLevel,
-      skillScores,
-      diagnostics,
-      certCode: generateCertificateCode(),
-      date: new Date().toISOString().slice(0, 10),
-    });
-    try {
-      window.localStorage.removeItem(AUTOSAVE_TEST_KEY);
-    } catch {
-      // ignore
+      const diagnostics = analyzeMockWeakTopics({
+        questions: activeObjectiveQuestions,
+        answers,
+        activeSkills,
+        schreibenScore: activeSkills.includes("schreiben") ? schreibenScore : undefined,
+        sprechenScore: activeSkills.includes("sprechen") ? sprechenScore : undefined,
+      });
+
+      recordLearningActivity({ xpEarned: 25, lessonIncrement: 1 });
+
+      setFinalResult({
+        overall,
+        estimatedLevel,
+        skillScores,
+        diagnostics,
+        certCode: generateCertificateCode(),
+        date: new Date().toISOString().slice(0, 10),
+      });
+      try {
+        window.localStorage.removeItem(AUTOSAVE_TEST_KEY);
+      } catch {
+        // ignore
+      }
+      setMode("result");
+    } finally {
+      setFinishing(false);
     }
-    setMode("result");
   }
 
   async function shareReadinessReport(verifyPath: string) {
@@ -755,9 +792,13 @@ export function LevelTestsHub() {
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </LummeoButton>
               ) : (
-                <LummeoButton variant="amber" onClick={finishSkillTest}>
+                <LummeoButton
+                  variant="amber"
+                  disabled={finishing}
+                  onClick={finishSkillTest}
+                >
                   <LummeoIcon name="check" className="size-4" />
-                  Testni yakunlash
+                  {finishing ? "Baholanmoqda..." : "Testni yakunlash"}
                 </LummeoButton>
               )}
             </div>

@@ -12,6 +12,7 @@ export interface LlmJsonOptions<T extends z.ZodTypeAny> {
   cacheTtlMs?: number;
   timeoutMs?: number;
   temperature?: number;
+  maxTokens?: number;
   rateLimitPerMinute?: number;
 }
 
@@ -199,6 +200,7 @@ export async function callLlmJson<T extends z.ZodTypeAny>(
   const payload = {
     model,
     temperature: options.temperature ?? 0.2,
+    max_tokens: options.maxTokens ?? 550,
     response_format: { type: "json_object" },
     messages: [
       { role: "system", content: options.systemPrompt },

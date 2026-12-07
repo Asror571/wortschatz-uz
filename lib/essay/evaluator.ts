@@ -98,7 +98,7 @@ export function resetDailyEssayLimits() {
 
 export function consumeDailyEssayQuota(
   userKey: string,
-  maxPerDay = Number(process.env.ESSAY_DAILY_LIMIT ?? 5),
+  maxPerDay = Number(process.env.ESSAY_DAILY_LIMIT ?? 25),
   now = new Date(),
   timeZone = "Asia/Tashkent",
 ): { allowed: boolean; used: number; limit: number; remaining: number } {
