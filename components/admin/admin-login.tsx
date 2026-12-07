@@ -128,11 +128,13 @@ export function AdminLoginClient() {
             </div>
 
             <div className="flex items-center gap-4">
-              <LumiMascot
-                pose="think"
-                size={96}
-                label="Lumi admin yordamchisi"
-              />
+              <div className="shrink-0">
+                <LumiMascot
+                  pose="think"
+                  size={96}
+                  label="Lumi admin yordamchisi"
+                />
+              </div>
               <div>
                 <h1 className="font-display text-2xl font-extrabold tracking-tight">
                   Boshqaruv markazi
@@ -147,10 +149,10 @@ export function AdminLoginClient() {
 
             <ul className="space-y-2.5 pt-2 text-sm text-[var(--muted)]">
               <li className="flex items-center gap-2.5">
-                <span className="grid size-6 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500">
+                <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500">
                   <LummeoIcon name="check" className="size-3.5" />
                 </span>
-                SMS raqamlar (`+998...`) va ro‘yxatdan o‘tish kanallari
+                SMS raqamlar (+998...) va ro‘yxatdan o‘tish kanallari
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="grid size-6 place-items-center rounded-lg bg-indigo-500/15 text-indigo-500">
@@ -261,7 +263,7 @@ export function AdminLoginClient() {
               ) : (
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-bold text-[var(--muted)]">
-                    Admin kirish kaliti (`ADMIN_ACCESS_CODE`)
+                    Admin kirish kaliti (ADMIN_ACCESS_CODE)
                   </span>
                   <input
                     type="password"
