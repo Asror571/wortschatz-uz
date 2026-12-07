@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandMark } from "@/components/design/brand";
 import { LummeoIcon } from "@/components/lummeo";
 import { Button } from "@/components/ui/button";
 import { useThemeMode } from "@/lib/preferences/use-theme-mode";
+import { UserDetailDrawer } from "./user-detail-drawer";
 import { ContentWorkbench } from "./workbench";
 
 export interface AdminUserRow {
@@ -54,17 +55,25 @@ interface AuditLogRow {
 interface AdminKpis {
   totalUsers: number;
   activeToday: number;
+  active7d?: number;
+  stickyRate?: number;
   phoneUsers: number;
   telegramUsers: number;
   googleUsers: number;
   emailUsers: number;
   onboardedCount: number;
   pendingOnboardingCount: number;
+  activatedUsers?: number;
+  retainedUsers?: number;
+  churnRiskUsers?: number;
   blockedUsers: number;
   publishedWords: number;
   totalXpSum: number;
   avgStreak: number;
   completedLessonsTotal: number;
+  openReportsCount?: number;
+  essaysCount?: number;
+  featureRequestsCount?: number;
 }
 
 interface AdminAnalytics {
@@ -72,6 +81,44 @@ interface AdminAnalytics {
   goalCounts: Record<string, number>;
   providerCounts: Record<string, number>;
   dailySignups: Array<{ date: string; count: number }>;
+  dailySeries?: Array<{
+    date: string;
+    signups: number;
+    activeUsers: number;
+    xp: number;
+  }>;
+  topLearners?: Array<{
+    id: string;
+    display_name: string | null;
+    username: string | null;
+    phone: string | null;
+    xp: number;
+    streak: number;
+    cefrLevel: string | null;
+  }>;
+  funnel?: {
+    registered: number;
+    onboarded: number;
+    activated: number;
+    retained: number;
+  };
+}
+
+interface AdminFeedback {
+  openReports: Array<{
+    id: string;
+    reason: string;
+    comment: string | null;
+    status: string;
+    created_at: string;
+  }>;
+  featureRequests: Array<{
+    id: string;
+    title_uz: string;
+    status: string;
+    votes_count: number;
+    created_at: string;
+  }>;
 }
 
 const GOAL_LABELS: Record<string, string> = {
@@ -90,6 +137,15 @@ const PROVIDER_LABELS: Record<string, string> = {
   email: "Email",
 };
 
+const SEGMENT_CHIPS = [
+  { key: "all", label: "Barchasi" },
+  { key: "has_phone", label: "Telefon bor" },
+  { key: "has_tg_username", label: "Telegram @username" },
+  { key: "active_xp", label: "Faol (XP > 0)" },
+  { key: "churn_risk", label: "Churn xavfi (3+ kun)" },
+  { key: "pending_onboarding", label: "Onboarding yo‘q" },
+] as const;
+
 function escapeCsvCell(value: unknown): string {
   const s = String(value ?? "");
   if (s.includes(",") || s.includes('"') || s.includes("\n")) {
@@ -107,17 +163,33 @@ export function PlatformAdmin() {
   >("users");
   const [kpis, setKpis] = useState<AdminKpis | null>(null);
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
+  const [feedback, setFeedback] = useState<AdminFeedback | null>(null);
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [logs, setLogs] = useState<AuditLogRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const [q, setQ] = useState("");
   const [provider, setProvider] = useState("all");
   const [onboardingFilter, setOnboardingFilter] = useState("all");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [segment, setSegment] = useState<string>("all");
+  const [sort, setSort] = useState<string>("newest");
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+
   const [tmaStatus, setTmaStatus] = useState<string | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  const notify = useCallback((msg: string) => {
+    setToastMsg(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const timer = setTimeout(() => setToastMsg(null), 3200);
+    return () => clearTimeout(timer);
+  }, [toastMsg]);
 
   const fetchAdminData = useCallback(async () => {
     const params = new URLSearchParams();
@@ -125,6 +197,8 @@ export function PlatformAdmin() {
     if (provider !== "all") params.set("provider", provider);
     if (onboardingFilter !== "all") params.set("onboarding", onboardingFilter);
     if (roleFilter !== "all") params.set("role", roleFilter);
+    if (segment !== "all") params.set("segment", segment);
+    if (sort !== "newest") params.set("sort", sort);
 
     const res = await fetch(`/api/admin/users?${params.toString()}`, {
       cache: "no-store",
@@ -133,10 +207,11 @@ export function PlatformAdmin() {
     return (await res.json()) as {
       kpis: AdminKpis;
       analytics: AdminAnalytics;
+      feedback?: AdminFeedback;
       users: AdminUserRow[];
       auditLogs: AuditLogRow[];
     };
-  }, [q, provider, onboardingFilter, roleFilter]);
+  }, [q, provider, onboardingFilter, roleFilter, segment, sort]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -145,6 +220,7 @@ export function PlatformAdmin() {
       const json = await fetchAdminData();
       setKpis(json.kpis);
       setAnalytics(json.analytics);
+      setFeedback(json.feedback ?? null);
       setUsers(json.users);
       setLogs(json.auditLogs);
     } catch {
@@ -162,6 +238,7 @@ export function PlatformAdmin() {
         if (!active) return;
         setKpis(json.kpis);
         setAnalytics(json.analytics);
+        setFeedback(json.feedback ?? null);
         setUsers(json.users);
         setLogs(json.auditLogs);
         setError(null);
@@ -180,7 +257,12 @@ export function PlatformAdmin() {
 
   const updateUser = async (
     userId: string,
-    patch: { role?: string; is_blocked?: boolean },
+    patch: {
+      role?: string;
+      is_blocked?: boolean;
+      grantXp?: number;
+      grantFreeze?: number;
+    },
   ) => {
     try {
       const res = await fetch("/api/admin/users", {
@@ -211,8 +293,9 @@ export function PlatformAdmin() {
       "ID",
       "Ism",
       "Telefon",
+      "Telegram Username",
       "Email",
-      "Username",
+      "TG ID",
       "Provayder",
       "Rol",
       "Onboarding",
@@ -229,8 +312,9 @@ export function PlatformAdmin() {
       u.id,
       u.display_name ?? "",
       u.phone ?? "",
-      u.email ?? "",
-      u.username ? `@${u.username}` : "",
+      u.username ? `@${u.username.replace(/^@+/, "")}` : "",
+      u.email && !/^tg_\d+@telegram\./i.test(u.email) ? u.email : "",
+      u.telegram_id ?? "",
       u.auth_provider,
       u.role,
       u.onboarding.completed ? "Tugallangan" : "Jarayonda",
@@ -253,6 +337,7 @@ export function PlatformAdmin() {
     link.download = `lummeo-users-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
+    notify(`${users.length} ta qator CSV yuklandi`);
   };
 
   const handleLogout = async () => {
@@ -265,13 +350,49 @@ export function PlatformAdmin() {
     }
   };
 
+  const selectedUser = selectedUserId
+    ? users.find((u) => u.id === selectedUserId) ?? null
+    : null;
+
   const onboardingRate =
     kpis && kpis.totalUsers > 0
       ? Math.round((kpis.onboardedCount / kpis.totalUsers) * 100)
       : 0;
 
+  const activationRate =
+    kpis && kpis.totalUsers > 0
+      ? Math.round(
+          ((kpis.activatedUsers ?? 0) / Math.max(1, kpis.totalUsers)) * 100,
+        )
+      : 0;
+
+  const maxDailyActive = Math.max(
+    1,
+    ...(analytics?.dailySeries ?? []).map((d) =>
+      Math.max(d.activeUsers, d.signups),
+    ),
+  );
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      {/* Toast Notification */}
+      {toastMsg ? (
+        <div
+          role="status"
+          className="fixed bottom-5 right-5 z-50 rounded-2xl border border-indigo-500/30 bg-[var(--card)] px-4 py-3 text-xs font-bold shadow-lg"
+        >
+          {toastMsg}
+        </div>
+      ) : null}
+
+      {/* User 360° Slide-Over Drawer */}
+      <UserDetailDrawer
+        user={selectedUser}
+        onClose={() => setSelectedUserId(null)}
+        onPatchUser={updateUser}
+        onNotify={notify}
+      />
+
       {/* Dedicated Admin Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--card)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -281,7 +402,7 @@ export function PlatformAdmin() {
             </Link>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--lm-primary)]">
               <LummeoIcon name="shield" className="size-3.5" />
-              Admin Panel
+              Founder Command Center
             </span>
           </div>
 
@@ -297,6 +418,12 @@ export function PlatformAdmin() {
               className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--text)] hover:border-indigo-500/40"
             >
               Tekshiruv navbati
+            </Link>
+            <Link
+              href="/admin/curriculum"
+              className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--text)] hover:border-indigo-500/40"
+            >
+              Kurslar
             </Link>
             <Link
               href="/"
@@ -332,7 +459,7 @@ export function PlatformAdmin() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--indigo)]">
-              LUMMEO PLATFORM ADMINISTRATION
+              LUMMEO GROWTH &amp; PRODUCT OPERATIONS
             </p>
             <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
               Platforma Boshqaruvi va Statistika
@@ -343,7 +470,7 @@ export function PlatformAdmin() {
             {(
               [
                 ["users", "Ro‘yxatdan o‘tganlar"],
-                ["onboarding", "Onboarding & Statistika"],
+                ["onboarding", "Tahlil & Voronka"],
                 ["logs", "TMA & Audit Log"],
                 ["content", "Lug‘at Kontenti"],
               ] as const
@@ -364,39 +491,41 @@ export function PlatformAdmin() {
           <ContentWorkbench />
         ) : (
           <>
-            {/* Top 6 KPI Cards */}
+            {/* Top 6 Founder KPI Cards */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {[
                 {
-                  label: "Jami o‘quvchilar",
+                  label: "O‘quvchilar (DAU/WAU)",
                   value: kpis?.totalUsers ?? "—",
-                  sub: kpis ? `Bugun faol: ${kpis.activeToday}` : "Yuklanmoqda",
+                  sub: kpis
+                    ? `Bugun: ${kpis.activeToday} · 7k: ${kpis.active7d ?? 0} (${kpis.stickyRate ?? 0}%)`
+                    : "Yuklanmoqda",
                   icon: "user" as const,
                   accent: "text-indigo-500 bg-indigo-500/10",
                 },
                 {
-                  label: "Telefon raqamlar",
+                  label: "Aloqa bazasi",
                   value: kpis?.phoneUsers ?? "—",
                   sub: kpis
                     ? `TG: ${kpis.telegramUsers} · Google: ${kpis.googleUsers}`
-                    : "SMS OTP",
+                    : "Telefon / TG",
                   icon: "smartphone" as const,
                   accent: "text-emerald-500 bg-emerald-500/10",
                 },
                 {
-                  label: "Onboarding",
-                  value: kpis ? `${kpis.onboardedCount}` : "—",
+                  label: "Aktivatsiya & Churn",
+                  value: kpis ? `${activationRate}%` : "—",
                   sub: kpis
-                    ? `${onboardingRate}% tugallangan`
-                    : "So‘rovnoma",
+                    ? `Onb: ${onboardingRate}% · Xavf: ${kpis.churnRiskUsers ?? 0}`
+                    : "Voronka",
                   icon: "target" as const,
                   accent: "text-violet-500 bg-violet-500/10",
                 },
                 {
-                  label: "Jami to‘plangan XP",
+                  label: "Jami XP & Darslar",
                   value: kpis ? kpis.totalXpSum.toLocaleString() : "—",
                   sub: kpis
-                    ? `Darslar: ${kpis.completedLessonsTotal}`
+                    ? `Tugallangan dars: ${kpis.completedLessonsTotal}`
                     : "Faollik",
                   icon: "bolt" as const,
                   accent: "text-amber-500 bg-amber-500/10",
@@ -404,15 +533,17 @@ export function PlatformAdmin() {
                 {
                   label: "O‘rtacha seriya",
                   value: kpis ? `${kpis.avgStreak} kun` : "—",
-                  sub: "Kunlik ritm",
+                  sub: kpis
+                    ? `Qaytganlar: ${kpis.retainedUsers ?? 0}`
+                    : "Kunlik ritm",
                   icon: "flame" as const,
                   accent: "text-orange-500 bg-orange-500/10",
                 },
                 {
-                  label: "Nashr etilgan so‘zlar",
+                  label: "Kontent & AI Insho",
                   value: kpis?.publishedWords ?? "—",
                   sub: kpis
-                    ? `Bloklangan: ${kpis.blockedUsers}`
+                    ? `Insho: ${kpis.essaysCount ?? 0} · Shikoyat: ${kpis.openReportsCount ?? 0}`
                     : "Lug‘at bazasi",
                   icon: "book" as const,
                   accent: "text-sky-500 bg-sky-500/10",
@@ -427,7 +558,7 @@ export function PlatformAdmin() {
                       {kpi.label}
                     </p>
                     <span
-                      className={`grid size-7 place-items-center rounded-lg ${kpi.accent}`}
+                      className={`grid size-7 shrink-0 place-items-center rounded-lg ${kpi.accent}`}
                     >
                       <LummeoIcon name={kpi.icon} className="size-3.5" />
                     </span>
@@ -452,10 +583,50 @@ export function PlatformAdmin() {
             ) : null}
 
             {tab === "users" ? (
-              <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 space-y-5">
-                {/* Search, Filter & CSV Export */}
+              <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+                {/* Quick Segment Pills */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {SEGMENT_CHIPS.map((chip) => (
+                      <button
+                        key={chip.key}
+                        type="button"
+                        onClick={() => setSegment(chip.key)}
+                        className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                          segment === chip.key
+                            ? "bg-indigo-600 text-white"
+                            : "border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"
+                        }`}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void loadData()}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold hover:border-indigo-500/40"
+                    >
+                      <LummeoIcon name="refresh" className="size-3.5" />
+                      Yangilash
+                    </button>
+                    <button
+                      type="button"
+                      onClick={exportCsv}
+                      disabled={users.length === 0}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold hover:border-indigo-500/40 disabled:opacity-50"
+                    >
+                      <LummeoIcon name="download" className="size-3.5" />
+                      CSV ({users.length})
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search, Filters & Sort */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="relative flex-1 min-w-[240px]">
+                  <div className="relative flex-1 min-w-[230px]">
                     <LummeoIcon
                       name="search"
                       className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[var(--muted)]"
@@ -464,7 +635,7 @@ export function PlatformAdmin() {
                       type="search"
                       value={q}
                       onChange={(e) => setQ(e.target.value)}
-                      placeholder="Ism, +998 telefon raqam, email, username..."
+                      placeholder="Ism, +998 raqam, @username, TG ID..."
                       className="min-h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] pl-10 pr-4 text-sm text-[var(--text)] outline-none focus:border-indigo-500"
                     />
                   </div>
@@ -475,8 +646,8 @@ export function PlatformAdmin() {
                   >
                     <option value="all">Barcha usullar</option>
                     <option value="phone">Telefon (SMS)</option>
-                    <option value="google">Google</option>
                     <option value="telegram">Telegram</option>
+                    <option value="google">Google</option>
                     <option value="email">Email</option>
                   </select>
                   <select
@@ -498,25 +669,28 @@ export function PlatformAdmin() {
                     <option value="admin">Admin</option>
                     <option value="super_admin">Super Admin</option>
                   </select>
-                  <button
-                    type="button"
-                    onClick={exportCsv}
-                    disabled={users.length === 0}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 text-xs font-bold text-[var(--text)] hover:border-indigo-500/40 disabled:opacity-50"
+                  <select
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                    className="min-h-11 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--text)]"
                   >
-                    <LummeoIcon name="download" className="size-3.5" />
-                    CSV yuklash ({users.length})
-                  </button>
+                    <option value="newest">Saralash: Eng yangi</option>
+                    <option value="xp">Saralash: Eng ko‘p XP</option>
+                    <option value="streak">Saralash: Eng uzun seriya</option>
+                    <option value="lessons">Saralash: Darslar soni</option>
+                  </select>
                 </div>
 
                 {/* Users Table */}
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[920px] text-left text-sm">
+                  <table className="w-full min-w-[940px] text-left text-sm">
                     <thead>
                       <tr className="border-b border-[var(--line)] text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
                         <th className="py-3 pr-4">Foydalanuvchi</th>
                         <th className="py-3 pr-4">Telefon / Username / Aloqa</th>
-                        <th className="py-3 pr-4">Onboarding maqsadi &amp; daraja</th>
+                        <th className="py-3 pr-4">
+                          Onboarding maqsadi &amp; daraja
+                        </th>
                         <th className="py-3 pr-4">XP &amp; Seriya</th>
                         <th className="py-3 pr-4">Kirish usuli</th>
                         <th className="py-3 pr-4">Rol &amp; Holat</th>
@@ -546,18 +720,24 @@ export function PlatformAdmin() {
                         users.map((u) => (
                           <tr
                             key={u.id}
-                            className="hover:bg-[var(--bg)]/50 transition-colors"
+                            className="hover:bg-[var(--bg)]/60 transition-colors"
                           >
                             <td className="py-3.5 pr-4">
-                              <div className="font-bold text-[var(--text)]">
-                                {u.display_name || "Ism kiritilmagan"}
-                              </div>
-                              <div className="text-[11px] text-[var(--muted)]">
-                                {new Date(u.created_at).toLocaleDateString(
-                                  "uz-UZ",
-                                )}{" "}
-                                · {u.id.slice(0, 8)}
-                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedUserId(u.id)}
+                                className="text-left group"
+                              >
+                                <div className="font-bold text-[var(--text)] group-hover:text-indigo-500 transition-colors">
+                                  {u.display_name || "Ism kiritilmagan"}
+                                </div>
+                                <div className="text-[11px] text-[var(--muted)]">
+                                  {new Date(u.created_at).toLocaleDateString(
+                                    "uz-UZ",
+                                  )}{" "}
+                                  · {u.id.slice(0, 8)}
+                                </div>
+                              </button>
                             </td>
 
                             <td className="py-3.5 pr-4 text-xs space-y-1">
@@ -691,19 +871,28 @@ export function PlatformAdmin() {
                             </td>
 
                             <td className="py-3.5 text-right">
-                              <Button
-                                size="sm"
-                                variant={
-                                  u.is_blocked ? "success3d" : "danger3d"
-                                }
-                                onClick={() =>
-                                  void updateUser(u.id, {
-                                    is_blocked: !u.is_blocked,
-                                  })
-                                }
-                              >
-                                {u.is_blocked ? "Ochish" : "Bloklash"}
-                              </Button>
+                              <div className="inline-flex items-center gap-1.5">
+                                <Button
+                                  size="sm"
+                                  variant="secondary"
+                                  onClick={() => setSelectedUserId(u.id)}
+                                >
+                                  360°
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant={
+                                    u.is_blocked ? "success3d" : "danger3d"
+                                  }
+                                  onClick={() =>
+                                    void updateUser(u.id, {
+                                      is_blocked: !u.is_blocked,
+                                    })
+                                  }
+                                >
+                                  {u.is_blocked ? "Ochish" : "Bloklash"}
+                                </Button>
+                              </div>
                             </td>
                           </tr>
                         ))
@@ -714,14 +903,194 @@ export function PlatformAdmin() {
               </section>
             ) : tab === "onboarding" ? (
               <div className="grid gap-6 lg:grid-cols-2">
+                {/* Startup Activation Funnel */}
+                <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-display text-lg font-bold">
+                      Startup Aktivatsiya Voronkasi
+                    </h2>
+                    <span className="text-xs font-bold text-[var(--muted)]">
+                      Conversion %
+                    </span>
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      {
+                        label: "1. Ro‘yxatdan o‘tganlar",
+                        count:
+                          analytics?.funnel?.registered ?? kpis?.totalUsers ?? 0,
+                        bar: "bg-indigo-500",
+                      },
+                      {
+                        label: "2. Onboardingni tugatgan",
+                        count:
+                          analytics?.funnel?.onboarded ??
+                          kpis?.onboardedCount ??
+                          0,
+                        bar: "bg-violet-500",
+                      },
+                      {
+                        label: "3. Ilk mashq / XP olgan",
+                        count:
+                          analytics?.funnel?.activated ??
+                          kpis?.activatedUsers ??
+                          0,
+                        bar: "bg-emerald-500",
+                      },
+                      {
+                        label: "4. Qaytgan o‘quvchilar (2+ kun)",
+                        count:
+                          analytics?.funnel?.retained ??
+                          kpis?.retainedUsers ??
+                          0,
+                        bar: "bg-amber-500",
+                      },
+                    ].map((step) => {
+                      const base = Math.max(
+                        1,
+                        analytics?.funnel?.registered ?? kpis?.totalUsers ?? 1,
+                      );
+                      const pct = Math.min(
+                        100,
+                        Math.round((step.count / base) * 100),
+                      );
+                      return (
+                        <div key={step.label} className="space-y-1">
+                          <div className="flex justify-between text-xs font-bold">
+                            <span>{step.label}</span>
+                            <span className="tabular-nums text-[var(--muted)]">
+                              {step.count} ta ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-3 overflow-hidden rounded-full bg-[var(--bg)]">
+                            <div
+                              className={`h-full rounded-full ${step.bar}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {/* Top 5 Champions */}
+                <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-display text-lg font-bold">
+                      Eng faol Top-5 o‘quvchilar
+                    </h2>
+                    <span className="text-xs font-bold text-[var(--muted)]">
+                      XP bo‘yicha
+                    </span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {(analytics?.topLearners ?? []).length === 0 ? (
+                      <p className="text-sm text-[var(--muted)]">
+                        Hozircha XP to‘plagan o‘quvchi yo‘q.
+                      </p>
+                    ) : (
+                      (analytics?.topLearners ?? []).map((top, idx) => (
+                        <button
+                          key={top.id}
+                          type="button"
+                          onClick={() => {
+                            setTab("users");
+                            setSelectedUserId(top.id);
+                          }}
+                          className="flex w-full items-center justify-between rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-left hover:border-indigo-500/40 transition-colors"
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="grid size-7 place-items-center rounded-lg bg-indigo-500/15 text-xs font-extrabold text-indigo-500">
+                              #{idx + 1}
+                            </span>
+                            <div>
+                              <div className="text-xs font-bold">
+                                {top.display_name || "Ism kiritilmagan"}
+                              </div>
+                              <div className="text-[11px] text-[var(--muted)]">
+                                {top.username ? `@${top.username}` : top.phone || "—"}
+                                {top.cefrLevel ? ` · ${top.cefrLevel}` : ""}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="text-right text-xs tabular-nums">
+                            <div className="font-extrabold text-amber-500">
+                              {top.xp} XP
+                            </div>
+                            <div className="text-[11px] text-orange-500">
+                              {top.streak} kun seriya
+                            </div>
+                          </div>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </section>
+
+                {/* 14-Day Growth & Active Users Chart */}
+                <section className="lg:col-span-2 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display text-lg font-bold">
+                      14 kunlik faollik va o‘sish dinamikasi (Toshkent vaqti)
+                    </h2>
+                    <div className="flex items-center gap-4 text-xs font-bold">
+                      <span className="inline-flex items-center gap-1.5 text-indigo-500">
+                        <span className="size-2.5 rounded-full bg-indigo-500" />
+                        Kunlik faollar
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-emerald-500">
+                        <span className="size-2.5 rounded-full bg-emerald-500" />
+                        Yangi a’zolar
+                      </span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-7 gap-2 sm:grid-cols-14">
+                    {(analytics?.dailySeries ?? []).map((item) => {
+                      const activeH = Math.max(
+                        8,
+                        Math.round((item.activeUsers / maxDailyActive) * 68),
+                      );
+                      const signupH = Math.max(
+                        6,
+                        Math.round((item.signups / maxDailyActive) * 68),
+                      );
+                      return (
+                        <div
+                          key={item.date}
+                          title={`${item.date}: Faol ${item.activeUsers}, Yangi +${item.signups}, ${item.xp} XP`}
+                          className="flex flex-col items-center rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-2"
+                        >
+                          <div className="flex h-20 items-end gap-1">
+                            <div
+                              className="w-2 rounded-t bg-indigo-500"
+                              style={{ height: `${activeH}px` }}
+                            />
+                            <div
+                              className="w-2 rounded-t bg-emerald-500"
+                              style={{ height: `${signupH}px` }}
+                            />
+                          </div>
+                          <div className="mt-1.5 text-[10px] font-bold text-[var(--muted)]">
+                            {item.date.slice(5)}
+                          </div>
+                          <div className="text-[10px] font-extrabold tabular-nums">
+                            {item.activeUsers}/+{item.signups}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
                 {/* CEFR Level Breakdown */}
                 <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <h2 className="font-display text-lg font-bold">
-                      Onboarding: Boshlang‘ich daraja taqsimoti
+                      Onboarding: Boshlang‘ich daraja
                     </h2>
                     <span className="text-xs font-bold text-[var(--muted)]">
-                      {kpis?.totalUsers ?? 0} ta o‘quvchi
+                      {kpis?.totalUsers ?? 0} ta
                     </span>
                   </div>
                   <div className="space-y-3">
@@ -763,7 +1132,7 @@ export function PlatformAdmin() {
                 <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <h2 className="font-display text-lg font-bold">
-                      Onboarding: O‘quvchilarning asosiy maqsadi
+                      Onboarding: Asosiy maqsad
                     </h2>
                     <span className="text-xs font-bold text-[var(--muted)]">
                       Tugallash: {onboardingRate}%
@@ -804,35 +1173,57 @@ export function PlatformAdmin() {
                   </div>
                 </section>
 
-                {/* Daily Signups */}
-                <section className="lg:col-span-2 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-display text-lg font-bold">
-                      So‘nggi kunlardagi ro‘yxatdan o‘tishlar (Toshkent vaqti)
+                {/* Product Feedback & Feature Requests */}
+                <section className="lg:col-span-2 grid gap-6 md:grid-cols-2">
+                  <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-3">
+                    <h2 className="font-display text-base font-bold">
+                      Ochiq so‘z shikoyatlari ({feedback?.openReports.length ?? 0})
                     </h2>
-                    <span className="text-xs text-[var(--muted)]">
-                      Oxirgi 14 kun
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-7">
-                    {(analytics?.dailySignups ?? []).length === 0 ? (
-                      <p className="col-span-full text-sm text-[var(--muted)]">
-                        Hozircha ro‘yxatdan o‘tish tarixi yo‘q.
+                    {(feedback?.openReports ?? []).length === 0 ? (
+                      <p className="text-xs text-[var(--muted)]">
+                        Hozircha ochiq shikoyatlar yo‘q.
                       </p>
                     ) : (
-                      (analytics?.dailySignups ?? []).map((item) => (
-                        <div
-                          key={item.date}
-                          className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3 text-center"
-                        >
-                          <div className="text-[11px] font-medium text-[var(--muted)]">
-                            {item.date.slice(5)}
+                      <div className="space-y-2">
+                        {(feedback?.openReports ?? []).map((rep) => (
+                          <div
+                            key={rep.id}
+                            className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3 text-xs"
+                          >
+                            <div className="font-bold">{rep.reason}</div>
+                            {rep.comment ? (
+                              <div className="mt-0.5 text-[var(--muted)]">
+                                {rep.comment}
+                              </div>
+                            ) : null}
                           </div>
-                          <div className="mt-1 text-lg font-extrabold tabular-nums">
-                            +{item.count}
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-3">
+                    <h2 className="font-display text-base font-bold">
+                      Yo‘l xaritasi takliflari ({feedback?.featureRequests.length ?? 0})
+                    </h2>
+                    {(feedback?.featureRequests ?? []).length === 0 ? (
+                      <p className="text-xs text-[var(--muted)]">
+                        Hozircha foydalanuvchi takliflari yo‘q.
+                      </p>
+                    ) : (
+                      <div className="space-y-2">
+                        {(feedback?.featureRequests ?? []).map((fr) => (
+                          <div
+                            key={fr.id}
+                            className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3 text-xs"
+                          >
+                            <span className="font-semibold">{fr.title_uz}</span>
+                            <span className="rounded-md bg-indigo-500/15 px-2 py-0.5 font-bold text-indigo-500 tabular-nums">
+                              ▲ {fr.votes_count}
+                            </span>
                           </div>
-                        </div>
-                      ))
+                        ))}
+                      </div>
                     )}
                   </div>
                 </section>

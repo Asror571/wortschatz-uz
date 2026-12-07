@@ -5,6 +5,7 @@ import { createAdmin } from "@/lib/supabase/admin";
 import { jsonError, sameOrigin } from "@/lib/auth/http";
 import { tashkentDay } from "@/lib/srs";
 import { levelFromXp } from "@/lib/xp/config";
+import { awardXpEvents } from "@/lib/xp/server";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -15,6 +16,9 @@ const patchSchema = z.object({
     .enum(["learner", "editor", "reviewer", "admin", "super_admin"])
     .optional(),
   is_blocked: z.boolean().optional(),
+  display_name: z.string().trim().min(1).max(120).optional(),
+  grantXp: z.number().int().min(5).max(500).optional(),
+  grantFreeze: z.number().int().min(1).max(5).optional(),
 });
 
 function isAdminRole(role: string | null | undefined) {
@@ -30,6 +34,21 @@ function normalizePhone(raw?: string | null): string | null {
   return trimmed;
 }
 
+function recentTashkentDays(count: number, now = new Date()): string[] {
+  const days: string[] = [];
+  for (let i = count - 1; i >= 0; i -= 1) {
+    days.push(tashkentDay(new Date(now.getTime() - i * 86_400_000)));
+  }
+  return days;
+}
+
+function dayDiff(fromDay: string, toDay: string): number {
+  const a = Date.parse(`${fromDay}T00:00:00Z`);
+  const b = Date.parse(`${toDay}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 999;
+  return Math.round((b - a) / 86_400_000);
+}
+
 export async function GET(request: Request) {
   const identity = await staffIdentity(request);
   if (!identity || !isAdminRole(identity.role)) {
@@ -43,17 +62,27 @@ export async function GET(request: Request) {
     const provider = url.searchParams.get("provider") ?? "all";
     const roleFilter = url.searchParams.get("role") ?? "all";
     const onboardingFilter = url.searchParams.get("onboarding") ?? "all";
+    const segment = url.searchParams.get("segment") ?? "all";
+    const sort = url.searchParams.get("sort") ?? "newest";
 
-    const today = tashkentDay(new Date());
+    const now = new Date();
+    const today = tashkentDay(now);
+    const last14Days = recentTashkentDays(14, now);
+    const start14d = last14Days[0];
+    const start7d = tashkentDay(new Date(now.getTime() - 6 * 86_400_000));
+
     const [
       usersRes,
       authUsersRes,
       profilesRes,
       streaksRes,
       lessonsRes,
-      activeRes,
+      stats14dRes,
       wordsRes,
       auditRes,
+      reportsRes,
+      featuresRes,
+      essaysCountRes,
     ] = await Promise.all([
       admin
         .from("users")
@@ -82,8 +111,9 @@ export async function GET(request: Request) {
         .limit(2000),
       admin
         .from("daily_stats")
-        .select("user_id", { count: "exact", head: true })
-        .eq("date", today),
+        .select("user_id,date,xp")
+        .gte("date", start14d)
+        .limit(3000),
       admin
         .from("words")
         .select("id", { count: "exact", head: true })
@@ -93,6 +123,26 @@ export async function GET(request: Request) {
         .select("id,actor_id,table_name,row_id,operation,created_at")
         .order("created_at", { ascending: false })
         .limit(25),
+      Promise.resolve(
+        admin
+          .from("reports")
+          .select("id,reason,comment,status,created_at")
+          .eq("status", "open")
+          .order("created_at", { ascending: false })
+          .limit(10),
+      ).catch(() => ({ data: [] })),
+      Promise.resolve(
+        admin
+          .from("feature_requests")
+          .select("id,title_uz,status,votes_count,created_at")
+          .order("votes_count", { ascending: false })
+          .limit(8),
+      ).catch(() => ({ data: [] })),
+      Promise.resolve(
+        admin
+          .from("essays")
+          .select("id", { count: "exact", head: true }),
+      ).catch(() => ({ count: 0 })),
     ]);
 
     const authMap = new Map<
@@ -305,18 +355,38 @@ export async function GET(request: Request) {
       .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
 
     const cleanQ = q.replace(/^@+/, "");
-    const filteredUsers = enrichedAll.filter((u) => {
-      if (provider !== "all" && u.auth_provider !== provider) return false;
-      if (roleFilter !== "all" && u.role !== roleFilter) return false;
-      if (onboardingFilter === "completed" && !u.onboarding.completed)
-        return false;
-      if (onboardingFilter === "pending" && u.onboarding.completed)
-        return false;
-      if (!q) return true;
-      const hay =
-        `${u.display_name ?? ""} ${u.email ?? ""} ${u.phone ?? ""} ${u.username ? `@${u.username} ${u.username}` : ""} ${u.telegram_id ?? ""} ${u.onboarding.goal ?? ""} ${u.onboarding.cefrLevel ?? ""}`.toLowerCase();
-      return hay.includes(q) || (cleanQ ? hay.includes(cleanQ) : false);
-    });
+    const filteredUsers = enrichedAll
+      .filter((u) => {
+        if (provider !== "all" && u.auth_provider !== provider) return false;
+        if (roleFilter !== "all" && u.role !== roleFilter) return false;
+        if (onboardingFilter === "completed" && !u.onboarding.completed)
+          return false;
+        if (onboardingFilter === "pending" && u.onboarding.completed)
+          return false;
+
+        if (segment === "has_phone" && !u.phone) return false;
+        if (segment === "has_tg_username" && !u.username) return false;
+        if (segment === "active_xp" && u.xp.totalXp <= 0) return false;
+        if (segment === "pending_onboarding" && u.onboarding.completed)
+          return false;
+        if (segment === "churn_risk") {
+          const last = u.streak.lastActiveDate;
+          const inactiveDays = last ? dayDiff(last, today) : 999;
+          const hadEngagement = u.xp.totalXp > 0 || u.onboarding.completed;
+          if (!hadEngagement || inactiveDays < 3) return false;
+        }
+
+        if (!q) return true;
+        const hay =
+          `${u.display_name ?? ""} ${u.email ?? ""} ${u.phone ?? ""} ${u.username ? `@${u.username} ${u.username}` : ""} ${u.telegram_id ?? ""} ${u.onboarding.goal ?? ""} ${u.onboarding.cefrLevel ?? ""}`.toLowerCase();
+        return hay.includes(q) || (cleanQ ? hay.includes(cleanQ) : false);
+      })
+      .sort((a, b) => {
+        if (sort === "xp") return b.xp.totalXp - a.xp.totalXp;
+        if (sort === "streak") return b.streak.currentDays - a.streak.currentDays;
+        if (sort === "lessons") return b.completedLessons - a.completedLessons;
+        return Date.parse(b.created_at) - Date.parse(a.created_at);
+      });
 
     const levelCounts: Record<string, number> = {};
     const goalCounts: Record<string, number> = {};
@@ -328,6 +398,42 @@ export async function GET(request: Request) {
     let completedLessonsTotal = 0;
     let phoneUsers = 0;
     let onboardedCount = 0;
+    let activatedUsers = 0;
+    let retainedUsers = 0;
+    let churnRiskUsers = 0;
+
+    const statsRows = (stats14dRes.data ?? []) as Array<{
+      user_id: string;
+      date: string;
+      xp: number;
+    }>;
+    const activeTodaySet = new Set<string>();
+    const active7dSet = new Set<string>();
+    const activeDaysCountByUser = new Map<string, number>();
+    const dailyActivityMap = new Map<
+      string,
+      { activeSet: Set<string>; xp: number }
+    >();
+
+    for (const day of last14Days) {
+      dailyActivityMap.set(day, { activeSet: new Set<string>(), xp: 0 });
+    }
+
+    for (const row of statsRows) {
+      if (row.date === today) activeTodaySet.add(row.user_id);
+      if (row.date >= start7d) {
+        active7dSet.add(row.user_id);
+        activeDaysCountByUser.set(
+          row.user_id,
+          (activeDaysCountByUser.get(row.user_id) ?? 0) + 1,
+        );
+      }
+      const bucket = dailyActivityMap.get(row.date);
+      if (bucket) {
+        bucket.activeSet.add(row.user_id);
+        bucket.xp += Number(row.xp ?? 0) || 0;
+      }
+    }
 
     for (const u of enrichedAll) {
       totalXpSum += u.xp.totalXp;
@@ -335,6 +441,18 @@ export async function GET(request: Request) {
       completedLessonsTotal += u.completedLessons;
       if (u.phone) phoneUsers += 1;
       if (u.onboarding.completed) onboardedCount += 1;
+      if (u.xp.totalXp > 0 || u.completedLessons > 0) activatedUsers += 1;
+      if (
+        u.streak.longestDays >= 2 ||
+        (activeDaysCountByUser.get(u.id) ?? 0) >= 2
+      ) {
+        retainedUsers += 1;
+      }
+      const lastActive = u.streak.lastActiveDate;
+      const gap = lastActive ? dayDiff(lastActive, today) : 999;
+      if ((u.xp.totalXp > 0 || u.onboarding.completed) && gap >= 3) {
+        churnRiskUsers += 1;
+      }
 
       const lvl = u.onboarding.cefrLevel ?? "Belgilanmagan";
       levelCounts[lvl] = (levelCounts[lvl] ?? 0) + 1;
@@ -349,14 +467,59 @@ export async function GET(request: Request) {
       dailySignupMap.set(signupDay, (dailySignupMap.get(signupDay) ?? 0) + 1);
     }
 
-    const dailySignups = Array.from(dailySignupMap.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .slice(-14)
-      .map(([date, count]) => ({ date, count }));
+    const dailySignups = last14Days.map((date) => ({
+      date,
+      count: dailySignupMap.get(date) ?? 0,
+    }));
+
+    const dailySeries = last14Days.map((date) => {
+      const activity = dailyActivityMap.get(date);
+      return {
+        date,
+        signups: dailySignupMap.get(date) ?? 0,
+        activeUsers: activity?.activeSet.size ?? 0,
+        xp: activity?.xp ?? 0,
+      };
+    });
+
+    const topLearners = [...enrichedAll]
+      .sort((a, b) => b.xp.totalXp - a.xp.totalXp)
+      .slice(0, 5)
+      .map((u) => ({
+        id: u.id,
+        display_name: u.display_name,
+        username: u.username,
+        phone: u.phone,
+        xp: u.xp.totalXp,
+        streak: u.streak.currentDays,
+        cefrLevel: u.onboarding.cefrLevel,
+      }));
+
+    const activeToday = activeTodaySet.size;
+    const active7d = active7dSet.size;
+    const stickyRate =
+      active7d > 0 ? Math.round((activeToday / active7d) * 100) : 0;
+
+    const openReports = (reportsRes?.data ?? []) as Array<{
+      id: string;
+      reason: string;
+      comment: string | null;
+      status: string;
+      created_at: string;
+    }>;
+    const featureRequests = (featuresRes?.data ?? []) as Array<{
+      id: string;
+      title_uz: string;
+      status: string;
+      votes_count: number;
+      created_at: string;
+    }>;
 
     const kpis = {
       totalUsers: enrichedAll.length,
-      activeToday: activeRes.count ?? 0,
+      activeToday,
+      active7d,
+      stickyRate,
       phoneUsers,
       telegramUsers: enrichedAll.filter((u) => u.auth_provider === "telegram")
         .length,
@@ -366,6 +529,9 @@ export async function GET(request: Request) {
         .length,
       onboardedCount,
       pendingOnboardingCount: enrichedAll.length - onboardedCount,
+      activatedUsers,
+      retainedUsers,
+      churnRiskUsers,
       blockedUsers: enrichedAll.filter((u) => u.is_blocked).length,
       publishedWords: wordsRes.count ?? 0,
       totalXpSum,
@@ -374,6 +540,9 @@ export async function GET(request: Request) {
           ? Math.round((streakSum / enrichedAll.length) * 10) / 10
           : 0,
       completedLessonsTotal,
+      openReportsCount: openReports.length,
+      essaysCount: essaysCountRes?.count ?? 0,
+      featureRequestsCount: featureRequests.length,
     };
 
     return NextResponse.json(
@@ -384,6 +553,18 @@ export async function GET(request: Request) {
           goalCounts,
           providerCounts,
           dailySignups,
+          dailySeries,
+          topLearners,
+          funnel: {
+            registered: enrichedAll.length,
+            onboarded: onboardedCount,
+            activated: activatedUsers,
+            retained: retainedUsers,
+          },
+        },
+        feedback: {
+          openReports,
+          featureRequests,
         },
         users: filteredUsers,
         auditLogs: auditRes.data ?? [],
@@ -408,21 +589,57 @@ export async function PATCH(request: Request) {
       return jsonError("cannot_block_self", 400);
     }
 
+    const admin = createAdmin();
     const updates: Record<string, unknown> = {};
     if (body.role !== undefined) updates.role = body.role;
     if (body.is_blocked !== undefined) updates.is_blocked = body.is_blocked;
+    if (body.display_name !== undefined) updates.display_name = body.display_name;
 
-    const admin = createAdmin();
-    const { data, error } = await admin
-      .from("users")
-      .update(updates)
-      .eq("id", body.userId)
-      .select(
-        "id,display_name,email,username,telegram_id,auth_provider,role,avatar_url,is_blocked,created_at",
-      )
-      .single();
+    let updatedRow: Record<string, unknown> | null = null;
+    if (Object.keys(updates).length > 0) {
+      const { data, error } = await admin
+        .from("users")
+        .update(updates)
+        .eq("id", body.userId)
+        .select(
+          "id,display_name,email,username,telegram_id,auth_provider,role,avatar_url,is_blocked,total_xp,created_at",
+        )
+        .single();
+      if (error || !data) return jsonError("update_failed", 400);
+      updatedRow = data;
+    }
 
-    if (error || !data) return jsonError("update_failed", 400);
+    if (body.grantXp) {
+      await awardXpEvents(body.userId, [
+        {
+          type: "backfill",
+          sourceType: "admin_grant",
+          sourceId: `admin:${body.userId}:${Date.now()}`,
+          amount: body.grantXp,
+        },
+      ]);
+      updates.granted_xp = body.grantXp;
+    }
+
+    if (body.grantFreeze) {
+      const { data: stRow } = await admin
+        .from("streaks")
+        .select("current_days, longest_days, last_active_date, freeze_count")
+        .eq("user_id", body.userId)
+        .maybeSingle();
+      const nextFreeze = (Number(stRow?.freeze_count ?? 1) || 0) + body.grantFreeze;
+      await admin.from("streaks").upsert(
+        {
+          user_id: body.userId,
+          current_days: Number(stRow?.current_days ?? 0) || 0,
+          longest_days: Number(stRow?.longest_days ?? 0) || 0,
+          last_active_date: stRow?.last_active_date ?? null,
+          freeze_count: nextFreeze,
+        },
+        { onConflict: "user_id" },
+      );
+      updates.granted_freeze = body.grantFreeze;
+    }
 
     await admin.from("audit_log").insert({
       actor_id: UUID_REGEX.test(identity.user.id) ? identity.user.id : null,
@@ -432,7 +649,7 @@ export async function PATCH(request: Request) {
       new_data: updates,
     });
 
-    return NextResponse.json({ ok: true, user: data });
+    return NextResponse.json({ ok: true, user: updatedRow });
   } catch {
     return jsonError("invalid_request", 400);
   }

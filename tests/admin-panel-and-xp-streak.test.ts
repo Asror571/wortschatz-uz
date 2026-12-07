@@ -158,4 +158,36 @@ describe("Admin auth, XP/Streak persistence, and Hero Lumi redesign", () => {
     );
     expect(tgSession).toContain("telegram_username");
   });
+
+  it("includes startup funnel KPIs, DAU/WAU, 360° user drawer, and Telegram DM API", () => {
+    const adminUsersApi = readFileSync(
+      new URL("../app/api/admin/users/route.ts", import.meta.url),
+      "utf8",
+    );
+    expect(adminUsersApi).toContain("stickyRate");
+    expect(adminUsersApi).toContain("churnRiskUsers");
+    expect(adminUsersApi).toContain("grantXp");
+    expect(adminUsersApi).toContain("grantFreeze");
+
+    const userDetailApi = readFileSync(
+      new URL("../app/api/admin/users/[id]/route.ts", import.meta.url),
+      "utf8",
+    );
+    expect(userDetailApi).toContain("xp_events");
+    expect(userDetailApi).toContain("daily_stats");
+
+    const tgDmApi = readFileSync(
+      new URL("../app/api/admin/telegram-message/route.ts", import.meta.url),
+      "utf8",
+    );
+    expect(tgDmApi).toContain("TELEGRAM_DM");
+    expect(tgDmApi).toContain("sendMessage");
+
+    const drawerSrc = readFileSync(
+      new URL("../components/admin/user-detail-drawer.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(drawerSrc).toContain("UserDetailDrawer");
+    expect(drawerSrc).toContain("Telegramga yuborish");
+  });
 });
