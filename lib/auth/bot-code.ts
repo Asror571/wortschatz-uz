@@ -41,12 +41,30 @@ export const botUpdateSchema = z.object({
   message: z.object({
     text: z.string().max(200).optional(),
     chat: z.object({ id: z.number().int().positive(), type: z.literal("private") }),
-    from: z.object({ id: z.number().int().positive(), is_bot: z.literal(false), first_name: z.string().max(256) }),
+    from: z.object({
+      id: z.number().int().positive(),
+      is_bot: z.literal(false),
+      first_name: z.string().max(256),
+      last_name: z.string().max(256).optional(),
+      username: z.string().max(128).optional(),
+    }),
+    contact: z
+      .object({
+        phone_number: z.string().min(6).max(32),
+        user_id: z.number().int().positive().optional(),
+      })
+      .optional(),
   }).optional(),
   callback_query: z.object({
     id: z.string().min(1).max(128),
     data: z.string().max(128).optional(),
-    from: z.object({ id: z.number().int().positive(), is_bot: z.literal(false), first_name: z.string().max(256) }),
+    from: z.object({
+      id: z.number().int().positive(),
+      is_bot: z.literal(false),
+      first_name: z.string().max(256),
+      last_name: z.string().max(256).optional(),
+      username: z.string().max(128).optional(),
+    }),
     message: z.object({
       chat: z.object({ id: z.number().int().positive(), type: z.literal("private") }),
     }).optional(),

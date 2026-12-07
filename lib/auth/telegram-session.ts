@@ -12,12 +12,15 @@ export interface TelegramProfile {
 export async function establishTelegramSession(profile: TelegramProfile) {
   const admin = createAdmin();
   const telegramId = Number(profile.id);
+  const rawUsername = profile.username
+    ? profile.username.replace(/^@+/, "").trim()
+    : null;
   const displayName =
     [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() ||
-    profile.username ||
+    rawUsername ||
     "Telegram foydalanuvchi";
-  const safeUsername = profile.username
-    ? profile.username.replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase().slice(0, 30)
+  const safeUsername = rawUsername
+    ? rawUsername.replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase().slice(0, 30)
     : null;
   const fallbackEmail = `tg_${profile.id}@telegram.wortschatz.uz`;
 
@@ -49,7 +52,8 @@ export async function establishTelegramSession(profile: TelegramProfile) {
         name: displayName,
         full_name: displayName,
         avatar_url: profile.photo_url ?? null,
-        username: profile.username ?? null,
+        username: rawUsername,
+        telegram_username: rawUsername,
         telegram_id: telegramId,
         auth_provider: "telegram",
       },
@@ -62,6 +66,30 @@ export async function establishTelegramSession(profile: TelegramProfile) {
       email = found.email ?? fallbackEmail;
     } else {
       userId = created.data.user.id;
+    }
+  }
+
+  if (userId && rawUsername) {
+    try {
+      const currentAuth = await admin.auth.admin.getUserById(userId);
+      const prevMeta = (currentAuth.data?.user?.user_metadata ?? {}) as Record<
+        string,
+        unknown
+      >;
+      await admin.auth.admin.updateUserById(userId, {
+        user_metadata: {
+          ...prevMeta,
+          name: displayName,
+          full_name: displayName,
+          avatar_url: profile.photo_url ?? prevMeta.avatar_url ?? null,
+          username: rawUsername,
+          telegram_username: rawUsername,
+          telegram_id: telegramId,
+          auth_provider: "telegram",
+        },
+      });
+    } catch {
+      // Non-blocking metadata sync
     }
   }
 

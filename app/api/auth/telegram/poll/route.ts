@@ -67,9 +67,42 @@ export async function GET() {
       .eq("telegram_id", claimed.telegram_id)
       .maybeSingle();
 
+    let liveProfile: {
+      first_name?: string;
+      last_name?: string;
+      username?: string;
+    } | null = null;
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    if (botToken) {
+      try {
+        const chatRes = await fetch(
+          `https://api.telegram.org/bot${botToken}/getChat?chat_id=${encodeURIComponent(String(claimed.telegram_id))}`,
+          { signal: AbortSignal.timeout(2500) },
+        );
+        if (chatRes.ok) {
+          const chatJson = (await chatRes.json()) as {
+            ok?: boolean;
+            result?: {
+              first_name?: string;
+              last_name?: string;
+              username?: string;
+            };
+          };
+          if (chatJson.ok && chatJson.result) {
+            liveProfile = chatJson.result;
+          }
+        }
+      } catch {
+        // Non-blocking fallback to stored display_name
+      }
+    }
+
     await establishTelegramSession({
       id: claimed.telegram_id,
-      first_name: principal?.display_name || "Telegram",
+      first_name:
+        liveProfile?.first_name || principal?.display_name || "Telegram",
+      last_name: liveProfile?.last_name,
+      username: liveProfile?.username,
     });
 
     (await cookies()).set(botCookie, "", {

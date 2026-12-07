@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdmin } from "@/lib/supabase/admin";
 
 const sendOtpSchema = z.object({
   action: z.literal("send"),
@@ -62,6 +63,32 @@ export async function POST(request: Request) {
         { error: error?.message || "Tasdiqlash kodi noto‘g‘ri" },
         { status: 400 },
       );
+    }
+
+    try {
+      const admin = createAdmin();
+      const meta = (data.user.user_metadata ?? {}) as Record<string, unknown>;
+      await admin.auth.admin.updateUserById(data.user.id, {
+        user_metadata: {
+          ...meta,
+          phone: parsed.data.phone,
+        },
+      });
+      await admin.from("users").upsert(
+        {
+          id: data.user.id,
+          auth_provider: "phone",
+          display_name:
+            typeof meta.full_name === "string"
+              ? meta.full_name
+              : typeof meta.name === "string"
+                ? meta.name
+                : null,
+        },
+        { onConflict: "id" },
+      );
+    } catch {
+      // Non-blocking profile sync
     }
 
     return NextResponse.json({ ok: true, userId: data.user.id });

@@ -136,10 +136,77 @@ export async function POST(request: Request) {
     const text = (message.text ?? "").trim();
     const match = /^\/start(?:@[A-Za-z0-9_]+)? ([A-Za-z0-9_-]{43})$/.exec(text);
     const cmdMatch = /^\/(start|help|words|tests|profile|word|quiz)(?:@[A-Za-z0-9_]+)?$/.exec(text);
-    if (!cmdMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
+    const hasOwnContact = Boolean(
+      message.contact?.phone_number &&
+        (!message.contact.user_id ||
+          message.contact.user_id === message.from.id),
+    );
+    if (!hasOwnContact && !cmdMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
     const user = String(message.from.id), admin = createAdmin();
     const limited = await admin.rpc("consume_rate_limit", { p_key: `bot-login:${user}`, p_limit: 8, p_seconds: 60 });
     if (limited.error || limited.data !== true) return Response.json({ ok: true });
+
+    const rawUsername = message.from.username
+      ? message.from.username.replace(/^@+/, "").trim()
+      : null;
+    const sharedPhone =
+      hasOwnContact && message.contact?.phone_number
+        ? message.contact.phone_number.startsWith("+")
+          ? message.contact.phone_number.trim()
+          : `+${message.contact.phone_number.replace(/\D/g, "")}`
+        : null;
+
+    if ((rawUsername || sharedPhone) && typeof (admin as { from?: unknown }).from === "function") {
+      try {
+        const { data: existingUser } = await admin
+          .from("users")
+          .select("id, username")
+          .eq("telegram_id", message.from.id)
+          .maybeSingle();
+        if (existingUser?.id) {
+          if (rawUsername && !existingUser.username) {
+            await admin
+              .from("users")
+              .update({
+                username: rawUsername
+                  .replace(/[^a-zA-Z0-9_]/g, "_")
+                  .toLowerCase()
+                  .slice(0, 30),
+              })
+              .eq("id", existingUser.id);
+          }
+          if (typeof admin.auth?.admin?.updateUserById === "function") {
+            const authUserRes = await admin.auth.admin
+              .getUserById(existingUser.id)
+              .catch(() => null);
+            const prevMeta = (authUserRes?.data?.user?.user_metadata ??
+              {}) as Record<string, unknown>;
+            await admin.auth.admin.updateUserById(existingUser.id, {
+              ...(sharedPhone ? { phone: sharedPhone } : {}),
+              user_metadata: {
+                ...prevMeta,
+                ...(rawUsername
+                  ? { username: rawUsername, telegram_username: rawUsername }
+                  : {}),
+                ...(sharedPhone ? { phone: sharedPhone } : {}),
+              },
+            });
+          }
+        }
+      } catch {
+        // Ignore best-effort Telegram contact/username sync errors
+      }
+    }
+
+    if (sharedPhone) {
+      await sendBotMessage(
+        cfg.token,
+        message.chat.id,
+        `✅ Telefon raqamingiz (${sharedPhone}) profilingizga biriktirildi.`,
+      );
+      return Response.json({ ok: true }, { headers: noStore });
+    }
+
     if (!match) {
       const origin = appOrigin();
       const cmd = cmdMatch?.[1] ?? "start";

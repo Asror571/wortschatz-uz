@@ -515,7 +515,7 @@ export function PlatformAdmin() {
                     <thead>
                       <tr className="border-b border-[var(--line)] text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
                         <th className="py-3 pr-4">Foydalanuvchi</th>
-                        <th className="py-3 pr-4">Telefon / Aloqa</th>
+                        <th className="py-3 pr-4">Telefon / Username / Aloqa</th>
                         <th className="py-3 pr-4">Onboarding maqsadi &amp; daraja</th>
                         <th className="py-3 pr-4">XP &amp; Seriya</th>
                         <th className="py-3 pr-4">Kirish usuli</th>
@@ -560,21 +560,43 @@ export function PlatformAdmin() {
                               </div>
                             </td>
 
-                            <td className="py-3.5 pr-4 text-xs">
+                            <td className="py-3.5 pr-4 text-xs space-y-1">
                               {u.phone ? (
-                                <div className="font-bold text-emerald-500 tabular-nums">
+                                <a
+                                  href={`tel:${u.phone}`}
+                                  className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-bold text-emerald-500 tabular-nums hover:underline"
+                                >
+                                  <LummeoIcon
+                                    name="smartphone"
+                                    className="size-3"
+                                  />
                                   {u.phone}
+                                </a>
+                              ) : null}
+                              {u.username ? (
+                                <div>
+                                  <a
+                                    href={`https://t.me/${u.username.replace(/^@+/, "")}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 font-bold text-sky-500 hover:underline"
+                                  >
+                                    @{u.username.replace(/^@+/, "")}
+                                  </a>
                                 </div>
                               ) : null}
-                              <div className="text-[var(--muted)]">
-                                {u.username
-                                  ? `@${u.username}`
-                                  : u.email || (!u.phone ? "—" : "")}
-                              </div>
+                              {u.email &&
+                              !/^tg_\d+@telegram\./i.test(u.email) ? (
+                                <div className="text-[var(--muted)]">
+                                  {u.email}
+                                </div>
+                              ) : null}
                               {u.telegram_id ? (
-                                <div className="text-[11px] text-[var(--muted)]">
+                                <div className="text-[11px] text-[var(--muted)] tabular-nums">
                                   TG ID: {u.telegram_id}
                                 </div>
+                              ) : !u.phone && !u.username && !u.email ? (
+                                <div className="text-[var(--muted)]">—</div>
                               ) : null}
                             </td>
 

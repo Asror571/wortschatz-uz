@@ -141,5 +141,21 @@ describe("Admin auth, XP/Streak persistence, and Hero Lumi redesign", () => {
     expect(adminUsersApi).toContain("onboarding_completed");
     expect(adminUsersApi).toContain("streaks");
     expect(adminUsersApi).toContain("phoneUsers");
+    expect(adminUsersApi).toContain("telegram_username");
+    expect(adminUsersApi).toContain("getChat");
+
+    const adminUi = readFileSync(
+      new URL("../components/admin/platform-admin.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(adminUi).toContain("https://t.me/");
+    expect(adminUi).toContain("u.phone");
+    expect(adminUi).toContain("u.username");
+
+    const tgSession = readFileSync(
+      new URL("../lib/auth/telegram-session.ts", import.meta.url),
+      "utf8",
+    );
+    expect(tgSession).toContain("telegram_username");
   });
 });

@@ -100,12 +100,19 @@ export async function GET(request: Request) {
       {
         phone: string | null;
         email: string | null;
+        username: string | null;
         lastSignInAt: string | null;
         createdAt: string | null;
         provider: string | null;
         fullName: string | null;
       }
     >();
+
+    const normalizeUsername = (raw?: unknown): string | null => {
+      if (typeof raw !== "string") return null;
+      const cleaned = raw.replace(/^@+/, "").trim();
+      return cleaned.length > 0 ? cleaned : null;
+    };
 
     for (const au of authUsersRes?.data?.users ?? []) {
       const meta = (au.user_metadata ?? {}) as Record<string, unknown>;
@@ -114,9 +121,17 @@ export async function GET(request: Request) {
         phone: normalizePhone(
           au.phone ??
             (typeof meta.phone === "string" ? meta.phone : null) ??
-            (typeof meta.phone_number === "string" ? meta.phone_number : null),
+            (typeof meta.phone_number === "string" ? meta.phone_number : null) ??
+            (typeof meta.telegram_phone === "string"
+              ? meta.telegram_phone
+              : null),
         ),
         email: au.email ?? null,
+        username:
+          normalizeUsername(meta.telegram_username) ??
+          normalizeUsername(meta.username) ??
+          normalizeUsername(meta.user_name) ??
+          normalizeUsername(meta.preferred_username),
         lastSignInAt: au.last_sign_in_at ?? null,
         createdAt: au.created_at ?? null,
         provider:
@@ -171,7 +186,7 @@ export async function GET(request: Request) {
           id,
           display_name: au.fullName,
           email: au.email,
-          username: null,
+          username: au.username,
           telegram_id: null,
           auth_provider: au.phone ? "phone" : au.provider ?? "email",
           role: "learner",
@@ -184,6 +199,59 @@ export async function GET(request: Request) {
       }
     }
 
+    // Best-effort backfill of missing Telegram @username via Telegram Bot getChat API
+    const tgBackfillMap = new Map<number, string>();
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    if (botToken) {
+      const missingTgIds = Array.from(userById.values())
+        .filter((u) => {
+          const au = authMap.get(u.id);
+          return Boolean(
+            u.telegram_id && !normalizeUsername(u.username) && !au?.username,
+          );
+        })
+        .map((u) => u.telegram_id as number)
+        .slice(0, 15);
+
+      if (missingTgIds.length > 0) {
+        await Promise.allSettled(
+          missingTgIds.map(async (tgId) => {
+            try {
+              const res = await fetch(
+                `https://api.telegram.org/bot${botToken}/getChat?chat_id=${encodeURIComponent(String(tgId))}`,
+                { signal: AbortSignal.timeout(1800) },
+              );
+              if (!res.ok) return;
+              const json = (await res.json()) as {
+                ok?: boolean;
+                result?: { username?: string };
+              };
+              const uname = normalizeUsername(json.result?.username);
+              if (uname) {
+                tgBackfillMap.set(tgId, uname);
+                const matchedRow = Array.from(userById.values()).find(
+                  (r) => r.telegram_id === tgId,
+                );
+                if (matchedRow) {
+                  await admin
+                    .from("users")
+                    .update({
+                      username: uname
+                        .replace(/[^a-zA-Z0-9_]/g, "_")
+                        .toLowerCase()
+                        .slice(0, 30),
+                    })
+                    .eq("id", matchedRow.id);
+                }
+              }
+            } catch {
+              // ignore timeout or unreachable chat
+            }
+          }),
+        );
+      }
+    }
+
     const enrichedAll = Array.from(userById.values())
       .map((u) => {
         const au = authMap.get(u.id);
@@ -192,6 +260,10 @@ export async function GET(request: Request) {
         const totalXp = Number(u.total_xp ?? 0) || 0;
         const level = Number(u.xp_level ?? 0) || levelFromXp(totalXp).level;
         const phone = au?.phone ?? null;
+        const resolvedUsername =
+          normalizeUsername(u.username) ??
+          au?.username ??
+          (u.telegram_id ? tgBackfillMap.get(u.telegram_id) ?? null : null);
         const effectiveProvider =
           phone && u.auth_provider === "email"
             ? "phone"
@@ -202,7 +274,7 @@ export async function GET(request: Request) {
           display_name: u.display_name ?? prof?.display_name ?? au?.fullName ?? null,
           email: u.email ?? au?.email ?? null,
           phone,
-          username: u.username,
+          username: resolvedUsername,
           telegram_id: u.telegram_id,
           auth_provider: effectiveProvider,
           role: u.role,
@@ -232,6 +304,7 @@ export async function GET(request: Request) {
       })
       .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
 
+    const cleanQ = q.replace(/^@+/, "");
     const filteredUsers = enrichedAll.filter((u) => {
       if (provider !== "all" && u.auth_provider !== provider) return false;
       if (roleFilter !== "all" && u.role !== roleFilter) return false;
@@ -241,8 +314,8 @@ export async function GET(request: Request) {
         return false;
       if (!q) return true;
       const hay =
-        `${u.display_name ?? ""} ${u.email ?? ""} ${u.phone ?? ""} ${u.username ?? ""} ${u.telegram_id ?? ""} ${u.onboarding.goal ?? ""} ${u.onboarding.cefrLevel ?? ""}`.toLowerCase();
-      return hay.includes(q);
+        `${u.display_name ?? ""} ${u.email ?? ""} ${u.phone ?? ""} ${u.username ? `@${u.username} ${u.username}` : ""} ${u.telegram_id ?? ""} ${u.onboarding.goal ?? ""} ${u.onboarding.cefrLevel ?? ""}`.toLowerCase();
+      return hay.includes(q) || (cleanQ ? hay.includes(cleanQ) : false);
     });
 
     const levelCounts: Record<string, number> = {};
