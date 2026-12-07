@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLearning } from "@/components/learning/provider";
 import { Shell } from "@/components/learning/shell";
-import { PhoneOtpAuth } from "@/components/learning/phone-otp-auth";
 import {
   LumiMascot,
   LummeoButton,
@@ -127,13 +126,12 @@ export function OnboardingFlow() {
   const { catalog, refresh } = useLearning();
   const reduced = osReduced || catalog?.settings.effects === false;
 
-  // 0: splash, 1: welcome, 2: goal, 3: level, 4: daily goal + reminder, 5: account
+  // 0: splash, 1: welcome, 2: goal, 3: level, 4: daily goal + reminder, 5: ready
   const [step, setStep] = useState<number>(0);
   const [goalId, setGoalId] = useState<string>("move");
   const [level, setLevel] = useState<OnboardingLevel>("A0");
   const [dailyMin, setDailyMin] = useState<5 | 10 | 20>(10);
   const [reminder, setReminder] = useState<string>("19:00");
-  const [showPhoneOtp, setShowPhoneOtp] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function persistAnswers() {
@@ -212,29 +210,6 @@ export function OnboardingFlow() {
     } else {
       router.push("/roadmap");
     }
-  }
-
-  async function startSocial(provider: "google" | "apple") {
-    setBusy(true);
-    markPanelEntered();
-    await persistAnswers();
-    try {
-      const res = await fetch(`/auth/social/${provider}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ intent: "login" }),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { url?: string };
-        if (data.url) {
-          window.location.assign(data.url);
-          return;
-        }
-      }
-    } catch {
-      // fallback to login page
-    }
-    router.push("/login");
   }
 
   return (
@@ -526,51 +501,21 @@ export function OnboardingFlow() {
             </LummeoCard>
           )}
 
-          {/* STEP 6: ACCOUNT / GUEST */}
+          {/* STEP 6: PLAN READY */}
           {step === 5 && (
             <LummeoCard padding="lg" className="space-y-4">
               <div className="flex flex-col items-center text-center">
                 <LumiMascot pose="trophy" size={96} />
                 <h2 className="mt-3 font-display text-2xl font-bold text-[var(--lm-ink)]">
-                  Rejangiz tayyor!
+                  Shaxsiy rejangiz tayyor!
                 </h2>
                 <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  Natijalaringiz barcha qurilmalarda saqlanishi uchun hisob
-                  oching yoki mehmon sifatida darhol boshlang.
+                  Kunlik maqsadingiz va darajangiz hisobingizga saqlandi. Hoziroq
+                  birinchi mashg‘ulotni boshlang.
                 </p>
               </div>
 
-              <div className="grid gap-2.5">
-                <LummeoButton
-                  variant="secondary"
-                  fullWidth
-                  disabled={busy}
-                  onClick={() => void startSocial("google")}
-                >
-                  Google orqali davom etish
-                </LummeoButton>
-                <LummeoButton
-                  variant="secondary"
-                  fullWidth
-                  disabled={busy}
-                  onClick={() => void startSocial("apple")}
-                >
-                  Apple orqali davom etish
-                </LummeoButton>
-                <LummeoButton
-                  variant="secondary"
-                  fullWidth
-                  onClick={() => setShowPhoneOtp((s) => !s)}
-                >
-                  📱 Telefon raqami (SMS OTP)
-                </LummeoButton>
-              </div>
-
-              {showPhoneOtp ? (
-                <PhoneOtpAuth onSuccess={() => void finish()} />
-              ) : null}
-
-              <div className="pt-2">
+              <div className="grid gap-2.5 pt-2">
                 <LummeoButton
                   variant="primary"
                   size="lg"
@@ -578,12 +523,17 @@ export function OnboardingFlow() {
                   loading={busy}
                   onClick={() => void finish()}
                 >
-                  Mehmon sifatida davom etish
+                  Darsni boshlash
                 </LummeoButton>
-                <p className="mt-2 text-center text-xs text-[var(--lm-ink-muted)]">
-                  Keyinroq ro‘yxatdan o‘tsangiz, barcha XP va o‘rgangan
-                  so‘zlaringiz avtomatik birlashtiriladi.
-                </p>
+                <LummeoButton
+                  variant="secondary"
+                  size="lg"
+                  fullWidth
+                  disabled={busy}
+                  onClick={() => void finish("/")}
+                >
+                  Asosiy panelni ochish
+                </LummeoButton>
               </div>
             </LummeoCard>
           )}

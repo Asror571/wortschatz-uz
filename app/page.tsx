@@ -2,13 +2,12 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { CleanHome } from "@/components/home/clean-home";
 import { LandingPage } from "@/components/landing/landing-page";
-import { PANEL_ENTERED_COOKIE } from "@/lib/auth/panel-gate";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; error_code?: string; panel?: string }>;
+  searchParams: Promise<{ error?: string; error_code?: string }>;
 }) {
   const query = await searchParams;
   if (
@@ -21,24 +20,19 @@ export default async function Page({
   }
 
   const cookieStore = await cookies();
-  let showPanel =
-    query.panel === "1" ||
-    cookieStore.get(PANEL_ENTERED_COOKIE)?.value === "1";
+  let isAuthenticated = false;
 
-  if (
-    !showPanel &&
-    cookieStore.getAll().some((c) => c.name.startsWith("sb-"))
-  ) {
+  if (cookieStore.getAll().some((c) => c.name.startsWith("sb-"))) {
     try {
       const client = await createClient();
       const { data } = await client.auth.getUser();
       if (data.user) {
-        showPanel = true;
+        isAuthenticated = true;
       }
     } catch {
-      // Guest fallback stays on LandingPage
+      isAuthenticated = false;
     }
   }
 
-  return showPanel ? <CleanHome /> : <LandingPage />;
+  return isAuthenticated ? <CleanHome /> : <LandingPage />;
 }

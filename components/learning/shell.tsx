@@ -12,6 +12,7 @@ import { CommandPalette, LummeoIcon, PageTransition } from "@/components/lummeo"
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
+import { useThemeMode } from "@/lib/preferences/use-theme-mode";
 import {
   getLocalSrsDueCount,
   loadRetentionSnapshot,
@@ -68,11 +69,6 @@ function isTabActive(href: string, path: string): boolean {
   if (href === "/profile")
     return path === "/login" || path === "/profile";
   return path.startsWith(href);
-}
-
-function setThemeCookie(nextTheme: string) {
-  document.documentElement.dataset.theme = nextTheme;
-  document.cookie = `wortschatz_theme=${nextTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
 export function Shell({
@@ -161,15 +157,9 @@ export function Shell({
     localRetention.totalXp,
   ]);
 
-  // Theme toggle state (light / dark / system) + Command Palette (Cmd/Ctrl+K)
+  // Theme toggle state (light / dark) + Command Palette (Cmd/Ctrl+K)
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
-    if (typeof document !== "undefined") {
-      const t = document.documentElement.dataset.theme;
-      if (t === "dark" || t === "system") return t;
-    }
-    return "light";
-  });
+  const { theme, toggleTheme } = useThemeMode();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -181,12 +171,6 @@ export function Shell({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setThemeCookie(next);
-    setTheme(next);
-  };
 
   const packLevels = [
     ...new Set(catalog?.words.map((w) => w.level.split(".")[0]) ?? []),

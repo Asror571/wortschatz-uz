@@ -5,26 +5,39 @@ import { connectedProviders } from "@/lib/auth/social";
 import { enabledProviders } from "@/lib/auth/providers";
 import { serverEnv } from "@/lib/env/server";
 import { createAdmin } from "@/lib/supabase/admin";
+
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; manage?: string; bot?: string }>;
+  searchParams: Promise<{ error?: string; manage?: string; bot?: string; next?: string }>;
 }) {
   const params = await searchParams;
   const client = await createClient();
   const { data } = await client.auth.getUser();
   if (data.user && !params.manage && !params.bot && !params.error) {
-    redirect("/");
+    const safeNext =
+      params.next && params.next.startsWith("/") && !params.next.startsWith("//")
+        ? params.next
+        : "/";
+    redirect(safeNext);
   }
   const botCodeEnabled = serverEnv.TELEGRAM_CODE_ENABLED === "true";
-  const subject = data.user?.identities?.find(i => i.provider === "custom:telegram")?.identity_data?.sub;
+  const subject = data.user?.identities?.find(
+    (i) => i.provider === "custom:telegram",
+  )?.identity_data?.sub;
   let botCodeLinked = false;
   if (botCodeEnabled && typeof subject === "string") {
-    const result = await createAdmin().from("telegram_login_principals").select("subject").eq("subject", subject).maybeSingle();
+    const result = await createAdmin()
+      .from("telegram_login_principals")
+      .select("subject")
+      .eq("subject", subject)
+      .maybeSingle();
     botCodeLinked = !result.error && !!result.data;
   }
   return (
     <Login
+      mode="login"
+      nextPath={params.next}
       {...enabledProviders()}
       email={serverEnv.AUTH_EMAIL_ENABLED === "true"}
       connected={connectedProviders(data.user?.identities ?? [])}

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Input, LummeoButton } from "@/components/lummeo";
+import { Input, LummeoButton, LummeoIcon } from "@/components/lummeo";
 
 export function PhoneOtpAuth({
   onSuccess,
@@ -69,9 +69,10 @@ export function PhoneOtpAuth({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-[20px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-4">
-      <p className="text-sm font-bold text-[var(--lm-ink)]">
-        📱 Telefon raqami (SMS OTP) orqali kirish
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E7E5DF] bg-[#FAF9F6] p-4 dark:border-white/10 dark:bg-[#1C1A3B]">
+      <p className="inline-flex items-center gap-2 text-sm font-bold text-[#141328] dark:text-[#F5F4FF]">
+        <LummeoIcon name="smartphone" className="size-4 text-[#4338CA] dark:text-[#A5B4FC]" />
+        <span>Telefon raqami (SMS OTP)</span>
       </p>
       {!sent ? (
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end">
