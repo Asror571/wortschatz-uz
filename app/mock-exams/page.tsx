@@ -1,204 +1,222 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
-import { Icon } from "@/components/design/icon";
-import { playSuccessChime, playTactileClick, triggerHaptic } from "@/lib/ui/feedback";
-import { fireConfetti } from "@/lib/ui/confetti";
+import { Badge, LummeoCard, LummeoIcon } from "@/components/lummeo";
+import {
+  ALL_MOCK_OBJECTIVE_QUESTIONS,
+  MOCK_PACK_LIST,
+  OFFICIAL_LEVEL_FORMAT_GUIDE,
+  type MockExamLevel,
+} from "@/lib/tests/mock-exam-bank";
+import { getAllCefrTestSets } from "@/lib/cefr-tests/bank";
+
+const LEVELS: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
 
 export default function MockExamsPage() {
-  const [contact, setContact] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [filterLevel, setFilterLevel] = useState<"ALL" | MockExamLevel>("ALL");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contact.trim()) return;
-    playSuccessChime();
-    playTactileClick();
-    triggerHaptic();
-    fireConfetti();
-    setSubmitted(true);
-  };
+  const visibleLevels = filterLevel === "ALL" ? LEVELS : [filterLevel];
+  const cefrSets = getAllCefrTestSets(false).filter(
+    (s) => filterLevel === "ALL" || s.level === filterLevel,
+  );
 
   return (
     <Shell>
-      <div className="mx-auto max-w-4xl space-y-8 py-2">
-        {/* Breadcrumb Header */}
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-amber-500 animate-ping" />
-            <p className="text-[11px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
-              • XALQARO STANDARTLAR · KELAJAKDAGI BOSQICH
+      <div className="mx-auto max-w-5xl space-y-8 pb-20">
+        {/* Header */}
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-xs font-extrabold text-[var(--lm-primary)]">
+              <LummeoIcon name="sparkles" className="size-3.5" />
+              <span>GOETHE · ÖSD · TELC FORMATLARI · 100% BEPUL</span>
+            </div>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-4xl">
+              O‘zbekistonliklar uchun Mock Imtihonlar Markazi
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-[var(--lm-ink-secondary)] sm:text-base">
+              Viza, Ausbildung (Pflege, IT), universitet va kundalik hayot
+              ssenariylariga moslashtirilgan {ALL_MOCK_OBJECTIVE_QUESTIONS.length} ta
+              asl tinglash/o‘qish topshirig‘i, 12 ta yozish va 12 ta og‘zaki
+              sinov hamda 8 ta to‘liq CEFR to‘plami.
             </p>
           </div>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-[var(--text)]">
-            Goethe / ÖSD / telc Mock Imtihonlari 🔒
-          </h1>
-          <p className="mt-2 text-sm sm:text-base leading-6 text-[var(--muted)]">
-            Germaniya va Avstriya vizasi, universitetga kirish yoki ishga joylashish uchun xalqaro til imtihonlariga to‘liq tayyorgarlik markazi.
-          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/tests"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--lm-primary)] px-5 text-sm font-extrabold text-white shadow-sm hover:opacity-95 transition-opacity"
+            >
+              Tezkor Mock Boshlash
+              <LummeoIcon name="arrowRight" className="size-4" />
+            </Link>
+            <Link
+              href="/tests/placement"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 text-sm font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40"
+            >
+              <LummeoIcon name="compass" className="size-4" />
+              Darajani aniqlash
+            </Link>
+          </div>
         </div>
 
-        {/* Hero Teaser Banner */}
-        <section className="relative overflow-hidden rounded-[28px] border border-amber-300/60 dark:border-amber-700/40 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-6 sm:p-8 shadow-xs">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-black text-amber-700 dark:text-amber-300">
-                <span>🔒</span>
-                <span>TEZ KUNDA ISHGA TUSHIRILADI</span>
-              </div>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-black tracking-tight text-[var(--text)]">
-                Haqiqiy imtihon muhiti va avtomatik baholash
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                Vaqt nazorati, haqiqiy audiolar, namunaviy xatlar va sun&apos;iy intellekt orqali og&apos;zaki nutq tahlili.
-              </p>
-            </div>
+        {/* Level Filter Bar */}
+        <div className="flex flex-wrap items-center gap-2">
+          {(["ALL", ...LEVELS] as const).map((lv) => {
+            const active = filterLevel === lv;
+            return (
+              <button
+                key={lv}
+                type="button"
+                onClick={() => setFilterLevel(lv)}
+                className={`min-h-[40px] rounded-full border px-4 text-xs font-extrabold transition-all cursor-pointer ${
+                  active
+                    ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white shadow-xs"
+                    : "border-[var(--line)] bg-[var(--card)] text-[var(--lm-ink-secondary)] hover:text-[var(--lm-ink)]"
+                }`}
+              >
+                {lv === "ALL" ? "Barcha darajalar (A1–B2)" : `${lv} daraja`}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Exam Badges */}
-            <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
-              <span className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-black shadow-xs">
-                🇩🇪 Goethe A1 / A2
-              </span>
-              <span className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-black shadow-xs">
-                🇦🇹 ÖSD Zertifikat
-              </span>
-              <span className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-black shadow-xs">
-                🇪🇺 telc Deutsch
-              </span>
-            </div>
-          </div>
+        {/* Uzbek-Tailored Scenario Mock Packs per Level */}
+        <section className="space-y-6">
+          {visibleLevels.map((lv) => {
+            const guide = OFFICIAL_LEVEL_FORMAT_GUIDE[lv];
+            return (
+              <div key={lv} className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-2.5">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Badge tone="indigo">{lv} DARAJA</Badge>
+                      <h2 className="font-display text-lg font-extrabold text-[var(--lm-ink)]">
+                        {guide.examsUz}
+                      </h2>
+                    </div>
+                    <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+                      {guide.timingUz} · {guide.passRuleUz}
+                    </p>
+                  </div>
+                </div>
 
-          {/* Waitlist Form */}
-          <div className="mt-8 border-t border-[var(--border)] pt-6">
-            {submitted ? (
-              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
-                <span className="text-2xl">🎉</span>
-                <h3 className="mt-2 text-base font-extrabold text-emerald-700 dark:text-emerald-300">
-                  Rahmat! Ro‘yxatga qo‘shildingiz
-                </h3>
-                <p className="mt-1 text-xs text-[var(--muted)]">
-                  Mock imtihonlar platformaga qo‘shilishi bilan sizga birinchilardan bo‘lib xabar yuboramiz.
-                </p>
+                <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                  {MOCK_PACK_LIST.map((pack) => {
+                    const isMarathon = pack.id === "all";
+                    return (
+                      <LummeoCard
+                        key={`${lv}-${pack.id}`}
+                        padding="md"
+                        className={`flex flex-col justify-between gap-4 ${
+                          pack.id === "ausbildung_ish"
+                            ? "border-[var(--lm-primary)]/40"
+                            : ""
+                        }`}
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                              <LummeoIcon name={pack.icon} className="size-4" />
+                            </span>
+                            <Badge
+                              tone={isMarathon ? "amber" : "indigo"}
+                            >
+                              {pack.objectivePerLevel} savol + 2 ko‘nikma
+                            </Badge>
+                          </div>
+                          <div>
+                            <p className="text-[11px] font-bold text-[var(--lm-primary)]">
+                              {pack.badgeUz}
+                            </p>
+                            <h3 className="mt-0.5 font-display text-sm font-extrabold text-[var(--lm-ink)]">
+                              {pack.titleUz}
+                            </h3>
+                          </div>
+                          <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                            {pack.subtitleUz}
+                          </p>
+                          <p className="text-[11px] font-medium text-[var(--lm-ink-muted)]">
+                            {pack.targetAudienceUz}
+                          </p>
+                        </div>
+
+                        <Link
+                          href={`/tests?level=${lv}&pack=${pack.id}`}
+                          className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-extrabold transition-colors ${
+                            isMarathon
+                              ? "bg-[var(--lm-primary)] text-white hover:opacity-95"
+                              : "border border-[var(--line)] bg-[var(--bg)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/50"
+                          }`}
+                        >
+                          {lv} Mockni boshlash
+                          <LummeoIcon name="arrowRight" className="size-3.5" />
+                        </Link>
+                      </LummeoCard>
+                    );
+                  })}
+                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-lg">
-                <input
-                  type="text"
-                  required
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                  placeholder="Email yoki Telegram username (masalan: @username)"
-                  className="h-12 flex-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 text-sm font-medium text-[var(--text)] placeholder:text-[var(--muted)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-xs"
-                />
-                <button
-                  type="submit"
-                  className="btn-3d btn-3d-accent min-h-12 px-6 text-sm font-extrabold text-white rounded-2xl shadow-[0_4px_0_var(--accent-edge)] shrink-0 inline-flex items-center justify-center gap-2"
-                >
-                  <span>Xabar bering</span>
-                  <Icon name="bell" className="size-4" />
-                </button>
-              </form>
-            )}
-          </div>
+            );
+          })}
         </section>
 
-        {/* 4 Imtihon Modullari Strukturasi */}
+        {/* Full 4-Skill 25+ Item CEFR Simulation Sets */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black tracking-tight text-[var(--text)]">
-              Imtihon modullari (Modelle)
-            </h2>
-            <span className="text-xs font-semibold text-[var(--muted)]">
-              4 ta asosiy qism
-            </span>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                TO‘LIQ 4 KO‘NIKMALI CEFR SIMULYATSIYALAR
+              </span>
+              <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--lm-ink)]">
+                Kengaytirilgan CEFR Imtihon To‘plamlari ({cefrSets.length} ta to‘plam)
+              </h2>
+              <p className="text-xs text-[var(--lm-ink-secondary)]">
+                Har bir to‘plamda 15 ta Lesen, 10 ta Hören, Schreiben va
+                Sprechen topshiriqlari mavjud.
+              </p>
+            </div>
+            <Link
+              href="/tests/cefr"
+              className="text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
+            >
+              CEFR markaziga o‘tish →
+            </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {/* 1. Lesen */}
-            <div className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 font-black text-lg shadow-xs">
-                  📖
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {cefrSets.map((set) => (
+              <LummeoCard
+                key={set.slug}
+                padding="sm"
+                className="flex flex-col justify-between gap-3"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge tone="indigo">{set.level}</Badge>
+                    <span className="text-[11px] font-bold text-[var(--lm-ink-muted)]">
+                      15L · 10H · W · S
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-sm font-bold text-[var(--lm-ink)]">
+                    {set.titleUz}
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+                    O‘tish bali: {set.passThresholdPct}%
+                  </p>
                 </div>
-                <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-black text-primary">
-                  25 ball · 25 daqiqa
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-black text-[var(--text)]">
-                Lesen (O‘qib tushunish)
-              </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--muted)]">
-                3 qismdan iborat topshiriqlar: qisqa xatlar, e&apos;lonlar, jadval va ko‘rsatmalarni o‘qib to‘g‘ri/noto‘g‘ri (Richtig/Falsch) yoki test savollariga javob berish.
-              </p>
-            </div>
-
-            {/* 2. Hören */}
-            <div className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-black text-lg shadow-xs">
-                  🎧
-                </div>
-                <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-black text-primary">
-                  25 ball · 20 daqiqa
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-black text-[var(--text)]">
-                Hören (Tinglab tushunish)
-              </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--muted)]">
-                Kundalik dialoglar, vokzal va aeroport e&apos;lonlari, telefon xabarlari asosida eshitib to‘g‘ri javobni belgilash.
-              </p>
-            </div>
-
-            {/* 3. Schreiben */}
-            <div className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-black text-lg shadow-xs">
-                  ✍️
-                </div>
-                <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-black text-primary">
-                  25 ball · 20 daqiqa
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-black text-[var(--text)]">
-                Schreiben (Yozma nutq)
-              </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--muted)]">
-                Haqiqiy anketani to‘ldirish va berilgan mavzu bo‘yicha 30–40 so‘zdan iborat qisqa rasmiy yoki norasmiy xat yozish.
-              </p>
-            </div>
-
-            {/* 4. Sprechen */}
-            <div className="card-3d rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 font-black text-lg shadow-xs">
-                  🗣️
-                </div>
-                <span className="rounded-full bg-[var(--surface-blue)] px-2.5 py-0.5 text-[10px] font-black text-primary">
-                  25 ball · 15 daqiqa
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-black text-[var(--text)]">
-                Sprechen (Og‘zaki nutq)
-              </h3>
-              <p className="mt-1.5 text-xs leading-5 text-[var(--muted)]">
-                O‘zini batafsil tanishtirish, rasmlar bo‘yicha savol-javob qilish va iltimos/talab bildirish mashqlari.
-              </p>
-            </div>
+                <Link
+                  href={`/tests/cefr/${set.slug}`}
+                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40"
+                >
+                  To‘liq testni ochish
+                  <LummeoIcon name="arrowRight" className="size-3.5" />
+                </Link>
+              </LummeoCard>
+            ))}
           </div>
         </section>
-
-        {/* Action Button Back to Study */}
-        <div className="pt-2 flex justify-start">
-          <Link
-            href="/study"
-            className="btn-3d btn-3d-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-extrabold text-white rounded-2xl shadow-[0_4px_0_var(--primary-edge)]"
-          >
-            <Icon name="arrow" className="size-4 rotate-180" />
-            <span>O‘rganish bo‘limiga qaytish</span>
-          </Link>
-        </div>
       </div>
     </Shell>
   );

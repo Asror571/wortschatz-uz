@@ -19,10 +19,13 @@ import {
   DIAGNOSTIC_TOPICS,
   getEssayTopicForLevel,
   getMockQuestionsForLevel,
-  MOCK_SPEAKING_TASKS,
+  getMockSpeakingTask,
+  MOCK_PACK_LIST,
+  OFFICIAL_LEVEL_FORMAT_GUIDE,
   type MockDiagnosticSummary,
   type MockExamLevel,
   type MockObjectiveQuestion,
+  type MockScenarioPackId,
   type MockSkillKind,
 } from "@/lib/tests/mock-exam-bank";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
@@ -104,6 +107,7 @@ function buildCertificateQuery(params: {
 
 export function LevelTestsHub() {
   const [selectedLevel, setSelectedLevel] = useState<MockExamLevel>("A1");
+  const [selectedPack, setSelectedPack] = useState<MockScenarioPackId>("core");
   const [mode, setMode] = useState<RunnerMode>("home");
   const [activeSkills, setActiveSkills] = useState<MockSkillKind[]>([
     "hoeren",
@@ -141,9 +145,23 @@ export function LevelTestsHub() {
   } | null>(null);
   const [showReview, setShowReview] = useState(false);
 
-  // Restore autosave if present
+  // Restore autosave + optional URL ?level=...&pack=... deep-link
   useEffect(() => {
     try {
+      const qs = new URLSearchParams(window.location.search);
+      const qLvl = qs.get("level")?.toUpperCase();
+      const qPack = qs.get("pack");
+      if (qLvl === "A1" || qLvl === "A2" || qLvl === "B1" || qLvl === "B2") {
+        queueMicrotask(() => setSelectedLevel(qLvl));
+      }
+      if (
+        qPack === "core" ||
+        qPack === "ausbildung_ish" ||
+        qPack === "hayot_viza" ||
+        qPack === "all"
+      ) {
+        queueMicrotask(() => setSelectedPack(qPack));
+      }
       const raw = window.localStorage.getItem(AUTOSAVE_TEST_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as { answers?: Record<string, number> };
@@ -166,9 +184,13 @@ export function LevelTestsHub() {
   const activeObjectiveQuestions = getMockQuestionsForLevel(
     selectedLevel,
     activeSkills,
+    selectedPack,
   );
-  const activeEssayTopic = getEssayTopicForLevel(selectedLevel);
-  const activeSpeakingTask = MOCK_SPEAKING_TASKS[selectedLevel];
+  const activeEssayTopic = getEssayTopicForLevel(selectedLevel, selectedPack);
+  const activeSpeakingTask = getMockSpeakingTask(selectedLevel, selectedPack);
+  const activePackMeta =
+    MOCK_PACK_LIST.find((p) => p.id === selectedPack) ?? MOCK_PACK_LIST[0];
+  const levelFormatGuide = OFFICIAL_LEVEL_FORMAT_GUIDE[selectedLevel];
 
   const totalSteps =
     activeObjectiveQuestions.length +
@@ -176,12 +198,24 @@ export function LevelTestsHub() {
     (activeSkills.includes("sprechen") ? 1 : 0);
 
   function startTest(skills: MockSkillKind[]) {
+    const qCount = getMockQuestionsForLevel(
+      selectedLevel,
+      skills,
+      selectedPack,
+    ).length;
     setActiveSkills(skills);
     setStepIdx(0);
     setFlagged([]);
     setWritingText("");
     setSpeakingText("");
-    setSecondsLeft(skills.length * 360);
+    setSecondsLeft(
+      Math.max(
+        360,
+        qCount * 120 +
+          (skills.includes("schreiben") ? 360 : 0) +
+          (skills.includes("sprechen") ? 240 : 0),
+      ),
+    );
     setFinalResult(null);
     setShowReview(false);
     setShareFeedback(null);
@@ -277,7 +311,12 @@ export function LevelTestsHub() {
         sprechenScore: activeSkills.includes("sprechen") ? sprechenScore : undefined,
       });
 
-      recordLearningActivity({ xpEarned: 25, lessonIncrement: 1 });
+      recordLearningActivity({
+        xpEarned: selectedPack === "all" ? 45 : 25,
+        lessonIncrement: 1,
+        type: "test_complete",
+        sourceType: "mock_exam",
+      });
 
       setFinalResult({
         overall,
@@ -379,16 +418,77 @@ export function LevelTestsHub() {
             </div>
 
             {/* Level Chips */}
-            <div className="flex flex-wrap gap-2">
-              {(["A1", "A2", "B1", "B2"] as const).map((lv) => (
-                <Chip
-                  key={lv}
-                  selected={selectedLevel === lv}
-                  onClick={() => setSelectedLevel(lv)}
-                >
-                  {lv} daraja
-                </Chip>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-2">
+                {(["A1", "A2", "B1", "B2"] as const).map((lv) => (
+                  <Chip
+                    key={lv}
+                    selected={selectedLevel === lv}
+                    onClick={() => setSelectedLevel(lv)}
+                  >
+                    {lv} daraja
+                  </Chip>
+                ))}
+              </div>
+              <Link
+                href="/mock-exams"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
+              >
+                Barcha mock to‘plamlar katalogi →
+              </Link>
+            </div>
+
+            {/* Uzbek-Tailored Scenario Pack Selector */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {MOCK_PACK_LIST.map((pack) => {
+                const active = selectedPack === pack.id;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    onClick={() => setSelectedPack(pack.id)}
+                    className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                      active
+                        ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]/50 shadow-sm"
+                        : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--lm-primary)]/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--lm-primary)]">
+                        <LummeoIcon name={pack.icon} className="size-3.5" />
+                        {pack.badgeUz}
+                      </span>
+                      <span className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--lm-ink-muted)]">
+                        {pack.objectivePerLevel} savol
+                      </span>
+                    </div>
+                    <h2 className="mt-1.5 font-display text-sm font-extrabold text-[var(--lm-ink)]">
+                      {pack.titleUz}
+                    </h2>
+                    <p className="mt-1 text-xs leading-4 text-[var(--lm-ink-secondary)]">
+                      {pack.subtitleUz}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Official Format Guide Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-3 text-xs">
+              <div>
+                <span className="font-extrabold text-[var(--lm-ink)]">
+                  {levelFormatGuide.examsUz}:
+                </span>{" "}
+                <span className="text-[var(--lm-ink-secondary)]">
+                  {levelFormatGuide.timingUz} · {levelFormatGuide.passRuleUz}
+                </span>
+              </div>
+              <Link
+                href={`/tests/cefr`}
+                className="font-extrabold text-[var(--lm-primary)] hover:underline shrink-0"
+              >
+                To‘liq 25+ savolli CEFR to‘plamlar →
+              </Link>
             </div>
 
             {/* 4 Skill Cards */}
@@ -399,15 +499,15 @@ export function LevelTestsHub() {
                     id: "hoeren" as const,
                     icon: "headphones" as const,
                     title: "Hören (Tinglash)",
-                    meta: `3 topshiriq · 6 daqiqa · max 2 marta eshitish`,
-                    desc: `${selectedLevel} darajadagi stansiya, qabulxona va kundalik audio e’lonlarni tushunish.`,
+                    meta: `${selectedPack === "all" ? 9 : 3} topshiriq · ${activePackMeta.titleUz} · max 2 marta eshitish`,
+                    desc: `${selectedLevel} daraja (${activePackMeta.targetAudienceUz}) — audio e’lon va suhbatlarni tushunish.`,
                   },
                   {
                     id: "lesen" as const,
                     icon: "book" as const,
                     title: "Lesen (O‘qish)",
-                    meta: `3 topshiriq · 6 daqiqa · yonma-yon matn`,
-                    desc: `${selectedLevel} darajadagi xat, e’lon va maqolalardan asosiy ma’noni topish.`,
+                    meta: `${selectedPack === "all" ? 9 : 3} topshiriq · ${activePackMeta.titleUz} · yonma-yon matn`,
+                    desc: `${selectedLevel} daraja — xat, hujjat, e’lon va maqolalardan asosiy ma’noni topish.`,
                   },
                   {
                     id: "schreiben" as const,
@@ -420,8 +520,8 @@ export function LevelTestsHub() {
                     id: "sprechen" as const,
                     icon: "mic" as const,
                     title: "Sprechen (Gapirish)",
-                    meta: `1 og‘zaki vazifa · 6 daqiqa · talaffuz tahlili`,
-                    desc: "Mikrofon orqali nemischa nutqni ayting va so‘zma-so‘z aniqlikni tekshiring.",
+                    meta: `1 og‘zaki vazifa · 4 daqiqa · talaffuz tahlili`,
+                    desc: activeSpeakingTask.situationUz,
                   },
                 ] as const
               ).map((sk) => (

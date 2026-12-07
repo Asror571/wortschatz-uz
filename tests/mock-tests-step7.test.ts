@@ -1,16 +1,41 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import {
+  ALL_MOCK_OBJECTIVE_QUESTIONS,
   analyzeMockWeakTopics,
   getEssayTopicForLevel,
   getMockQuestionsForLevel,
+  getMockSpeakingTask,
   MOCK_OBJECTIVE_QUESTIONS,
+  MOCK_PACK_LIST,
   MOCK_SPEAKING_TASKS,
   type MockExamLevel,
 } from "@/lib/tests/mock-exam-bank";
 import { GET as getReadinessReportSvg } from "@/app/api/tests/certificate/route";
 
 describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report", () => {
+  it("expands Uzbek-tailored scenario packs (ausbildung_ish, hayot_viza, all) while preserving core defaults", () => {
+    expect(ALL_MOCK_OBJECTIVE_QUESTIONS.length).toBe(72);
+    expect(MOCK_PACK_LIST).toHaveLength(4);
+
+    const levels: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
+    for (const lv of levels) {
+      expect(getMockQuestionsForLevel(lv, ["hoeren"], "ausbildung_ish")).toHaveLength(3);
+      expect(getMockQuestionsForLevel(lv, ["lesen"], "ausbildung_ish")).toHaveLength(3);
+      expect(getMockQuestionsForLevel(lv, ["hoeren"], "hayot_viza")).toHaveLength(3);
+      expect(getMockQuestionsForLevel(lv, ["lesen"], "hayot_viza")).toHaveLength(3);
+      expect(getMockQuestionsForLevel(lv, ["hoeren", "lesen"], "all")).toHaveLength(18);
+
+      expect(getEssayTopicForLevel(lv, "ausbildung_ish").level).toBe(lv);
+      expect(getEssayTopicForLevel(lv, "hayot_viza").level).toBe(lv);
+      expect(getMockSpeakingTask(lv, "ausbildung_ish").targetDe.length).toBeGreaterThan(20);
+      expect(getMockSpeakingTask(lv, "hayot_viza").targetDe.length).toBeGreaterThan(20);
+    }
+
+    const combinedIndices = new Set(ALL_MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex));
+    expect(combinedIndices.size).toBe(4);
+  });
+
   it("provides 3 Hören + 3 Lesen original questions, Schreiben, and Sprechen for every level A1–B2", () => {
     const levels: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
     for (const lv of levels) {

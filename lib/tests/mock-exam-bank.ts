@@ -510,20 +510,70 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
   },
 ];
 
+import {
+  MOCK_PACK_LIST,
+  OFFICIAL_LEVEL_FORMAT_GUIDE,
+  UZBEK_ESSAY_TOPICS,
+  UZBEK_OBJECTIVE_QUESTIONS,
+  UZBEK_SPEAKING_TASKS,
+  type MockPackMeta,
+  type MockScenarioPackId,
+} from "./uzbek-mock-packs";
+
+export {
+  MOCK_PACK_LIST,
+  OFFICIAL_LEVEL_FORMAT_GUIDE,
+  type MockPackMeta,
+  type MockScenarioPackId,
+};
+
+export const ALL_MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
+  ...MOCK_OBJECTIVE_QUESTIONS,
+  ...UZBEK_OBJECTIVE_QUESTIONS,
+];
+
 export function getMockQuestionsForLevel(
   level: MockExamLevel,
   skills: MockSkillKind[],
+  pack: MockScenarioPackId = "core",
 ): MockObjectiveQuestion[] {
-  return MOCK_OBJECTIVE_QUESTIONS.filter(
-    (q) => q.level === level && (skills.includes(q.skill as MockSkillKind)),
+  let pool: MockObjectiveQuestion[];
+  if (pack === "core") {
+    pool = MOCK_OBJECTIVE_QUESTIONS;
+  } else if (pack === "all") {
+    pool = ALL_MOCK_OBJECTIVE_QUESTIONS;
+  } else {
+    pool = UZBEK_OBJECTIVE_QUESTIONS.filter((q) => q.pack === pack);
+  }
+  return pool.filter(
+    (q) => q.level === level && skills.includes(q.skill as MockSkillKind),
   );
 }
 
-export function getEssayTopicForLevel(level: MockExamLevel): EssayTopic {
-  return (
-    ESSAY_TOPICS.find((t) => t.level === level) ??
-    ESSAY_TOPICS[0]
-  );
+export function getEssayTopicForLevel(
+  level: MockExamLevel,
+  pack: MockScenarioPackId = "core",
+): EssayTopic {
+  if (pack === "ausbildung_ish" || pack === "hayot_viza") {
+    return UZBEK_ESSAY_TOPICS[pack][level];
+  }
+  if (pack === "all") {
+    return UZBEK_ESSAY_TOPICS.ausbildung_ish[level];
+  }
+  return ESSAY_TOPICS.find((t) => t.level === level) ?? ESSAY_TOPICS[0];
+}
+
+export function getMockSpeakingTask(
+  level: MockExamLevel,
+  pack: MockScenarioPackId = "core",
+): MockSpeakingTask {
+  if (pack === "ausbildung_ish" || pack === "hayot_viza") {
+    return UZBEK_SPEAKING_TASKS[pack][level];
+  }
+  if (pack === "all") {
+    return UZBEK_SPEAKING_TASKS.hayot_viza[level];
+  }
+  return MOCK_SPEAKING_TASKS[level];
 }
 
 export interface TopicDiagnosticItem {
