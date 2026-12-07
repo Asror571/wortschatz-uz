@@ -7,6 +7,7 @@ import {
   ArticleChip,
   LumiMascot,
   LummeoIcon,
+  type LumiPose,
 } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
 import { useThemeMode } from "@/lib/preferences/use-theme-mode";
@@ -16,6 +17,8 @@ type RoleplayKey = "dokonda" | "shifokorda" | "ish_suhbati";
 
 interface LevelShowcase {
   level: PreviewLevel;
+  pose: LumiPose;
+  lumiSayUz: string;
   titleUz: string;
   badgeUz: string;
   goalUz: string;
@@ -33,113 +36,123 @@ interface LevelShowcase {
 const LEVEL_SHOWCASES: Record<PreviewLevel, LevelShowcase> = {
   A0: {
     level: "A0",
-    titleUz: "Noldan boshlash — Alifbo va birinchi so‘zlar",
-    badgeUz: "15 bo‘lim · 75 yumshoq dars · 375 so‘z",
+    pose: "wave",
+    lumiSayUz: "Salom! Harflardan qo‘rqmang — 5 daqiqada o‘qishni boshlaymiz!",
+    titleUz: "Noldan boshlash — Alifbo va eng kerakli so‘zlar",
+    badgeUz: "15 ta bo‘lim · 75 ta qisqa dars · 375 ta so‘z",
     goalUz:
-      "Nemis alifbosi (ä, ö, ü, ß), talaffuz sirlari, salomlashish, sonlar va kundalik eng kerakli 375 ta asosiy so‘zni bosqichma-bosqich o‘rganasiz.",
+      "Nemis harflari (ä, ö, ü, ß) qanday o‘qilishidan tortib, salomlashish, sonlar va kundalik eng ko‘p ishlatiladigan 375 ta so‘zgacha shoshilmasdan o‘rganasiz.",
     topics: [
-      "Umlautlar (ä, ö, ü) va ß talaffuzi",
-      "Salomlashish va o‘zini tanishtirish",
-      "Der / die / das rangli artikllar asoslari",
-      "5 so‘zli taymersiz yumshoq darslar",
+      "Umlautlar (ä, ö, ü) va ß ni aniq talaffuz qilish",
+      "Salomlashish va o‘zingizni tanishtirish",
+      "der / die / das rangli artikllar mantiqi",
+      "Taymersiz, atigi 5 so‘zli yengil darslar",
     ],
     sampleArticle: "der",
     sampleWordDe: "der Apfel",
     sampleWordUz: "olma",
     sampleSentenceDe: "Ich esse jeden Morgen einen Apfel.",
     sampleSentenceUz: "Men har kuni ertalab bitta olma yeyman.",
-    grammarHintUz: "Nemis tilida barcha otlar (Nomen) doimo bosh harf bilan yoziladi.",
+    grammarHintUz: "Nemis tilida hamma otlar (katta-kichik narsalar) bosh harf bilan yoziladi.",
     nextHref: "/a0",
     ctaLabelUz: "A0 dan boshlash",
   },
   A1: {
     level: "A1",
-    titleUz: "Kundalik hayot va ishonchli poydevor",
-    badgeUz: "10 mavzu · 50 dars · 450 tekshirilgan so‘z",
+    pose: "cheer",
+    lumiSayUz: "Zo‘r! Do‘konda, kafeda va yo‘lda bemalol gaplasha olasiz.",
+    titleUz: "Kundalik hayot — birinchi erkin gaplaringiz",
+    badgeUz: "10 ta mavzu · 50 ta dars · 450 ta so‘z",
     goalUz:
-      "Do‘kon, transport, restoran, vaqt va oila mavzularida oddiy gaplar tuzishni, fe’llarni tuslashni hamda sodda savollar berishni o‘zlashtirasiz.",
+      "Do‘kon, transport, restoran, vaqt va oila mavzularida qiynalmasdan gap tuzishni, fe’llarni to‘g‘ri tuslashni va savol berishni yo‘lga qo‘yasiz.",
     topics: [
-      "Haben, sein va modal fe’llar (möchten, können)",
-      "Soat, hafta kunlari va yo‘l so‘rash",
-      "Do‘konda xarid va restoran dialoglari",
-      "V2 so‘z tartibi (fe’l 2-o‘rinda)",
+      "haben, sein va möchten fe’llarini ishlatish",
+      "Soat so‘rash, hafta kunlari va yo‘nalish",
+      "Do‘kon va kafeda bemalol buyurtma berish",
+      "Fe’lni gapning 2-o‘rniga qo‘yish qoidasi",
     ],
     sampleArticle: "die",
     sampleWordDe: "die Fahrkarte",
     sampleWordUz: "yo‘l chiptasi",
     sampleSentenceDe: "Ich brauche eine Fahrkarte nach Berlin.",
-    sampleSentenceUz: "Menga Berlinga chipta kerak.",
+    sampleSentenceUz: "Menga Berlinga bitta chipta kerak.",
     grammarHintUz:
-      "O‘zbek tilidan farqli ravishda nemis darak gapida tuslangan fe’l 2-o‘rinda turadi.",
+      "O‘zbekchada fe’l gap oxirida keladi, nemischada esa darak gapda 2-o‘rinda turadi.",
     nextHref: "/roadmap",
     ctaLabelUz: "A1 yo‘lini boshlash",
   },
   A2: {
     level: "A2",
-    titleUz: "Erkin kundalik muloqot va o‘tgan zamon",
-    badgeUz: "Perfekt zamoni · Ergash gaplar · Kundalik dialoglar",
+    pose: "think",
+    lumiSayUz: "Endi o‘tgan zamonni va sabab-oqibat gaplarni o‘rganamiz!",
+    titleUz: "Ishonchli muloqot va o‘tgan zamon",
+    badgeUz: "Perfekt zamoni · Ergash gaplar · Hayotiy dialoglar",
     goalUz:
-      "O‘tgan voqealarni aytib berish (Perfekt), shifokor va idoralarda murojaat qilish hamda 'weil / dass' bog‘lovchilari bilan fikrni bog‘lashni o‘rganasiz.",
+      "Kecha nima qilganingizni aytib berish (Perfekt), shifokor yoki idoralarga yozilish hamda 'weil / dass' bilan fikrni bog‘lab tushuntirishni o‘rganasiz.",
     topics: [
-      "Perfekt (haben / sein + Partizip II)",
-      "Shifokor qabuli va uchrashuv belgilash (Termin)",
-      "weil, dass, wenn bilan ergash gaplar",
+      "Perfekt zamoni (haben / sein + Partizip II)",
+      "Shifokor qabuliga yozilish (Termin)",
+      "weil, dass, wenn bilan murakkab gaplar",
       "Sifatlar va qiyoslash darajalari",
     ],
     sampleArticle: "das",
     sampleWordDe: "das Rezept",
     sampleWordUz: "retsept",
     sampleSentenceDe: "Der Arzt hat mir ein Rezept gegeben.",
-    sampleSentenceUz: "Shifokor menga retsept berdi.",
+    sampleSentenceUz: "Shifokor menga retsept yozib berdi.",
     grammarHintUz:
-      "Perfekt zamonida yordamchi fe’l (hat) 2-o‘rinda, asosiy fe’l (gegeben) gap oxirida keladi.",
+      "Perfektda yordamchi fe’l (hat) 2-o‘rinda, asosiy fe’l (gegeben) gap oxirida keladi.",
     nextHref: "/roadmap",
     ctaLabelUz: "A2 yo‘lini boshlash",
   },
   B1: {
     level: "B1",
-    titleUz: "Mustaqil muloqot, ish va Ausbildung darajasi",
-    badgeUz: "Goethe / telc B1 · Yozma fikr va munozara",
+    pose: "trophy",
+    lumiSayUz: "Ausbildung, ish suhbati va B1 sertifikatiga tayyorgarlik!",
+    titleUz: "Mustaqil nutq, ish va Ausbildung darajasi",
+    badgeUz: "Goethe / telc B1 · Yozma fikr · Ish suhbati",
     goalUz:
-      "Ish suhbatidan o‘tish, rasmiy xatlar yozish, yangiliklar va maqolalarning asosiy mazmunini tushunib, o‘z fikringizni dalillash darajasiga chiqasiz.",
+      "Ish suhbatidan dadil o‘tish, rasmiy xatlar yozish, yangilik va maqolalarni tushunib, o‘z fikringizni dalil bilan aytish darajasiga chiqasiz.",
     topics: [
       "Ish suhbati va rasmiy e-mail yozish",
-      "Obwohl, trotzdem, deshalb bog‘lovchilari",
-      "Passiv (majhul nisbat) asoslari",
-      "4 ko‘nikma bo‘yicha B1 mock testlar",
+      "obwohl, trotzdem, deshalb bog‘lovchilari",
+      "Passiv (majhul nisbat) tuzilmalari",
+      "4 ko‘nikma bo‘yicha B1 sinov testlari",
     ],
     sampleArticle: "die",
     sampleWordDe: "die Erfahrung",
     sampleWordUz: "tajriba",
     sampleSentenceDe:
       "Obwohl die Aufgabe schwer war, habe ich viel Erfahrung gesammelt.",
-    sampleSentenceUz: "Vazifa qiyin bo‘lsa-da, men katta tajriba orttirdim.",
+    sampleSentenceUz: "Vazifa qiyin bo‘lsa ham, katta tajriba to‘pladim.",
     grammarHintUz:
-      "'Obwohl' bog‘lovchisi ergash gapda tuslangan fe’lni gap oxiriga suradi.",
+      "‘Obwohl’ (...ga qaramay) ishlatilsa, o‘sha bo‘lakdagi fe’l eng oxirga o‘tadi.",
     nextHref: "/tests",
     ctaLabelUz: "B1 sinovini boshlash",
   },
   B2: {
     level: "B2",
-    titleUz: "Akademik va kasbiy nemis tili",
-    badgeUz: "Murakkab matnlar · Konjunktiv II · Aniq argumentatsiya",
+    pose: "trophy",
+    lumiSayUz: "Tabriklayman! Endi akademik va kasbiy nemischada gapirasiz.",
+    titleUz: "Erkin kasbiy va akademik nemis tili",
+    badgeUz: "Murakkab matnlar · Konjunktiv II · Aniq argument",
     goalUz:
-      "Universitet va xalqaro kompaniyalarda erkin muloqot qilish, murakkab matnlarni tahlil qilish va rasmiy ma’ruzalarni tushunish ko‘nikmasini shakllantirasiz.",
+      "Universitet va xalqaro jamoalarda qiynalmasdan fikr almashish, katta matnlarni tahlil qilish va rasmiy nutqlarni tushunish darajasi.",
     topics: [
-      "Je ..., desto murakkab tuzilmalari",
+      "Je ..., desto murakkab qiyosiy gaplar",
       "Konjunktiv II (xushmuomalalik va faraz)",
-      "Ilmiy-ommabop maqolalar tahlili (Lesen)",
-      "Insho va og‘zaki nutq (AI baholash)",
+      "Maqolalar tahlili (Lesen) va tahliliy insho",
+      "AI Insho va Sprechen bilan jonli tekshiruv",
     ],
     sampleArticle: "die",
     sampleWordDe: "die Voraussetzung",
-    sampleWordUz: "shart, zaruriy asos",
+    sampleWordUz: "zaruriy shart",
     sampleSentenceDe:
       "Je mehr man übt, desto sicherer spricht man Deutsch.",
     sampleSentenceUz:
-      "Qancha ko‘p mashq qilsangiz, shuncha ishonchli gapirasiz.",
+      "Qancha ko‘p mashq qilsangiz, shuncha dadil gapirasiz.",
     grammarHintUz:
-      "‘Je’ qismida fe’l oxirida, ‘desto’ qismida esa sifatdan darhol keyin keladi.",
+      "‘Je’ qismida fe’l oxirida, ‘desto’ qismida esa sifatdan darhol keyin turadi.",
     nextHref: "/tests",
     ctaLabelUz: "B2 sinovini boshlash",
   },
@@ -158,95 +171,95 @@ const ROLEPLAY_PREVIEWS: Record<
 > = {
   dokonda: {
     labelUz: "Do‘konda",
-    partnerTitleUz: "Sotuvchi bilan muloqot",
+    partnerTitleUz: "Sotuvchi bilan jonli muloqot",
     userDe: "Ich möchte ein Brot und zwei Äpfel kaufen.",
     aiDe: "Gerne! Möchten Sie sonst noch etwas dazu?",
-    aiUz: "Jonim bilan! Yana biror narsa olishni xohlaysizmi?",
+    aiUz: "Jonim bilan! Yana biror narsa qo‘shaymi?",
     tipUz:
-      "‘Möchten’ fe’li do‘kon va kafeda ‘xohlardim’ ma’nosida eng muloyim murojaat usulidir.",
+      "Do‘kon va kafeda ‘Ich möchte...’ deyish eng chiroyli va muloyim so‘rash usuli.",
   },
   shifokorda: {
     labelUz: "Shifokorda",
-    partnerTitleUz: "Qabulxona va shifokor",
+    partnerTitleUz: "Qabulxona va shifokor bilan",
     userDe: "Guten Tag, ich habe seit gestern Kopfschmerzen.",
     aiDe: "Das tut mir leid. Haben Sie auch Fieber gemessen?",
     aiUz: "Afsusdaman. Haroratingizni ham o‘lchab ko‘rdingizmi?",
     tipUz:
-      "‘Seit gestern’ (kechadan beri) iborasi nemis tilida hozirgi zamon (Präsens) bilan keladi.",
+      "‘Seit gestern’ (kechadan beri) deganda nemislar hozirgi zamon (habe) ishlatadi.",
   },
   ish_suhbati: {
     labelUz: "Ish suhbati",
     partnerTitleUz: "HR mutaxassisi bilan suhbat",
     userDe: "Ich arbeite gern im Team und lerne schnell neue Aufgaben.",
     aiDe: "Das klingt sehr gut! Welche Erfahrungen bringen Sie mit?",
-    aiUz: "Juda yaxshi eshitiladi! Qanday tajribalarga egasiz?",
+    aiUz: "Juda yaxshi! Qanday tajribalaringiz bor?",
     tipUz:
-      "‘Gern’ ravishi tuslangan fe’ldan keyin qo‘yilib, ‘jon deb / yoqtirib’ ma’nosini beradi.",
+      "‘Gern’ so‘zi fe’ldan keyin turadi va ishni yoqtirib bajarish ma’nosini beradi.",
   },
 };
 
 const CAPABILITY_RIBBON = [
-  { icon: "sprout" as const, label: "A0 Noldan Alifbo" },
-  { icon: "sparkles" as const, label: "AI Repetitor" },
+  { icon: "sprout" as const, label: "0 dan Alifbo" },
+  { icon: "sparkles" as const, label: "AI Ustoz" },
   { icon: "cards" as const, label: "Der · Die · Das" },
-  { icon: "headphones" as const, label: "Hören (Tinglash)" },
-  { icon: "pen" as const, label: "AI Insho" },
-  { icon: "mic" as const, label: "Sprechen" },
-  { icon: "clipboard" as const, label: "Mock Testlar" },
-  { icon: "search" as const, label: "Aqlli Lug‘at" },
+  { icon: "headphones" as const, label: "Tinglab tushunish" },
+  { icon: "pen" as const, label: "Insho tekshiruvi" },
+  { icon: "mic" as const, label: "Talaffuz mashqi" },
+  { icon: "clipboard" as const, label: "Daraja testlari" },
+  { icon: "search" as const, label: "Aqlli lug‘at" },
 ];
 
 const JOURNEY_STEPS = [
   {
     num: "01",
-    titleUz: "Ro‘yxatdan o‘ting yoki hisobingizga kiring",
+    titleUz: "Bir daqiqada hisob oching",
     descUz:
-      "Telegram, Google, telefon raqami yoki e-pochta orqali 10 soniyada hisob oching — shaxsiy o‘quv paneli faqat ro‘yxatdan o‘tgach ochiladi va barcha natijalaringiz saqlanadi.",
+      "Telegram, Google yoki telefon raqamingiz bilan kiring. Shaxsiy kabinetingiz ochiladi — kunlik seriya (streak), XP ballaringiz va so‘zlaringiz hech qayerga yo‘qolmaydi.",
   },
   {
     num: "02",
-    titleUz: "Qisqa 5–10 daqiqalik darslarni o‘ting",
+    titleUz: "Kuniga 5–10 daqiqa mashq qiling",
     descUz:
-      "Kartochka, audio tinglash, artikl ranglari, gap tuzish va yozish mashqlari bir xil takrorlanmaydi — xato so‘zlar avtomatik takrorlashga tushadi.",
+      "Quruq yodlash yo‘q: kartochka, audio, rangli artikl, gap tuzish va yozish galma-gal keladi. Xato qilgan so‘zingizni tizim o‘zi eslatib turadi.",
   },
   {
     num: "03",
-    titleUz: "AI Repetitor va AI Insho bilan mashq qiling",
+    titleUz: "Tushunmaganingizni AI ustozdan so‘rang",
     descUz:
-      "‘Nega bu yerda die ishlatildi?’ kabi har qanday savolingizga o‘zbek tilida qiyosiy javob oling va do‘kon, shifokor yoki ish suhbati ssenariylarida gaplashing.",
+      "‘Nega bu yerda nicht emas, kein turibdi?’ deb o‘zbekcha yozing — AI ustozimiz o‘zbek tili bilan solishtirib oddiy qilib tushuntirib beradi.",
   },
   {
     num: "04",
-    titleUz: "Sinov testidan o‘tib hisobot oling",
+    titleUz: "Sinov testida darajangizni tekshiring",
     descUz:
-      "Hören, Lesen, Schreiben va Sprechen bo‘yicha taymerli sinov testini topshiring — tizim zaif mavzularingizni ko‘rsatib, tayyorgarlik hisobotini yaratadi.",
+      "O‘qish, tinglash, yozish va gapirish bo‘yicha test topshirib, qaysi mavzularni qaytarish kerakligini aniq ko‘ring.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: "Nemis tilini umuman bilmasam (0 dan) ham o‘rgana olamanmi?",
-    a: "Ha! A0 bo‘limi aynan noldan boshlovchilar uchun tuzilgan: avval alifbo, ä/ö/ü/ß tovushlari, keyin esa taymersiz, har biri 5 so‘zdan iborat 75 ta yumshoq darsdan boshlaysiz.",
+    q: "Umuman noldan boshlasam ham eplay olamanmi?",
+    a: "Albatta! A0 bo‘limi aynan nemis tilini birinchi marta ko‘rayotganlar uchun qilingan. Avval alifbo va ä, ö, ü, ß tovushlari, keyin esa taymersiz, atigi 5 ta so‘zli yengil darslardan boshlaysiz.",
+  },
+  {
+    q: "Rostdan ham hammasi bepulmi, keyin pul so‘ramaydimi?",
+    a: "Ha, hozir hamma darslar, lug‘at, AI Repetitor, Insho tekshiruvi va Mock testlar mutlaqo bepul va reklamasiz. Maqsadimiz — o‘zbek yoshlari nemis tilini qulay o‘rganishi.",
   },
   {
     q: "Boshlash uchun ro‘yxatdan o‘tish shartmi?",
-    a: "Ha. Streak seriyangiz, o‘rgangan so‘zlaringiz, XP va test hisobotlaringiz yo‘qolib ketmasligi hamda qurilmalar o‘rtasida sinxron saqlanishi uchun avval Telegram, Google, SMS yoki e-pochta orqali kirishingiz kerak.",
+    a: "Ha. Chunki akkauntsiz kirilganda dars natijalari va kunlik seriyalar saqlanmay qolishi mumkin. Telegram, Google yoki +998 raqamingiz bilan kirib olsangiz, hamma XP va yutuqlaringiz o‘z hisobingizda saqlanib turadi.",
   },
   {
-    q: "Haqiqatan ham barcha imkoniyatlar bepulmi?",
-    a: "Ha. Lummeo’da A0–B2 darslar, aqlli lug‘at, AI Repetitor, AI Insho, Sprechen mashqi va Mock testlar hamma uchun mutlaqo bepul va reklamasiz.",
+    q: "Artikllar nega har xil rang va shaklda?",
+    a: "O‘zbek tilida rod bo‘lmagani uchun ko‘pchilik der/die/das ni chalkashtiradi. Biz har bir otga rang va shakl berdik: der (ko‘k kvadrat ■), die (pushti uchburchak ▲), das (yashil doira ●) — miya bir qarashda eslab qoladi.",
   },
   {
-    q: "Nega artikllar ko‘k, pushti va yashil ranglarda berilgan?",
-    a: "O‘zbek tilida rod tushunchasi yo‘qligi sababli der (ko‘k kvadrat), die (marjon uchburchak) va das (yashil doira) rang-shakl kodlashi otlarni artikli bilan birga tezroq eslab qolishga yordam beradi.",
+    q: "Telefondan yoki Telegram ichidan ham foydalansa bo‘ladimi?",
+    a: "Ha! Telefonda juda qulay ishlaydi, Telegram Mini Ilova ko‘rinishi ham bor — bir xil hisob bilan ikkalasidan ham o‘qishingiz mumkin.",
   },
   {
-    q: "Telegram Mini Ilova orqali ham kirish mumkinmi?",
-    a: "Ha! Lummeo veb-saytdan tashqari Telegram ichida ham mini ilova (/tg) sifatida ishlaydi — Telegram hisobingiz bilan avtomatik ulanadi.",
-  },
-  {
-    q: "Mock test natijasi rasmiy Goethe yoki telc sertifikati hisoblanadimi?",
-    a: "Yo‘q. Lummeo tayyorgarlik hisoboti sizning taxminiy CEFR darajangizni va zaif mavzularingizni aniqlash uchun mo‘ljallangan mashq diagnostikasi bo‘lib, rasmiy imtihon o‘rnini bosmaydi.",
+    q: "Test oxiridagi hisobot rasmiy Goethe yoki telc sertifikatimi?",
+    a: "Yo‘q, bu rasmiy imtihon o‘rnini bosmaydi. Lummeo hisoboti haqiqiy imtihondan oldin taxminiy darajangizni va zaif mavzularingizni bilib olishingiz uchun qilingan.",
   },
 ];
 
@@ -282,7 +295,7 @@ export function LandingPage() {
               Imkoniyatlar
             </a>
             <a href="#ai-repetitor" className="hover:text-[#141328] dark:hover:text-white transition-colors">
-              AI Repetitor
+              AI Ustoz
             </a>
             <a href="#jarayon" className="hover:text-[#141328] dark:hover:text-white transition-colors">
               Qanday ishlaydi
@@ -336,7 +349,7 @@ export function LandingPage() {
               {[
                 { href: "#darajalar", label: "Darajalar (A0–B2)" },
                 { href: "#imkoniyatlar", label: "Imkoniyatlar" },
-                { href: "#ai-repetitor", label: "AI Repetitor" },
+                { href: "#ai-repetitor", label: "AI Ustoz" },
                 { href: "#jarayon", label: "Qanday ishlaydi" },
                 { href: "#savollar", label: "Savollar" },
               ].map((item) => (
@@ -382,25 +395,23 @@ export function LandingPage() {
                   <span className="size-1.5 rounded-full bg-[#F59E0B]" />
                   Yangi
                 </span>
-                <span className="truncate">OpenAI Repetitor ulandi — 100% bepul</span>
+                <span className="truncate">OpenAI ustoz ulandi · Barchasi bepul</span>
                 <LummeoIcon name="arrowRight" className="size-3.5 shrink-0 text-[#4338CA] dark:text-[#A5B4FC]" />
               </Link>
 
               <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[#141328] sm:text-5xl lg:text-[52px] dark:text-[#F5F4FF]">
-                Nemis tili A0 dan B2 gacha.{" "}
+                Nemis tilini 0 dan boshlab{" "}
                 <span className="underline decoration-[#F59E0B] decoration-[4px] underline-offset-[6px]">
-                  Ishonch bilan
-                </span>{" "}
-                gapiring.
+                  oson gapiring.
+                </span>
               </h1>
 
               <p className="max-w-xl text-base leading-7 text-[#565472] sm:text-lg dark:text-[#A5A3C6]">
-                O‘zbek tilida aniq izohlar,{" "}
+                Murakkab qoidalarni o‘zbek tilida sodda qilib tushuntiramiz.{" "}
                 <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
-                <ArticleChip article="das" size="sm" /> rangli artikl tizimi, 125+
-                interaktiv dars, jonli AI Repetitor va Goethe / ÖSD / telc formatidagi
-                mashq testlari.
+                <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga 5 daqiqalik
+                qisqa darslar, jonli AI ustoz va sinov testlari — bitta joyda.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -422,47 +433,97 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#565472] dark:text-[#A5A3C6]">
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
-                  825+ tekshirilgan so‘z
+                  825+ kerakli so‘z
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
-                  125 ta A0–A1 dars
+                  125 ta qisqa dars
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
-                  Kirish orqali bepul hisob
+                  Kuniga 5–10 daqiqa kifoya
                 </span>
               </div>
             </div>
 
-            {/* Right Interactive Panel Preview */}
+            {/* Right Interactive LARGE SVG Lumi Mascot Stage (User-requested redesign!) */}
             <div className="relative lg:col-span-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-[#4338CA]/10 via-[#7C76F0]/10 to-transparent blur-2xl"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-[#4338CA]/12 via-[#F59E0B]/10 to-transparent blur-2xl"
               />
 
-              <div className="rounded-[28px] border border-[#E7E5DF] bg-white p-5 shadow-xl sm:p-6 dark:border-white/10 dark:bg-[#14132B]">
-                {/* Preview Top Row */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <BrandMark className="h-9 w-9" />
-                    <div>
-                      <p className="text-[11px] font-semibold text-[#565472] dark:text-[#A5A3C6]">
-                        Guten Tag! · O‘quv paneli ko‘rinishi
-                      </p>
-                      <p className="font-display text-base font-extrabold text-[#141328] dark:text-[#F5F4FF]">
-                        Kunlik mashq yo‘lingiz
-                      </p>
-                    </div>
-                  </div>
+              <div className="relative overflow-hidden rounded-[32px] border border-[#E7E5DF] bg-white p-6 shadow-xl sm:p-8 dark:border-white/10 dark:bg-[#14132B]">
+                {/* Top Gamified Live Indicators */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
+                    <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
+                    +25 XP har bir dars
+                  </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold text-[#92400E] dark:bg-[#3A2B12] dark:text-[#FCD34D]">
                     <LummeoIcon name="flame" className="size-3.5" />
-                    Seriya + Himoya
+                    Kunlik seriya + Himoya
                   </span>
                 </div>
 
-                {/* Interactive Level Pills inside Hero Preview */}
+                {/* Center Stage: Lumi Speech Bubble + Large SVG LumiMascot */}
+                <div className="mt-5 flex flex-col items-center text-center">
+                  <div className="relative w-full max-w-md rounded-2xl border border-[#E7E5DF] bg-[#FAF9F6] px-4 py-3 text-left shadow-xs dark:border-white/10 dark:bg-[#1C1A3B]">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
+                          Lumi · Sizning hamrohingiz
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold leading-5 text-[#141328] dark:text-[#F5F4FF]">
+                          “{activeShowcase.lumiSayUz}”
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Nemischa misolni tinglash"
+                        onClick={() => playGermanAudio(activeShowcase.sampleSentenceDe, "normal")}
+                        className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] transition-colors cursor-pointer dark:bg-[#5B52EE]"
+                      >
+                        <LummeoIcon name="volume" className="size-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Large crisp SVG Mascot Avatar */}
+                  <div className="relative my-3 flex items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className="absolute size-40 rounded-full bg-gradient-to-tr from-[#4338CA]/18 via-[#7C76F0]/15 to-[#F59E0B]/15 blur-xl dark:from-[#6366F1]/25"
+                    />
+                    <LumiMascot
+                      pose={activeShowcase.pose}
+                      size={184}
+                      className="relative drop-shadow-[0_12px_20px_rgba(67,56,202,0.18)] transition-transform duration-300"
+                    />
+                  </div>
+
+                  {/* Interactive German Phrase Pill below Lumi */}
+                  <div className="w-full rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/75 px-4 py-3 text-left dark:border-[#4338CA]/40 dark:bg-[#1E1B4B]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        {activeShowcase.sampleArticle && (
+                          <ArticleChip article={activeShowcase.sampleArticle} size="sm" />
+                        )}
+                        <span className="font-display text-base font-extrabold text-[#141328] dark:text-white">
+                          {activeShowcase.sampleWordDe}
+                        </span>
+                      </div>
+                      <span className="text-xs font-bold text-[#4338CA] dark:text-[#A5B4FC]">
+                        — {activeShowcase.sampleWordUz}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[#565472] dark:text-[#C7C5E6]">
+                      “{activeShowcase.sampleSentenceDe}”
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom Level Switcher (changes Lumi's pose, speech & German example) */}
                 <div className="mt-4 grid grid-cols-5 gap-1.5 rounded-2xl bg-[#F4F3EE] p-1.5 dark:bg-[#1C1A3B]">
                   {(["A0", "A1", "A2", "B1", "B2"] as const).map((lv) => {
                     const active = selectedLevel === lv;
@@ -481,77 +542,6 @@ export function LandingPage() {
                       </button>
                     );
                   })}
-                </div>
-
-                {/* Live Word / Lesson Card */}
-                <div className="mt-4 rounded-2xl border border-[#E7E5DF] bg-[#FAF9F6] p-4 dark:border-white/10 dark:bg-[#1C1A3B]">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {activeShowcase.sampleArticle && (
-                          <ArticleChip article={activeShowcase.sampleArticle} size="sm" />
-                        )}
-                        <span className="text-xs font-semibold text-[#565472] dark:text-[#A5A3C6]">
-                          {activeShowcase.level} namunasi
-                        </span>
-                      </div>
-                      <p className="font-display text-xl font-extrabold text-[#141328] dark:text-[#F5F4FF]">
-                        {activeShowcase.sampleWordDe}{" "}
-                        <span className="text-base font-semibold text-[#565472] dark:text-[#A5A3C6]">
-                          — {activeShowcase.sampleWordUz}
-                        </span>
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      aria-label="Nemischa talaffuzni tinglash"
-                      onClick={() => playGermanAudio(activeShowcase.sampleSentenceDe, "normal")}
-                      className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#EEF2FF] text-[#4338CA] hover:opacity-90 cursor-pointer dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]"
-                    >
-                      <LummeoIcon name="volume" className="size-5" />
-                    </button>
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-[#141328] dark:text-[#F5F4FF]">
-                    “{activeShowcase.sampleSentenceDe}”
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#565472] dark:text-[#A5A3C6]">
-                    {activeShowcase.sampleSentenceUz}
-                  </p>
-                </div>
-
-                {/* 3 Mini Platform Metrics */}
-                <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
-                  <div className="rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] px-2 py-2.5 dark:border-white/10 dark:bg-[#1C1A3B]">
-                    <p className="font-mono text-base font-extrabold text-[#141328] dark:text-[#F5F4FF]">825+</p>
-                    <p className="text-[11px] font-medium text-[#565472] dark:text-[#A5A3C6]">A0–A1 so‘z</p>
-                  </div>
-                  <div className="rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] px-2 py-2.5 dark:border-white/10 dark:bg-[#1C1A3B]">
-                    <p className="font-mono text-base font-extrabold text-[#141328] dark:text-[#F5F4FF]">125</p>
-                    <p className="text-[11px] font-medium text-[#565472] dark:text-[#A5A3C6]">Qisqa dars</p>
-                  </div>
-                  <div className="rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] px-2 py-2.5 dark:border-white/10 dark:bg-[#1C1A3B]">
-                    <p className="font-mono text-base font-extrabold text-[#141328] dark:text-[#F5F4FF]">4 ta</p>
-                    <p className="text-[11px] font-medium text-[#565472] dark:text-[#A5A3C6]">Mock ko‘nikma</p>
-                  </div>
-                </div>
-
-                {/* Cohesive AI Repetitor Card (harmonized in both Light & Dark!) */}
-                <div className="mt-4 rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF] p-4 dark:border-[#4338CA]/40 dark:bg-[#1E1B4B]">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#4338CA] dark:text-[#A5B4FC]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <LummeoIcon name="sparkles" className="size-3.5" />
-                      AI Repetitor · Qiyosiy izoh
-                    </span>
-                    <Link
-                      href="/register?next=/tutor"
-                      className="font-bold text-[#4338CA] hover:underline dark:text-[#C7D2FE]"
-                    >
-                      Boshlash →
-                    </Link>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-5 text-[#1E1B4B] dark:text-[#E0E7FF]">
-                    {activeShowcase.grammarHintUz}
-                  </p>
                 </div>
               </div>
             </div>
@@ -583,11 +573,10 @@ export function LandingPage() {
               A0 → B2 Yo‘l xaritasi
             </span>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Besh bosqich. Noldan B2 gacha bitta aniq yo‘l.
+              Qaysi darajadan boshlaymiz? 0 dan B2 gacha aniq yo‘l.
             </h2>
             <p className="text-sm leading-6 text-[#565472] sm:text-base dark:text-[#A5A3C6]">
-              Hozirgi darajangizni tanlang va har bir bosqichda aynan nimalarni
-              o‘rganishingizni ko‘ring.
+              O‘zingizga mos darajani bosing — ichida aynan nimalarni o‘rganishingizni ko‘ring.
             </p>
           </div>
 
@@ -648,7 +637,7 @@ export function LandingPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
-                    Dars namunasi
+                    Jonli misol
                   </span>
                   <button
                     type="button"
@@ -656,7 +645,7 @@ export function LandingPage() {
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4338CA] shadow-xs cursor-pointer dark:bg-[#14132B] dark:text-[#A5B4FC]"
                   >
                     <LummeoIcon name="volume" className="size-3.5" />
-                    Tinglash
+                    Eshitib ko‘ring
                   </button>
                 </div>
                 <p className="font-display text-lg font-bold text-[#141328] dark:text-[#F5F4FF]">
@@ -682,11 +671,11 @@ export function LandingPage() {
         <section id="imkoniyatlar" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
           <div className="max-w-2xl space-y-2">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Nemis tilini yodlab emas, ishlatib o‘rganish uchun.
+              Yodlab o‘tirmaysiz — amalda ishlatib o‘rganasiz.
             </h2>
             <p className="text-sm leading-6 text-[#565472] sm:text-base dark:text-[#A5A3C6]">
-              Har bir funksiya o‘zbek tilida so‘zlashuvchi o‘quvchilar duch keladigan
-              haqiqiy qiyinchiliklarni (artikl, so‘z tartibi, talaffuz) yechish uchun yaratilgan.
+              Har bir bo‘lim o‘zbek o‘quvchisi qiynaladigan nuqtalar — artikllar,
+              fe’l o‘rni va talaffuzni osonlashtirish uchun qilingan.
             </p>
           </div>
 
@@ -694,23 +683,23 @@ export function LandingPage() {
             {[
               {
                 icon: "clock" as const,
-                title: "5–10 daqiqalik qisqa darslar",
-                desc: "Tushlik tanaffusiga yoki yo‘lga sig‘adigan ixcham darslar: kartochka, tinglash, gap tuzish, mini-dialog va yozish bir xil ketma-ketlikda takrorlanmaydi.",
+                title: "Charchatmaydigan 5 daqiqalik darslar",
+                desc: "Yo‘lda yoki tushlik vaqtida bemalol tugatasiz: kartochka, audio, gap tuzish va yozish mashqlari bir xil takrorlanib zeriktirmaydi.",
               },
               {
                 icon: "smartphone" as const,
-                title: "Web va Telegram Mini Ilova",
-                desc: "Alohida ilova o‘rnatmasdan brauzerda yoki Telegram ichida (/tg) bitta hisob bilan o‘qing — barcha natijalar va streak saqlanadi.",
+                title: "Telegram ichidan chiqmasdan ham o‘qing",
+                desc: "Telefoningizga ortiqcha ilova yuklash shart emas — saytda ham, Telegram Mini Ilovada ham seriya va XP laringiz bir xil yuradi.",
               },
               {
                 icon: "mic" as const,
-                title: "Yozib va gapirib mashq qiling",
-                desc: "AI Insho matningizni CEFR darajangizga qarab xatolarini ko‘rsatib tuzatadi, Sprechen bo‘limi esa nutqingizni so‘zma-so‘z tahlil qiladi.",
+                title: "Yozsangiz — tekshiradi, aytsangiz — tinglaydi",
+                desc: "Insho yozsangiz darhol xatolarni o‘zbekcha izohlab tuzatadi, ovoz chiqarib aytsangiz talaffuzingizni tahlil qilib beradi.",
               },
               {
                 icon: "search" as const,
-                title: "Artikl, IPA va aqlli lug‘at",
-                desc: "Har bir ot der (ko‘k), die (pushti), das (yashil) belgilari, Wiktionary/Tatoeba misollari hamda bazada yo‘q so‘zlar uchun AI tarjimasi bilan chiqadi.",
+                title: "Artikl adashtirmaslik uchun rangli tizim",
+                desc: "Har bir ot der (ko‘k), die (pushti), das (yashil) belgilari va misol gaplari bilan chiqadi. Lug‘atda yo‘q so‘zni AI topib beradi.",
               },
             ].map((card) => (
               <div
@@ -741,24 +730,24 @@ export function LandingPage() {
                   OpenAI gpt-4o-mini asosida
                 </span>
                 <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-                  Nemis tilini o‘zbek tili bilan taqqoslab tushuntiradigan sabrli AI Repetitor
+                  Tushunmagan joyingizni so‘raydigan sabrli AI ustoz — 24/7 yoningizda
                 </h2>
                 <p className="text-sm leading-6 text-white/80 sm:text-base">
-                  Qoidani tushunmadingizmi? Istalgan vaqtda so‘rang yoki do‘kon,
-                  shifokor va ish suhbati ssenariylarida jonli mashq qiling.
+                  Qoida chalkash tuyuldimi? O‘zbekcha yozib so‘rang yoki do‘kon,
+                  shifokor va ish suhbati holatlarida bemalol gaplashib mashq qiling.
                 </p>
                 <ul className="space-y-2 text-sm text-white/90">
                   <li className="flex items-center gap-2">
                     <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
-                    Artikl va so‘z tartibi farqlarini o‘zbekcha qiyos bilan izohlaydi
+                    O‘zbek tili bilan solishtirib, sodda tilda tushuntiradi
                   </li>
                   <li className="flex items-center gap-2">
                     <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
-                    Gaplaringizdagi xatolarni muloyim tuzatib, to‘g‘ri shaklini ko‘rsatadi
+                    Yozgan gappingizdagi xatoni ko‘nglingizni og‘ritmay to‘g‘rilaydi
                   </li>
                   <li className="flex items-center gap-2">
                     <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
-                    Har bir javobni nemischa audio orqali tinglash mumkin
+                    Har bir javobni ovoz chiqarib eshitish mumkin
                   </li>
                 </ul>
                 <div className="pt-1">
@@ -766,7 +755,7 @@ export function LandingPage() {
                     href="/register?next=/tutor"
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-[#171449] shadow-sm hover:bg-[#F4F3EE] transition-colors"
                   >
-                    AI Repetitorni sinab ko‘rish
+                    AI Ustoz bilan gaplashish
                     <LummeoIcon name="arrowRight" className="size-4" />
                   </Link>
                 </div>
@@ -834,18 +823,18 @@ export function LandingPage() {
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
-                Qanday ishlaydi?
+                Qanday boshlaysiz?
               </span>
               <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-                Birinchi haftadayoq nemischa gap tuza boshlaysiz.
+                Bir haftadayoq birinchi gaplaringizni tuzasiz.
               </h2>
               <p className="text-sm leading-6 text-[#565472] dark:text-[#A5A3C6]">
-                Murakkab darsliklarsiz — hammasi bitta joyda tartib bilan joylashtirilgan.
+                Katta kitoblarga chalg‘ib qolmaysiz — hamma qadam tartib bilan tayyor.
               </p>
               <div className="flex items-center gap-3 pt-2">
-                <LumiMascot pose="cheer" size={64} />
+                <LumiMascot pose="cheer" size={72} />
                 <p className="text-xs font-semibold text-[#565472] dark:text-[#A5A3C6]">
-                  Lumi har kuni maqsadingizni bajarishda yonma-yon yordam beradi.
+                  Har darsdan keyin seriyangiz va XP ballaringiz oshib boradi.
                 </p>
               </div>
             </div>
@@ -897,7 +886,7 @@ export function LandingPage() {
               100% Bepul · Hisob ochib boshlang
             </span>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Maqsadingizga mos yo‘nalishni tanlang.
+              Maqsadingiz nima? O‘zingizga mosini tanlang.
             </h2>
           </div>
 
@@ -906,7 +895,7 @@ export function LandingPage() {
               {
                 tag: "A0 · Noldan",
                 title: "Mutlaqo boshidan",
-                desc: "Alifbo, ä/ö/ü/ß tovushlari va 75 ta yumshoq qisqa dars bilan qo‘rqmasdan boshlang.",
+                desc: "Alifbo, ä/ö/ü/ß talaffuzi va 75 ta yengil dars bilan hech qanday bosimsiz boshlang.",
                 bullets: ["15 ta mavzu bo‘limi", "375 ta asosiy so‘z", "Tovush viktorinasi"],
                 href: "/register?next=/a0",
                 cta: "Bepul boshlash",
@@ -915,8 +904,8 @@ export function LandingPage() {
               {
                 tag: "A1–A2 · Asosiy",
                 title: "Kundalik hayot va ish",
-                desc: "Rangli artikllar, aqlli lug‘at, AI Repetitor va kundalik rolli suhbatlar bilan tez gapiring.",
-                bullets: ["125+ interaktiv dars", "FSRS takrorlash tizimi", "AI Repetitor va Insho"],
+                desc: "Rangli artikllar, aqlli lug‘at, AI Ustoz va hayotiy suhbatlar bilan tez til chiqaring.",
+                bullets: ["125+ interaktiv dars", "Unutmaslik tizimi (FSRS)", "AI Ustoz va Insho"],
                 href: "/register?next=/roadmap",
                 cta: "Ro‘yxatdan o‘tib boshlash",
                 featured: true,
@@ -924,7 +913,7 @@ export function LandingPage() {
               {
                 tag: "A1–B2 · Sinov",
                 title: "Imtihonga tayyorgarlik",
-                desc: "Goethe, ÖSD va telc uslubidagi 4 ko‘nikmali mock test hamda zaif mavzular tahlili.",
+                desc: "Goethe, ÖSD va telc formatidagi 4 ko‘nikmali mock test hamda zaif mavzular tahlili.",
                 bullets: ["Hören, Lesen, Schreiben, Sprechen", "Zaif mavzular diagnostikasi", "Ulashiladigan hisobot"],
                 href: "/register?next=/tests",
                 cta: "Testni sinab ko‘rish",
@@ -995,10 +984,10 @@ export function LandingPage() {
         <section id="savollar" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-20">
           <div className="text-center space-y-2">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Savollarga javoblar.
+              Ko‘p so‘raladigan savollar
             </h2>
             <p className="text-sm text-[#565472] dark:text-[#A5A3C6]">
-              Lummeo haqida eng ko‘p beriladigan savollar
+              Boshlashdan oldin bilishingiz kerak bo‘lgan hamma narsa
             </p>
           </div>
 
@@ -1039,11 +1028,11 @@ export function LandingPage() {
         <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
           <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] px-6 py-10 text-center text-white shadow-xl sm:px-10 sm:py-14">
             <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-              Birinchi nemischa gappingizni 5 daqiqada tuzing.
+              Birinchi nemischa gappingizni bugunoq tuzing.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
-              Ro‘yxatdan o‘ting yoki hisobingizga kiring — shaxsiy o‘quv
-              panelingiz bir zumda ochiladi.
+              Hoziroq ro‘yxatdan o‘ting — bir daqiqada shaxsiy kabinetingiz ochiladi
+              va Lumi bilan darsni boshlaysiz.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -1075,8 +1064,8 @@ export function LandingPage() {
               </span>
             </div>
             <p className="text-xs leading-5 text-[#565472] dark:text-[#A5A3C6]">
-              O‘zbek tilida so‘zlashuvchilar uchun nemis tili platformasi —
-              lug‘at, darslar, AI Repetitor va daraja testlari.
+              O‘zbekistonliklar uchun nemis tilini noldan B2 gacha o‘rgatuvchi
+              bepul platforma.
             </p>
           </div>
 
@@ -1106,10 +1095,10 @@ export function LandingPage() {
             </p>
             <div className="grid gap-1.5 text-[#565472] dark:text-[#A5A3C6]">
               <Link href="/register?next=/tutor" className="hover:text-[#141328] dark:hover:text-white">
-                AI Repetitor
+                AI Ustoz
               </Link>
               <Link href="/register?next=/ai-essay" className="hover:text-[#141328] dark:hover:text-white">
-                AI Insho tekshiruvi
+                Insho tekshiruvi
               </Link>
               <Link href="/register?next=/speaking" className="hover:text-[#141328] dark:hover:text-white">
                 Sprechen (Talaffuz)
@@ -1130,6 +1119,9 @@ export function LandingPage() {
               </Link>
               <Link href="/register" className="hover:text-[#141328] dark:hover:text-white">
                 Ro‘yxatdan o‘tish
+              </Link>
+              <Link href="/admin/login" className="hover:text-[#141328] dark:hover:text-white">
+                Admin panel
               </Link>
               <Link href="/about" className="hover:text-[#141328] dark:hover:text-white">
                 Ilova haqida va litsenziyalar

@@ -1,4 +1,5 @@
 import { createAdmin } from "@/lib/supabase/admin";
+import { tashkentDay } from "@/lib/srs";
 import {
   DAILY_XP_CAP,
   applyDailyCap,
@@ -15,6 +16,13 @@ export type XpGrantRequest = {
   amount: number;
 };
 
+export type StreakSnapshot = {
+  currentDays: number;
+  longestDays: number;
+  freezeCount: number;
+  lastActiveDate: string | null;
+};
+
 export type XpAwardResult = {
   awardedTotal: number;
   awardedByType: Partial<Record<XpEventType, number>>;
@@ -26,7 +34,117 @@ export type XpAwardResult = {
   newLevel: number;
   leveledUp: boolean;
   levelInfo: LevelInfo;
+  streak?: StreakSnapshot;
 };
+
+function dayDiff(fromDay: string, toDay: string): number {
+  const a = Date.parse(`${fromDay}T00:00:00Z`);
+  const b = Date.parse(`${toDay}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  return Math.round((b - a) / 86_400_000);
+}
+
+export async function syncServerDailyStatsAndStreak(
+  userId: string,
+  xpAdded: number,
+  sourceType: string,
+  now = new Date(),
+): Promise<StreakSnapshot> {
+  const fallback: StreakSnapshot = {
+    currentDays: 1,
+    longestDays: 1,
+    freezeCount: 1,
+    lastActiveDate: tashkentDay(now),
+  };
+
+  try {
+    const admin = createAdmin();
+    const today = tashkentDay(now);
+
+    const { data: prevStat } = await admin
+      .from("daily_stats")
+      .select("xp, new_words, reviews, minutes")
+      .eq("user_id", userId)
+      .eq("date", today)
+      .maybeSingle();
+
+    const isReview = sourceType.includes("review") || sourceType.includes("srs");
+    const isLessonOrWord =
+      sourceType.includes("lesson") ||
+      sourceType.includes("a0") ||
+      sourceType.includes("word");
+
+    await admin.from("daily_stats").upsert(
+      {
+        user_id: userId,
+        date: today,
+        xp: (Number(prevStat?.xp ?? 0) || 0) + Math.max(0, Math.round(xpAdded)),
+        new_words: (Number(prevStat?.new_words ?? 0) || 0) + (isLessonOrWord ? 1 : 0),
+        reviews: (Number(prevStat?.reviews ?? 0) || 0) + (isReview ? 1 : 0),
+        minutes: (Number(prevStat?.minutes ?? 0) || 0) + 2,
+      },
+      { onConflict: "user_id,date" },
+    );
+
+    const { data: streakRow } = await admin
+      .from("streaks")
+      .select("current_days, longest_days, last_active_date, freeze_count")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    const prevCurrent = Number(streakRow?.current_days ?? 0) || 0;
+    const prevLongest = Number(streakRow?.longest_days ?? 0) || 0;
+    const prevFreeze =
+      streakRow?.freeze_count != null ? Number(streakRow.freeze_count) : 1;
+    const lastDate =
+      typeof streakRow?.last_active_date === "string"
+        ? streakRow.last_active_date
+        : null;
+
+    let currentDays = 1;
+    let freezeCount = prevFreeze;
+
+    if (!lastDate) {
+      currentDays = 1;
+    } else if (lastDate === today) {
+      currentDays = Math.max(1, prevCurrent);
+    } else {
+      const gap = dayDiff(lastDate, today);
+      if (gap === 1) {
+        currentDays = prevCurrent + 1;
+      } else if (gap === 2 && freezeCount > 0) {
+        freezeCount -= 1;
+        currentDays = prevCurrent + 1;
+      } else if (gap > 1) {
+        currentDays = 1;
+      } else {
+        currentDays = Math.max(1, prevCurrent);
+      }
+    }
+
+    const longestDays = Math.max(prevLongest, currentDays);
+
+    await admin.from("streaks").upsert(
+      {
+        user_id: userId,
+        current_days: currentDays,
+        longest_days: longestDays,
+        last_active_date: today,
+        freeze_count: freezeCount,
+      },
+      { onConflict: "user_id" },
+    );
+
+    return {
+      currentDays,
+      longestDays,
+      freezeCount,
+      lastActiveDate: today,
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 export async function getUserXpSummary(userId: string): Promise<{
   totalXp: number;
@@ -34,6 +152,7 @@ export async function getUserXpSummary(userId: string): Promise<{
   dailyCap: number;
   capped: boolean;
   levelInfo: LevelInfo;
+  streak: StreakSnapshot;
   recentEvents: Array<{
     id: string;
     type: string;
@@ -43,6 +162,12 @@ export async function getUserXpSummary(userId: string): Promise<{
 }> {
   const admin = createAdmin();
   const dayStart = tashkentDayStartIso();
+  const emptyStreak: StreakSnapshot = {
+    currentDays: 0,
+    longestDays: 0,
+    freezeCount: 1,
+    lastActiveDate: null,
+  };
 
   const { data: events, error } = await admin
     .from("xp_events")
@@ -58,21 +183,25 @@ export async function getUserXpSummary(userId: string): Promise<{
       dailyCap: DAILY_XP_CAP,
       capped: false,
       levelInfo: levelFromXp(0),
+      streak: emptyStreak,
       recentEvents: [],
     };
   }
 
-  const { data: userRow } = await admin
-    .from("users")
-    .select("total_xp")
-    .eq("id", userId)
-    .maybeSingle();
-
-  const { data: todayRows } = await admin
-    .from("xp_events")
-    .select("amount")
-    .eq("user_id", userId)
-    .gte("created_at", dayStart);
+  const [{ data: userRow }, { data: todayRows }, { data: streakRow }] =
+    await Promise.all([
+      admin.from("users").select("total_xp").eq("id", userId).maybeSingle(),
+      admin
+        .from("xp_events")
+        .select("amount")
+        .eq("user_id", userId)
+        .gte("created_at", dayStart),
+      admin
+        .from("streaks")
+        .select("current_days, longest_days, freeze_count, last_active_date")
+        .eq("user_id", userId)
+        .maybeSingle(),
+    ]);
 
   const todayXp = (todayRows ?? []).reduce(
     (sum, r) => sum + (Number(r.amount) || 0),
@@ -80,12 +209,30 @@ export async function getUserXpSummary(userId: string): Promise<{
   );
   const totalXp = Number(userRow?.total_xp ?? 0);
 
+  const todayStr = tashkentDay(new Date());
+  const lastDate =
+    typeof streakRow?.last_active_date === "string"
+      ? streakRow.last_active_date
+      : null;
+  const freezeCount =
+    streakRow?.freeze_count != null ? Number(streakRow.freeze_count) : 1;
+  const rawDays = Number(streakRow?.current_days ?? 0) || 0;
+  const gap = lastDate ? dayDiff(lastDate, todayStr) : 99;
+  const streakValid =
+    lastDate === todayStr || gap === 1 || (gap === 2 && freezeCount > 0);
+
   return {
     totalXp,
     todayXp,
     dailyCap: DAILY_XP_CAP,
     capped: todayXp >= DAILY_XP_CAP,
     levelInfo: levelFromXp(totalXp),
+    streak: {
+      currentDays: streakValid ? rawDays : 0,
+      longestDays: Number(streakRow?.longest_days ?? 0) || 0,
+      freezeCount,
+      lastActiveDate: lastDate,
+    },
     recentEvents: events ?? [],
   };
 }
@@ -175,6 +322,22 @@ export async function awardXpEvents(
 
     const afterTotal = beforeTotal + awardedTotal;
     const levelInfo = levelFromXp(afterTotal);
+    let streak: StreakSnapshot | undefined;
+
+    if (awardedTotal > 0) {
+      await admin
+        .from("users")
+        .update({ total_xp: afterTotal, xp_level: levelInfo.level })
+        .eq("id", userId);
+      const primarySource = requests[0]?.sourceType ?? "learning_activity";
+      streak = await syncServerDailyStatsAndStreak(
+        userId,
+        awardedTotal,
+        primarySource,
+        now,
+      );
+    }
+
     return {
       awardedTotal,
       awardedByType,
@@ -186,6 +349,7 @@ export async function awardXpEvents(
       newLevel: levelInfo.level,
       leveledUp: levelInfo.level > oldLevel,
       levelInfo,
+      streak,
     };
   } catch {
     return empty;

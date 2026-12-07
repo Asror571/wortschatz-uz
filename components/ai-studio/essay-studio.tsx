@@ -18,6 +18,7 @@ import {
   Toast,
 } from "@/components/lummeo";
 import { GermanKeyboardBar } from "@/components/search/german-keyboard-bar";
+import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 
 interface EssayHistoryEntry {
   id: string;
@@ -164,6 +165,12 @@ export function EssayStudio() {
         return;
       }
       setResult(data as EssayCheckOutput);
+      recordLearningActivity({
+        xpEarned: 15,
+        lessonIncrement: 1,
+        type: "test_complete",
+        sourceType: "essay_check",
+      });
       const entry: EssayHistoryEntry = {
         id: `eh_${Date.now()}`,
         topicId: selectedTopic.id,

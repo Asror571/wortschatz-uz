@@ -132,9 +132,21 @@ export function recordLearningActivity(options: {
   xpEarned: number;
   lessonIncrement?: number;
   now?: Date;
+  type?:
+    | "new_word"
+    | "review_correct"
+    | "test_answer"
+    | "test_complete"
+    | "test_perfect"
+    | "daily_goal"
+    | "streak_7";
+  sourceType?: string;
+  sourceId?: string;
+  syncRemote?: boolean;
 }): RetentionState {
-  const today = getTashkentToday(options.now ?? new Date());
-  const prev = loadRetentionSnapshot(options.now ?? new Date());
+  const nowDate = options.now ?? new Date();
+  const today = getTashkentToday(nowDate);
+  const prev = loadRetentionSnapshot(nowDate);
   const next = computeUpdatedRetention(
     prev,
     options.xpEarned,
@@ -147,6 +159,55 @@ export function recordLearningActivity(options: {
       window.dispatchEvent(new Event("lummeo:retention-updated"));
     } catch {
       // ignore storage errors
+    }
+
+    const safeAmount = Math.min(100, Math.max(0, Math.round(options.xpEarned)));
+    if (
+      options.syncRemote !== false &&
+      safeAmount > 0 &&
+      typeof window.fetch === "function"
+    ) {
+      const sourceType = options.sourceType ?? "learning_activity";
+      const sourceId =
+        options.sourceId ??
+        `${sourceType}:${today}:${nowDate.getTime()}:${Math.random().toString(36).slice(2, 7)}`;
+      void window
+        .fetch("/api/xp", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: options.type ?? "test_complete",
+            sourceType,
+            sourceId,
+            amount: safeAmount,
+          }),
+        })
+        .then(async (res) => {
+          if (!res.ok) return;
+          const data = (await res.json()) as {
+            totalXp?: number;
+            streak?: { currentDays?: number; freezeCount?: number };
+          };
+          const current = loadRetentionSnapshot();
+          const merged: RetentionState = {
+            ...current,
+            totalXp: Math.max(current.totalXp, Number(data.totalXp ?? 0)),
+            streak: Math.max(
+              current.streak,
+              Number(data.streak?.currentDays ?? 0),
+            ),
+            freezes:
+              typeof data.streak?.freezeCount === "number"
+                ? data.streak.freezeCount
+                : current.freezes,
+          };
+          window.localStorage.setItem(RETENTION_KEY, JSON.stringify(merged));
+          window.dispatchEvent(new Event("lummeo:retention-updated"));
+        })
+        .catch(() => {
+          // Offline / guest fallback keeps local retention state
+        });
     }
   }
   return next;

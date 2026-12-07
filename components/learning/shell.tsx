@@ -118,12 +118,10 @@ export function Shell({
         : events.map((e) => tashkentDay(new Date(e.created_at))),
     [catalog, events],
   );
-  const streak = useMemo(
-    () => Math.max(currentStreak(activeDays, new Date(now)), localRetention.streak),
-    [activeDays, now, localRetention.streak],
-  );
-
-  const xpQuery = useQuery<{ totalXp: number }>({
+  const xpQuery = useQuery<{
+    totalXp: number;
+    streak?: { currentDays: number; longestDays: number; freezeCount: number };
+  }>({
     queryKey: ["xp-summary", catalog?.user?.id ?? "guest"],
     enabled: Boolean(catalog?.user),
     queryFn: async ({ signal }) => {
@@ -134,9 +132,32 @@ export function Shell({
     staleTime: 20_000,
   });
 
+  const xpSummaryData = xpQuery.data;
+  const refetchXp = xpQuery.refetch;
+  const hasSignedInUser = Boolean(catalog?.user);
+
+  useEffect(() => {
+    const onRetention = () => {
+      if (hasSignedInUser) void refetchXp();
+    };
+    window.addEventListener("lummeo:retention-updated", onRetention);
+    return () =>
+      window.removeEventListener("lummeo:retention-updated", onRetention);
+  }, [hasSignedInUser, refetchXp]);
+
+  const streak = useMemo(
+    () =>
+      Math.max(
+        currentStreak(activeDays, new Date(now)),
+        localRetention.streak,
+        xpSummaryData?.streak?.currentDays ?? 0,
+      ),
+    [activeDays, now, localRetention.streak, xpSummaryData],
+  );
+
   const xp = useMemo(() => {
-    if (catalog?.user && typeof xpQuery.data?.totalXp === "number") {
-      return Math.max(xpQuery.data.totalXp, localRetention.totalXp);
+    if (catalog?.user && typeof xpSummaryData?.totalXp === "number") {
+      return Math.max(xpSummaryData.totalXp, localRetention.totalXp);
     }
     const learnedCount =
       catalog?.words.filter((w) => {
@@ -153,7 +174,7 @@ export function Shell({
     catalog?.words,
     states,
     events.length,
-    xpQuery.data?.totalXp,
+    xpSummaryData,
     localRetention.totalXp,
   ]);
 
@@ -453,7 +474,7 @@ export function Shell({
               {/* XP Capsule */}
               <Link
                 href="/stats"
-                className="hidden sm:flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-extrabold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
+                className="flex shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
               >
                 <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
                 <span>{xp.toLocaleString()} XP</span>

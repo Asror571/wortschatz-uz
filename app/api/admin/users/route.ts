@@ -4,15 +4,30 @@ import { staffIdentity } from "@/lib/admin/access";
 import { createAdmin } from "@/lib/supabase/admin";
 import { jsonError, sameOrigin } from "@/lib/auth/http";
 import { tashkentDay } from "@/lib/srs";
+import { levelFromXp } from "@/lib/xp/config";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const patchSchema = z.object({
   userId: z.string().uuid(),
-  role: z.enum(["learner", "editor", "reviewer", "admin", "super_admin"]).optional(),
+  role: z
+    .enum(["learner", "editor", "reviewer", "admin", "super_admin"])
+    .optional(),
   is_blocked: z.boolean().optional(),
 });
 
 function isAdminRole(role: string | null | undefined) {
   return role === "admin" || role === "super_admin";
+}
+
+function normalizePhone(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("+")) return trimmed;
+  if (/^\d{9,15}$/.test(trimmed)) return `+${trimmed}`;
+  return trimmed;
 }
 
 export async function GET(request: Request) {
@@ -27,16 +42,44 @@ export async function GET(request: Request) {
     const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
     const provider = url.searchParams.get("provider") ?? "all";
     const roleFilter = url.searchParams.get("role") ?? "all";
+    const onboardingFilter = url.searchParams.get("onboarding") ?? "all";
 
     const today = tashkentDay(new Date());
-    const [usersRes, activeRes, wordsRes, auditRes] = await Promise.all([
+    const [
+      usersRes,
+      authUsersRes,
+      profilesRes,
+      streaksRes,
+      lessonsRes,
+      activeRes,
+      wordsRes,
+      auditRes,
+    ] = await Promise.all([
       admin
         .from("users")
         .select(
-          "id,display_name,email,username,telegram_id,auth_provider,role,avatar_url,is_blocked,created_at",
+          "id,display_name,email,username,telegram_id,auth_provider,role,avatar_url,is_blocked,total_xp,xp_level,created_at",
         )
         .order("created_at", { ascending: false })
-        .limit(200),
+        .limit(500),
+      admin.auth.admin.listUsers({ page: 1, perPage: 1000 }).catch(() => ({
+        data: { users: [] },
+      })),
+      admin
+        .from("profiles")
+        .select(
+          "id,display_name,goal,cefr_level,daily_goal_minutes,reminder_time,onboarding_completed",
+        )
+        .limit(500),
+      admin
+        .from("streaks")
+        .select("user_id,current_days,longest_days,last_active_date,freeze_count")
+        .limit(500),
+      admin
+        .from("lesson_progress")
+        .select("user_id,status")
+        .eq("status", "completed")
+        .limit(2000),
       admin
         .from("daily_stats")
         .select("user_id", { count: "exact", head: true })
@@ -49,31 +92,226 @@ export async function GET(request: Request) {
         .from("audit_log")
         .select("id,actor_id,table_name,row_id,operation,created_at")
         .order("created_at", { ascending: false })
-        .limit(20),
+        .limit(25),
     ]);
 
-    const allUsers = usersRes.data ?? [];
-    const filteredUsers = allUsers.filter((u) => {
+    const authMap = new Map<
+      string,
+      {
+        phone: string | null;
+        email: string | null;
+        lastSignInAt: string | null;
+        createdAt: string | null;
+        provider: string | null;
+        fullName: string | null;
+      }
+    >();
+
+    for (const au of authUsersRes?.data?.users ?? []) {
+      const meta = (au.user_metadata ?? {}) as Record<string, unknown>;
+      const appMeta = (au.app_metadata ?? {}) as Record<string, unknown>;
+      authMap.set(au.id, {
+        phone: normalizePhone(
+          au.phone ??
+            (typeof meta.phone === "string" ? meta.phone : null) ??
+            (typeof meta.phone_number === "string" ? meta.phone_number : null),
+        ),
+        email: au.email ?? null,
+        lastSignInAt: au.last_sign_in_at ?? null,
+        createdAt: au.created_at ?? null,
+        provider:
+          typeof appMeta.provider === "string" ? appMeta.provider : null,
+        fullName:
+          typeof meta.full_name === "string"
+            ? meta.full_name
+            : typeof meta.name === "string"
+              ? meta.name
+              : null,
+      });
+    }
+
+    const profileMap = new Map(
+      (profilesRes.data ?? []).map((p) => [p.id, p]),
+    );
+    const streakMap = new Map(
+      (streaksRes.data ?? []).map((s) => [s.user_id, s]),
+    );
+    const completedLessonsByUser = new Map<string, number>();
+    for (const lp of lessonsRes.data ?? []) {
+      completedLessonsByUser.set(
+        lp.user_id,
+        (completedLessonsByUser.get(lp.user_id) ?? 0) + 1,
+      );
+    }
+
+    type BaseUserRow = {
+      id: string;
+      display_name: string | null;
+      email: string | null;
+      username: string | null;
+      telegram_id: number | null;
+      auth_provider: string;
+      role: string;
+      avatar_url: string | null;
+      is_blocked: boolean;
+      total_xp?: number | null;
+      xp_level?: number | null;
+      created_at: string;
+    };
+
+    const userById = new Map<string, BaseUserRow>();
+    for (const row of (usersRes.data ?? []) as BaseUserRow[]) {
+      userById.set(row.id, row);
+    }
+
+    // Ensure auth users without public.users rows also appear in admin overview
+    for (const [id, au] of authMap.entries()) {
+      if (!userById.has(id)) {
+        userById.set(id, {
+          id,
+          display_name: au.fullName,
+          email: au.email,
+          username: null,
+          telegram_id: null,
+          auth_provider: au.phone ? "phone" : au.provider ?? "email",
+          role: "learner",
+          avatar_url: null,
+          is_blocked: false,
+          total_xp: 0,
+          xp_level: 1,
+          created_at: au.createdAt ?? new Date().toISOString(),
+        });
+      }
+    }
+
+    const enrichedAll = Array.from(userById.values())
+      .map((u) => {
+        const au = authMap.get(u.id);
+        const prof = profileMap.get(u.id);
+        const st = streakMap.get(u.id);
+        const totalXp = Number(u.total_xp ?? 0) || 0;
+        const level = Number(u.xp_level ?? 0) || levelFromXp(totalXp).level;
+        const phone = au?.phone ?? null;
+        const effectiveProvider =
+          phone && u.auth_provider === "email"
+            ? "phone"
+            : u.auth_provider || (phone ? "phone" : "email");
+
+        return {
+          id: u.id,
+          display_name: u.display_name ?? prof?.display_name ?? au?.fullName ?? null,
+          email: u.email ?? au?.email ?? null,
+          phone,
+          username: u.username,
+          telegram_id: u.telegram_id,
+          auth_provider: effectiveProvider,
+          role: u.role,
+          avatar_url: u.avatar_url,
+          is_blocked: Boolean(u.is_blocked),
+          created_at: u.created_at,
+          last_sign_in_at: au?.lastSignInAt ?? null,
+          onboarding: {
+            completed: Boolean(prof?.onboarding_completed),
+            goal: prof?.goal ?? null,
+            cefrLevel: prof?.cefr_level ?? null,
+            dailyGoalMinutes: prof?.daily_goal_minutes ?? null,
+            reminderTime: prof?.reminder_time ?? null,
+          },
+          xp: {
+            totalXp,
+            level,
+          },
+          streak: {
+            currentDays: Number(st?.current_days ?? 0) || 0,
+            longestDays: Number(st?.longest_days ?? 0) || 0,
+            freezeCount: st?.freeze_count != null ? Number(st.freeze_count) : 1,
+            lastActiveDate: st?.last_active_date ?? null,
+          },
+          completedLessons: completedLessonsByUser.get(u.id) ?? 0,
+        };
+      })
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+
+    const filteredUsers = enrichedAll.filter((u) => {
       if (provider !== "all" && u.auth_provider !== provider) return false;
       if (roleFilter !== "all" && u.role !== roleFilter) return false;
+      if (onboardingFilter === "completed" && !u.onboarding.completed)
+        return false;
+      if (onboardingFilter === "pending" && u.onboarding.completed)
+        return false;
       if (!q) return true;
-      const hay = `${u.display_name ?? ""} ${u.email ?? ""} ${u.username ?? ""} ${u.telegram_id ?? ""}`.toLowerCase();
+      const hay =
+        `${u.display_name ?? ""} ${u.email ?? ""} ${u.phone ?? ""} ${u.username ?? ""} ${u.telegram_id ?? ""} ${u.onboarding.goal ?? ""} ${u.onboarding.cefrLevel ?? ""}`.toLowerCase();
       return hay.includes(q);
     });
 
+    const levelCounts: Record<string, number> = {};
+    const goalCounts: Record<string, number> = {};
+    const providerCounts: Record<string, number> = {};
+    const dailySignupMap = new Map<string, number>();
+
+    let totalXpSum = 0;
+    let streakSum = 0;
+    let completedLessonsTotal = 0;
+    let phoneUsers = 0;
+    let onboardedCount = 0;
+
+    for (const u of enrichedAll) {
+      totalXpSum += u.xp.totalXp;
+      streakSum += u.streak.currentDays;
+      completedLessonsTotal += u.completedLessons;
+      if (u.phone) phoneUsers += 1;
+      if (u.onboarding.completed) onboardedCount += 1;
+
+      const lvl = u.onboarding.cefrLevel ?? "Belgilanmagan";
+      levelCounts[lvl] = (levelCounts[lvl] ?? 0) + 1;
+
+      const goal = u.onboarding.goal ?? "Belgilanmagan";
+      goalCounts[goal] = (goalCounts[goal] ?? 0) + 1;
+
+      providerCounts[u.auth_provider] =
+        (providerCounts[u.auth_provider] ?? 0) + 1;
+
+      const signupDay = tashkentDay(new Date(u.created_at));
+      dailySignupMap.set(signupDay, (dailySignupMap.get(signupDay) ?? 0) + 1);
+    }
+
+    const dailySignups = Array.from(dailySignupMap.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-14)
+      .map(([date, count]) => ({ date, count }));
+
     const kpis = {
-      totalUsers: allUsers.length,
+      totalUsers: enrichedAll.length,
       activeToday: activeRes.count ?? 0,
-      telegramUsers: allUsers.filter((u) => u.auth_provider === "telegram")
+      phoneUsers,
+      telegramUsers: enrichedAll.filter((u) => u.auth_provider === "telegram")
         .length,
-      googleUsers: allUsers.filter((u) => u.auth_provider === "google").length,
-      blockedUsers: allUsers.filter((u) => u.is_blocked).length,
+      googleUsers: enrichedAll.filter((u) => u.auth_provider === "google")
+        .length,
+      emailUsers: enrichedAll.filter((u) => u.auth_provider === "email")
+        .length,
+      onboardedCount,
+      pendingOnboardingCount: enrichedAll.length - onboardedCount,
+      blockedUsers: enrichedAll.filter((u) => u.is_blocked).length,
       publishedWords: wordsRes.count ?? 0,
+      totalXpSum,
+      avgStreak:
+        enrichedAll.length > 0
+          ? Math.round((streakSum / enrichedAll.length) * 10) / 10
+          : 0,
+      completedLessonsTotal,
     };
 
     return NextResponse.json(
       {
         kpis,
+        analytics: {
+          levelCounts,
+          goalCounts,
+          providerCounts,
+          dailySignups,
+        },
         users: filteredUsers,
         auditLogs: auditRes.data ?? [],
       },
@@ -114,7 +352,7 @@ export async function PATCH(request: Request) {
     if (error || !data) return jsonError("update_failed", 400);
 
     await admin.from("audit_log").insert({
-      actor_id: identity.user.id,
+      actor_id: UUID_REGEX.test(identity.user.id) ? identity.user.id : null,
       table_name: "users",
       row_id: body.userId,
       operation: "UPDATE",

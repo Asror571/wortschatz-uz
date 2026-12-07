@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdmin } from "@/lib/supabase/admin";
+import { awardXpEvents } from "@/lib/xp/server";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const progressEventSchema = z.object({
   clientEventId: z.string().trim().min(4).max(128),
@@ -47,24 +52,39 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, persisted: "guest", duplicate: false });
     }
 
-    // Idempotent insert by client_event_id
-    if (xpEarned > 0) {
-      await supabase.from("xp_events").upsert(
+    if (UUID_REGEX.test(lessonId)) {
+      const admin = createAdmin();
+      await admin.from("lesson_progress").upsert(
         {
           user_id: user.id,
-          amount: xpEarned,
-          source: "lesson_complete",
-          client_event_id: clientEventId,
-          metadata: { lessonId, score, stars },
+          lesson_id: lessonId,
+          status: stars > 0 ? "completed" : "in_progress",
+          score,
+          attempts: 1,
+          completed_at: stars > 0 ? new Date().toISOString() : null,
         },
-        { onConflict: "client_event_id", ignoreDuplicates: true },
+        { onConflict: "user_id,lesson_id" },
       );
+    }
+
+    let awardResult = null;
+    if (xpEarned > 0) {
+      awardResult = await awardXpEvents(user.id, [
+        {
+          type: score >= 100 ? "test_perfect" : "test_complete",
+          sourceType: "lesson_complete",
+          sourceId: clientEventId,
+          amount: Math.min(100, xpEarned),
+        },
+      ]);
     }
 
     return NextResponse.json({
       ok: true,
       persisted: "account",
       duplicate: false,
+      totalXp: awardResult?.totalXp,
+      streak: awardResult?.streak,
     });
   } catch {
     return NextResponse.json({ ok: true, persisted: "local", duplicate: false });

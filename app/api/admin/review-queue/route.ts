@@ -41,8 +41,19 @@ const memoryQueue: ReviewQueueItem[] = (
   (initialQueueRaw as { items?: ReviewQueueItem[] }).items ?? []
 ).map((item) => ({ ...item }));
 
-async function assertAdminOrPilot(): Promise<boolean> {
+import { staffIdentity } from "@/lib/admin/access";
+
+async function assertAdminOrPilot(request?: Request): Promise<boolean> {
   if (localPilotEnabled()) return true;
+  if (request) {
+    const identity = await staffIdentity(request);
+    if (
+      identity &&
+      (identity.role === "admin" || identity.role === "super_admin")
+    ) {
+      return true;
+    }
+  }
   try {
     const client = await createClient();
     const {
@@ -61,7 +72,7 @@ async function assertAdminOrPilot(): Promise<boolean> {
 }
 
 export async function GET(request: NextRequest) {
-  const allowed = await assertAdminOrPilot();
+  const allowed = await assertAdminOrPilot(request);
   if (!allowed) {
     return NextResponse.json({ error: "Ruxsat yo‘q" }, { status: 403 });
   }

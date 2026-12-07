@@ -18,6 +18,7 @@ import {
 } from "@/components/lummeo";
 import { VoiceInputButton } from "@/components/search/voice-input";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
+import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 
 export function SpeakingStudio() {
   const [selectedTask, setSelectedTask] = useState<SpeakingTask>(SPEAKING_TASKS[0]);
@@ -96,6 +97,12 @@ export function SpeakingStudio() {
       });
       if (res.ok) {
         setResult((await res.json()) as SpeakingCheckResult);
+        recordLearningActivity({
+          xpEarned: 10,
+          lessonIncrement: 1,
+          type: "test_complete",
+          sourceType: "speaking_practice",
+        });
       }
     } finally {
       setBusy(false);

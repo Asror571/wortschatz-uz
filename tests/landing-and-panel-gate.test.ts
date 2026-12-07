@@ -67,7 +67,8 @@ describe("Landing page, Light/Dark theme & strict auth-gated panel flow", () => 
     );
 
     // Landing routes to /register and /login, supports dark/light theme, zero guest shortcuts
-    expect(landingSrc).toContain("Nemis tili A0 dan B2 gacha.");
+    expect(landingSrc).toContain("LumiMascot");
+    expect(landingSrc).toContain("Bepul boshlash");
     expect(landingSrc).toContain('href="/register"');
     expect(landingSrc).toContain('href="/login"');
     expect(landingSrc).toContain("useThemeMode");
