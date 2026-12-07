@@ -126,4 +126,57 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
     );
     expect(homeSrc).toContain('href: "/mock"');
   });
+
+  it("provides IELTStation-style German Mock Station catalogs, PRACTICE/EXAM modes, and target metrics", async () => {
+    const store = await import("../lib/tests/mock-station-store");
+    const readingSets = store.buildObjectiveStationSets("lesen");
+    const listeningSets = store.buildObjectiveStationSets("hoeren");
+    const writingCards = store.buildWritingStationCards();
+    const speakingCards = store.buildSpeakingStationCards();
+
+    // 4 levels × (full + core + ausbildung_ish + hayot_viza) = 16 sets per skill
+    expect(readingSets).toHaveLength(16);
+    expect(listeningSets).toHaveLength(16);
+    expect(writingCards.length).toBeGreaterThanOrEqual(12);
+    expect(speakingCards.length).toBeGreaterThanOrEqual(12);
+
+    const metrics = store.computeStationMetrics([
+      {
+        id: "1",
+        setId: "b1-lesen-core",
+        titleUz: "B1 Lesen",
+        skill: "lesen",
+        level: "B1",
+        mode: "EXAM",
+        scorePct: 80,
+        correctCount: 8,
+        totalCount: 10,
+        completedAt: "2026-12-07T00:00:00Z",
+      },
+      {
+        id: "2",
+        setId: "b1-hoeren-core",
+        titleUz: "B1 Hören",
+        skill: "hoeren",
+        level: "B1",
+        mode: "PRACTICE",
+        scorePct: 60,
+        correctCount: 6,
+        totalCount: 10,
+        completedAt: "2026-12-07T00:00:00Z",
+      },
+    ]);
+    expect(metrics.overallReadiness).toBe(70);
+    expect(metrics.weakestSkill).toBe("hoeren");
+    expect(metrics.skillLatest.lesen).toBe(80);
+    expect(metrics.skillLatest.hoeren).toBe(60);
+
+    const runnerSrc = readFileSync(
+      new URL("../components/tests/mock-station-runner.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(runnerSrc).toContain("Auto-saved");
+    expect(runnerSrc).toContain("PRACTICE");
+    expect(runnerSrc).toContain("EXAM");
+  });
 });
