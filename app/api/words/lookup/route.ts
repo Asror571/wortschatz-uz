@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
               process.env.LUMMEO_GRADING_MODEL ??
               "gpt-4o-mini",
             temperature: 0.2,
-            max_tokens: 450,
+            max_tokens: 700,
             response_format: { type: "json_object" },
             messages: [
               {

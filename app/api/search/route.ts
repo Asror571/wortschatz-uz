@@ -354,6 +354,111 @@ function enrichResult(
   };
 }
 
+const aiSearchCache = new Map<string, RichSearchResult>();
+const MAX_AI_SEARCH_CACHE = 300;
+
+async function lookupMissingWordViaOpenAi(
+  q: string,
+  dir: string,
+): Promise<RichSearchResult | null> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey || q.trim().length < 2) return null;
+
+  const cacheKey = `${dir}:${q.trim().toLowerCase()}`;
+  const hit = aiSearchCache.get(cacheKey);
+  if (hit) return hit;
+
+  try {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: process.env.LUMMEO_LLM_MODEL ?? "gpt-4o-mini",
+        temperature: 0.2,
+        max_tokens: 550,
+        response_format: { type: "json_object" },
+        messages: [
+          {
+            role: "system",
+            content:
+              'You are a German-Uzbek dictionary. Given a German or Uzbek query, return STRICT JSON: {"lemma":"German word","article":"der"|"die"|"das"|null,"pos":"Ot (Nomen)"|"Fe’l (Verb)"|"Sifat (Adjektiv)"|"Ibora (Ausdruck)","cefr":"A1"|"A2"|"B1"|"B2"|"C1","translationUz":"Uzbek Latin meanings (o‘, g‘)","ipa":"/.../","plural":"die ... or null","examples":[{"de":"...","uz":"..."}],"collocations":[{"de":"...","uz":"..."}],"synonyms":["..."],"memoryTipUz":"short Uzbek memory tip"}',
+          },
+          {
+            role: "user",
+            content: `Query: "${q.trim()}" (direction: ${dir})`,
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(12_000),
+    });
+
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const raw = data.choices?.[0]?.message?.content;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as {
+      lemma?: string;
+      article?: "der" | "die" | "das" | null;
+      pos?: WordEnrichment["pos"];
+      cefr?: WordEnrichment["cefr"];
+      translationUz?: string;
+      ipa?: string | null;
+      plural?: string | null;
+      examples?: Array<{ de: string; uz: string }>;
+      collocations?: Array<{ de: string; uz: string }>;
+      synonyms?: string[];
+      memoryTipUz?: string;
+    };
+    if (!parsed.lemma || !parsed.translationUz) return null;
+
+    const article =
+      parsed.article === "der" || parsed.article === "die" || parsed.article === "das"
+        ? parsed.article
+        : null;
+
+    const built: RichSearchResult = {
+      id: `ai-${parsed.lemma.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, "-")}`,
+      lemma: parsed.lemma,
+      article,
+      pos: parsed.pos ?? (article ? "Ot (Nomen)" : "Ibora (Ausdruck)"),
+      cefr: parsed.cefr ?? "A2",
+      translationUz: parsed.translationUz,
+      translationRu: null,
+      translationEn: null,
+      ipa: parsed.ipa ?? null,
+      plural: parsed.plural ?? null,
+      frequencyRank: 999,
+      audioUrl: null,
+      score: 950,
+      matchType: "exact",
+      examples: Array.isArray(parsed.examples) ? parsed.examples.slice(0, 2) : [],
+      collocations: Array.isArray(parsed.collocations)
+        ? parsed.collocations.slice(0, 3)
+        : [],
+      synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms.slice(0, 3) : [],
+      antonyms: [],
+      declension: buildDeclension(parsed.lemma, article ?? undefined),
+      memoryTipUz:
+        parsed.memoryTipUz ??
+        `“${parsed.lemma}” so‘zini misol gap ichida ovoz chiqarib takrorlang.`,
+    };
+
+    if (aiSearchCache.size >= MAX_AI_SEARCH_CACHE) {
+      const oldest = aiSearchCache.keys().next().value;
+      if (oldest) aiSearchCache.delete(oldest);
+    }
+    aiSearchCache.set(cacheKey, built);
+    return built;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(request: NextRequest) {
   const started = performance.now();
   const parsed = querySchema.safeParse({
@@ -386,10 +491,22 @@ export async function GET(request: NextRequest) {
     limit,
   );
 
+  let finalResults = results.map(enrichResult);
+  let source: "local" | "openai" = "local";
+
+  if (finalResults.length === 0) {
+    const aiHit = await lookupMissingWordViaOpenAi(q, direction);
+    if (aiHit) {
+      finalResults = [aiHit];
+      source = "openai";
+    }
+  }
+
   return NextResponse.json({
     query: q,
     direction,
-    results: results.map(enrichResult),
+    source,
+    results: finalResults,
     tookMs: Math.round((performance.now() - started) * 100) / 100,
   });
 }
