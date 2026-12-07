@@ -1,4 +1,6 @@
+import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { PANEL_ENTERED_COOKIE } from "@/lib/auth/panel-gate";
 import { jsonError, sameOrigin, rateLimit } from "@/lib/auth/http";
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return jsonError("origin", 403);
@@ -11,7 +13,9 @@ export async function POST(request: Request) {
       console.warn("auth_logout_failed", { code: error.code ?? "auth", status: error.status ?? 0 });
       return jsonError("auth", 400);
     }
-    return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+    const res = NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+    res.cookies.set(PANEL_ENTERED_COOKIE, "", { path: "/", maxAge: 0 });
+    return res;
   } catch {
     return jsonError("unavailable", 503);
   }

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLearning } from "@/components/learning/provider";
+import { markPanelEntered } from "@/lib/auth/panel-gate";
 
 interface TgSafeAreaInset {
   top?: number;
@@ -71,6 +72,7 @@ export function TelegramMiniAppProvider() {
     if (!isInsideTelegram) return;
 
     try {
+      markPanelEntered();
       tg.ready?.();
       tg.expand?.();
       tg.disableVerticalSwipes?.();

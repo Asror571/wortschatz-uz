@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { PANEL_ENTERED_COOKIE } from "@/lib/auth/panel-gate";
 import { appOrigin, jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 
 export async function POST(request: Request) {
@@ -10,10 +11,12 @@ export async function POST(request: Request) {
     }
     const client = await createClient();
     await client.auth.signOut({ scope: "local" });
-    return NextResponse.json(
+    const res = NextResponse.json(
       { ok: true },
       { headers: { "Cache-Control": "no-store" } },
     );
+    res.cookies.set(PANEL_ENTERED_COOKIE, "", { path: "/", maxAge: 0 });
+    return res;
   } catch {
     return jsonError("unavailable", 503);
   }
@@ -26,5 +29,7 @@ export async function GET() {
   } catch {
     // Still redirect cleanly to /login
   }
-  return NextResponse.redirect(`${appOrigin()}/login`);
+  const res = NextResponse.redirect(`${appOrigin()}/login`);
+  res.cookies.set(PANEL_ENTERED_COOKIE, "", { path: "/", maxAge: 0 });
+  return res;
 }

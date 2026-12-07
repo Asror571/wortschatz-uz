@@ -13,6 +13,7 @@ import {
 } from "@/components/lummeo";
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
 import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
+import { markPanelEntered } from "@/lib/auth/panel-gate";
 
 export function CleanHome() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export function CleanHome() {
   const [lessonsDone, setLessonsDone] = useState(0);
 
   useEffect(() => {
+    markPanelEntered();
     queueMicrotask(() => {
       setSavedCount(loadSavedSearchWords().length);
       setLessonsDone(Object.keys(loadRoadmapProgress()).length);

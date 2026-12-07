@@ -18,6 +18,7 @@ import { defaults, type OnboardingInput } from "@/lib/onboarding/schema";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { loadA0Progress, saveA0Progress } from "@/lib/a0/srs-queue";
 import { loadGuestSnapshot, saveGuestSnapshot } from "@/lib/auth/guest-merge";
+import { markPanelEntered } from "@/lib/auth/panel-gate";
 import { trackEvent } from "@/lib/analytics/events";
 
 type OnboardingLevel = "A0" | "A1" | "A2" | "B1" | "B2" | "placement";
@@ -196,6 +197,7 @@ export function OnboardingFlow() {
   async function finish(overrideRoute?: string) {
     if (busy) return;
     setBusy(true);
+    markPanelEntered();
     await persistAnswers();
 
     if (overrideRoute) {
@@ -214,6 +216,7 @@ export function OnboardingFlow() {
 
   async function startSocial(provider: "google" | "apple") {
     setBusy(true);
+    markPanelEntered();
     await persistAnswers();
     try {
       const res = await fetch(`/auth/social/${provider}`, {

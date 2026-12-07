@@ -577,6 +577,12 @@ export function Shell({
                   <Icon name="chart" className="size-4" />
                   <span>Statistika</span>
                 </Link>
+                <Link
+                  href="/welcome"
+                  className="inline-flex items-center gap-1.5 font-medium hover:text-primary transition-colors"
+                >
+                  <span>Tanishtiruv</span>
+                </Link>
               </div>
               <span className="tabular-nums">
                 {packLevels ? `${packLevels} · ` : ""}DE / UZ

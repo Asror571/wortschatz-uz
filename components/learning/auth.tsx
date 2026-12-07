@@ -12,6 +12,7 @@ import { EmailAuth } from "./email-auth";
 import { PhoneOtpAuth } from "./phone-otp-auth";
 import { AuthFrame, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
+import { clearPanelEntered, markPanelEntered } from "@/lib/auth/panel-gate";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 
@@ -56,6 +57,7 @@ export function Login({
           body: JSON.stringify({ initData: tgInitData }),
         });
         if (!webAppRes.ok) throw new Error("webapp_auth");
+        markPanelEntered();
         window.location.assign("/");
         return;
       }
@@ -65,6 +67,7 @@ export function Login({
         body: JSON.stringify({ intent }),
       });
       if (!response.ok) throw new Error("auth");
+      markPanelEntered();
       const raw: unknown = await response.json();
       window.location.assign(z.object({ url: z.url() }).parse(raw).url);
     } catch {
@@ -78,6 +81,7 @@ export function Login({
     try {
       const response = await fetch("/auth/logout", { method: "POST" });
       if (!response.ok) throw new Error("logout");
+      clearPanelEntered();
       window.location.reload();
     } catch {
       setError(true);
@@ -246,7 +250,8 @@ export function Login({
             </Button>
             <PhoneOtpAuth />
             <Link
-              href="/onboarding"
+              href="/app"
+              onClick={() => markPanelEntered()}
               className="flex min-h-12 items-center justify-center rounded-xl border border-[var(--ds-border)] px-4 text-sm font-bold text-[var(--ds-ink)] hover:bg-[var(--ds-pale)]"
             >
               Mehmon sifatida davom etish
@@ -337,6 +342,7 @@ export function AuthComplete() {
   useEffect(() => {
     if (catalog?.user && !started.current) {
       started.current = true;
+      markPanelEntered();
       void Promise.resolve().then(run);
     }
   }); // Runs once after the provider has a verified account.
