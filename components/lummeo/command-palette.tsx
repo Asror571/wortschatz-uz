@@ -20,7 +20,7 @@ const COMMAND_ITEMS: CommandItem[] = [
   { id: "roadmap", title: "Yo‘l xaritasi", subtitle: "A0 → C1 darslar", href: "/roadmap", keywords: "roadmap yol xaritasi dars", icon: "map" },
   { id: "words", title: "So‘zlarim", subtitle: "Saqlangan so‘zlar va kartochkalar", href: "/words", keywords: "my words sozlarim saved flashcards", icon: "cards" },
   { id: "a0", title: "0 dan boshlash (A0)", subtitle: "Alifbo va ilk so‘zlar", href: "/a0", keywords: "a0 alifbo nol boshlangich", icon: "graduation" },
-  { id: "tests", title: "Daraja testi", subtitle: "A1–B2 va daraja aniqlash", href: "/tests", keywords: "tests imtihon cefr placement", icon: "check" },
+  { id: "mock", title: "MOCK", subtitle: "Goethe, telc, CEFR va daraja aniqlash", href: "/mock", keywords: "mock tests imtihon cefr placement ausbildung viza", icon: "target" },
   { id: "ai-essay", title: "AI Insho", subtitle: "Yozish mashqi va tekshiruv", href: "/ai-essay", keywords: "ai essay insho schreiben", icon: "pen" },
   { id: "speaking", title: "Sprechen", subtitle: "Talaffuz va gapirish", href: "/speaking", keywords: "speaking sprechen talaffuz", icon: "mic" },
   { id: "vocabulary", title: "Lug‘at kutubxonasi", subtitle: "Mavzular, Top 3000, Artikllar", href: "/vocabulary", keywords: "vocabulary mavzu kategoriyalar artikl", icon: "book" },

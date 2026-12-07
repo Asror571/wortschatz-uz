@@ -1,3 +1,4 @@
+import { readFileSync } from "fs";
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import {
@@ -104,5 +105,25 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
     expect(svg).toContain("100%");
     expect(svg).toContain("Schreiben");
     expect(svg).toContain("Sprechen");
+  });
+
+  it("unifies all mocks into a standalone MOCK hub (/mock) in navigation and dashboard", () => {
+    const mockPageSrc = readFileSync(
+      new URL("../app/mock/page.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(mockPageSrc).toContain("UnifiedMockHub");
+
+    const shellSrc = readFileSync(
+      new URL("../components/learning/shell.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(shellSrc).toContain('{ href: "/mock", label: "MOCK"');
+
+    const homeSrc = readFileSync(
+      new URL("../components/home/clean-home.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(homeSrc).toContain('href: "/mock"');
   });
 });

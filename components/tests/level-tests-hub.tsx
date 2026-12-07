@@ -395,6 +395,13 @@ export function LevelTestsHub() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/mock"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40"
+                >
+                  <LummeoIcon name="arrowLeft" className="size-3.5" />
+                  MOCK bo‘limi
+                </Link>
                 <LummeoButton
                   variant="amber"
                   onClick={() => {
@@ -431,10 +438,10 @@ export function LevelTestsHub() {
                 ))}
               </div>
               <Link
-                href="/mock-exams"
+                href="/mock"
                 className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
               >
-                Barcha mock to‘plamlar katalogi →
+                Barcha MOCK to‘plamlari →
               </Link>
             </div>
 

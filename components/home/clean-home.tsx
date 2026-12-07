@@ -110,10 +110,10 @@ export function CleanHome() {
               color: "bg-[#FFFBEB] text-[#D97706] dark:bg-[#3F2D16] dark:text-[#FCD34D]",
             },
             {
-              href: "/tests",
-              icon: "check" as const,
-              title: "Daraja testi (A1–B2)",
-              desc: "4 ko‘nikma testi va taxminiy darajangizni aniqlash.",
+              href: "/mock",
+              icon: "target" as const,
+              title: "MOCK Imtihonlar (A1–B2)",
+              desc: "Ausbildung, Viza, to‘liq CEFR 4-ko‘nikma va daraja aniqlash.",
               color: "bg-[#FFF1F3] text-[#E11D48] dark:bg-[#4C0519] dark:text-[#FDA4AF]",
             },
           ].map((item) => (

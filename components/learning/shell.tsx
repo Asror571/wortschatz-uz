@@ -39,7 +39,7 @@ const desktopExtraNavigation: {
   badgeDot?: boolean;
 }[] = [
   { href: "/a0", label: "0 dan boshlash (A0)", icon: "spark" },
-  { href: "/tests", label: "Daraja testi", icon: "check" },
+  { href: "/mock", label: "MOCK", icon: "target", badgeDot: true },
   { href: "/settings", label: "Sozlamalar", icon: "settings" },
 ];
 
@@ -60,8 +60,8 @@ function isTabActive(href: string, path: string): boolean {
     return (
       path === "/games" || path.startsWith("/games/") || path === "/articles"
     );
-  if (href === "/tests")
-    return path.startsWith("/tests") || path.startsWith("/mock-exams");
+  if (href === "/mock")
+    return path.startsWith("/mock") || path.startsWith("/tests");
   if (href === "/stats")
     return path.startsWith("/stats") || path === "/progress";
   if (href === "/settings")
@@ -239,10 +239,10 @@ export function Shell({
         subtitle: "Saqlangan so‘zlar va takrorlash",
       };
     }
-    if (path.startsWith("/tests") || path === "/mock-exams") {
+    if (path.startsWith("/mock") || path.startsWith("/tests")) {
       return {
-        title: "Daraja testi",
-        subtitle: "A1–B2 mashq va diagnostika",
+        title: "MOCK",
+        subtitle: "Goethe · telc · CEFR · Daraja aniqlash",
       };
     }
     if (path.startsWith("/tutor")) {
