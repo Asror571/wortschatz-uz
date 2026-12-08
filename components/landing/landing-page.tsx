@@ -12,7 +12,7 @@ import {
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
 import { useThemeMode } from "@/lib/preferences/use-theme-mode";
 
-type PreviewLevel = "A0" | "A1" | "A2" | "B1" | "B2";
+type PreviewLevel = "A0" | "A1" | "A2" | "B1" | "B2" | "C1";
 type RoleplayKey = "dokonda" | "shifokorda" | "ish_suhbati";
 
 interface LevelShowcase {
@@ -156,6 +156,32 @@ const LEVEL_SHOWCASES: Record<PreviewLevel, LevelShowcase> = {
     nextHref: "/tests",
     ctaLabelUz: "B2 sinovini boshlash",
   },
+  C1: {
+    level: "C1",
+    pose: "trophy",
+    lumiSayUz: "Eng yuqori bosqich! Endi ilmiy, huquqiy va murakkab matnlarni tahlil qilasiz.",
+    titleUz: "Ravon ilmiy, kasbiy va madaniy nutq",
+    badgeUz: "Yo‘l xaritasi bosqichi · Stilistika · Murakkab argument",
+    goalUz:
+      "Universitet ma’ruzalari, ilmiy maqolalar va nozik uslubiy farqlarni bemalol anglab, fikringizni erkin va ravon ifodalash darajasi.",
+    topics: [
+      "Funktionsverbgefüge va rasmiy uslub",
+      "Subjektive Modalverben va taxmin ifodalari",
+      "Murakkab matn tahlili va argumentatsiya",
+      "Partizipialattribute va qisqartirilgan gaplar",
+    ],
+    sampleArticle: "die",
+    sampleWordDe: "die Auseinandersetzung",
+    sampleWordUz: "chuqur muhokama / bahs",
+    sampleSentenceDe:
+      "Eine sachliche Auseinandersetzung mit komplexen Themen fördert das Verständnis.",
+    sampleSentenceUz:
+      "Murakkab mavzularni xolis muhokama qilish tushunishni chuqurlashtiradi.",
+    grammarHintUz:
+      "C1 darajasida fikrni bitta ixcham ot birikmasiga (Nominalstil) jamlash ko‘p uchraydi.",
+    nextHref: "/roadmap",
+    ctaLabelUz: "C1 yo‘lini ko‘rish",
+  },
 };
 
 const ROLEPLAY_PREVIEWS: Record<
@@ -224,9 +250,9 @@ const JOURNEY_STEPS = [
   },
   {
     num: "03",
-    titleUz: "Tushunmaganingizni AI ustozdan so‘rang",
+    titleUz: "Tushunmaganingizni AI Repetitordan so‘rang",
     descUz:
-      "‘Nega bu yerda nicht emas, kein turibdi?’ deb o‘zbekcha yozing — AI ustozimiz o‘zbek tili bilan solishtirib oddiy qilib tushuntirib beradi.",
+      "‘Nega bu yerda nicht emas, kein turibdi?’ deb o‘zbekcha yozing — AI Repetitorimiz o‘zbek tili bilan solishtirib oddiy qilib tushuntirib beradi.",
   },
   {
     num: "04",
@@ -395,7 +421,7 @@ export function LandingPage() {
                   <span className="size-1.5 rounded-full bg-[#F59E0B]" />
                   Yangi
                 </span>
-                <span className="truncate">OpenAI ustoz ulandi · Barchasi bepul</span>
+                <span className="truncate">OpenAI Repetitor ulandi · Barchasi bepul</span>
                 <LummeoIcon name="arrowRight" className="size-3.5 shrink-0 text-[#4338CA] dark:text-[#A5B4FC]" />
               </Link>
 
@@ -411,7 +437,7 @@ export function LandingPage() {
                 <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
                 <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga 5 daqiqalik
-                qisqa darslar, jonli AI ustoz va sinov testlari — bitta joyda.
+                qisqa darslar, jonli AI Repetitor va sinov testlari — bitta joyda.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -570,10 +596,10 @@ export function LandingPage() {
         <section id="darajalar" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
-              A0 → B2 Yo‘l xaritasi
+              A0 → C1 Yo‘l xaritasi · MOCK A1–B2
             </span>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Qaysi darajadan boshlaymiz? 0 dan B2 gacha aniq yo‘l.
+              Qaysi darajadan boshlaymiz? 0 dan C1 gacha aniq yo‘l.
             </h2>
             <p className="text-sm leading-6 text-[#565472] sm:text-base dark:text-[#A5A3C6]">
               O‘zingizga mos darajani bosing — ichida aynan nimalarni o‘rganishingizni ko‘ring.
@@ -581,7 +607,7 @@ export function LandingPage() {
           </div>
 
           <div className="mt-7 flex flex-wrap gap-2">
-            {(["A0", "A1", "A2", "B1", "B2"] as const).map((lv) => {
+            {(["A0", "A1", "A2", "B1", "B2", "C1"] as const).map((lv) => {
               const active = selectedLevel === lv;
               return (
                 <button
@@ -730,7 +756,7 @@ export function LandingPage() {
                   OpenAI gpt-4o-mini asosida
                 </span>
                 <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-                  Tushunmagan joyingizni so‘raydigan sabrli AI ustoz — 24/7 yoningizda
+                  Tushunmagan joyingizni so‘raydigan sabrli AI Repetitor — 24/7 yoningizda
                 </h2>
                 <p className="text-sm leading-6 text-white/80 sm:text-base">
                   Qoida chalkash tuyuldimi? O‘zbekcha yozib so‘rang yoki do‘kon,
@@ -1064,7 +1090,7 @@ export function LandingPage() {
               </span>
             </div>
             <p className="text-xs leading-5 text-[#565472] dark:text-[#A5A3C6]">
-              O‘zbekistonliklar uchun nemis tilini noldan B2 gacha o‘rgatuvchi
+              O‘zbekistonliklar uchun nemis tilini noldan C1 gacha o‘rgatuvchi
               bepul platforma.
             </p>
           </div>
