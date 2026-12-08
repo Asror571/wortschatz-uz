@@ -98,20 +98,17 @@ export function PlacementTestClient() {
         <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 shadow-sm sm:p-7">
           {!result && currentQuestion ? (
             <div className="space-y-5">
-              <div className="flex items-center justify-between text-xs font-extrabold">
+              <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-[var(--lm-primary)]">
-                  <LummeoIcon name="compass" className="size-3.5" />
-                  Darajamni aniqlash ·{" "}
                   <LummeoIcon
                     name={currentQuestion.skill === "lesen" ? "book" : "headphones"}
                     className="size-3.5"
                   />
                   {currentQuestion.skill === "lesen" ? "Lesen" : "Hören"}
                 </span>
-                <span className="text-[var(--lm-ink-muted)]">Moslashuvchan test</span>
               </div>
 
-              <h1 className="font-display text-lg font-black text-[var(--lm-ink)] sm:text-xl">
+              <h1 className="font-display text-lg font-bold text-[var(--lm-ink)] sm:text-xl">
                 {currentQuestion.promptUz}
               </h1>
 

@@ -242,7 +242,7 @@ export function Shell({
     if (path.startsWith("/mock") || path.startsWith("/tests")) {
       return {
         title: "MOCK",
-        subtitle: "Goethe · telc · CEFR · Daraja aniqlash",
+        subtitle: "A1–B2 mock testlar",
       };
     }
     if (path.startsWith("/tutor")) {

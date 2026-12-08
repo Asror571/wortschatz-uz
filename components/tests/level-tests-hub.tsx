@@ -382,32 +382,28 @@ export function LevelTestsHub() {
         {/* 1. TESTS HOME */}
         {mode === "home" && (
           <>
-            <section className="relative overflow-hidden rounded-[26px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-lg sm:p-7">
+            <section className="relative overflow-hidden rounded-[26px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-lg sm:p-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-[#F59E0B]/15 blur-3xl"
+                className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full bg-[#F59E0B]/15 blur-3xl"
               />
-              <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
-                <div className="max-w-2xl space-y-2">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-2">
                   <div className="flex items-center gap-2.5">
                     <Link
                       href="/mock"
-                      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-[11px] font-extrabold text-white hover:bg-white/20 transition-colors"
+                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
                     >
                       <LummeoIcon name="arrowLeft" className="size-3.5" />
-                      MOCK bo‘limi
+                      MOCK
                     </Link>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#FFE29A]">
-                      <BrandMark className="size-4" />
-                      TEZKOR MARAFON
-                    </span>
+                    <BrandMark className="size-5 shrink-0" />
                   </div>
-                  <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     Sinov testlari (A1–B2)
                   </h1>
-                  <p className="text-xs leading-5 text-white/80 sm:text-sm">
-                    Goethe / ÖSD / telc formatidan ilhomlangan mustaqil taymerli
-                    mashq testlari va zaif mavzular diagnostikasi
+                  <p className="text-sm font-normal text-white/80">
+                    4 ko‘nikma · taymerli tahlil
                   </p>
                 </div>
 
@@ -419,19 +415,19 @@ export function LevelTestsHub() {
                       setPlacementResult(null);
                       setMode("placement");
                     }}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-extrabold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
                   >
                     <LummeoIcon name="compass" className="size-4 text-[#FFE29A]" />
-                    Daraja aniqlash testi
+                    Daraja testi
                   </button>
                   <button
                     type="button"
                     onClick={() =>
                       startTest(["hoeren", "lesen", "schreiben", "sprechen"])
                     }
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#171449] shadow-md hover:bg-[#FFE29A] transition-colors cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-[#171449] shadow-md hover:bg-[#FFE29A] transition-colors cursor-pointer"
                   >
-                    To‘liq mock test ({selectedLevel})
+                    To‘liq mock ({selectedLevel})
                     <LummeoIcon name="arrowRight" className="size-4" />
                   </button>
                 </div>
@@ -447,19 +443,19 @@ export function LevelTestsHub() {
                     selected={selectedLevel === lv}
                     onClick={() => setSelectedLevel(lv)}
                   >
-                    {lv} daraja
+                    {lv}
                   </Chip>
                 ))}
               </div>
               <Link
-                href="/mock"
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
+                href="/tests/cefr"
+                className="text-xs font-semibold text-[var(--lm-primary)] hover:underline"
               >
-                Barcha MOCK to‘plamlari →
+                CEFR 25+ →
               </Link>
             </div>
 
-            {/* Uzbek-Tailored Scenario Pack Selector */}
+            {/* Scenario Pack Selector */}
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {MOCK_PACK_LIST.map((pack) => {
                 const active = selectedPack === pack.id;
@@ -475,41 +471,25 @@ export function LevelTestsHub() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[var(--lm-primary)]">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lm-primary)]">
                         <LummeoIcon name={pack.icon} className="size-3.5" />
-                        {pack.badgeUz}
-                      </span>
-                      <span className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--lm-ink-muted)]">
                         {pack.objectivePerLevel} savol
                       </span>
                     </div>
-                    <h2 className="mt-1.5 font-display text-sm font-extrabold text-[var(--lm-ink)]">
+                    <h2 className="mt-2 font-display text-sm font-bold text-[var(--lm-ink)]">
                       {pack.titleUz}
                     </h2>
-                    <p className="mt-1 text-xs leading-4 text-[var(--lm-ink-secondary)]">
-                      {pack.subtitleUz}
-                    </p>
                   </button>
                 );
               })}
             </div>
 
-            {/* Official Format Guide Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-3 text-xs">
-              <div>
-                <span className="font-extrabold text-[var(--lm-ink)]">
-                  {levelFormatGuide.examsUz}:
-                </span>{" "}
-                <span className="text-[var(--lm-ink-secondary)]">
-                  {levelFormatGuide.timingUz} · {levelFormatGuide.passRuleUz}
-                </span>
-              </div>
-              <Link
-                href={`/tests/cefr`}
-                className="font-extrabold text-[var(--lm-primary)] hover:underline shrink-0"
-              >
-                To‘liq 25+ savolli CEFR to‘plamlar →
-              </Link>
+            {/* Official Format Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-2.5 text-xs text-[var(--lm-ink-secondary)]">
+              <span className="font-semibold text-[var(--lm-ink)]">
+                {levelFormatGuide.examsUz}
+              </span>
+              <span>{levelFormatGuide.passRuleUz}</span>
             </div>
 
             {/* 4 Skill Cards */}
@@ -519,30 +499,26 @@ export function LevelTestsHub() {
                   {
                     id: "hoeren" as const,
                     icon: "headphones" as const,
-                    title: "Hören (Tinglash)",
-                    meta: `${selectedPack === "all" ? 9 : 3} topshiriq · ${activePackMeta.titleUz} · max 2 marta eshitish`,
-                    desc: `${selectedLevel} daraja (${activePackMeta.targetAudienceUz}) — audio e’lon va suhbatlarni tushunish.`,
+                    title: "Hören",
+                    meta: `${selectedPack === "all" ? 9 : 3} savol · max 2 marta`,
                   },
                   {
                     id: "lesen" as const,
                     icon: "book" as const,
-                    title: "Lesen (O‘qish)",
-                    meta: `${selectedPack === "all" ? 9 : 3} topshiriq · ${activePackMeta.titleUz} · yonma-yon matn`,
-                    desc: `${selectedLevel} daraja — xat, hujjat, e’lon va maqolalardan asosiy ma’noni topish.`,
+                    title: "Lesen",
+                    meta: `${selectedPack === "all" ? 9 : 3} savol · ${activePackMeta.titleUz}`,
                   },
                   {
                     id: "schreiben" as const,
                     icon: "pen" as const,
-                    title: "Schreiben (Yozish)",
-                    meta: `1 yozma vazifa · 6 daqiqa · AI mezonlar`,
-                    desc: `${activeEssayTopic.titleUz} (${activeEssayTopic.targetMinWords}–${activeEssayTopic.targetMaxWords} so‘z).`,
+                    title: "Schreiben",
+                    meta: `1 vazifa · 6 min · ${activeEssayTopic.targetMinWords}–${activeEssayTopic.targetMaxWords} so‘z`,
                   },
                   {
                     id: "sprechen" as const,
                     icon: "mic" as const,
-                    title: "Sprechen (Gapirish)",
-                    meta: `1 og‘zaki vazifa · 4 daqiqa · talaffuz tahlili`,
-                    desc: activeSpeakingTask.situationUz,
+                    title: "Sprechen",
+                    meta: "1 vazifa · 4 min · Talaffuz",
                   },
                 ] as const
               ).map((sk) => (
@@ -554,21 +530,18 @@ export function LevelTestsHub() {
                   <div>
                     <div className="flex items-center justify-between">
                       <span
-                        className="grid size-10 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                        className="grid size-9 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
                         aria-hidden="true"
                       >
-                        <LummeoIcon name={sk.icon} className="size-5" />
+                        <LummeoIcon name={sk.icon} className="size-4" />
                       </span>
                       <Badge tone="indigo">{selectedLevel}</Badge>
                     </div>
-                    <h2 className="mt-2 font-display text-lg font-bold text-[var(--lm-ink)]">
+                    <h2 className="mt-2.5 font-display text-lg font-bold text-[var(--lm-ink)]">
                       {sk.title}
                     </h2>
-                    <p className="text-xs font-semibold text-[var(--lm-ink-muted)]">
+                    <p className="mt-0.5 text-xs text-[var(--lm-ink-muted)]">
                       {sk.meta}
-                    </p>
-                    <p className="mt-1.5 text-xs text-[var(--lm-ink-secondary)]">
-                      {sk.desc}
                     </p>
                   </div>
                   <LummeoButton
@@ -577,7 +550,7 @@ export function LevelTestsHub() {
                     fullWidth
                     onClick={() => startTest([sk.id])}
                   >
-                    Mashqni boshlash
+                    Boshlash
                     <LummeoIcon name="arrowRight" className="size-4" />
                   </LummeoButton>
                 </LummeoCard>

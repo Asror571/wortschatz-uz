@@ -3,7 +3,7 @@ import { PageMetrics } from "@/components/preferences/metrics";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
-import { Geist_Mono, Plus_Jakarta_Sans, Rubik } from "next/font/google";
+import { Geist_Mono, Inter, Outfit } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
@@ -15,18 +15,18 @@ import { TelegramMiniAppProvider } from "@/components/telegram/tma-provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { XpFeedbackOverlay } from "@/components/xp/xp-feedback";
 
-const displayFont = Rubik({
+const displayFont = Outfit({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
   weight: ["500", "600", "700", "800"],
 });
 
-const uiFont = Plus_Jakarta_Sans({
+const uiFont = Inter({
   subsets: ["latin"],
   variable: "--font-ui",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const monoFont = Geist_Mono({
