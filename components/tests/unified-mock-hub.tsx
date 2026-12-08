@@ -293,8 +293,8 @@ export function UnifiedMockHub() {
         </section>
 
         {/* 2. STATION TABS + FILTERS */}
-        <section className="rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-4 shadow-xs sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5">
+        <section className="rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-3.5 shadow-xs sm:p-6 space-y-4 sm:space-y-5">
+          <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5 md:flex-wrap">
             {(
               [
                 { id: "lesen", label: "Lesen", icon: "book" as const },
@@ -310,7 +310,7 @@ export function UnifiedMockHub() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex min-h-[40px] flex-1 basis-auto items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
+                  className={`inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer md:flex-1 sm:text-sm ${
                     active
                       ? "bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
                       : "text-[var(--lm-ink-muted)] hover:bg-[var(--card)] hover:text-[var(--lm-ink)]"
@@ -328,8 +328,8 @@ export function UnifiedMockHub() {
 
           {activeTab !== "full_mock" ? (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="relative flex-1 min-w-[200px]">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                <div className="relative flex-1 min-w-0">
                   <LummeoIcon
                     name="search"
                     className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[var(--lm-ink-muted)]"
@@ -339,37 +339,39 @@ export function UnifiedMockHub() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Qidirish..."
-                    className="min-h-[40px] w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] pl-10 pr-4 text-xs font-medium text-[var(--lm-ink)] outline-none focus:border-[var(--lm-primary)] sm:text-sm"
+                    className="min-h-[42px] w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] pl-10 pr-4 text-xs font-medium text-[var(--lm-ink)] outline-none focus:border-[var(--lm-primary)] sm:text-sm"
                   />
                 </div>
 
-                <select
-                  aria-label="Rejim tanlash"
-                  value={mode}
-                  onChange={(e) => setMode(e.target.value as StationMode)}
-                  className="min-h-[40px] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--lm-ink)]"
-                >
-                  <option value="PRACTICE">Practice</option>
-                  <option value="EXAM">Exam</option>
-                </select>
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                  <select
+                    aria-label="Rejim tanlash"
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value as StationMode)}
+                    className="min-h-[42px] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--lm-ink)]"
+                  >
+                    <option value="PRACTICE">Practice</option>
+                    <option value="EXAM">Exam</option>
+                  </select>
 
-                <select
-                  aria-label="Daraja filtri"
-                  value={levelFilter}
-                  onChange={(e) =>
-                    setLevelFilter(e.target.value as "ALL" | MockExamLevel)
-                  }
-                  className="min-h-[40px] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--lm-ink)]"
-                >
-                  <option value="ALL">Barcha daraja</option>
-                  <option value="A1">A1</option>
-                  <option value="A2">A2</option>
-                  <option value="B1">B1</option>
-                  <option value="B2">B2</option>
-                </select>
+                  <select
+                    aria-label="Daraja filtri"
+                    value={levelFilter}
+                    onChange={(e) =>
+                      setLevelFilter(e.target.value as "ALL" | MockExamLevel)
+                    }
+                    className="min-h-[42px] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--lm-ink)]"
+                  >
+                    <option value="ALL">Barcha daraja</option>
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                  </select>
+                </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:pb-0">
                 {(
                   [
                     { id: "all", label: "Barchasi" },
@@ -387,7 +389,7 @@ export function UnifiedMockHub() {
                       key={pill.id}
                       type="button"
                       onClick={() => setPartFilter(pill.id)}
-                      className={`min-h-[34px] rounded-full border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                         active
                           ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
                           : "border-[var(--line)] bg-[var(--bg)] text-[var(--lm-ink-secondary)] hover:text-[var(--lm-ink)]"

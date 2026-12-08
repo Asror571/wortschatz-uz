@@ -43,6 +43,19 @@ const desktopExtraNavigation: {
   { href: "/settings", label: "Sozlamalar", icon: "settings" },
 ];
 
+const mobileNavigation: {
+  href: string;
+  uzLabel: string;
+  icon: IconName;
+  badgeDot?: boolean;
+}[] = [
+  { href: "/", uzLabel: "Asosiy", icon: "home" },
+  { href: "/search", uzLabel: "Qidirish", icon: "search" },
+  { href: "/roadmap", uzLabel: "Yo‘l xaritasi", icon: "book" },
+  { href: "/words", uzLabel: "So‘zlarim", icon: "cards" },
+  { href: "/mock", uzLabel: "MOCK", icon: "target", badgeDot: true },
+];
+
 function isTabActive(href: string, path: string): boolean {
   if (href === "/") return path === "/" || path === "/tg";
   if (href === "/words")
@@ -422,13 +435,13 @@ export function Shell({
 
       {/* MAIN LAYOUT WRAPPER (Flex-1) */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        {/* TOP HEADER BAR (Breadcrumbs & Global Status Badges) */}
-        <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-md transition-colors">
-          <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
-            {/* Left: Breadcrumbs on Tablet/Desktop, Brand on Mobile */}
-            <div className="flex items-center gap-3 min-w-0">
+        {/* TOP HEADER BAR (Mobile/Mini App Top-Left Profile + Global Badges) */}
+        <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/92 pt-[var(--tma-safe-top,env(safe-area-inset-top))] backdrop-blur-md transition-colors">
+          <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+            {/* Left: Breadcrumbs on Tablet/Desktop, Top-Left Profile Pill + Mark on Mobile/Mini App */}
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="hidden md:flex items-center gap-2 text-sm">
-                <span className="font-extrabold text-[var(--text)]">
+                <span className="font-bold text-[var(--text)]">
                   {breadcrumb.title}
                 </span>
                 <span className="text-[var(--muted)]">/</span>
@@ -437,17 +450,41 @@ export function Shell({
                 </span>
               </div>
 
-              {/* Mobile Brand */}
-              <Link
-                href="/"
-                className="flex items-center md:hidden hover:opacity-90 transition-opacity"
-              >
-                <BrandLogo compact />
-              </Link>
+              {/* Mobile & Telegram Mini App Top-Left Profile Button */}
+              <div className="flex items-center gap-2 md:hidden min-w-0">
+                <Link
+                  href="/profile"
+                  aria-label={`Profil: ${userName}`}
+                  className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border pl-1 pr-2.5 py-1 shadow-xs transition-all active:scale-95 ${
+                    isTabActive("/profile", path)
+                      ? "border-[#4338CA] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                      : "border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:border-[#4338CA]/50"
+                  }`}
+                >
+                  <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-xs font-bold text-white shadow-xs">
+                    {userName.charAt(0).toUpperCase()}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]"
+                    />
+                  </span>
+                  <span className="max-w-[76px] truncate text-xs font-semibold">
+                    {userName === "Mehmon" ? "Profil" : userName.split(" ")[0]}
+                  </span>
+                </Link>
+
+                <Link
+                  href="/"
+                  aria-label="Lummeo"
+                  className="hidden min-[380px]:inline-flex items-center justify-center rounded-xl p-1 hover:opacity-90 transition-opacity"
+                >
+                  <BrandMark className="size-6 shrink-0" />
+                </Link>
+              </div>
             </div>
 
             {/* Right: Command Palette, Badges (Streak, XP, Theme) */}
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               {/* Cmd/Ctrl+K Command Palette Trigger */}
               <button
                 type="button"
@@ -465,7 +502,7 @@ export function Shell({
               {/* Streak Capsule */}
               <Link
                 href="/stats"
-                className="flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-3 py-1.5 text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
+                className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full bg-[var(--amber-soft)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
               >
                 <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
                 <span>{streak} kun</span>
@@ -474,30 +511,30 @@ export function Shell({
               {/* XP Capsule */}
               <Link
                 href="/stats"
-                className="flex shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
+                className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
               >
                 <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
                 <span>{xp.toLocaleString()} XP</span>
               </Link>
 
-              {/* Theme Toggle Button (44x44px) */}
+              {/* Theme Toggle Button */}
               <button
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Rejimni o‘zgartirish (Light / Dark)"
-                className="btn-press flex size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[#4338CA] transition-colors"
+                className="btn-press flex size-10 sm:size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[#4338CA] transition-colors"
               >
                 <Icon
                   name={theme === "dark" ? "sun" : "moon"}
-                  className="size-5"
+                  className="size-4 sm:size-5"
                 />
               </button>
 
-              {/* Mobile Profile Avatar (44x44px) */}
+              {/* Tablet-only Profile Avatar (hidden on <md because Mobile puts it top-left, hidden on lg+ because Sidebar has it) */}
               <Link
                 href="/profile"
                 aria-label={userName}
-                className="lg:hidden flex size-11 items-center justify-center rounded-full bg-[#4338CA] text-white font-black text-sm shadow-xs"
+                className="hidden md:flex lg:hidden size-11 items-center justify-center rounded-full bg-[#4338CA] text-white font-bold text-sm shadow-xs"
               >
                 {userName.charAt(0).toUpperCase()}
               </Link>
@@ -507,10 +544,10 @@ export function Shell({
 
         {/* MAIN CONTENT CONTAINER */}
         <div
-          className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
+          className={`mx-auto w-full px-3.5 sm:px-6 lg:px-8 ${
             immersive
-              ? "py-4 max-w-[900px]"
-              : "py-5 pb-[calc(96px+env(safe-area-inset-bottom))] md:py-8 md:pb-12 max-w-[1440px]"
+              ? "py-4 pb-[calc(24px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] max-w-[900px]"
+              : "py-4 pb-[calc(98px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] md:py-8 md:pb-12 max-w-[1440px]"
           }`}
         >
           {/* Pending merge alert */}
@@ -597,40 +634,52 @@ export function Shell({
         </div>
       </div>
 
-      {/* MOBILE FLOATING BOTTOM TAB BAR (Phones < 768px & Telegram Mini App) */}
+      {/* MOBILE FLOATING BOTTOM TAB BAR (Phones < 768px & Telegram Mini App — Dedicated MOCK button) */}
       {!immersive && (
         <nav
           aria-label={t("navigation")}
-          className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 grid grid-cols-5 gap-1 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-glass)] backdrop-blur-lg p-1.5 md:hidden shadow-[var(--lm-shadow-floating)] touch-manipulation"
+          className="fixed inset-x-3 bottom-[max(10px,var(--tma-safe-bottom,env(safe-area-inset-bottom)))] z-40 grid grid-cols-5 gap-1 rounded-[24px] border border-[var(--line)] bg-[var(--card)]/92 backdrop-blur-xl p-1.5 md:hidden shadow-[var(--lm-shadow-floating)] touch-manipulation"
         >
-          {navigation.map(({ href, uzLabel, icon, badgeDot }) => {
+          {mobileNavigation.map(({ href, uzLabel, icon, badgeDot }) => {
             const active = isTabActive(href, path);
+            const isMock = href === "/mock";
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-1.5 text-[11px] font-bold active:scale-95 transition-all duration-150 ${
+                className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-1.5 text-[10px] sm:text-[11px] font-semibold active:scale-95 transition-all duration-150 ${
                   active
-                    ? "bg-[#4F46E5] text-white shadow-sm"
-                    : "text-[var(--muted)] hover:text-[var(--text)]"
+                    ? isMock
+                      ? "bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-white shadow-md ring-1 ring-[#7C76F0]/40"
+                      : "bg-[#4F46E5] text-white shadow-sm"
+                    : isMock
+                      ? "text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]/60"
+                      : "text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
                 <span className="relative">
-                  <Icon name={icon} className="size-5 shrink-0" />
+                  <Icon
+                    name={icon}
+                    className={`size-5 shrink-0 ${
+                      active && isMock ? "text-[#FFE29A]" : ""
+                    }`}
+                  />
                   {badgeDot && !active && (
-                    <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[#F59E0B]" />
+                    <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]" />
                   )}
                   {href === "/" && due > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-black text-[#17153B]"
+                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#17153B]"
                     >
                       {due > 99 ? "99+" : due}
                     </span>
                   ) : null}
                 </span>
-                <span className="truncate">{uzLabel}</span>
+                <span className={`truncate ${isMock ? "font-bold tracking-wide" : ""}`}>
+                  {uzLabel}
+                </span>
               </Link>
             );
           })}

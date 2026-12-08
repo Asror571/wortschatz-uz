@@ -119,6 +119,8 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
       "utf8",
     );
     expect(shellSrc).toContain('{ href: "/mock", label: "MOCK"');
+    expect(shellSrc).toContain('{ href: "/mock", uzLabel: "MOCK"');
+    expect(shellSrc).toContain('aria-label={`Profil: ${userName}`}');
 
     const homeSrc = readFileSync(
       new URL("../components/home/clean-home.tsx", import.meta.url),
