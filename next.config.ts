@@ -10,6 +10,10 @@ const config = createNextIntlPlugin("./i18n/request.ts")({
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
@@ -17,8 +21,19 @@ const config = createNextIntlPlugin("./i18n/request.ts")({
           },
           {
             key: "Content-Security-Policy",
-            value:
-              "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org https://t.me; base-uri 'self'; object-src 'none'",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' https://telegram.org https://*.posthog.com",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https:",
+              "media-src 'self' data: blob: https:",
+              "font-src 'self' data: https://fonts.gstatic.com",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://us.i.posthog.com https://*.posthog.com https://*.sentry.io wss://*.livekit.cloud https://*.livekit.cloud",
+              "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org https://t.me",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "form-action 'self'",
+            ].join("; "),
           },
         ],
       },

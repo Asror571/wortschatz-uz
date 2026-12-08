@@ -6,6 +6,10 @@ import {
   LlmUnavailableError,
   LlmValidationError,
 } from "@/packages/api-client";
+import {
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 const requestSchema = z.object({
   text: z.string().trim().min(1).max(1500),
@@ -130,6 +134,9 @@ async function buildOfflineFallback(
 }
 
 export async function POST(request: NextRequest) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -146,8 +153,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { text, direction, style } = parsed.data;
-  const userKey =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
+  const userKey = extractClientIp(request);
 
   try {
     const result = await callLlmJson({

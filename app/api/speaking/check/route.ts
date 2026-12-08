@@ -5,6 +5,11 @@ import {
   SPEAKING_TASKS,
 } from "@/lib/speaking/evaluator";
 import { callLlmJson } from "@/packages/api-client";
+import {
+  checkSlidingRateLimit,
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 const speakingRequestSchema = z.object({
   taskId: z.string().trim().min(1).max(80),
@@ -20,6 +25,16 @@ const coachTipSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+  const userKey = extractClientIp(request);
+  if (!checkSlidingRateLimit(`speak-check:${userKey}`, 20, 60_000).allowed) {
+    return NextResponse.json(
+      { error: "Juda ko‘p so‘rov yuborildi. Birozdan so‘ng urinib ko‘ring." },
+      { status: 429 },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -58,8 +73,6 @@ export async function POST(request: NextRequest) {
   let tipsUz = [...result.tipsUz];
 
   if (process.env.OPENAI_API_KEY && result.overallScore < 100) {
-    const userKey =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
     try {
       const sysPrompt =
         effectiveChannel === "audio"

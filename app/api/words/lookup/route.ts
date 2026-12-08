@@ -4,6 +4,11 @@ import {
   findEnrichmentForLemma,
   type WordEnrichment,
 } from "@/lib/search/german-search";
+import {
+  checkSlidingRateLimit,
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 const querySchema = z.object({
   q: z.string().min(1).max(120),
@@ -44,6 +49,10 @@ function guessArticleRuleUz(word: string): {
 }
 
 export async function POST(request: NextRequest) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba" }, { status: 403 });
+  }
+  const ip = extractClientIp(request);
   try {
     const body = await request.json();
     const parsed = querySchema.safeParse(body);
@@ -64,7 +73,10 @@ export async function POST(request: NextRequest) {
     }
 
     const apiKey = process.env.OPENAI_API_KEY;
-    if (apiKey) {
+    const allowAi =
+      Boolean(apiKey) &&
+      checkSlidingRateLimit(`lookup-ai:${ip}`, 20, 60_000).allowed;
+    if (allowAi && apiKey) {
       try {
         const res = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",

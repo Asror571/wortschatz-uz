@@ -16,6 +16,11 @@ import {
   LlmRateLimitError,
   type TransportFn,
 } from "@/packages/api-client";
+import {
+  checkSlidingRateLimit,
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 const requestSchema = z.object({
   topic_id: z.string().trim().min(1).max(100),
@@ -36,6 +41,10 @@ export async function handleEssayCheckRequest(
   request: NextRequest,
   llmTransport?: TransportFn,
 ) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -75,10 +84,27 @@ export async function handleEssayCheckRequest(
     });
   }
 
-  const userKey =
-    request.headers.get("x-user-id")?.trim() ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "guest";
+  let authUserId: string | null = null;
+  try {
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    authUserId = user?.id ?? null;
+  } catch {
+    // Non-blocking fallback for guest or test context
+  }
+
+  const clientIp = extractClientIp(request);
+  const userKey = authUserId ? `user:${authUserId}` : `ip:${clientIp}`;
+  const burstGuard = checkSlidingRateLimit(`essay-burst:${userKey}`, 10, 60_000);
+  if (!burstGuard.allowed) {
+    return NextResponse.json(
+      { error: "Juda ko‘p so‘rov yuborildi. Birozdan so‘ng qayta urinib ko‘ring." },
+      { status: 429 },
+    );
+  }
 
   // Peek quota BEFORE calling model so failed attempts never waste user's daily quota
   const preQuota = peekDailyEssayQuota(userKey);

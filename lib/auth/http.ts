@@ -56,7 +56,10 @@ export async function rateLimit(
   const admin = createAdmin();
   const ip =
     request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ??
-    "shared";
+    request.headers.get("cf-connecting-ip")?.trim() ??
+    request.headers.get("x-real-ip")?.trim() ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    `ua:${request.headers.get("user-agent") ?? "shared"}`;
   for (const [key, max] of [
     [`global:${scope}`, globalLimit],
     [`${scope}:${createHash("sha256").update(ip).digest("hex")}`, limit],

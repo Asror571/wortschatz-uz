@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import { getSeoWordEntry } from "@/lib/search/german-search";
+import { serializeJsonLd } from "@/lib/security/request";
 
 export async function generateMetadata({
   params,
@@ -46,7 +47,7 @@ export default async function PublicGermanWordSeoPage({
     <Shell>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <article className="mx-auto max-w-[820px] space-y-6 pb-16">
         <nav className="text-xs font-bold text-[var(--muted)]">

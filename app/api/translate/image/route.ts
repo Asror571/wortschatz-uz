@@ -6,13 +6,24 @@ import {
   LlmUnavailableError,
   LlmValidationError,
 } from "@/packages/api-client";
+import {
+  checkSlidingRateLimit,
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
+
+const ALLOWED_IMAGE_DATA_URL_RE =
+  /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 
 const imageRequestSchema = z.object({
   imageDataUrl: z
     .string()
     .min(20)
     .max(6_000_000)
-    .refine((v) => v.startsWith("data:image/"), "Rasm formati noto‘g‘ri"),
+    .refine(
+      (v) => ALLOWED_IMAGE_DATA_URL_RE.test(v),
+      "Faqat JPG, PNG yoki WebP rasm formatiga ruxsat beriladi.",
+    ),
 });
 
 const imageOcrOutputSchema = z.object({
@@ -39,6 +50,16 @@ const imageOcrOutputSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+  const userKey = extractClientIp(request);
+  if (!checkSlidingRateLimit(`ocr-ip:${userKey}`, 10, 60_000).allowed) {
+    return NextResponse.json(
+      { error: "Juda ko‘p rasm yuborildi. Birozdan so‘ng qayta urinib ko‘ring." },
+      { status: 429 },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -53,9 +74,6 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
-
-  const userKey =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
 
   try {
     const result = await callLlmJson({

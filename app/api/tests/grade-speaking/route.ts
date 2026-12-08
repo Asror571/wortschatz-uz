@@ -5,13 +5,19 @@ import {
   gradeSpeakingServer,
   transcribeGermanAudio,
 } from "@/lib/cefr-tests/ai-grader";
+import {
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
+const MAX_AUDIO_BYTES = 8 * 1024 * 1024;
 const levelSchema = z.enum(["A0", "A1", "A2", "B1", "B2", "C1"]);
 
 export async function POST(request: NextRequest) {
-  const subjectKey =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "anonymous";
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+  const subjectKey = extractClientIp(request);
   const rl = checkGradingRateLimit(`speaking:${subjectKey}`);
   if (!rl.allowed) {
     return NextResponse.json(
@@ -42,6 +48,12 @@ export async function POST(request: NextRequest) {
       );
       const audioFile = form.get("audio");
       if (audioFile instanceof File && audioFile.size > 0) {
+        if (audioFile.size > MAX_AUDIO_BYTES) {
+          return NextResponse.json(
+            { error: "Audio fayl hajmi 8 MB dan oshmasligi kerak." },
+            { status: 413 },
+          );
+        }
         const buf = await audioFile.arrayBuffer();
         const whispered = await transcribeGermanAudio(
           buf,

@@ -4,7 +4,10 @@ import { statsSchema } from "@/lib/admin/resources";
 export async function GET(request: Request) {
   try {
     const identity = await staffIdentity(request);
-    if (!identity || identity.role !== "admin")
+    if (
+      !identity ||
+      (identity.role !== "admin" && identity.role !== "super_admin")
+    )
       return jsonError("forbidden", 403);
     const result = await identity.client.rpc("admin_content_stats");
     if (result.error) throw Error();

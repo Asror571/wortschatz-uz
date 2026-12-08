@@ -12,6 +12,11 @@ import {
   type TutorScenario,
 } from "@/lib/tutor/tutor-engine";
 
+import {
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
+
 const requestSchema = z.object({
   scenario: z
     .enum(["grammar_qa", "dokonda", "shifokorda", "ish_suhbati"])
@@ -142,8 +147,10 @@ async function askOpenAiOrClaude(
 }
 
 export async function POST(request: NextRequest) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon-local";
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+  const ip = extractClientIp(request);
 
   const guard = checkTutorRateGuard(ip);
   if (!guard.allowed) {

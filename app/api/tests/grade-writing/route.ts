@@ -4,6 +4,10 @@ import {
   checkGradingRateLimit,
   gradeWritingServer,
 } from "@/lib/cefr-tests/ai-grader";
+import {
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 const bodySchema = z.object({
   level: z.enum(["A0", "A1", "A2", "B1", "B2", "C1"]),
@@ -14,9 +18,10 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  const subjectKey =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "anonymous";
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+  }
+  const subjectKey = extractClientIp(request);
   const rl = checkGradingRateLimit(`writing:${subjectKey}`);
   if (!rl.allowed) {
     return NextResponse.json(

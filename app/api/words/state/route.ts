@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 
 const actionSchema = z.discriminatedUnion("action", [
   z.object({
@@ -30,6 +31,7 @@ const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function POST(request: NextRequest) {
+  if (!sameOrigin(request)) return jsonError("origin", 403);
   let body: unknown;
   try {
     body = await request.json();
@@ -54,6 +56,9 @@ export async function POST(request: NextRequest) {
     if (!user || !UUID_RE.test(parsed.data.wordId)) {
       // Guest mode or curated non-UUID word: client persists locally and merges on sign-up
       return NextResponse.json({ ok: true, persisted: "local" });
+    }
+    if (!(await rateLimit(request, `word-state:${user.id}`, 60))) {
+      return jsonError("rateLimit", 429);
     }
 
     if (parsed.data.action === "save") {

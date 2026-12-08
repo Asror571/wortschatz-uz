@@ -71,7 +71,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return jsonError("origin", 403);
-  if (!(await rateLimit(request, "admin-auth", 20))) {
+  if (!(await rateLimit(request, "admin-auth", 8))) {
     return jsonError("rateLimit", 429);
   }
 
@@ -97,6 +97,7 @@ export async function POST(request: Request) {
     }
 
     if (!verifyAdminAccessCode(parsed.data.accessCode)) {
+      console.warn("admin_auth_failed", { mode: "passcode" });
       return NextResponse.json(
         { error: "Admin kirish kaliti noto‘g‘ri." },
         { status: 401 },
@@ -140,6 +141,7 @@ export async function POST(request: Request) {
     });
 
     if (error || !data.user) {
+      console.warn("admin_auth_failed", { mode: "password" });
       return NextResponse.json(
         { error: "Email yoki parol noto‘g‘ri." },
         { status: 401 },
@@ -208,10 +210,12 @@ export async function DELETE(request: Request) {
   } catch {
     // ignore
   }
+  const secure = new URL(request.url).protocol === "https:";
   const res = NextResponse.json({ ok: true });
   res.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
+    secure,
     path: "/",
     maxAge: 0,
   });

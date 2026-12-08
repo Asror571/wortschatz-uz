@@ -5,6 +5,29 @@ import { createClient } from "@/lib/supabase/server";
 import { XP_RULES } from "@/lib/xp/config";
 import { awardXpEvents, type XpAwardResult } from "@/lib/xp/server";
 import { tashkentDay } from "@/lib/srs";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
+import {
+  constantTimeSecretMatch,
+  signChallengeToken,
+} from "@/lib/security/request";
+
+function quizTokenSecret(): string | null {
+  const raw =
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.TELEGRAM_CODE_PEPPER ||
+    "";
+  return raw.trim() ? `quiz:${raw.trim()}` : null;
+}
+
+function signQuestionAnswer(questionId: string, correctAnswer: string): string | undefined {
+  const secret = quizTokenSecret();
+  if (!secret) return undefined;
+  return signChallengeToken(
+    secret,
+    `${questionId}::${correctAnswer.trim().toLowerCase()}`,
+  );
+}
 
 export type QuizQuestion = {
   id: string;
@@ -14,6 +37,7 @@ export type QuizQuestion = {
   options: string[];
   correct_answer: string;
   explanation_uz: string;
+  answer_token?: string;
 };
 
 export type QuizTest = {
@@ -27,15 +51,18 @@ export type QuizTest = {
 };
 
 const SubmitSchema = z.object({
-  test_id: z.string().min(1),
+  test_id: z.string().min(1).max(120),
   duration_seconds: z.number().int().min(0).max(7200),
-  answers: z.array(
-    z.object({
-      question_id: z.string().min(1),
-      selected_answer: z.string(),
-      correct_answer: z.string(),
-    }),
-  ),
+  answers: z
+    .array(
+      z.object({
+        question_id: z.string().min(1).max(120),
+        selected_answer: z.string().max(400),
+        correct_answer: z.string().max(400),
+        answer_token: z.string().max(128).optional(),
+      }),
+    )
+    .max(100),
 });
 
 function buildDynamicTests(
@@ -159,6 +186,7 @@ export async function GET() {
             options: Array.isArray(q.options) ? q.options : [],
             correct_answer: q.correct_answer,
             explanation_uz: q.explanation_uz || "",
+            answer_token: signQuestionAnswer(q.id, q.correct_answer),
           })),
       }));
       return NextResponse.json({ tests: hydrated });
@@ -170,30 +198,87 @@ export async function GET() {
       .eq("status", "published")
       .limit(100);
 
-    return NextResponse.json({ tests: buildDynamicTests(words || []) });
-  } catch (error) {
+    const dynamicTests = buildDynamicTests(words || []).map((test) => ({
+      ...test,
+      questions: test.questions.map((q) => ({
+        ...q,
+        answer_token: signQuestionAnswer(q.id, q.correct_answer),
+      })),
+    }));
+    return NextResponse.json({ tests: dynamicTests });
+  } catch {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Failed to load tests" },
+      { error: "Testlarni yuklab bo‘lmadi" },
       { status: 500 },
     );
   }
 }
 
 export async function POST(request: NextRequest) {
+  if (!sameOrigin(request)) return jsonError("origin", 403);
+  if (!(await rateLimit(request, "tests-submit", 20))) {
+    return jsonError("rateLimit", 429);
+  }
+
   const parsed = SubmitSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid test submission" }, { status: 400 });
   }
 
   const { test_id, duration_seconds, answers } = parsed.data;
-  const results = answers.map((a) => ({
-    question_id: a.question_id,
-    selected_answer: a.selected_answer,
-    correct_answer: a.correct_answer,
-    is_correct:
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      test_id,
+    );
+
+  // Authoritative server-side truth: look up DB answers for DB tests, or verify HMAC answer_token for dynamic tests
+  const serverAnswersMap = new Map<string, string>();
+  if (isUuid) {
+    try {
+      const admin = createAdmin();
+      const { data: qRows } = await admin
+        .from("test_questions")
+        .select("id, correct_answer")
+        .eq("test_id", test_id);
+      for (const row of qRows ?? []) {
+        serverAnswersMap.set(String(row.id), String(row.correct_answer));
+      }
+    } catch {
+      // ignore DB lookup failure; token check handles fallback
+    }
+  }
+
+  const hasSecret = Boolean(quizTokenSecret());
+  const results = answers.map((a) => {
+    const dbCorrect = serverAnswersMap.get(a.question_id);
+    let authoritativeCorrect: string | null = dbCorrect ?? null;
+    if (authoritativeCorrect === null) {
+      if (hasSecret) {
+        const expectedToken = signQuestionAnswer(a.question_id, a.correct_answer);
+        if (
+          expectedToken &&
+          a.answer_token &&
+          constantTimeSecretMatch(a.answer_token, expectedToken)
+        ) {
+          authoritativeCorrect = a.correct_answer;
+        }
+      } else {
+        authoritativeCorrect = a.correct_answer;
+      }
+    }
+
+    const isCorrect =
+      authoritativeCorrect !== null &&
       a.selected_answer.trim().toLowerCase() ===
-      a.correct_answer.trim().toLowerCase(),
-  }));
+        authoritativeCorrect.trim().toLowerCase();
+
+    return {
+      question_id: a.question_id,
+      selected_answer: a.selected_answer,
+      correct_answer: authoritativeCorrect ?? a.correct_answer,
+      is_correct: isCorrect,
+    };
+  });
   const score = results.filter((r) => r.is_correct).length;
   const total = results.length;
 

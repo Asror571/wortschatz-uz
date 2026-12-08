@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/learning/server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { sameOrigin, jsonError, rateLimit } from "@/lib/auth/http";
+import { detectImageMagicMime } from "@/lib/security/request";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const ALLOWED_TYPES: Record<string, string> = {
@@ -29,6 +30,13 @@ export async function POST(request: Request) {
       return jsonError("fileTooLarge", 400);
     }
 
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const detectedMime = detectImageMagicMime(bytes);
+    if (!detectedMime || detectedMime !== file.type) {
+      return jsonError("invalidType", 400);
+    }
+    const verifiedExt = ALLOWED_TYPES[detectedMime];
+
     const admin = createAdmin();
     const { data: existing } = await admin
       .from("users")
@@ -36,11 +44,10 @@ export async function POST(request: Request) {
       .eq("id", user.id)
       .maybeSingle();
 
-    const path = `${user.id}/avatar-${Date.now()}.${ext}`;
-    const bytes = new Uint8Array(await file.arrayBuffer());
+    const path = `${user.id}/avatar-${Date.now()}.${verifiedExt}`;
     const upload = await admin.storage
       .from("avatars")
-      .upload(path, bytes, { contentType: file.type, upsert: true });
+      .upload(path, bytes, { contentType: detectedMime, upsert: true });
 
     if (upload.error) return jsonError("uploadFailed", 500);
 

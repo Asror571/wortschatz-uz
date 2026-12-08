@@ -17,20 +17,29 @@ export interface AdminCookiePayload {
   exp: number;
 }
 
-function adminSigningKey(): string | null {
-  const key =
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ADMIN_ACCESS_CODE ||
-    process.env.ADMIN_PANEL_PASSWORD ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+function adminSigningKey(): Buffer | null {
+  const dedicated = process.env.ADMIN_SESSION_SECRET?.trim();
+  const fallback =
+    process.env.ADMIN_PANEL_PASSWORD?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    (process.env.NODE_ENV !== "production"
+      ? process.env.ADMIN_ACCESS_CODE?.trim()
+      : "") ||
     "";
-  return key.trim() ? key.trim() : null;
+  const raw = dedicated || fallback;
+  if (!raw) return null;
+  // Derive an isolated session-signing key rather than signing directly with a passcode or service key
+  return createHmac("sha256", raw).update("lummeo:admin-session-v1").digest();
 }
 
 export function isPasscodeLoginEnabled(): boolean {
-  const code =
-    process.env.ADMIN_ACCESS_CODE || process.env.ADMIN_PANEL_PASSWORD || "";
-  return code.trim().length >= 4;
+  const code = (
+    process.env.ADMIN_ACCESS_CODE ||
+    process.env.ADMIN_PANEL_PASSWORD ||
+    ""
+  ).trim();
+  const minLength = process.env.NODE_ENV === "production" ? 8 : 4;
+  return code.length >= minLength;
 }
 
 export function verifyAdminAccessCode(candidate: string): boolean {
@@ -40,7 +49,8 @@ export function verifyAdminAccessCode(candidate: string): boolean {
     ""
   ).trim();
   const provided = candidate.trim();
-  if (expected.length < 4 || !provided) return false;
+  const minLength = process.env.NODE_ENV === "production" ? 8 : 4;
+  if (expected.length < minLength || !provided) return false;
   const a = Buffer.from(expected, "utf8");
   const b = Buffer.from(provided, "utf8");
   if (a.length !== b.length) return false;

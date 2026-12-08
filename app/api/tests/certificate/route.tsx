@@ -101,6 +101,8 @@ export async function GET(request: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600, s-maxage=3600",
     },
   });

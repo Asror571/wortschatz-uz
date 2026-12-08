@@ -12,6 +12,7 @@ import {
   type SearchDirectionMode,
   type SearchableWord,
 } from "@/packages/api-client";
+import { checkSlidingRateLimit, extractClientIp } from "@/lib/security/request";
 
 export interface RichSearchResult extends SearchableWord {
   score: number;
@@ -499,10 +500,13 @@ export async function GET(request: NextRequest) {
   let source: "local" | "openai" = "local";
 
   if (finalResults.length === 0) {
-    const aiHit = await lookupMissingWordViaOpenAi(q, direction);
-    if (aiHit) {
-      finalResults = [aiHit];
-      source = "openai";
+    const ip = extractClientIp(request);
+    if (checkSlidingRateLimit(`search-ai:${ip}`, 20, 60_000).allowed) {
+      const aiHit = await lookupMissingWordViaOpenAi(q, direction);
+      if (aiHit) {
+        finalResults = [aiHit];
+        source = "openai";
+      }
     }
   }
 

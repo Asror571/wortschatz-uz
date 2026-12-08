@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { captureServerPostHogEvent } from "@/lib/analytics/posthog-server";
 import { awardXpEvents } from "@/lib/xp/server";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
+import { checkSlidingRateLimit, extractClientIp } from "@/lib/security/request";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -16,14 +18,23 @@ const progressEventSchema = z.object({
   platform: z.enum(["web", "telegram_mini_app"]).optional(),
   score: z.number().int().min(0).max(100),
   stars: z.number().int().min(0).max(3),
-  xpEarned: z.number().int().min(0).max(500),
+  xpEarned: z.number().int().min(0).max(150),
   createdAt: z.string().optional(),
 });
 
-// In-memory idempotency guard for guest/non-DB replays in current worker
+// Bounded in-memory idempotency guard for guest/non-DB replays in current worker
+const MAX_SEEN_EVENTS = 5000;
 const seenClientEvents = new Set<string>();
 
 export async function POST(request: NextRequest) {
+  if (!sameOrigin(request)) {
+    return jsonError("origin", 403);
+  }
+  const ip = extractClientIp(request);
+  if (!checkSlidingRateLimit(`lesson-progress-ip:${ip}`, 30, 60_000).allowed) {
+    return jsonError("rateLimit", 429);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -45,6 +56,10 @@ export async function POST(request: NextRequest) {
   if (seenClientEvents.has(clientEventId)) {
     return NextResponse.json({ ok: true, duplicate: true });
   }
+  if (seenClientEvents.size >= MAX_SEEN_EVENTS) {
+    const oldest = seenClientEvents.values().next().value;
+    if (oldest) seenClientEvents.delete(oldest);
+  }
   seenClientEvents.add(clientEventId);
 
   try {
@@ -55,6 +70,9 @@ export async function POST(request: NextRequest) {
 
     if (!user) {
       return NextResponse.json({ ok: true, persisted: "guest", duplicate: false });
+    }
+    if (!(await rateLimit(request, `lesson-progress:${user.id}`, 20))) {
+      return jsonError("rateLimit", 429);
     }
 
     if (UUID_REGEX.test(lessonId)) {
@@ -82,7 +100,7 @@ export async function POST(request: NextRequest) {
           type: score >= 100 ? "test_perfect" : "test_complete",
           sourceType: "lesson_complete",
           sourceId: clientEventId,
-          amount: Math.min(100, xpEarned),
+          amount: Math.min(60, xpEarned),
         },
       ]);
     }

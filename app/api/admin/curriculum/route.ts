@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { A0_UNITS } from "@/lib/a0/curriculum";
 import { getAllCefrTestSets } from "@/lib/cefr-tests/bank";
+import { staffIdentity } from "@/lib/admin/access";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 
 const statusSchema = z.enum(["draft", "reviewed", "published"]);
 
@@ -69,21 +71,49 @@ const managedItems: ManagedItem[] = [
     })),
 ];
 
-export async function GET() {
-  return NextResponse.json({
-    items: managedItems,
-    counts: {
-      total: managedItems.length,
-      draft: managedItems.filter((i) => i.status === "draft").length,
-      reviewed: managedItems.filter((i) => i.status === "reviewed").length,
-      published: managedItems.filter((i) => i.status === "published").length,
+const patchCurriculumSchema = z.object({
+  id: z.string().min(1).max(120),
+  status: statusSchema.optional(),
+  needsTeacherReview: z.boolean().optional(),
+  audioUrl: z.string().max(500).optional(),
+});
+
+export async function GET(request: NextRequest) {
+  const identity = await staffIdentity(request);
+  if (!identity) return jsonError("forbidden", 403);
+  return NextResponse.json(
+    {
+      items: managedItems,
+      counts: {
+        total: managedItems.length,
+        draft: managedItems.filter((i) => i.status === "draft").length,
+        reviewed: managedItems.filter((i) => i.status === "reviewed").length,
+        published: managedItems.filter((i) => i.status === "published").length,
+      },
     },
-  });
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: NextRequest) {
+  if (!sameOrigin(request)) return jsonError("origin", 403);
+  const identity = await staffIdentity(request);
+  if (
+    !identity ||
+    !["editor", "reviewer", "admin", "super_admin"].includes(identity.role)
+  ) {
+    return jsonError("forbidden", 403);
+  }
+  if (!(await rateLimit(request, `curriculum-post:${identity.user.id}`, 30))) {
+    return jsonError("rateLimit", 429);
+  }
+
   try {
-    const body = await request.json();
+    const rawText = await request.text();
+    if (Buffer.byteLength(rawText, "utf8") > 250_000) {
+      return jsonError("fileTooLarge", 413);
+    }
+    const body = JSON.parse(rawText);
 
     // Bulk JSON import
     if (Array.isArray(body?.items)) {
@@ -115,6 +145,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const requestedStatus = parsed.data.status;
+    if (
+      requestedStatus === "published" &&
+      identity.role !== "admin" &&
+      identity.role !== "super_admin"
+    ) {
+      return jsonError("forbidden", 403);
+    }
+
     const entry: ManagedItem = {
       ...parsed.data,
       id: parsed.data.id ?? `item-${Date.now()}`,
@@ -128,23 +167,39 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!sameOrigin(request)) return jsonError("origin", 403);
+  const identity = await staffIdentity(request);
+  if (
+    !identity ||
+    !["editor", "reviewer", "admin", "super_admin"].includes(identity.role)
+  ) {
+    return jsonError("forbidden", 403);
+  }
+  if (!(await rateLimit(request, `curriculum-patch:${identity.user.id}`, 40))) {
+    return jsonError("rateLimit", 429);
+  }
+
   try {
-    const body = (await request.json()) as {
-      id?: string;
-      status?: string;
-      needsTeacherReview?: boolean;
-      audioUrl?: string;
-    };
-    if (!body.id) {
-      return NextResponse.json({ error: "id majburiy" }, { status: 400 });
+    const parsed = patchCurriculumSchema.safeParse(
+      await request.json().catch(() => null),
+    );
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Noto‘g‘ri so‘rov" }, { status: 400 });
+    }
+    const body = parsed.data;
+    if (
+      body.status === "published" &&
+      identity.role !== "admin" &&
+      identity.role !== "super_admin"
+    ) {
+      return jsonError("forbidden", 403);
     }
     const target = managedItems.find((i) => i.id === body.id);
     if (!target) {
       return NextResponse.json({ error: "Topilmadi" }, { status: 404 });
     }
     if (body.status) {
-      const st = statusSchema.safeParse(body.status);
-      if (st.success) target.status = st.data;
+      target.status = body.status;
     }
     if (typeof body.needsTeacherReview === "boolean") {
       target.needsTeacherReview = body.needsTeacherReview;

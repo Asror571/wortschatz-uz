@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getOrGenerateGermanAudio } from "@/lib/audio/tts-provider";
+import {
+  checkSlidingRateLimit,
+  extractClientIp,
+  hasAllowedBrowserOrigin,
+} from "@/lib/security/request";
 
 export async function GET(request: NextRequest) {
+  if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  const ip = extractClientIp(request);
+  const rl = checkSlidingRateLimit(`tts:${ip}`, 45, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
+  }
+
   const text = request.nextUrl.searchParams.get("text")?.trim() ?? "";
   const speedParam = request.nextUrl.searchParams.get("speed");
   const speed = speedParam === "slow" ? 0.68 : 0.95;

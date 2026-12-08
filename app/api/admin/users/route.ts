@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { staffIdentity } from "@/lib/admin/access";
 import { createAdmin } from "@/lib/supabase/admin";
-import { jsonError, sameOrigin } from "@/lib/auth/http";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 import { tashkentDay } from "@/lib/srs";
 import { levelFromXp } from "@/lib/xp/config";
 import { awardXpEvents } from "@/lib/xp/server";
@@ -634,14 +634,32 @@ export async function PATCH(request: Request) {
   if (!identity || !isAdminRole(identity.role)) {
     return jsonError("forbidden", 403);
   }
+  if (!(await rateLimit(request, `admin-users-patch:${identity.user.id}`, 40))) {
+    return jsonError("rateLimit", 429);
+  }
 
   try {
     const body = patchSchema.parse(await request.json());
     if (body.userId === identity.user.id && body.is_blocked === true) {
       return jsonError("cannot_block_self", 400);
     }
+    if (body.role !== undefined && body.userId === identity.user.id) {
+      return jsonError("cannot_change_own_role", 400);
+    }
 
     const admin = createAdmin();
+    const { data: targetCurrent } = await admin
+      .from("users")
+      .select("role")
+      .eq("id", body.userId)
+      .maybeSingle();
+
+    const targetIsSuper = targetCurrent?.role === "super_admin";
+    const grantingSuper = body.role === "super_admin";
+    if ((targetIsSuper || grantingSuper) && identity.role !== "super_admin") {
+      return jsonError("forbidden", 403);
+    }
+
     const updates: Record<string, unknown> = {};
     if (body.role !== undefined) updates.role = body.role;
     if (body.is_blocked !== undefined) updates.is_blocked = body.is_blocked;

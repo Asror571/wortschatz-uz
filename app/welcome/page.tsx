@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LandingPage } from "@/components/landing/landing-page";
+import { serializeJsonLd } from "@/lib/security/request";
 
 export const metadata: Metadata = {
   title: "Lummeo — O‘zbek tilida eng qulay nemis tili platformasi (100% bepul)",
@@ -38,7 +39,7 @@ export default function WelcomeLandingPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <LandingPage />
     </>

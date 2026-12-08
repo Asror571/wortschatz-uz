@@ -42,6 +42,7 @@ const memoryQueue: ReviewQueueItem[] = (
 ).map((item) => ({ ...item }));
 
 import { staffIdentity } from "@/lib/admin/access";
+import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 
 async function assertAdminOrPilot(request?: Request): Promise<boolean> {
   if (localPilotEnabled()) return true;
@@ -106,9 +107,13 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
-  const allowed = await assertAdminOrPilot();
+  if (!sameOrigin(request)) return jsonError("origin", 403);
+  const allowed = await assertAdminOrPilot(request);
   if (!allowed) {
     return NextResponse.json({ error: "Ruxsat yo‘q" }, { status: 403 });
+  }
+  if (!(await rateLimit(request, "admin-review-queue", 60))) {
+    return jsonError("rateLimit", 429);
   }
 
   const body = await request.json().catch(() => null);

@@ -93,6 +93,7 @@ export function TestsClient() {
               question_id: q.id,
               selected_answer: answersMap[q.id] || "",
               correct_answer: q.correct_answer,
+              ...(q.answer_token ? { answer_token: q.answer_token } : {}),
             })),
           }),
         });
