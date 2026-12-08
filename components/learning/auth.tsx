@@ -32,6 +32,7 @@ export function Login({
   google,
   telegram,
   email = false,
+  emailRegister,
   failed,
   connected,
   botCodeEnabled = false,
@@ -41,6 +42,7 @@ export function Login({
   mode?: "login" | "register";
   nextPath?: string;
   email?: boolean;
+  emailRegister?: boolean;
   google: boolean;
   telegram: boolean;
   failed: boolean;
@@ -342,7 +344,11 @@ export function Login({
             <PhoneOtpAuth />
 
             {email ? (
-              <EmailAuth defaultIntent={mode} canRegister={email} />
+              <EmailAuth
+                defaultIntent={mode}
+                canRegister={emailRegister ?? email}
+                nextPath={resolvedNext}
+              />
             ) : null}
 
             {!google && !telegram ? (
@@ -427,19 +433,43 @@ export function AuthComplete() {
           useJourney.getState().star("guest", id, false);
       }
 
+      let resolvedDest = nextTarget;
+      try {
+        const urlNext = new URLSearchParams(window.location.search).get("next");
+        const storedNext = window.sessionStorage.getItem(AUTH_NEXT_STORAGE_KEY);
+        const candidate = urlNext || storedNext;
+        if (candidate && candidate.startsWith("/") && !candidate.startsWith("//")) {
+          resolvedDest = candidate;
+        }
+      } catch {
+        // ignore storage access issues
+      }
+
       try {
         const onbRes = await fetch("/api/profile/onboarding", { cache: "no-store" });
         if (onbRes.ok) {
           const onb = (await onbRes.json()) as { onboardingCompleted?: boolean };
           if (onb.onboardingCompleted === false) {
-            setNextTarget("/onboarding");
+            resolvedDest = "/onboarding";
           }
         }
       } catch {
         // non-blocking onboarding check
       }
 
+      setNextTarget(resolvedDest);
       setState(complete ? "done" : "deferred");
+
+      if (typeof window !== "undefined") {
+        try {
+          window.sessionStorage.removeItem(AUTH_NEXT_STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        setTimeout(() => {
+          window.location.assign(new URL(resolvedDest, window.location.origin).href);
+        }, 350);
+      }
     } catch {
       trackAnalyticsFailure("auth", "auth_merge_failed");
       setState("error");
@@ -451,6 +481,18 @@ export function AuthComplete() {
       started.current = true;
       markPanelEntered();
       void Promise.resolve().then(run);
+    } else if (status === "unavailable" && !started.current) {
+      started.current = true;
+      void fetch("/api/profile/onboarding", { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<{ authenticated?: boolean; onboardingCompleted?: boolean }>) : null))
+        .then((d) => {
+          if (d?.authenticated) {
+            markPanelEntered();
+            const fallbackDest = d.onboardingCompleted === false ? "/onboarding" : nextTarget;
+            window.location.assign(new URL(fallbackDest, window.location.origin).href);
+          }
+        })
+        .catch(() => undefined);
     }
   }); // Runs once after the provider has a verified account.
 

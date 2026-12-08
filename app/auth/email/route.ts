@@ -92,9 +92,13 @@ export async function POST(request: Request) {
       );
     }
 
-    // Registration always has the same response, including obfuscated existing-user results.
+    // Registration returns signedIn immediately if email confirmation is disabled in Supabase, otherwise confirmation.
+    const status =
+      intent === "register" && !result.data.session
+        ? "confirmation"
+        : "signedIn";
     return Response.json(
-      { status: intent === "register" ? "confirmation" : "signedIn" },
+      { status },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch { return jsonError("unavailable", 503); }

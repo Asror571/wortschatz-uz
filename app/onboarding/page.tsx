@@ -40,7 +40,7 @@ export default async function Page({
 
   try {
     const admin = createAdmin();
-    const [{ data: profile }, { data: uRow }] = await Promise.all([
+    const results = await Promise.all([
       admin
         .from("profiles")
         .select(
@@ -55,10 +55,38 @@ export default async function Page({
         )
         .eq("id", data.user.id)
         .maybeSingle(),
+      admin
+        .from("learning_profiles")
+        .select("completed_at, daily_goal")
+        .eq("user_id", data.user.id)
+        .maybeSingle(),
     ]);
+    let [profileRes, userRes] = results;
+    const lpRes = results[2];
 
+    if (profileRes.error) {
+      profileRes = (await admin
+        .from("profiles")
+        .select(
+          "goal, cefr_level, daily_goal_minutes, reminder_time, onboarding_completed",
+        )
+        .eq("id", data.user.id)
+        .maybeSingle()) as typeof profileRes;
+    }
+    if (userRes.error) {
+      userRes = (await admin
+        .from("users")
+        .select("telegram_id")
+        .eq("id", data.user.id)
+        .maybeSingle()) as typeof userRes;
+    }
+
+    const profile = profileRes.data;
+    const uRow = userRes.data;
     const done = Boolean(
-      uRow?.onboarding_completed_at || profile?.onboarding_completed,
+      uRow?.onboarding_completed_at ||
+        profile?.onboarding_completed ||
+        lpRes.data?.completed_at,
     );
     if (done && params.edit !== "1") {
       redirect("/");

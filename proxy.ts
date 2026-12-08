@@ -105,7 +105,7 @@ export async function proxy(request: NextRequest) {
 
   if (!onboardingCompleted && (!isPublicLearnerRoute(pathname) || pathname === "/" || pathname === "/onboarding")) {
     try {
-      const [{ data: uRow }, { data: pRow }] = await Promise.all([
+      const [uRes, pRes, lpRes] = await Promise.all([
         client
           .from("users")
           .select("onboarding_completed_at")
@@ -116,9 +116,16 @@ export async function proxy(request: NextRequest) {
           .select("onboarding_completed")
           .eq("id", userId)
           .maybeSingle(),
+        client
+          .from("learning_profiles")
+          .select("completed_at")
+          .eq("user_id", userId)
+          .maybeSingle(),
       ]);
       onboardingCompleted = Boolean(
-        uRow?.onboarding_completed_at || pRow?.onboarding_completed,
+        uRes.data?.onboarding_completed_at ||
+          pRes.data?.onboarding_completed ||
+          lpRes.data?.completed_at,
       );
       if (onboardingCompleted) {
         response.cookies.set(ONBOARDING_DONE_COOKIE, userId, {
@@ -169,7 +176,11 @@ export async function proxy(request: NextRequest) {
     void client
       .from("users")
       .update({ last_active_at: new Date().toISOString() })
-      .eq("id", userId);
+      .eq("id", userId)
+      .then(
+        () => undefined,
+        () => undefined,
+      );
   }
 
   response.headers.set("Cache-Control", "private, no-store");

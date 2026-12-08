@@ -302,18 +302,19 @@ export function OnboardingFlow({
     markPanelEntered();
     await persistAnswers();
 
-    if (overrideRoute) {
-      router.push(overrideRoute);
+    const dest = overrideRoute
+      ? overrideRoute
+      : level === "A0"
+        ? "/a0"
+        : level === "placement"
+          ? "/tests/placement"
+          : "/roadmap";
+
+    if (typeof window !== "undefined") {
+      window.location.assign(new URL(dest, window.location.origin).href);
       return;
     }
-
-    if (level === "A0") {
-      router.push("/a0");
-    } else if (level === "placement") {
-      router.push("/tests/placement");
-    } else {
-      router.push("/roadmap");
-    }
+    router.push(dest);
   }
 
   return (

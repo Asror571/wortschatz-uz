@@ -47,7 +47,7 @@ export async function GET() {
     }
 
     const admin = createAdmin();
-    const [{ data: profile }, { data: uRow }] = await Promise.all([
+    const results = await Promise.all([
       admin
         .from("profiles")
         .select(
@@ -62,10 +62,37 @@ export async function GET() {
         )
         .eq("id", user.id)
         .maybeSingle(),
+      admin
+        .from("learning_profiles")
+        .select("purpose, level, daily_goal, completed_at")
+        .eq("user_id", user.id)
+        .maybeSingle(),
     ]);
+    let [profileRes, userRes] = results;
+    const lpRes = results[2];
 
+    // Legacy schema fallback when migration 202612080001 has not been applied yet
+    if (profileRes.error) {
+      profileRes = (await admin
+        .from("profiles")
+        .select("goal, cefr_level, daily_goal_minutes, reminder_time, onboarding_completed")
+        .eq("id", user.id)
+        .maybeSingle()) as typeof profileRes;
+    }
+    if (userRes.error) {
+      userRes = (await admin
+        .from("users")
+        .select("telegram_id")
+        .eq("id", user.id)
+        .maybeSingle()) as typeof userRes;
+    }
+
+    const profile = profileRes.data;
+    const uRow = userRes.data;
     const onboardingCompleted = Boolean(
-      uRow?.onboarding_completed_at || profile?.onboarding_completed,
+      uRow?.onboarding_completed_at ||
+        profile?.onboarding_completed ||
+        lpRes.data?.completed_at,
     );
     const step = Math.min(
       4,
@@ -79,7 +106,9 @@ export async function GET() {
         step,
         goal: profile?.goal ?? "move",
         level: profile?.cefr_level ?? "A0",
-        dailyGoalMinutes: Number(profile?.daily_goal_minutes ?? 10),
+        dailyGoalMinutes: Number(
+          profile?.daily_goal_minutes ?? lpRes.data?.daily_goal ?? 10,
+        ),
         reminderTime: profile?.reminder_time ?? "19:00",
         notificationsEnabled:
           uRow?.notifications_enabled ?? profile?.notifications_enabled ?? true,
@@ -124,26 +153,30 @@ export async function PATCH(request: Request) {
     const nowIso = new Date().toISOString();
     const d = parsed.data;
 
-    await Promise.all([
+    const baseProfilePatch = {
+      id: user.id,
+      ...(d.goal !== undefined ? { goal: d.goal } : {}),
+      ...(d.level !== undefined ? { cefr_level: d.level } : {}),
+      ...(d.daily_goal_minutes !== undefined
+        ? { daily_goal_minutes: d.daily_goal_minutes }
+        : {}),
+      ...(d.reminder_time !== undefined
+        ? { reminder_time: d.reminder_time }
+        : {}),
+      ...(d.theme_mode !== undefined ? { theme_mode: d.theme_mode } : {}),
+      updated_at: nowIso,
+    };
+
+    const [pUpsert] = await Promise.all([
       admin.from("profiles").upsert(
         {
-          id: user.id,
-          ...(d.goal !== undefined ? { goal: d.goal } : {}),
-          ...(d.level !== undefined ? { cefr_level: d.level } : {}),
-          ...(d.daily_goal_minutes !== undefined
-            ? { daily_goal_minutes: d.daily_goal_minutes }
-            : {}),
-          ...(d.reminder_time !== undefined
-            ? { reminder_time: d.reminder_time }
-            : {}),
-          ...(d.theme_mode !== undefined ? { theme_mode: d.theme_mode } : {}),
+          ...baseProfilePatch,
           ...(d.onboarding_step !== undefined
             ? { onboarding_step: d.onboarding_step }
             : {}),
           ...(d.notifications_enabled !== undefined
             ? { notifications_enabled: d.notifications_enabled }
             : {}),
-          updated_at: nowIso,
         },
         { onConflict: "id" },
       ),
@@ -160,6 +193,12 @@ export async function PATCH(request: Request) {
         })
         .eq("id", user.id),
     ]);
+
+    if (pUpsert.error) {
+      await admin
+        .from("profiles")
+        .upsert(baseProfilePatch, { onConflict: "id" });
+    }
 
     return NextResponse.json(
       { ok: true, step: d.onboarding_step ?? null },
@@ -202,20 +241,24 @@ export async function POST(request: Request) {
     const notificationsEnabled =
       parsed.data.notifications_enabled ?? parsed.data.reminder_time !== null;
 
-    const [{ error: profileErr }] = await Promise.all([
+    const baseProfileComplete = {
+      id: user.id,
+      goal: parsed.data.goal,
+      cefr_level: parsed.data.level,
+      daily_goal_minutes: parsed.data.daily_goal_minutes,
+      reminder_time: parsed.data.reminder_time ?? null,
+      theme_mode: parsed.data.theme_mode ?? "system",
+      onboarding_completed: true,
+      updated_at: nowIso,
+    };
+
+    let [{ error: profileErr }] = await Promise.all([
       admin.from("profiles").upsert(
         {
-          id: user.id,
-          goal: parsed.data.goal,
-          cefr_level: parsed.data.level,
-          daily_goal_minutes: parsed.data.daily_goal_minutes,
-          reminder_time: parsed.data.reminder_time ?? null,
-          theme_mode: parsed.data.theme_mode ?? "system",
-          onboarding_completed: true,
+          ...baseProfileComplete,
           onboarding_step: 4,
           onboarding_completed_at: nowIso,
           notifications_enabled: notificationsEnabled,
-          updated_at: nowIso,
         },
         { onConflict: "id" },
       ),
@@ -229,6 +272,14 @@ export async function POST(request: Request) {
         })
         .eq("id", user.id),
     ]);
+
+    // Fallback if new migration columns haven't been run in production DB yet
+    if (profileErr) {
+      const legacyRes = await admin
+        .from("profiles")
+        .upsert(baseProfileComplete, { onConflict: "id" });
+      profileErr = legacyRes.error;
+    }
 
     if (profileErr) {
       return NextResponse.json(

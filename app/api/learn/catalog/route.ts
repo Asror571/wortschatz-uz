@@ -67,7 +67,7 @@ export async function GET() {
             .from("users")
             .select("display_name,settings,auth_provider")
             .eq("id", user.id)
-            .single()
+            .maybeSingle()
         : Promise.resolve({ data: null, error: null }),
       user
         ? client

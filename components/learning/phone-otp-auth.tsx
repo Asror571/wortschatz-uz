@@ -62,6 +62,12 @@ export function PhoneOtpAuth({
       }
       if (onSuccess) {
         onSuccess();
+      } else if (typeof window !== "undefined") {
+        const dest =
+          data.redirectTo && data.redirectTo.startsWith("/")
+            ? data.redirectTo
+            : "/auth/complete";
+        window.location.assign(new URL(dest, window.location.origin).href);
       } else {
         router.push(data.redirectTo || "/auth/complete");
       }

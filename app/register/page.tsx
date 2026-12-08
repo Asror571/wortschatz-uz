@@ -43,7 +43,8 @@ export default async function RegisterPage({
       mode="register"
       nextPath={params.next}
       {...enabledProviders()}
-      email={serverEnv.AUTH_EMAIL_ENABLED === "true"}
+      email={true}
+      emailRegister={serverEnv.AUTH_EMAIL_ENABLED === "true"}
       connected={connectedProviders(data.user?.identities ?? [])}
       failed={!!params.error}
       botCodeEnabled={botCodeEnabled}

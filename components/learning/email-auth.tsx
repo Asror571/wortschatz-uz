@@ -7,9 +7,11 @@ import { emailCredentials, emailForgotSchema } from "@/lib/auth/email";
 export function EmailAuth({
   defaultIntent = "login",
   canRegister = true,
+  nextPath,
 }: {
   defaultIntent?: "login" | "register";
   canRegister?: boolean;
+  nextPath?: string;
 }) {
   const t = useTranslations("Auth");
   const [intent, setIntent] = useState<"login" | "register" | "forgot">(
@@ -71,11 +73,15 @@ export function EmailAuth({
       setPassword("");
       if (intent === "forgot") {
         setMessage("emailResetSent");
-      } else if (intent === "login") {
+      } else if (data.status === "signedIn" || intent === "login") {
+        const safeNextTarget =
+          nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//")
+            ? `/auth/complete?next=${encodeURIComponent(nextPath)}`
+            : "/auth/complete";
         const nextUrl =
           data.redirectTo && data.redirectTo.startsWith("/")
             ? data.redirectTo
-            : "/auth/complete";
+            : safeNextTarget;
         window.location.assign(new URL(nextUrl, window.location.origin).href);
       } else {
         setMessage("emailConfirmation");

@@ -11,7 +11,7 @@ const MAGIC_TTL_MS = 72 * 60 * 60 * 1000;
 export async function isUserOnboardingCompleted(userId: string): Promise<boolean> {
   try {
     const admin = createAdmin();
-    const [{ data: u }, { data: p }] = await Promise.all([
+    const [uRes, pRes, lpRes] = await Promise.all([
       admin
         .from("users")
         .select("onboarding_completed_at")
@@ -22,8 +22,17 @@ export async function isUserOnboardingCompleted(userId: string): Promise<boolean
         .select("onboarding_completed")
         .eq("id", userId)
         .maybeSingle(),
+      admin
+        .from("learning_profiles")
+        .select("completed_at")
+        .eq("user_id", userId)
+        .maybeSingle(),
     ]);
-    return Boolean(u?.onboarding_completed_at || p?.onboarding_completed);
+    return Boolean(
+      uRes.data?.onboarding_completed_at ||
+        pRes.data?.onboarding_completed ||
+        lpRes.data?.completed_at,
+    );
   } catch {
     return false;
   }
