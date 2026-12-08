@@ -126,7 +126,7 @@ export function saveTargetLevel(targetLevel: MockExamLevel): MockStationState {
 
 export function recordMockStationAttempt(
   attempt: Omit<MockStationAttempt, "id" | "completedAt">,
-): MockStationState {
+): MockStationState & { savedOk: boolean } {
   const prev = loadMockStationState();
   const entry: MockStationAttempt = {
     ...attempt,
@@ -137,14 +137,15 @@ export function recordMockStationAttempt(
     ...prev,
     attempts: [entry, ...prev.attempts].slice(0, 40),
   };
+  let savedOk = true;
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(STATION_STORAGE_KEY, JSON.stringify(next));
     } catch {
-      // ignore storage errors
+      savedOk = false;
     }
   }
-  return next;
+  return { ...next, savedOk };
 }
 
 export function buildObjectiveStationSets(

@@ -1,10 +1,84 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { LumiMascot, type LumiPose } from "./lumi-mascot";
 import { LummeoButton } from "./primitives";
 import { LummeoIcon } from "./icons";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function useDialogA11y(
+  open: boolean,
+  onClose: () => void,
+  containerRef: React.RefObject<HTMLDivElement | null>,
+  initialFocusRef?: React.RefObject<HTMLElement | null>,
+) {
+  useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+
+    const previousActive = document.activeElement as HTMLElement | null;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      const target =
+        initialFocusRef?.current ??
+        containerRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ??
+        containerRef.current;
+      target?.focus();
+    }, 10);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && containerRef.current) {
+        const focusables = Array.from(
+          containerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !containerRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !containerRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      if (previousActive && typeof previousActive.focus === "function") {
+        previousActive.focus();
+      }
+    };
+  }, [open, onClose, containerRef, initialFocusRef]);
+}
 
 /* -------------------------------------------------------------------------- */
 /* BottomSheet                                                                */
@@ -14,6 +88,8 @@ export interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
   title?: string;
+  ariaLabel?: string;
+  footer?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }
@@ -22,17 +98,16 @@ export function BottomSheet({
   open,
   onClose,
   title,
+  ariaLabel,
+  footer,
   children,
   className,
 }: BottomSheetProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useDialogA11y(open, onClose, panelRef, closeBtnRef);
 
   if (!open) return null;
 
@@ -40,34 +115,54 @@ export function BottomSheet({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={title ?? "Oyna"}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-[2px]"
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={!title ? ariaLabel ?? "Tafsilotlar" : undefined}
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "w-full max-w-lg rounded-t-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 pb-8 shadow-[var(--lm-shadow-overlay)]",
+          "flex w-full max-w-lg max-h-[min(88dvh,calc(100dvh-16px))] flex-col overflow-hidden rounded-t-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-overlay)] outline-none",
           className,
         )}
       >
-        <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[var(--lm-border-strong)]" />
-        {title ? (
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-bold text-[var(--lm-ink)]">
-              {title}
-            </h2>
+        <div className="shrink-0 px-5 pt-4 pb-2">
+          <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[var(--lm-border-strong)]" />
+          <div className="flex items-center justify-between gap-2">
+            {title ? (
+              <h2
+                id={titleId}
+                className="font-display text-lg font-bold text-[var(--lm-ink)]"
+              >
+                {title}
+              </h2>
+            ) : (
+              <span className="sr-only">{ariaLabel ?? "Tafsilotlar"}</span>
+            )}
             <button
+              ref={closeBtnRef}
               type="button"
               aria-label="Yopish"
               onClick={onClose}
-              className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
+              className="ml-auto grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
             >
               ✕
             </button>
           </div>
-        ) : null}
-        {children}
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
+          {children}
+        </div>
+        {footer ? (
+          <div className="shrink-0 border-t border-[var(--lm-border)] bg-[var(--lm-surface)] px-5 py-3 pb-[max(14px,var(--tma-safe-bottom,env(safe-area-inset-bottom)))]">
+            {footer}
+          </div>
+        ) : (
+          <div className="h-[max(8px,var(--tma-safe-bottom,env(safe-area-inset-bottom)))] shrink-0" />
+        )}
       </div>
     </div>
   );
@@ -96,14 +191,11 @@ export function Modal({
   footer,
   className,
 }: ModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useDialogA11y(open, onClose, panelRef, closeBtnRef);
 
   if (!open) return null;
 
@@ -111,21 +203,23 @@ export function Modal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="lummeo-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+      aria-labelledby={titleId}
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "w-full max-w-md rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-6 shadow-[var(--lm-shadow-overlay)]",
+          "flex w-full max-w-md max-h-[min(88dvh,calc(100dvh-24px))] flex-col overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-overlay)] outline-none sm:p-6",
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex shrink-0 items-start justify-between gap-3">
           <div>
             <h2
-              id="lummeo-modal-title"
+              id={titleId}
               className="font-display text-xl font-bold text-[var(--lm-ink)]"
             >
               {title}
@@ -137,16 +231,21 @@ export function Modal({
             ) : null}
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             aria-label="Yopish"
             onClick={onClose}
-            className="grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
+            className="grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
           >
             ✕
           </button>
         </div>
-        {children ? <div className="mt-4">{children}</div> : null}
-        {footer ? <div className="mt-5 flex justify-end gap-2">{footer}</div> : null}
+        {children ? (
+          <div className="mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {children}
+          </div>
+        ) : null}
+        {footer ? <div className="mt-4 flex shrink-0 justify-end gap-2">{footer}</div> : null}
       </div>
     </div>
   );

@@ -306,7 +306,15 @@ export function QuizActivity({
   const options = useMemo(() => {
     if (!current) return [];
     const dir = mode === "quiz_uz_de" || mode === "quiz_gap_fill" ? "uz_de" : "de_uz";
-    return buildQuizOptions(current.word, words, dir, cursor + 17);
+    return buildQuizOptions(
+      current.word,
+      words,
+      dir,
+      cursor + 17,
+      mode === "quiz_gap_fill"
+        ? { gapSentenceDe: current.word.gapSentenceDe }
+        : undefined,
+    );
   }, [current, words, mode, cursor]);
 
   if (!current) return null;
@@ -419,6 +427,16 @@ export function QuizActivity({
               chosenOption?.isCorrect
                 ? "Ajoyib! To‘g‘ri javob."
                 : `To‘g‘ri javob: ${options.find((o) => o.isCorrect)?.label ?? ""}`
+            }
+            description={
+              mode === "quiz_gap_fill"
+                ? `${(current.word.gapSentenceDe ?? current.word.exampleDe).replace(
+                    "___",
+                    options.find((o) => o.isCorrect)?.label ?? current.word.lemma,
+                  )} — ${current.word.translationUz}${
+                    current.word.article ? ` (${current.word.article} ${current.word.lemma})` : ""
+                  }`
+                : undefined
             }
           />
           <LummeoButton size="lg" fullWidth onClick={advance}>
@@ -598,6 +616,7 @@ export function ArticleGameActivity({
   const [idx, setIdx] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [combo, setCombo] = useState(0);
+  const [untimedMode, setUntimedMode] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(12);
   const [correct, setCorrect] = useState(0);
   const [wrongWordIds, setWrongWordIds] = useState<string[]>([]);
@@ -606,12 +625,12 @@ export function ArticleGameActivity({
   const word = nouns[idx];
 
   useEffect(() => {
-    if (!word || mistakeHint) return;
+    if (!word || mistakeHint || untimedMode) return;
     const t = window.setInterval(() => {
       setSecondsLeft((s) => (s > 1 ? s - 1 : 1));
     }, 1000);
     return () => window.clearInterval(t);
-  }, [word, mistakeHint]);
+  }, [word, mistakeHint, untimedMode]);
 
   if (nouns.length === 0) {
     return (
@@ -660,15 +679,26 @@ export function ArticleGameActivity({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-bold text-[var(--lm-danger)]">
           {"❤️".repeat(Math.max(0, hearts))}
           {"🤍".repeat(Math.max(0, 3 - hearts))}
         </span>
-        <Badge tone="amber">🔥 Combo x{combo}</Badge>
-        <span className="rounded-full border border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] px-3 py-1 font-mono text-xs font-bold text-[var(--lm-primary)]">
-          ⏱ {secondsLeft}s
-        </span>
+        <div className="flex items-center gap-2">
+          <Badge tone="amber">Combo x{combo}</Badge>
+          <button
+            type="button"
+            aria-pressed={untimedMode}
+            onClick={() => setUntimedMode((u) => !u)}
+            className={`min-h-[34px] rounded-full border px-3 text-xs font-bold transition-colors cursor-pointer ${
+              untimedMode
+                ? "border-[var(--lm-success)] bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                : "border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+            }`}
+          >
+            {untimedMode ? "Taymersiz" : `${secondsLeft}s · Taymerni to‘xtatish`}
+          </button>
+        </div>
       </div>
 
       <LummeoCard padding="lg" className="text-center">

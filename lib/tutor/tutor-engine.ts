@@ -4,6 +4,11 @@ export type TutorScenario =
   | "shifokorda"
   | "ish_suhbati";
 
+export interface TutorHistoryTurn {
+  role: "user" | "tutor";
+  text: string;
+}
+
 export interface TutorReply {
   replyDe?: string;
   replyUz?: string;
@@ -135,14 +140,52 @@ export function checkTutorRateGuard(
 /* Built-in Uzbek-Comparative Grammar & Roleplay Engine                       */
 /* -------------------------------------------------------------------------- */
 
+export const VERIFIED_NICHT_KEIN_REPLY: TutorReply = {
+  replyDe:
+    "Ich habe kein Buch. · Ich habe kein Geld. · Das ist nicht gut. · Ich kaufe nicht das Buch, sondern die Zeitung.",
+  explanationUz:
+    "‘kein / keine’ odatda noaniq artiklli (ein/eine) yoki artiklsiz ot birikmasini — sanaladigan ham, sanalmaydigan ham (masalan: kein Buch, kein Geld, keine Zeit) — inkor qiladi. ‘nicht’ esa fe’lni, sifatni (‘Das ist nicht gut’) yoki aniq artiklli otni (‘nicht das Buch, sondern die Zeitung’) inkor qiladi.",
+};
+
+/**
+ * Returns vetted Uzbek-German grammar explanations for core starter questions
+ * and guards against self-contradictory claims (such as saying "kein is only for countable nouns").
+ */
+export function getVerifiedStarterGrammarReply(rawMessage: string): TutorReply | null {
+  const lower = rawMessage.trim().toLowerCase();
+  if (lower.includes("nicht") && lower.includes("kein")) {
+    return VERIFIED_NICHT_KEIN_REPLY;
+  }
+  return null;
+}
+
+export function sanitizeTutorGrammarReply(
+  reply: TutorReply,
+  question: string,
+): TutorReply {
+  const exp = (reply.explanationUz ?? "").toLowerCase();
+  if (
+    (question.toLowerCase().includes("kein") || exp.includes("kein")) &&
+    (/kein[^.\n]{0,40}faqat\s+sanaladigan/i.test(exp) ||
+      /faqat\s+sanaladigan[^.\n]{0,40}kein/i.test(exp))
+  ) {
+    return VERIFIED_NICHT_KEIN_REPLY;
+  }
+  return reply;
+}
+
 export function buildOfflineTutorReply(
   scenario: TutorScenario,
   rawMessage: string,
+  history: TutorHistoryTurn[] = [],
 ): TutorReply {
   const msg = rawMessage.trim();
   const lower = msg.toLowerCase();
 
   if (scenario === "grammar_qa") {
+    const starter = getVerifiedStarterGrammarReply(msg);
+    if (starter) return starter;
+
     if (
       lower.includes("die") ||
       lower.includes("der") ||
@@ -171,11 +214,7 @@ export function buildOfflineTutorReply(
     }
 
     if (lower.includes("nicht") || lower.includes("kein")) {
-      return {
-        replyDe: "Ich habe kein Auto. · Ich komme heute nicht.",
-        explanationUz:
-          "O‘zbek tilida ‘yo‘q’ va ‘-ma / emas’ farqlanganidek, nemis tilida noaniq artiklli (yoki artiklsiz) otlarni inkor qilish uchun ‘kein/keine’ ishlatiladi (‘Ich habe keine Zeit’ — Vaqtim yo‘q). Fe’l, sifat yoki aniq artiklli so‘zlarni inkor qilishda esa ‘nicht’ ishlatiladi (‘Das ist nicht schwer’ — Bu qiyin emas).",
-      };
+      return VERIFIED_NICHT_KEIN_REPLY;
     }
 
     if (lower.includes("nach") || lower.includes("in die")) {
@@ -204,24 +243,49 @@ export function buildOfflineTutorReply(
     : undefined;
 
   if (scenario === "dokonda") {
+    const convoText = `${history.map((h) => h.text).join(" ")} ${msg}`.toLowerCase();
+    const mentionedItems: string[] = [];
+    if (convoText.includes("brot")) mentionedItems.push("Brot");
+    if (convoText.includes("milch")) mentionedItems.push("Milch");
+    if (convoText.includes("apfel") || convoText.includes("äpfel")) mentionedItems.push("Äpfel");
+    if (convoText.includes("käse") || convoText.includes("kase")) mentionedItems.push("Käse");
+    if (convoText.includes("wasser")) mentionedItems.push("Wasser");
+
     const mentionsPay =
       lower.includes("bezahl") ||
       lower.includes("karte") ||
       lower.includes("kostet") ||
-      lower.includes("preis");
-    return mentionsPay
-      ? {
-          replyDe: "Das macht zusammen 4 Euro. Zahlen Sie bar oder mit Karte?",
-          replyUz: "Hammasi bo‘lib 4 yevro bo‘ladi. Naqd to‘laysizmi yoki karta bilan?",
-          explanationUz: "Do‘konda ‘mit Karte, bitte’ (karta bilan) yoki ‘bar’ (naqd) deb javob berishingiz mumkin.",
-          correctionUz,
-        }
-      : {
-          replyDe: "Sehr gerne! Möchten Sie sonst noch etwas? Vielleicht Käse oder Obst?",
-          replyUz: "Bajonidil! Yana biror narsa xohlaysizmi? Balki pishloq yoki meva?",
-          explanationUz: "Xaridni yakunlash uchun ‘Nein danke, das ist alles. Wie viel kostet das?’ deb so‘rab ko‘ring.",
-          correctionUz,
-        };
+      lower.includes("preis") ||
+      lower.includes("das ist alles") ||
+      lower.includes("bar");
+
+    if (mentionsPay) {
+      const itemsLabelDe = mentionedItems.length > 0 ? mentionedItems.join(" und ") : "Ihre Sachen";
+      const priceEuro = Math.max(2, mentionedItems.length * 2 + 1);
+      return {
+        replyDe: `Für ${itemsLabelDe} macht das zusammen ${priceEuro} Euro. Zahlen Sie bar oder mit Karte?`,
+        replyUz: `${itemsLabelDe} uchun hammasi bo‘lib ${priceEuro} yevro bo‘ladi. Naqd to‘laysizmi yoki karta bilan?`,
+        explanationUz: "Kassada ‘Mit Karte, bitte’ (karta bilan) yoki ‘Bar, bitte’ (naqd) deb javob berishingiz mumkin.",
+        correctionUz,
+      };
+    }
+
+    if (lower.includes("kauf") || lower.includes("möchte") || lower.includes("brauche") || mentionedItems.length > 0) {
+      const itemSummary = mentionedItems.length > 0 ? mentionedItems.join(" va ") : "buyurtmangiz";
+      return {
+        replyDe: "Sehr gerne! Ich packe das gleich ein. Möchten Sie sonst noch etwas?",
+        replyUz: `Bajonidil! Hozir ${itemSummary}ni o‘rab beraman. Yana biror narsa xohlaysizmi?`,
+        explanationUz: "Xaridni yakunlash uchun ‘Nein danke, das ist alles. Wie viel kostet das?’ deb so‘rab ko‘ring.",
+        correctionUz,
+      };
+    }
+
+    return {
+      replyDe: "Guten Tag! Möchten Sie heute Obst, Brot oder Milch kaufen?",
+      replyUz: "Xayrli kun! Bugun meva, non yoki sut sotib olmoqchimisiz?",
+      explanationUz: "So‘rash uchun ‘Ich möchte bitte Brot und Milch kaufen’ qolipidan foydalaning.",
+      correctionUz,
+    };
   }
 
   if (scenario === "shifokorda") {

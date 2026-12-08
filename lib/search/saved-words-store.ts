@@ -4,6 +4,7 @@ export interface SavedSearchWord {
   id: string;
   lemma: string;
   article?: "der" | "die" | "das" | null;
+  isPlural?: boolean;
   pos: string;
   cefr: string;
   translationUz: string;

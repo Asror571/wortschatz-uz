@@ -6,11 +6,12 @@ import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import {
   LumiMascot,
-  LummeoButton,
   LummeoCard,
   LummeoIcon,
   SearchField,
 } from "@/components/lummeo";
+import { ALL_ROADMAP_LESSONS, type RoadmapLesson } from "@/lib/roadmap/curriculum";
+import { isLessonPassed } from "@/packages/gamification";
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
 import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
 
@@ -19,11 +20,18 @@ export function CleanHome() {
   const [searchQuery, setSearchQuery] = useState("");
   const [savedCount, setSavedCount] = useState(0);
   const [lessonsDone, setLessonsDone] = useState(0);
+  const [nextLesson, setNextLesson] = useState<RoadmapLesson | null>(null);
 
   useEffect(() => {
     queueMicrotask(() => {
       setSavedCount(loadSavedSearchWords().length);
-      setLessonsDone(Object.keys(loadRoadmapProgress()).length);
+      const progress = loadRoadmapProgress();
+      setLessonsDone(Object.keys(progress).length);
+      const upcoming =
+        ALL_ROADMAP_LESSONS.find(
+          (l) => !isLessonPassed(progress[l.id]?.bestScore ?? 0),
+        ) ?? ALL_ROADMAP_LESSONS[0];
+      setNextLesson(upcoming ?? null);
     });
   }, []);
 
@@ -52,35 +60,47 @@ export function CleanHome() {
             </div>
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="flex gap-2">
-            <div className="flex-1">
+          <form onSubmit={handleSearchSubmit} className="flex items-stretch gap-2">
+            <label htmlFor="home-word-search" className="sr-only">
+              So‘z qidiring
+            </label>
+            <div className="min-w-0 flex-1">
               <SearchField
+                id="home-word-search"
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder="Nemischa yoki o‘zbekcha so‘z yozing (masalan: Hallo, olma)..."
+                placeholder="So‘z qidiring"
+                aria-label="So‘z qidiring"
               />
             </div>
-            <LummeoButton type="submit" variant="primary">
+            <button
+              type="submit"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-[16px] border-b-4 border-[#312BA0] bg-[#4338CA] px-4 sm:px-5 text-sm font-bold text-white shadow-sm hover:bg-[#3730A3] active:translate-y-[1px] transition-all cursor-pointer"
+            >
               Qidirish
-            </LummeoButton>
+            </button>
           </form>
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            <Link href="/roadmap">
-              <LummeoButton
-                variant="primary"
-                leftIcon={<LummeoIcon name="play" className="size-4" />}
-              >
-                {lessonsDone > 0 ? "Darsni davom ettirish" : "1-darsni boshlash"}
-              </LummeoButton>
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <Link
+              href={nextLesson ? `/roadmap?lesson=${nextLesson.id}` : "/roadmap"}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] border-b-4 border-[#312BA0] bg-[#4338CA] px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#3730A3] active:translate-y-[1px] transition-all"
+            >
+              <LummeoIcon name="play" className="size-4 shrink-0" />
+              <span>
+                {lessonsDone > 0 && nextLesson
+                  ? `Darsni davom ettirish: ${nextLesson.level} · ${nextLesson.titleUz} (~${nextLesson.estimatedMinutes} daq)`
+                  : nextLesson
+                    ? `1-darsni boshlash: ${nextLesson.level} · ~${nextLesson.estimatedMinutes} daq`
+                    : "1-darsni boshlash"}
+              </span>
             </Link>
-            <Link href="/a0">
-              <LummeoButton
-                variant="secondary"
-                leftIcon={<LummeoIcon name="graduation" className="size-4" />}
-              >
-                0 dan boshlash (A0)
-              </LummeoButton>
+            <Link
+              href="/a0"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] border border-[var(--lm-border-strong)] border-b-4 bg-[var(--lm-surface)] px-5 py-2 text-sm font-bold text-[var(--lm-ink)] shadow-xs hover:bg-[var(--lm-surface-muted)] active:translate-y-[1px] transition-all"
+            >
+              <LummeoIcon name="graduation" className="size-4 shrink-0 text-[var(--lm-primary)]" />
+              <span>0 dan boshlash (A0)</span>
             </Link>
           </div>
         </LummeoCard>

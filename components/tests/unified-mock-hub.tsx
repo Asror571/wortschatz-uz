@@ -350,8 +350,8 @@ export function UnifiedMockHub() {
                     onChange={(e) => setMode(e.target.value as StationMode)}
                     className="min-h-[42px] rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--lm-ink)]"
                   >
-                    <option value="PRACTICE">Practice</option>
-                    <option value="EXAM">Exam</option>
+                    <option value="PRACTICE">Mashq (Izohli)</option>
+                    <option value="EXAM">Imtihon (Taymerli)</option>
                   </select>
 
                   <select

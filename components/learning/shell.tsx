@@ -93,7 +93,7 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
-  const { catalog, events, articlePending, stale, refresh, states, now } =
+  const { catalog, status, events, articlePending, stale, refresh, states, now } =
     useLearning();
 
   const focus = path === "/study/session";
@@ -300,7 +300,8 @@ export function Shell({
     };
   }, [path]);
 
-  const userName = catalog?.user?.display_name || "Mehmon";
+  const isHydratingSession = status === "loading" && !catalog?.user;
+  const userName = catalog?.user?.display_name || (isHydratingSession ? "Yuklanmoqda..." : "Mehmon");
 
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
@@ -462,14 +463,18 @@ export function Shell({
                   }`}
                 >
                   <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-xs font-bold text-white shadow-xs">
-                    {userName.charAt(0).toUpperCase()}
+                    {isHydratingSession ? "·" : userName.charAt(0).toUpperCase()}
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]"
                     />
                   </span>
                   <span className="max-w-[76px] truncate text-xs font-semibold">
-                    {userName === "Mehmon" ? "Profil" : userName.split(" ")[0]}
+                    {isHydratingSession
+                      ? "..."
+                      : userName === "Mehmon"
+                        ? "Profil"
+                        : userName.split(" ")[0]}
                   </span>
                 </Link>
 
@@ -505,7 +510,9 @@ export function Shell({
                 className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full bg-[var(--amber-soft)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
               >
                 <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
-                <span>{streak} kun</span>
+                <span>
+                  {isHydratingSession && streak === 0 ? "…" : `${streak} kun`}
+                </span>
               </Link>
 
               {/* XP Capsule */}
@@ -514,7 +521,11 @@ export function Shell({
                 className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
               >
                 <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
-                <span>{xp.toLocaleString()} XP</span>
+                <span>
+                  {(isHydratingSession || (hasSignedInUser && xpSummaryData === undefined)) && xp === 0
+                    ? "…"
+                    : `${xp.toLocaleString()} XP`}
+                </span>
               </Link>
 
               {/* Theme Toggle Button */}

@@ -5,6 +5,8 @@ export interface SearchableWord {
   id: string;
   lemma: string;
   article?: "der" | "die" | "das" | null;
+  isPlural?: boolean;
+  singularForm?: string | null;
   pos: string;
   cefr: string;
   translationUz: string;
@@ -153,7 +155,7 @@ export function searchPreparedIndex(
       tierScore = 1000;
       matchType = "exact";
     } else if (secondary === normQ || item.uzTokens.includes(normQ)) {
-      tierScore = 950;
+      tierScore = 980;
       matchType = "exact";
     } else if (primary.startsWith(normQ) || (resolvedDir === "uz" && item.uzTokens.some((t) => t.startsWith(normQ)))) {
       tierScore = 700;

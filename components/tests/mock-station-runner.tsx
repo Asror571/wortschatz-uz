@@ -84,6 +84,7 @@ export function MockStationRunner({
 
   // Completion state
   const [submitting, setSubmitting] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [finishedObj, setFinishedObj] = useState<{
     scorePct: number;
     correct: number;
@@ -164,7 +165,7 @@ export function MockStationRunner({
         topicBreakdown[item.topicId] = item.accuracyPct;
       }
 
-      recordMockStationAttempt({
+      const saveRes = recordMockStationAttempt({
         setId: target.set.id,
         titleUz: target.set.titleUz,
         skill: target.set.skill,
@@ -175,6 +176,7 @@ export function MockStationRunner({
         totalCount: qs.length,
         topicBreakdown,
       });
+      setSaveFailed(!saveRes.savedOk);
 
       recordLearningActivity({
         xpEarned: Math.max(15, qs.length * 4),
@@ -243,7 +245,7 @@ export function MockStationRunner({
         }
       }
 
-      recordMockStationAttempt({
+      const saveW = recordMockStationAttempt({
         setId: target.card.id,
         titleUz: topic.titleUz,
         skill: "schreiben",
@@ -253,6 +255,7 @@ export function MockStationRunner({
         correctCount: scorePct >= 60 ? 1 : 0,
         totalCount: 1,
       });
+      setSaveFailed(!saveW.savedOk);
 
       recordLearningActivity({
         xpEarned: 25,
@@ -277,7 +280,7 @@ export function MockStationRunner({
         target.card.targetDe,
       );
 
-      recordMockStationAttempt({
+      const saveS = recordMockStationAttempt({
         setId: target.card.id,
         titleUz: target.card.titleUz,
         skill: "sprechen",
@@ -287,6 +290,7 @@ export function MockStationRunner({
         correctCount: evalRes.overallScore >= 60 ? 1 : 0,
         totalCount: 1,
       });
+      setSaveFailed(!saveS.savedOk);
 
       recordLearningActivity({
         xpEarned: 20,
@@ -327,20 +331,30 @@ export function MockStationRunner({
             {headerTitle}
           </span>
           <span
+            title={
+              target.mode === "EXAM"
+                ? "Qat’iy imtihon rejimi: javoblar yakunda ko‘rsatiladi"
+                : "Mashq rejimi: har savoldan keyin izoh ochiladi"
+            }
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
               target.mode === "EXAM"
                 ? "bg-[#F59E0B] text-[#171449]"
                 : "bg-[#5B52EE] text-white border border-white/20"
             }`}
           >
-            {target.mode === "EXAM" ? "EXAM rejimi (Qat’iy)" : "PRACTICE rejimi"}
+            {target.mode === "EXAM"
+              ? "EXAM (Qat’iy imtihon)"
+              : "PRACTICE (Izohli mashq)"}
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-[#FFE29A]">
+          <span
+            title="Javoblaringiz qurilmada avtomatik saqlab boriladi"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-[#FFE29A]"
+          >
             <span className="size-2 rounded-full bg-emerald-400" />
-            Auto-saved
+            Avto-saqlandi (Auto-saved)
           </span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-extrabold tabular-nums ${
@@ -354,6 +368,15 @@ export function MockStationRunner({
           </span>
         </div>
       </div>
+
+      {saveFailed && (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-500/40 bg-[var(--amber-soft)] px-4 py-2.5 text-xs font-bold text-[var(--amber-text)]"
+        >
+          Diqqat: natijani qurilma xotirasiga saqlashda xatolik yuz berdi.
+        </div>
+      )}
 
       {/* ========================= 1. OBJECTIVE RUNNER ========================= */}
       {target.kind === "objective" && !finishedObj && currentObjQ && (
@@ -629,12 +652,22 @@ export function MockStationRunner({
                     {finishedObj.total})
                   </span>
                   <h2 className="mt-2 font-display text-2xl font-extrabold text-white">
-                    {finishedObj.scorePct >= 60
-                      ? "Barakalla! Imtihon mezonidan o‘tdingiz"
-                      : "Yaxshi urinish! Endi xato nuqtalarni tuzatamiz"}
+                    {finishedObj.total < 10
+                      ? `${target.set.level} ${
+                          target.set.skill === "lesen"
+                            ? "o‘qish"
+                            : "tinglash"
+                        } mashqi yakunlandi · ${finishedObj.correct}/${finishedObj.total}`
+                      : finishedObj.scorePct >= 60
+                        ? "Barakalla! Imtihon to‘plamidan o‘tdingiz"
+                        : "Yaxshi urinish! Endi xato nuqtalarni tuzatamiz"}
                   </h2>
                   <p className="mt-1 text-xs text-white/80">
-                    Natijangiz Mock Tarixga va Maqsad Daraja kartangizga saqlandi.
+                    {saveFailed
+                      ? "Diqqat: brauzer xotirasiga natijani saqlashda xatolik yuz berdi."
+                      : finishedObj.total < 10
+                        ? "Bu qisqa ko‘nikma mashqi natijasi (to‘liq rasmiy imtihon emas)."
+                        : "Natijangiz Mock Tarixga va Maqsad Daraja kartangizga saqlandi."}
                   </p>
                 </div>
               </div>

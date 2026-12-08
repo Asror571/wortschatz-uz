@@ -461,7 +461,9 @@ export function AuthComplete() {
           }}
           className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:bg-[#3730A3] transition-colors"
         >
-          <span>Asosiy panelga o‘tish</span>
+          <span>
+            {nextTarget !== "/" ? "Tanlagan darsingizga qaytish" : "Asosiy panelga o‘tish"}
+          </span>
           <LummeoIcon name="arrowRight" className="size-4" />
         </Link>
         {events.length + articlePending > 0 && state === "deferred" ? (

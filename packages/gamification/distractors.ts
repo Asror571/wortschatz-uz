@@ -31,16 +31,29 @@ function deterministicShuffle<T>(arr: T[], seed: number): T[] {
  * - Never includes duplicate answer labels
  * - Shuffled cleanly
  */
+export function sentenceHasDeterminerBeforeBlank(sentenceDe?: string | null): boolean {
+  if (!sentenceDe) return false;
+  // Matches German articles, possessives, or determiners immediately preceding ___
+  return /\b(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|mein|meine|meinen|meinem|dein|deine|ihr|ihre|welcher|welche|welches|dieser|diese|dieses|kein|keine|keinen)\s+___/i.test(
+    sentenceDe,
+  );
+}
+
 export function buildQuizOptions(
   target: QuizCandidateWord,
   pool: QuizCandidateWord[],
   mode: "de_uz" | "uz_de",
   seed = 42,
+  options?: { includeArticle?: boolean; gapSentenceDe?: string | null },
 ): QuizOption[] {
+  const omitArticle =
+    options?.includeArticle === false ||
+    sentenceHasDeterminerBeforeBlank(options?.gapSentenceDe);
+
   const labelOf = (w: QuizCandidateWord) =>
     mode === "de_uz"
       ? w.translationUz
-      : w.article
+      : !omitArticle && w.article
         ? `${w.article} ${w.lemma}`
         : w.lemma;
 

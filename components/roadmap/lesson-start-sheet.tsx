@@ -67,6 +67,17 @@ export function LessonStartSheet({
       open={Boolean(lesson)}
       onClose={onClose}
       title={modalTitle}
+      footer={
+        status === "locked" ? (
+          <LummeoButton variant="secondary" fullWidth onClick={onClose}>
+            Tushunarli
+          </LummeoButton>
+        ) : (
+          <LummeoButton size="lg" fullWidth onClick={startLesson}>
+            {status === "completed" ? "Qayta boshlash" : "Boshlash"}
+          </LummeoButton>
+        )
+      }
     >
       <div className="space-y-4">
         {/* Header badges */}
@@ -108,16 +119,11 @@ export function LessonStartSheet({
 
         {/* LOCKED VARIANT */}
         {status === "locked" ? (
-          <div className="space-y-4">
-            <LockedItem
-              title={lesson.titleUz}
-              reason="Oldingi darsni kamida 60% natija bilan tugating"
-              badgeText="Yopiq"
-            />
-            <LummeoButton variant="secondary" fullWidth onClick={onClose}>
-              Tushunarli
-            </LummeoButton>
-          </div>
+          <LockedItem
+            title={lesson.titleUz}
+            reason="Oldingi darsni kamida 60% natija bilan tugating"
+            badgeText="Yopiq"
+          />
         ) : (
           <>
             {/* COMPLETED VARIANT BANNER */}
@@ -205,10 +211,6 @@ export function LessonStartSheet({
                 </Chip>
               </div>
             </div>
-
-            <LummeoButton size="lg" fullWidth onClick={startLesson}>
-              {status === "completed" ? "Qayta boshlash" : "Boshlash"}
-            </LummeoButton>
           </>
         )}
       </div>

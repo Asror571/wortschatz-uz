@@ -105,8 +105,11 @@ export function WordDetailContent({
               </span>
             ) : null}
             {word.plural ? (
-              <span className="text-xs font-semibold text-[var(--lm-ink-secondary)]">
-                Pl: {word.plural}
+              <span className="inline-flex items-center gap-1 rounded-lg border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2 py-0.5 text-xs font-semibold text-[var(--lm-ink-secondary)]">
+                <span className="font-mono text-[10px] font-bold text-[var(--lm-primary)]">
+                  PL
+                </span>
+                {word.plural}
               </span>
             ) : null}
           </div>
@@ -542,13 +545,14 @@ export function WordDetailContent({
 export function WordDetailMobileSheet(
   props: WordDetailContentProps & { open: boolean; onClose: () => void },
 ) {
+  const accessibleTitle = `${props.word.article ? `${props.word.article} ` : ""}${props.word.lemma} — lug‘at tafsiloti`;
   return (
     <BottomSheet
       open={props.open}
       onClose={props.onClose}
-      className="max-h-[88dvh] overflow-y-auto"
+      ariaLabel={accessibleTitle}
     >
-      <WordDetailContent {...props} />
+      <WordDetailContent {...props} onClose={undefined} />
     </BottomSheet>
   );
 }

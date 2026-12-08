@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import {
+  ALL_ROADMAP_LESSONS,
   ROADMAP_UNITS,
   type CefrLevelCode,
   type RoadmapLesson,
@@ -48,10 +49,34 @@ export function RoadmapPath() {
   const currentNodeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const map = loadRoadmapProgress();
     queueMicrotask(() => {
-      setProgressMap(loadRoadmapProgress());
+      setProgressMap(map);
       setDownloadedIds(loadDownloadedLessonIds());
       setOffline(typeof navigator !== "undefined" ? !navigator.onLine : false);
+
+      // Deep-link from Home "Darsni davom ettirish" (?lesson=...)
+      if (typeof window !== "undefined") {
+        const paramId = new URLSearchParams(window.location.search).get("lesson");
+        if (paramId) {
+          const targetLesson = ALL_ROADMAP_LESSONS.find((l) => l.id === paramId);
+          if (targetLesson) {
+            setLevel(targetLesson.level);
+            const unitLessons = ROADMAP_UNITS.filter(
+              (u) => u.level === targetLesson.level,
+            ).flatMap((u) => u.lessons);
+            const idx = unitLessons.findIndex((l) => l.id === targetLesson.id);
+            const passed = isLessonPassed(map[targetLesson.id]?.bestScore ?? 0);
+            const prevPassed =
+              idx <= 0 ||
+              isLessonPassed(map[unitLessons[idx - 1]?.id ?? ""]?.bestScore ?? 0);
+            setSelectedLesson({
+              lesson: targetLesson,
+              status: passed ? "completed" : prevPassed ? "current" : "locked",
+            });
+          }
+        }
+      }
     });
 
     // Scroll restoration
@@ -140,6 +165,15 @@ export function RoadmapPath() {
       behavior: "smooth",
       block: "center",
     });
+    const currentLesson = levelLessons.find(
+      (l) => lessonStatuses[l.id] === "current",
+    ) ?? levelLessons[0];
+    if (currentLesson) {
+      setSelectedLesson({
+        lesson: currentLesson,
+        status: lessonStatuses[currentLesson.id] ?? "available",
+      });
+    }
   }
 
   return (
@@ -167,31 +201,33 @@ export function RoadmapPath() {
             </LummeoButton>
           </div>
 
-          {/* 1-tap Mobile & Desktop CEFR Level Selector */}
-          <div
-            role="tablist"
-            aria-label="Daraja tanlash"
-            className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
-          >
-            {LEVELS.map((lv) => {
-              const active = level === lv;
-              return (
-                <button
-                  key={lv}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setLevel(lv)}
-                  className={`min-h-[44px] min-w-[54px] shrink-0 rounded-2xl border px-3.5 text-sm font-bold transition-all active:scale-95 cursor-pointer touch-manipulation ${
-                    active
-                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white shadow-xs"
-                      : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]/50"
-                  }`}
-                >
-                  {lv}
-                </button>
-              );
-            })}
+          {/* 1-tap Mobile & Desktop CEFR Level Selector (all A0-C1 reachable at 360px) */}
+          <div className="space-y-1">
+            <div
+              role="tablist"
+              aria-label="Daraja tanlash"
+              className="grid grid-cols-6 gap-1 sm:flex sm:gap-1.5 sm:overflow-x-auto pb-0.5"
+            >
+              {LEVELS.map((lv) => {
+                const active = level === lv;
+                return (
+                  <button
+                    key={lv}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setLevel(lv)}
+                    className={`min-h-[44px] sm:min-w-[54px] shrink-0 rounded-2xl border px-1.5 sm:px-3.5 text-xs sm:text-sm font-bold transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-[#4338CA] cursor-pointer touch-manipulation ${
+                      active
+                        ? "border-[#4338CA] bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
+                        : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]/50"
+                    }`}
+                  >
+                    {lv}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -292,8 +328,10 @@ export function RoadmapPath() {
                       title={lesson.titleUz}
                       subtitle={
                         st === "completed" && rec
-                          ? `${"★".repeat(rec.stars)}${"☆".repeat(3 - rec.stars)} · ${rec.bestScore}%`
-                          : `${lesson.wordCount} so‘z${isDownloaded ? " · ⬇ Oflayn" : ""}`
+                          ? `Tugallangan · ${"★".repeat(rec.stars)}${"☆".repeat(3 - rec.stars)} · ${rec.bestScore}%`
+                          : st === "locked"
+                            ? `Yopiq · 60%+ kerak`
+                            : `${lesson.wordCount} so‘z${isDownloaded ? " · Oflayn" : ""}`
                       }
                       status={hexStatus}
                       icon={nodeIcon}

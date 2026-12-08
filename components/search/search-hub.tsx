@@ -225,6 +225,7 @@ export function SearchHub() {
       id: word.id,
       lemma: word.lemma,
       article: word.article ?? null,
+      isPlural: word.isPlural,
       pos: word.pos,
       cefr: word.cefr,
       translationUz: word.translationUz,
@@ -514,7 +515,9 @@ export function SearchHub() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        {item.article ? (
+                        {item.isPlural ? (
+                          <Badge tone="neutral">PL</Badge>
+                        ) : item.article ? (
                           <ArticleChip article={item.article} size="sm" />
                         ) : null}
                         <span className="font-display text-lg font-bold text-[var(--lm-ink)]">
@@ -522,6 +525,9 @@ export function SearchHub() {
                         </span>
                         <Badge tone="indigo">{item.pos}</Badge>
                         <Badge tone="neutral">{item.cefr}</Badge>
+                        {item.matchType === "fuzzy" ? (
+                          <Badge tone="amber">Yaqin imlo</Badge>
+                        ) : null}
                       </div>
                       <p className="mt-1 truncate text-sm font-medium text-[var(--lm-ink-secondary)]">
                         {item.translationUz}

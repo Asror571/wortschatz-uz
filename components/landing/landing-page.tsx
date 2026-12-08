@@ -200,11 +200,11 @@ const ROLEPLAY_PREVIEWS: Record<
 
 const CAPABILITY_RIBBON = [
   { icon: "sprout" as const, label: "0 dan Alifbo" },
-  { icon: "sparkles" as const, label: "AI Ustoz" },
+  { icon: "sparkles" as const, label: "AI Repetitor" },
   { icon: "cards" as const, label: "Der · Die · Das" },
   { icon: "headphones" as const, label: "Tinglab tushunish" },
-  { icon: "pen" as const, label: "Insho tekshiruvi" },
-  { icon: "mic" as const, label: "Talaffuz mashqi" },
+  { icon: "pen" as const, label: "AI Insho" },
+  { icon: "mic" as const, label: "Sprechen (Talaffuz)" },
   { icon: "clipboard" as const, label: "Daraja testlari" },
   { icon: "search" as const, label: "Aqlli lug‘at" },
 ];
@@ -295,7 +295,7 @@ export function LandingPage() {
               Imkoniyatlar
             </a>
             <a href="#ai-repetitor" className="hover:text-[#141328] dark:hover:text-white transition-colors">
-              AI Ustoz
+              AI Repetitor
             </a>
             <a href="#jarayon" className="hover:text-[#141328] dark:hover:text-white transition-colors">
               Qanday ishlaydi
@@ -311,21 +311,21 @@ export function LandingPage() {
               onClick={toggleTheme}
               aria-label={isDark ? "Yorug‘ rejimga o‘tish" : "Tungi rejimga o‘tish"}
               title={isDark ? "Yorug‘ rejim" : "Tungi rejim"}
-              className="grid size-10 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#565472] hover:text-[#141328] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
+              className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#565472] hover:text-[#141328] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
             >
               <LummeoIcon name={isDark ? "sun" : "moon"} className="size-4" />
             </button>
 
             <Link
               href="/login"
-              className="hidden sm:inline-flex min-h-[40px] items-center rounded-xl px-3.5 text-sm font-bold text-[#141328] hover:bg-[#EFECE6] transition-colors dark:text-[#F5F4FF] dark:hover:bg-white/10"
+              className="hidden sm:inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-bold text-[#141328] hover:bg-[#EFECE6] transition-colors dark:text-[#F5F4FF] dark:hover:bg-white/10"
             >
               Kirish
             </Link>
 
             <Link
               href="/register"
-              className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#4338CA] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#4338CA] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
             >
               Ro‘yxatdan o‘tish
             </Link>
@@ -335,7 +335,7 @@ export function LandingPage() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Menyuni ochish"
               aria-expanded={mobileMenuOpen}
-              className="grid size-10 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#141328] md:hidden cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-white"
+              className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#141328] md:hidden cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-white"
             >
               <LummeoIcon name={mobileMenuOpen ? "x" : "grid"} className="size-5" />
             </button>
@@ -347,9 +347,9 @@ export function LandingPage() {
           <div className="border-t border-[#E7E5DF] bg-white px-4 py-4 md:hidden dark:border-white/10 dark:bg-[#14132B]">
             <nav className="grid gap-1.5 text-sm font-semibold">
               {[
-                { href: "#darajalar", label: "Darajalar (A0–B2)" },
+                { href: "#darajalar", label: "Darajalar (A0–C1)" },
                 { href: "#imkoniyatlar", label: "Imkoniyatlar" },
-                { href: "#ai-repetitor", label: "AI Ustoz" },
+                { href: "#ai-repetitor", label: "AI Repetitor" },
                 { href: "#jarayon", label: "Qanday ishlaydi" },
                 { href: "#savollar", label: "Savollar" },
               ].map((item) => (
@@ -419,7 +419,7 @@ export function LandingPage() {
                   href="/register"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
                 >
-                  Bepul boshlash
+                  5 daqiqalik darsni sinash
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
                 <Link
@@ -482,7 +482,7 @@ export function LandingPage() {
                         type="button"
                         aria-label="Nemischa misolni tinglash"
                         onClick={() => playGermanAudio(activeShowcase.sampleSentenceDe, "normal")}
-                        className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] transition-colors cursor-pointer dark:bg-[#5B52EE]"
+                        className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] transition-colors cursor-pointer dark:bg-[#5B52EE]"
                       >
                         <LummeoIcon name="volume" className="size-4" />
                       </button>
@@ -755,7 +755,7 @@ export function LandingPage() {
                     href="/register?next=/tutor"
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-[#171449] shadow-sm hover:bg-[#F4F3EE] transition-colors"
                   >
-                    AI Ustoz bilan gaplashish
+                    AI Repetitor bilan gaplashish
                     <LummeoIcon name="arrowRight" className="size-4" />
                   </Link>
                 </div>
@@ -904,8 +904,8 @@ export function LandingPage() {
               {
                 tag: "A1–A2 · Asosiy",
                 title: "Kundalik hayot va ish",
-                desc: "Rangli artikllar, aqlli lug‘at, AI Ustoz va hayotiy suhbatlar bilan tez til chiqaring.",
-                bullets: ["125+ interaktiv dars", "Unutmaslik tizimi (FSRS)", "AI Ustoz va Insho"],
+                desc: "Rangli artikllar, aqlli lug‘at, AI Repetitor va hayotiy suhbatlar bilan tez til chiqaring.",
+                bullets: ["125+ interaktiv dars", "Unutmaslik tizimi (FSRS)", "AI Repetitor va Insho"],
                 href: "/register?next=/roadmap",
                 cta: "Ro‘yxatdan o‘tib boshlash",
                 featured: true,
@@ -1095,10 +1095,10 @@ export function LandingPage() {
             </p>
             <div className="grid gap-1.5 text-[#565472] dark:text-[#A5A3C6]">
               <Link href="/register?next=/tutor" className="hover:text-[#141328] dark:hover:text-white">
-                AI Ustoz
+                AI Repetitor
               </Link>
               <Link href="/register?next=/ai-essay" className="hover:text-[#141328] dark:hover:text-white">
-                Insho tekshiruvi
+                AI Insho
               </Link>
               <Link href="/register?next=/speaking" className="hover:text-[#141328] dark:hover:text-white">
                 Sprechen (Talaffuz)
@@ -1138,7 +1138,7 @@ export function LandingPage() {
 
         <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-[#E7E5DF] px-4 pt-5 text-xs text-[#565472] sm:px-6 dark:border-white/10 dark:text-[#A5A3C6]">
           <span>© 2026 Lummeo · Oz-ozdan, muntazam o‘rganamiz.</span>
-          <span>A0–B2 · DE ↔ UZ</span>
+          <span>Yo‘l xaritasi A0–C1 · Mock A1–B2 · DE ↔ UZ</span>
         </div>
       </footer>
     </div>

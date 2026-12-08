@@ -171,7 +171,7 @@ const RU_EN_HINTS: Record<string, { ru: string; en: string; tipUz: string }> = {
   apfel: {
     ru: "яблоко",
     en: "apple",
-    tipUz: "Ko‘pchilik mevalar 'die', lekin 'der Apfel' istisno (ko‘k kvadrat ■ bilan eslab qoling).",
+    tipUz: "‘Apfel’ birlikda maskulin (‘der Apfel’ ■), ko‘plikda esa barcha nemischa otlar kabi ‘die’ oladi: ‘die Äpfel’ (PL).",
   },
   straße: {
     ru: "улица",
@@ -283,13 +283,15 @@ for (const sec of (
     for (const w of ls.words) {
       const key = w.lemma.toLowerCase();
       if (!ALL_ENRICHED.has(key)) {
+        const isPluralEntry = w.lemma === "Äpfel" || (w.article === "die" && /lar$/i.test(w.translationUz.trim()));
         ALL_ENRICHED.set(key, {
           lemma: w.lemma,
-          article: w.article ?? undefined,
-          pos: w.article ? "Ot (Nomen)" : "Ibora (Ausdruck)",
+          article: isPluralEntry ? undefined : (w.article ?? undefined),
+          pos: isPluralEntry ? "Ko‘plik (PL)" as WordEnrichment["pos"] : w.article ? "Ot (Nomen)" : "Ibora (Ausdruck)",
           cefr: "A1",
           status: "reviewed",
-          uzbek: w.translationUz,
+          uzbek: isPluralEntry && w.lemma === "Äpfel" ? "olmalar (birlik: der Apfel)" : w.translationUz,
+          plural: isPluralEntry ? `die ${w.lemma}` : undefined,
           examples: [{ de: w.exampleDe, uz: w.exampleUz }],
           collocations: [],
           synonyms: [],
@@ -307,6 +309,8 @@ const SEARCHABLE_CORPUS: SearchableWord[] = Array.from(ALL_ENRICHED.values()).ma
       id: `dict-${e.lemma.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, "-")}`,
       lemma: e.lemma,
       article: e.article ?? null,
+      isPlural: e.pos.startsWith("Ko‘plik"),
+      singularForm: e.lemma === "Äpfel" ? "der Apfel" : null,
       pos: e.pos,
       cefr: e.cefr,
       translationUz: e.uzbek,

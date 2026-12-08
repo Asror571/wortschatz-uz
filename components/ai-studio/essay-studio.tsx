@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { ESSAY_TOPICS, type EssayTopic } from "@/lib/essay/topics";
 import type { EssayCheckOutput, EssayCorrection } from "@/lib/essay/evaluator";
@@ -119,6 +119,7 @@ export function EssayStudio() {
   const [activeBubble, setActiveBubble] = useState<EssayCorrection | null>(null);
   const [history, setHistory] = useState<EssayHistoryEntry[]>([]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const awardedKeysRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     queueMicrotask(() => setHistory(loadHistory()));
@@ -157,34 +158,39 @@ export function EssayStudio() {
       const data = await res.json();
       if (res.status === 429 && data.limitReached) {
         setLimitReached(true);
-        setError(data.error ?? "Kunlik 5 ta bepul tekshiruv limiti tugadi.");
+        setError(data.error ?? "Kunlik bepul tekshiruv limiti tugadi.");
         return;
       }
-      if (!res.ok) {
-        setError(data.error ?? "Inshoni tekshirishda xatolik yuz berdi.");
+      if (!res.ok || !data || typeof data.overall_score !== "number" || !Array.isArray(data.corrections)) {
+        setError(data?.error ?? "Hozir tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
         return;
       }
-      setResult(data as EssayCheckOutput);
-      recordLearningActivity({
-        xpEarned: 15,
-        lessonIncrement: 1,
-        type: "test_complete",
-        sourceType: "essay_check",
-      });
+      const normalizedResult = data as EssayCheckOutput;
+      setResult(normalizedResult);
+      const awardKey = `${selectedTopic.id}::${text.trim()}`;
+      if (!awardedKeysRef.current.has(awardKey)) {
+        awardedKeysRef.current.add(awardKey);
+        recordLearningActivity({
+          xpEarned: 15,
+          lessonIncrement: 1,
+          type: "test_complete",
+          sourceType: "essay_check",
+        });
+      }
       const entry: EssayHistoryEntry = {
         id: `eh_${Date.now()}`,
         topicId: selectedTopic.id,
         topicTitle: selectedTopic.titleUz,
         level: selectedTopic.level,
         text: text.trim(),
-        result: data as EssayCheckOutput,
+        result: normalizedResult,
         createdAt: new Date().toISOString(),
       };
       const nextHist = [entry, ...history];
       setHistory(nextHist);
       saveHistory(nextHist);
     } catch {
-      setError("Tarmoq xatoligi yuz berdi.");
+      setError("Hozir tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
     } finally {
       setBusy(false);
     }
@@ -509,19 +515,47 @@ export function EssayStudio() {
                 />
                 {activeBubble && (
                   <LummeoCard padding="sm" variant="tinted" className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-[var(--lm-ink)]">
                         <span className="line-through opacity-70">{activeBubble.original}</span>{" "}
                         → <span className="text-[var(--lm-success)]">{activeBubble.suggestion}</span>
                       </span>
-                      <Badge tone={activeBubble.type === "error" ? "danger" : "amber"}>
-                        {activeBubble.type === "error" ? "Xato" : "Yaxshilash"}
-                      </Badge>
+                      <div className="flex items-center gap-1.5">
+                        {activeBubble.category && (
+                          <Badge tone="indigo">{activeBubble.category}</Badge>
+                        )}
+                        <Badge tone={activeBubble.type === "error" ? "danger" : "amber"}>
+                          {activeBubble.type === "error" ? "Xato" : "Yaxshilash"}
+                        </Badge>
+                      </div>
                     </div>
                     <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
                       {activeBubble.explanation_uz}
                     </p>
                   </LummeoCard>
+                )}
+                {result.corrections.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    {result.corrections.map((corr, i) => (
+                      <div
+                        key={`${corr.start}-${corr.end}-${i}`}
+                        className="rounded-[14px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3 text-xs space-y-1"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold text-[var(--lm-ink)]">
+                            <span className="line-through opacity-65">{corr.original}</span>{" "}
+                            → <span className="text-[var(--lm-success)]">{corr.suggestion}</span>
+                          </span>
+                          <Badge tone={corr.type === "error" ? "danger" : "amber"}>
+                            {corr.category ?? (corr.type === "error" ? "Grammatika" : "Uslub")}
+                          </Badge>
+                        </div>
+                        <p className="text-[var(--lm-ink-secondary)]">
+                          {corr.explanation_uz}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
             ) : (

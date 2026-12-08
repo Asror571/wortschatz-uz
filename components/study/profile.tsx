@@ -509,6 +509,25 @@ export function ProfileHome() {
     }
   }
 
+  if (status === "unavailable") {
+    return (
+      <Shell>
+        <div className="mx-auto max-w-md rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-8 text-center">
+          <p className="text-sm font-bold text-[var(--text)]">
+            {t("loadError")}
+          </p>
+          <Button
+            variant="primary3d"
+            className="mt-4"
+            onClick={() => void refresh()}
+          >
+            {t("retry")}
+          </Button>
+        </div>
+      </Shell>
+    );
+  }
+
   if (status !== "ready" || (isSignedIn && profileQuery.isLoading)) {
     return (
       <Shell>

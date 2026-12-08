@@ -68,6 +68,16 @@ export function AiTutorHub() {
     setInput("");
     setNotice(null);
 
+    const historyPayload = turns.slice(-8).map((turnItem) => ({
+      role: turnItem.role,
+      text:
+        turnItem.role === "user"
+          ? turnItem.text ?? ""
+          : [turnItem.reply?.replyDe, turnItem.reply?.explanationUz]
+              .filter(Boolean)
+              .join(" "),
+    }));
+
     turnSeqRef.current += 1;
     const userTurn: ChatTurn = {
       id: `u-${turnSeqRef.current}`,
@@ -81,7 +91,11 @@ export function AiTutorHub() {
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ scenario, message: text }),
+        body: JSON.stringify({
+          scenario,
+          message: text,
+          history: historyPayload,
+        }),
       });
       const data = await res.json();
       if (res.status === 429 && data.politeNoticeUz) {

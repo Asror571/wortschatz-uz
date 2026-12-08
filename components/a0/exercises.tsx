@@ -75,8 +75,9 @@ export function A0ExerciseCard({
   const [flipped, setFlipped] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
-  // Match pairs state
+  // Match pairs state (bidirectional)
   const [activeDe, setActiveDe] = useState<string | null>(null);
+  const [activeUz, setActiveUz] = useState<string | null>(null);
   const [matchedDe, setMatchedDe] = useState<string[]>([]);
   const [pairNotice, setPairNotice] = useState<string | null>(null);
 
@@ -187,19 +188,41 @@ export function A0ExerciseCard({
     }
   }
 
-  function handlePairTapUz(uz: string) {
-    if (!activeDe || !exercise.pairs) return;
-    const target = exercise.pairs.find((p) => p.de === activeDe);
+  function resolvePairSelection(de: string, uz: string) {
+    if (!exercise.pairs) return;
+    const target = exercise.pairs.find((p) => p.de === de);
     if (target && target.uz === uz) {
-      const next = [...matchedDe, activeDe];
+      const next = [...matchedDe, de];
       setMatchedDe(next);
       setActiveDe(null);
+      setActiveUz(null);
       setPairNotice(null);
       if (next.length === exercise.pairs.length) {
         setChecked({ correct: true, usedUnknown: false });
       }
     } else {
+      setActiveDe(null);
+      setActiveUz(null);
       setPairNotice("Boshqa juftlikni sinab ko‘ring — shoshilmang!");
+    }
+  }
+
+  function handlePairTapDe(de: string) {
+    playGermanAudio(de);
+    if (activeUz) {
+      resolvePairSelection(de, activeUz);
+    } else {
+      setPairNotice(null);
+      setActiveDe((prev) => (prev === de ? null : de));
+    }
+  }
+
+  function handlePairTapUz(uz: string) {
+    if (activeDe) {
+      resolvePairSelection(activeDe, uz);
+    } else {
+      setPairNotice(null);
+      setActiveUz((prev) => (prev === uz ? null : uz));
     }
   }
 
@@ -451,6 +474,11 @@ export function A0ExerciseCard({
       {/* Match pairs */}
       {exercise.type === "match_pairs" && exercise.pairs && (
         <div className="space-y-3">
+          {pairNotice && (
+            <p className="text-xs font-semibold text-[#B45309] dark:text-[#FCD34D]">
+              {pairNotice}
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               {exercise.pairs.map((pair) => {
@@ -461,16 +489,13 @@ export function A0ExerciseCard({
                     key={pair.de}
                     type="button"
                     disabled={isDone}
-                    onClick={() => {
-                      setActiveDe(pair.de);
-                      playGermanAudio(pair.de);
-                    }}
+                    onClick={() => handlePairTapDe(pair.de)}
                     className={`min-h-12 w-full rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition ${
                       isDone
                         ? "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-70"
                         : isSelected
                           ? "border-[#4338CA] bg-[#F3F2FF] text-[#17153B]"
-                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#7C76F0]"
                     }`}
                   >
                     {pair.de}
@@ -482,16 +507,19 @@ export function A0ExerciseCard({
               {shuffledUzPairs.map((uz) => {
                 const owner = exercise.pairs!.find((p) => p.uz === uz);
                 const isDone = owner ? matchedDe.includes(owner.de) : false;
+                const isSelected = activeUz === uz;
                 return (
                   <button
                     key={uz}
                     type="button"
-                    disabled={isDone || !activeDe}
+                    disabled={isDone}
                     onClick={() => handlePairTapUz(uz)}
                     className={`min-h-12 w-full rounded-2xl border-2 px-3 py-2 text-left text-sm font-semibold transition ${
                       isDone
                         ? "border-emerald-300 bg-emerald-50 text-emerald-700 opacity-70"
-                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#7C76F0]"
+                        : isSelected
+                          ? "border-[#4338CA] bg-[#F3F2FF] text-[#17153B]"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#7C76F0]"
                     }`}
                   >
                     {uz}
@@ -500,9 +528,6 @@ export function A0ExerciseCard({
               })}
             </div>
           </div>
-          {pairNotice && (
-            <p className="text-xs font-semibold text-[#B45309]">{pairNotice}</p>
-          )}
         </div>
       )}
 

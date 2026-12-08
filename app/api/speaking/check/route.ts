@@ -10,6 +10,9 @@ const speakingRequestSchema = z.object({
   taskId: z.string().trim().min(1).max(80),
   transcript: z.string().trim().max(1000).default(""),
   targetSentenceDe: z.string().trim().min(1).max(1000).optional(),
+  mode: z.enum(["free", "repeat"]).default("free"),
+  inputChannel: z.enum(["text", "stt", "audio"]).default("text"),
+  hasAudio: z.boolean().optional(),
 });
 
 const coachTipSchema = z.object({
@@ -41,7 +44,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const result = evaluateSpeakingTranscript(transcript, target);
+  const effectiveChannel =
+    parsed.data.hasAudio === true
+      ? "audio"
+      : parsed.data.inputChannel;
+
+  const result = evaluateSpeakingTranscript(transcript, target, {
+    mode: parsed.data.mode,
+    inputChannel: effectiveChannel,
+    taskCategory: task.category,
+  });
   let source: "ai" | "heuristic" = "heuristic";
   let tipsUz = [...result.tipsUz];
 
@@ -49,19 +61,22 @@ export async function POST(request: NextRequest) {
     const userKey =
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
     try {
+      const sysPrompt =
+        effectiveChannel === "audio"
+          ? 'Sen nemis tili talaffuz murabbiyisan. O‘zbek tilida (lotin, o‘, g‘ bilan) 1-2 gaplik aniq va samimiy talaffuz maslahatini ber. Qat’iy JSON qaytar: {"coachTipUz":"..."}'
+          : 'Sen nemis tili o‘qituvchisan. O‘quvchi faqat matn/transkript kiritgan (akustik talaffuz o‘lchanmagan), shuning uchun talaffuzni maqtama va fonetik maslahat berma — faqat vazifaga moslik va grammatika bo‘yicha 1-2 gaplik o‘zbekcha izoh ber. Turli shahar va davlat nomlarini (Polen, Berlin, Taschkent va h.k.) to‘g‘ri qabul qil. Qat’iy JSON qaytar: {"coachTipUz":"..."}';
       const aiCoach = await callLlmJson({
         schema: coachTipSchema,
         userKey: `speak-coach:${userKey}`,
         maxTokens: 140,
         temperature: 0.2,
-        systemPrompt:
-          'Sen nemis tili talaffuz murabbiyisan. O‘zbek tilida (lotin, o‘, g‘ bilan) 1-2 gaplik aniq va samimiy talaffuz maslahatini ber. Qat’iy JSON qaytar: {"coachTipUz":"..."}',
-        userPrompt: `Namuna gap: "${target}"\nO‘quvchi aytgan matn: "${transcript}"`,
+        systemPrompt: sysPrompt,
+        userPrompt: `Vazifa (${task.category}): "${task.promptDe}"\nO‘quvchi javobi (${effectiveChannel}, ${parsed.data.mode}): "${transcript}"`,
       });
       tipsUz = [aiCoach.data.coachTipUz, ...tipsUz].slice(0, 4);
       source = "ai";
     } catch {
-      // keep instant heuristic tips if AI call fails or hits rate limit
+      // keep deterministic tips
     }
   }
 

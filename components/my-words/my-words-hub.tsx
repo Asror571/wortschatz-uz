@@ -103,7 +103,12 @@ export function MyWordsHub() {
       : savedWords;
 
     if (filter === "der" || filter === "die" || filter === "das") {
-      list = list.filter((w) => w.article === filter);
+      list = list.filter(
+        (w) =>
+          w.article === filter &&
+          !w.isPlural &&
+          !w.pos?.startsWith("Ko‘plik"),
+      );
     } else if (filter === "difficult") {
       list = list.filter((w) => (srsMap[w.id]?.lapses ?? 0) >= 2);
     }
