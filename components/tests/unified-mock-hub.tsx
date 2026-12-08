@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
-import { Badge, LummeoCard, LummeoIcon } from "@/components/lummeo";
+import { Badge, LumiMascot, LummeoCard, LummeoIcon } from "@/components/lummeo";
+import { BrandMark } from "@/components/design/brand";
 import {
   ALL_MOCK_OBJECTIVE_QUESTIONS,
   MOCK_PACK_LIST,
@@ -170,75 +171,95 @@ export function UnifiedMockHub() {
   return (
     <Shell>
       <div className="mx-auto max-w-6xl space-y-6 pb-20">
-        {/* 1. IELTStation-Style Hero + Target Score Card */}
-        <section className="relative overflow-hidden rounded-[28px] border border-[var(--line)] bg-gradient-to-br from-[#EEF2FF]/90 via-[var(--card)] to-[var(--card)] p-6 shadow-xs sm:p-8 dark:from-[#1B1842] dark:via-[var(--card)] dark:to-[var(--card)]">
-          <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-7">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--lm-primary)]">
-                LUMMEO MOCK STATION
-              </p>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-4xl">
-                Haqiqiy imtihon ritmida tayyorlaning
-              </h1>
-              <ul className="space-y-1.5 text-xs font-semibold text-[var(--lm-ink-secondary)] sm:text-sm">
-                <li className="flex items-center gap-2">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 shrink-0 text-emerald-500"
+        {/* 1. Lummeo Brand Showcase Hero + Floating Target Score Card */}
+        <section className="relative overflow-hidden rounded-[28px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-6 text-white shadow-lg sm:p-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-14 -top-14 size-64 rounded-full bg-[#F59E0B]/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 left-10 size-56 rounded-full bg-[#7C76F0]/25 blur-3xl"
+          />
+
+          <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
+                <BrandMark className="size-6 shrink-0" />
+                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FFE29A]">
+                  LUMMEO MOCK STATION
+                </span>
+              </div>
+
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Haqiqiy{" "}
+                <span className="relative inline-block text-[#FFE29A]">
+                  imtihon ritmida
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-1 left-0 right-0 h-1 rounded-full bg-[#F59E0B]"
                   />
+                </span>{" "}
+                tayyorlaning
+              </h1>
+
+              <ul className="space-y-2 text-xs font-semibold text-white/85 sm:text-sm">
+                <li className="flex items-center gap-2.5">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#FFE29A]">
+                    <LummeoIcon name="check" className="size-3.5" />
+                  </span>
                   Rasmiy Goethe / ÖSD / telc A1–B2 ritmi (PRACTICE &amp; EXAM rejimi)
                 </li>
-                <li className="flex items-center gap-2">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 shrink-0 text-emerald-500"
-                  />
+                <li className="flex items-center gap-2.5">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#FFE29A]">
+                    <LummeoIcon name="check" className="size-3.5" />
+                  </span>
                   O‘zbek nomzodlar uchun Ausbildung, Pflege, IT va Viza to‘plamlari
                 </li>
-                <li className="flex items-center gap-2">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 shrink-0 text-emerald-500"
-                  />
+                <li className="flex items-center gap-2.5">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#F59E0B]/20 text-[#FFE29A]">
+                    <LummeoIcon name="check" className="size-3.5" />
+                  </span>
                   Batafsil xatolar xaritasi, zaif mavzular va AI Rubric baholash
                 </li>
               </ul>
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   href="/tests"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[var(--lm-primary)] px-4 text-xs font-extrabold text-white shadow-xs hover:opacity-95 sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F59E0B] px-5 text-xs font-extrabold text-[#171449] shadow-md hover:bg-[#FFE29A] transition-colors sm:text-sm"
                 >
                   4-ko‘nikmali Tezkor Mock
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
                 <Link
                   href="/tests/placement"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40 sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur-xs hover:bg-white/20 transition-colors sm:text-sm"
                 >
-                  <LummeoIcon name="compass" className="size-4" />
+                  <LummeoIcon name="compass" className="size-4 text-[#FFE29A]" />
                   Daraja aniqlash (Placement)
                 </Link>
               </div>
             </div>
 
-            {/* Right Floating Target Level Widget (exact IELTStation Target Card equivalent) */}
+            {/* Right Floating Target Level Widget (Brand Midnight Card) */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 shadow-md">
+              <div className="rounded-3xl border border-white/15 bg-[#0F0D30]/85 p-5 shadow-2xl backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FFE29A]">
+                    <LummeoIcon name="sparkles" className="size-3" />
                     MAQSAD DARAJA
                   </span>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 rounded-xl bg-white/5 p-1">
                     {LEVELS.map((lv) => (
                       <button
                         key={lv}
                         type="button"
                         onClick={() => handleTargetLevelChange(lv)}
-                        className={`rounded-lg px-2 py-0.5 text-[11px] font-extrabold cursor-pointer transition-colors ${
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer transition-colors ${
                           stationState.targetLevel === lv
-                            ? "bg-[var(--lm-primary)] text-white"
-                            : "bg-[var(--bg)] text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)]"
+                            ? "bg-[#5B52EE] text-white shadow-xs"
+                            : "text-white/65 hover:text-white"
                         }`}
                       >
                         {lv}
@@ -247,29 +268,32 @@ export function UnifiedMockHub() {
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-baseline justify-center gap-2">
-                  <span className="font-display text-4xl font-extrabold tracking-tight text-[var(--lm-ink)]">
-                    {stationState.targetLevel}
-                  </span>
-                  <span className="text-xs font-bold text-[var(--lm-primary)] tabular-nums">
-                    {metrics.overallReadiness > 0
-                      ? `${metrics.overallReadiness}% tayyor`
-                      : `${ALL_MOCK_OBJECTIVE_QUESTIONS.length} savol tayyor`}
-                  </span>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-display text-4xl font-extrabold tracking-tight text-white">
+                      {stationState.targetLevel}
+                    </span>
+                    <span className="text-xs font-bold text-[#FFE29A] tabular-nums">
+                      {metrics.overallReadiness > 0
+                        ? `${metrics.overallReadiness}% tayyor`
+                        : `${ALL_MOCK_OBJECTIVE_QUESTIONS.length} savol tayyor`}
+                    </span>
+                  </div>
+                  <LumiMascot pose="trophy" size={52} />
                 </div>
 
-                {/* Progress Bar */}
-                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--bg)]">
+                {/* Amber-Indigo Gradient Readiness Bar */}
+                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-[var(--lm-primary)] transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#7C76F0] to-[#5B52EE] transition-all duration-300"
                     style={{
-                      width: `${Math.max(8, metrics.overallReadiness)}%`,
+                      width: `${Math.max(10, metrics.overallReadiness)}%`,
                     }}
                   />
                 </div>
 
                 {/* 2x2 Per-Skill Breakdown */}
-                <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                   {(
                     ["hoeren", "lesen", "schreiben", "sprechen"] as const
                   ).map((sk) => {
@@ -277,12 +301,12 @@ export function UnifiedMockHub() {
                     return (
                       <div
                         key={sk}
-                        className="flex items-center justify-between border-b border-[var(--line)]/60 pb-1"
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2"
                       >
-                        <span className="font-semibold text-[var(--lm-ink-secondary)]">
+                        <span className="font-semibold text-white/75">
                           {SKILL_TITLE_UZ[sk]}
                         </span>
-                        <span className="font-extrabold tabular-nums text-[var(--lm-ink)]">
+                        <span className="font-extrabold tabular-nums text-white">
                           {typeof score === "number" ? `${score}%` : "—"}
                         </span>
                       </div>
@@ -297,7 +321,7 @@ export function UnifiedMockHub() {
         {/* 2. STATION NAVIGATION TABS + FILTERS CONTAINER */}
         <section className="rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-4 shadow-xs sm:p-6 space-y-5">
           {/* 5 Skill Tabs (Reading / Listening / Writing / Speaking / Full Mocks) */}
-          <div className="flex flex-wrap items-center gap-1 border-b border-[var(--line)] pb-1">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5">
             {(
               [
                 { id: "lesen", label: "Lesen (O‘qish)", icon: "book" as const },
@@ -313,13 +337,16 @@ export function UnifiedMockHub() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex min-h-[42px] items-center gap-2 border-b-2 px-3.5 py-2 text-xs font-extrabold transition-colors cursor-pointer sm:text-sm ${
+                  className={`inline-flex min-h-[40px] flex-1 basis-auto items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer sm:text-sm ${
                     active
-                      ? "border-[var(--lm-primary)] text-[var(--lm-primary)]"
-                      : "border-transparent text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)]"
+                      ? "bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
+                      : "text-[var(--lm-ink-muted)] hover:bg-[var(--card)] hover:text-[var(--lm-ink)]"
                   }`}
                 >
-                  <LummeoIcon name={tab.icon} className="size-4" />
+                  <LummeoIcon
+                    name={tab.icon}
+                    className={`size-4 ${active ? "text-[#FFE29A]" : ""}`}
+                  />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -423,24 +450,27 @@ export function UnifiedMockHub() {
                     onClick={() =>
                       setRunnerTarget({ kind: "objective", set, mode })
                     }
-                    className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-left hover:border-[var(--lm-primary)]/50 hover:shadow-xs transition-all cursor-pointer"
+                    className="group flex flex-col justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-left hover:-translate-y-0.5 hover:border-[#4338CA]/60 hover:shadow-md transition-all cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-extrabold text-[var(--lm-ink)]">
+                        <p className="text-xs font-extrabold text-[var(--lm-ink)] group-hover:text-[var(--lm-primary)] transition-colors">
                           {set.titleUz}
                         </p>
                         <p className="mt-1 text-[11px] text-[var(--lm-ink-muted)]">
                           {set.partsLabel} · {set.questions.length} savol
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-md bg-[var(--amber-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--amber-text)]">
+                      <span className="shrink-0 rounded-md border border-[#F59E0B]/30 bg-[var(--amber-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--amber-text)]">
                         {set.level}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-[var(--lm-primary)]">
                       <span>{set.difficulty}</span>
-                      <span>Boshlash →</span>
+                      <span className="inline-flex items-center gap-1">
+                        Boshlash
+                        <LummeoIcon name="arrowRight" className="size-3" />
+                      </span>
                     </div>
                   </button>
                 ))}
@@ -468,24 +498,27 @@ export function UnifiedMockHub() {
                     onClick={() =>
                       setRunnerTarget({ kind: "objective", set, mode })
                     }
-                    className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-left hover:border-[var(--lm-primary)]/50 hover:shadow-xs transition-all cursor-pointer"
+                    className="group flex flex-col justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-left hover:-translate-y-0.5 hover:border-[#4338CA]/60 hover:shadow-md transition-all cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-extrabold text-[var(--lm-ink)]">
+                        <p className="text-xs font-extrabold text-[var(--lm-ink)] group-hover:text-[var(--lm-primary)] transition-colors">
                           {set.titleUz}
                         </p>
                         <p className="mt-1 text-[11px] text-[var(--lm-ink-muted)]">
                           {set.partsLabel} · {set.questions.length} audio
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-md bg-[var(--amber-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--amber-text)]">
+                      <span className="shrink-0 rounded-md border border-[#F59E0B]/30 bg-[var(--amber-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--amber-text)]">
                         {set.level}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-[var(--lm-primary)]">
                       <span>{set.difficulty}</span>
-                      <span>Tinglash →</span>
+                      <span className="inline-flex items-center gap-1">
+                        Tinglash
+                        <LummeoIcon name="arrowRight" className="size-3" />
+                      </span>
                     </div>
                   </button>
                 ))}

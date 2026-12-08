@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
+import { BrandMark } from "@/components/design/brand";
+import { LumiMascot, LummeoIcon } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/a0/exercises";
 import { PLACEMENT_POOL } from "@/lib/cefr-tests/bank";
 import {
@@ -70,45 +72,51 @@ export function PlacementTestClient() {
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[680px] space-y-5 pb-12">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto max-w-[700px] space-y-5 pb-12">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#4338CA]/30 bg-gradient-to-r from-[#171449] via-[#2A2490] to-[#4338CA] px-4 py-3 text-white shadow-md">
           <Link
-            href="/tests"
-            aria-label="Testlar sahifasiga qaytish"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            href="/mock"
+            aria-label="MOCK bo‘limiga qaytish"
+            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors"
           >
             <Icon name="close" className="size-5" />
           </Link>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--soft)]">
+          <BrandMark className="hidden size-7 shrink-0 sm:block" />
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/15">
             <div
-              className="h-full rounded-full bg-[#4338CA] transition-all duration-200"
-              style={{ width: `${pct}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FFE29A] to-white transition-all duration-200"
+              style={{ width: `${Math.max(6, pct)}%` }}
             />
           </div>
-          <span className="text-xs font-extrabold text-[var(--muted)]">
+          <span className="rounded-lg bg-[#0F0D30]/80 px-2.5 py-1 font-mono text-xs font-extrabold text-[#FFE29A] tabular-nums">
             {result
               ? "Tugadi"
               : `${state.history.length + 1}/${PLACEMENT_MAX_QUESTIONS}`}
           </span>
         </div>
 
-        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-7">
+        <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 shadow-sm sm:p-7">
           {!result && currentQuestion ? (
             <div className="space-y-5">
               <div className="flex items-center justify-between text-xs font-extrabold">
-                <span className="rounded-full bg-[#F3F2FF] px-3 py-1 text-[#4338CA]">
-                  🧭 Darajamni aniqlash ·{" "}
-                  {currentQuestion.skill === "lesen" ? "📖 Lesen" : "🎧 Hören"}
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-[var(--lm-primary)]">
+                  <LummeoIcon name="compass" className="size-3.5" />
+                  Darajamni aniqlash ·{" "}
+                  <LummeoIcon
+                    name={currentQuestion.skill === "lesen" ? "book" : "headphones"}
+                    className="size-3.5"
+                  />
+                  {currentQuestion.skill === "lesen" ? "Lesen" : "Hören"}
                 </span>
-                <span className="text-[var(--muted)]">Moslashuvchan test</span>
+                <span className="text-[var(--lm-ink-muted)]">Moslashuvchan test</span>
               </div>
 
-              <h1 className="text-lg font-extrabold text-[var(--text)]">
+              <h1 className="font-display text-lg font-black text-[var(--lm-ink)] sm:text-xl">
                 {currentQuestion.promptUz}
               </h1>
 
               {currentQuestion.passageDe && (
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4 text-base leading-relaxed text-[var(--text)]">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-base leading-relaxed text-[var(--lm-ink)]">
                   {currentQuestion.passageDe}
                 </div>
               )}
@@ -117,7 +125,7 @@ export function PlacementTestClient() {
                 <button
                   type="button"
                   onClick={() => playGermanAudio(currentQuestion.audioText!)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[#F3F2FF] px-5 text-sm font-extrabold text-[#4338CA] hover:bg-[#4338CA] hover:text-white"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--lm-primary-soft)] px-5 text-sm font-extrabold text-[var(--lm-primary)] hover:bg-[#4338CA] hover:text-white transition-colors cursor-pointer"
                 >
                   <Icon name="sound" className="size-5" />
                   Audioni tinglash
@@ -130,10 +138,10 @@ export function PlacementTestClient() {
                     key={opt}
                     type="button"
                     onClick={() => setSelected(opt)}
-                    className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition ${
+                    className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition cursor-pointer ${
                       selected === opt
-                        ? "border-[#4338CA] bg-[#F3F2FF] text-[#17153B]"
-                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#7C76F0]"
+                        ? "border-[#4338CA] bg-[var(--lm-primary-soft)] text-[var(--lm-ink)] ring-2 ring-[#4338CA]/15 dark:border-[#7C76F0] dark:bg-[#5B52EE]/25 dark:text-white"
+                        : "border-[var(--line)] bg-[var(--bg)] text-[var(--lm-ink)] hover:border-[#7C76F0]"
                     }`}
                   >
                     {opt}
@@ -145,7 +153,7 @@ export function PlacementTestClient() {
                 <button
                   type="button"
                   onClick={() => submit(true)}
-                  className="min-h-[52px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--muted)] hover:bg-[var(--soft)] sm:w-40"
+                  className="min-h-[52px] rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-5 text-sm font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] sm:w-40 cursor-pointer"
                 >
                   Bilmayman
                 </button>
@@ -153,42 +161,48 @@ export function PlacementTestClient() {
                   type="button"
                   disabled={!selected}
                   onClick={() => submit(false)}
-                  className="min-h-[52px] flex-1 rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490] disabled:opacity-45"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490] dark:bg-[#5B52EE] dark:hover:bg-[#4338CA] disabled:opacity-45 cursor-pointer"
                 >
-                  Davom etish →
+                  Davom etish
+                  <LummeoIcon name="arrowRight" className="size-4" />
                 </button>
               </div>
             </div>
           ) : (
             result && (
               <div className="space-y-5 text-center">
-                <div className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-[#F3F2FF] text-4xl">
-                  {result.estimatedLevel === "A0" ? "🌱" : "🎯"}
+                <div className="mx-auto flex flex-col items-center gap-2 rounded-3xl border border-[#7C76F0]/30 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white">
+                  <LumiMascot
+                    pose={result.estimatedLevel === "A0" ? "cheer" : "trophy"}
+                    size={76}
+                  />
+                  <span className="inline-flex rounded-full bg-[#F59E0B] px-4 py-1 text-xs font-extrabold text-[#171449]">
+                    TAXMINIY DARAJA: {result.estimatedLevel}
+                  </span>
                 </div>
-                <span className="inline-flex rounded-full bg-[#F3F2FF] px-4 py-1 text-xs font-extrabold text-[#4338CA]">
-                  TAXMINIY DARAJA: {result.estimatedLevel}
-                </span>
-                <h1 className="text-2xl font-black text-[var(--text)]">
+                <h1 className="font-display text-2xl font-black text-[var(--lm-ink)]">
                   {result.headlineUz}
                 </h1>
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-[var(--lm-ink-secondary)]">
                   {result.messageUz}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-[var(--soft)] p-4">
-                    <p className="text-xs font-bold text-[var(--muted)]">
-                      📖 Lesen
+                  <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
+                    <p className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--lm-ink-muted)]">
+                      <LummeoIcon name="book" className="size-3.5 text-[var(--lm-primary)]" />
+                      Lesen
                     </p>
-                    <p className="mt-1 text-2xl font-black text-[var(--text)]">
+                    <p className="mt-1 text-2xl font-black text-[var(--lm-ink)] tabular-nums">
                       {result.lesenPct}%
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-[var(--soft)] p-4">
-                    <p className="text-xs font-bold text-[var(--muted)]">
-                      🎧 Hören
+                  <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
+                    <p className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--lm-ink-muted)]">
+                      <LummeoIcon name="headphones" className="size-3.5 text-[var(--lm-primary)]" />
+                      Hören
                     </p>
-                    <p className="mt-1 text-2xl font-black text-[var(--text)]">
+                    <p className="mt-1 text-2xl font-black text-[var(--lm-ink)] tabular-nums">
                       {result.hoerenPct}%
                     </p>
                   </div>
@@ -197,24 +211,26 @@ export function PlacementTestClient() {
                 <div className="flex flex-col gap-2.5 pt-2">
                   <Link
                     href={result.recommendedHref}
-                    className="inline-flex min-h-[54px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490] dark:bg-[#5B52EE]"
                   >
                     {result.estimatedLevel === "A0"
-                      ? "A0 yo‘lini boshlash →"
-                      : `${result.estimatedLevel} darslariga o‘tish →`}
+                      ? "A0 yo‘lini boshlash"
+                      : `${result.estimatedLevel} darslariga o‘tish`}
+                    <LummeoIcon name="arrowRight" className="size-4" />
                   </Link>
                   {result.estimatedLevel !== "A0" && (
                     <Link
                       href={`/tests/cefr/${result.estimatedLevel.toLowerCase()}-set-1?module=schreiben`}
-                      className="inline-flex min-h-[50px] items-center justify-center rounded-2xl border-2 border-[#4338CA]/30 bg-[#F3F2FF] px-5 text-sm font-extrabold text-[#4338CA]"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#4338CA]/30 bg-[var(--lm-primary-soft)] px-5 text-sm font-extrabold text-[var(--lm-primary)]"
                     >
-                      ✍️ Yozish va gapirishni ham tekshirish
+                      <LummeoIcon name="pen" className="size-4" />
+                      Yozish va gapirishni ham tekshirish
                     </Link>
                   )}
                   <button
                     type="button"
                     onClick={restart}
-                    className="min-h-11 text-sm font-bold text-[var(--muted)] hover:text-[var(--text)]"
+                    className="min-h-11 text-sm font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
                   >
                     Testni qayta topshirish
                   </button>

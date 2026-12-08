@@ -179,4 +179,28 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
     expect(runnerSrc).toContain("PRACTICE");
     expect(runnerSrc).toContain("EXAM");
   });
+
+  it("aligns all MOCK pages with the Lummeo BrandMark, dark-mode safe tokens, and SVG icons (no raw UI emojis)", () => {
+    const mockUiFiles = [
+      "../components/tests/unified-mock-hub.tsx",
+      "../components/tests/mock-station-runner.tsx",
+      "../components/tests/level-tests-hub.tsx",
+      "../components/tests/cefr-hub.tsx",
+      "../components/tests/cefr-runner.tsx",
+      "../components/tests/placement-client.tsx",
+      "../app/tests/verify/[code]/page.tsx",
+    ];
+
+    const forbiddenEmojis = ["🧭", "📖", "🎧", "✍️", "🎙️", "🌱", "🎯", "🏆", "🗺️", "✅", "📤", "⏹", "🔁"];
+
+    for (const relPath of mockUiFiles) {
+      const src = readFileSync(new URL(relPath, import.meta.url), "utf8");
+      expect(src, `${relPath} should render BrandMark`).toContain("<BrandMark");
+      expect(src, `${relPath} should not use light-only #F3F2FF`).not.toContain("#F3F2FF");
+      expect(src, `${relPath} should not use light-only #17153B`).not.toContain("#17153B");
+      for (const emoji of forbiddenEmojis) {
+        expect(src, `${relPath} should replace emoji ${emoji} with SVG icon`).not.toContain(emoji);
+      }
+    }
+  });
 });

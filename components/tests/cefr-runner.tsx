@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
+import { BrandMark } from "@/components/design/brand";
+import { LumiMascot, LummeoIcon } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/a0/exercises";
 import {
   CEFR_SKILL_META,
@@ -29,6 +31,13 @@ import {
 import { trackEvent } from "@/lib/analytics/events";
 
 const SKILL_ORDER: CefrSkill[] = ["lesen", "hoeren", "schreiben", "sprechen"];
+
+const SKILL_ICON: Record<CefrSkill, "book" | "headphones" | "pen" | "mic"> = {
+  lesen: "book",
+  hoeren: "headphones",
+  schreiben: "pen",
+  sprechen: "mic",
+};
 
 function draftKey(slug: string): string {
   return `lummeo_cefr_draft_${slug}`;
@@ -485,90 +494,98 @@ function CefrTestRunnerInner({
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[740px] space-y-5 pb-14">
-        {/* Top bar */}
-        <div className="flex items-center gap-3">
+      <div className="mx-auto max-w-[760px] space-y-5 pb-14">
+        {/* Top Lummeo Brand Bar */}
+        <div className="flex items-center gap-3 rounded-2xl border border-[#4338CA]/30 bg-gradient-to-r from-[#171449] via-[#2A2490] to-[#4338CA] px-4 py-3 text-white shadow-md">
           <button
             type="button"
             onClick={() =>
               finished ? window.history.back() : setShowExitConfirm(true)
             }
             aria-label="Testdan chiqish"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
           >
             <Icon name="close" className="size-5" />
           </button>
+          <BrandMark className="hidden size-7 shrink-0 sm:block" />
 
-          <div className="flex-1 space-y-1">
+          <div className="flex-1 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-extrabold">
-              <span className="text-[#4338CA]">
-                {testSet.level} · {CEFR_SKILL_META[currentSkill].emoji}{" "}
-                {CEFR_SKILL_META[currentSkill].labelDe}
+              <span className="inline-flex items-center gap-1.5 text-[#FFE29A]">
+                <LummeoIcon name={SKILL_ICON[currentSkill]} className="size-3.5" />
+                {testSet.level} · {CEFR_SKILL_META[currentSkill].labelDe}
               </span>
               {!finished && currentSkill === "lesen" && (
-                <span className="text-[var(--muted)]">
-                  ⏱ {formatTimer(remainingSeconds)}
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
+                  <LummeoIcon name="clock" className="size-3" />
+                  {formatTimer(remainingSeconds)}
                 </span>
               )}
               {!finished && currentSkill !== "lesen" && (
-                <span className="text-[var(--muted)]">
+                <span className="rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
                   {itemIdx + 1} / {currentItemsCount}
                 </span>
               )}
             </div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-[var(--soft)]">
+            <div className="h-2 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-[#4338CA] transition-all duration-200"
-                style={{ width: `${progressPct}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FFE29A] to-white transition-all duration-200"
+                style={{ width: `${Math.max(5, progressPct)}%` }}
               />
             </div>
           </div>
         </div>
 
-        {/* Exit confirmation bottom-sheet style card */}
+        {/* Exit confirmation card */}
         {showExitConfirm && (
           <div
             role="dialog"
             aria-modal="true"
-            className="rounded-3xl border-2 border-[#4338CA] bg-[var(--surface)] p-5 shadow-lg"
+            className="rounded-3xl border-2 border-[#4338CA] bg-[var(--card)] p-5 shadow-lg"
           >
-            <h2 className="text-lg font-black text-[var(--text)]">
+            <h2 className="font-display text-lg font-black text-[var(--lm-ink)]">
               Testdan chiqmoqchimisiz?
             </h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">
+            <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
               Javoblaringiz avtomatik saqlandi — istalgan payt qaytib davom
               ettirishingiz mumkin.
             </p>
-            <div className="mt-4 flex gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setShowExitConfirm(false)}
-                className="min-h-12 flex-1 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white"
+                className="min-h-11 flex-1 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white dark:bg-[#5B52EE] cursor-pointer"
               >
                 Davom etish
               </button>
               <Link
                 href="/tests/cefr"
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--soft)] px-4 text-sm font-bold text-[var(--text)]"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-bold text-[var(--lm-ink)]"
               >
                 Saqlab chiqish
+              </Link>
+              <Link
+                href="/mock"
+                className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-bold text-[var(--lm-primary)]"
+              >
+                MOCK bo‘limiga
               </Link>
             </div>
           </div>
         )}
 
         {/* Main Screen */}
-        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-7">
+        <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-5 shadow-sm sm:p-7">
           {!finished ? (
             <>
               {/* LESEN */}
               {currentSkill === "lesen" && testSet.lesen[itemIdx] && (
                 <div className="space-y-5">
-                  <p className="text-base font-extrabold text-[var(--text)]">
+                  <p className="text-base font-extrabold text-[var(--lm-ink)]">
                     {testSet.lesen[itemIdx].promptUz}
                   </p>
                   {testSet.lesen[itemIdx].passageDe && (
-                    <div className="whitespace-pre-line rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4 text-base leading-relaxed text-[var(--text)]">
+                    <div className="whitespace-pre-line rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-base leading-relaxed text-[var(--lm-ink)]">
                       {testSet.lesen[itemIdx].passageDe}
                     </div>
                   )}
@@ -586,10 +603,10 @@ function CefrTestRunnerInner({
                               [testSet.lesen[itemIdx].id]: opt,
                             }))
                           }
-                          className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition ${
+                          className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition cursor-pointer ${
                             picked
-                              ? "border-[#4338CA] bg-[#F3F2FF] text-[#17153B]"
-                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#7C76F0]"
+                              ? "border-[#4338CA] bg-[var(--lm-primary-soft)] text-[var(--lm-ink)] ring-2 ring-[#4338CA]/15 dark:border-[#7C76F0] dark:bg-[#5B52EE]/25 dark:text-white"
+                              : "border-[var(--line)] bg-[var(--bg)] text-[var(--lm-ink)] hover:border-[#7C76F0]"
                           }`}
                         >
                           {opt}
@@ -677,10 +694,10 @@ function CefrTestRunnerInner({
                                     [item.id]: opt,
                                   }))
                                 }
-                                className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition ${
+                                className={`min-h-[52px] w-full rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition cursor-pointer ${
                                   picked
-                                    ? "border-[#4338CA] bg-[#F3F2FF] text-[#17153B]"
-                                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                                    ? "border-[#4338CA] bg-[var(--lm-primary-soft)] text-[var(--lm-ink)] ring-2 ring-[#4338CA]/15 dark:border-[#7C76F0] dark:bg-[#5B52EE]/25 dark:text-white"
+                                    : "border-[var(--line)] bg-[var(--bg)] text-[var(--lm-ink)] hover:border-[#7C76F0]"
                                 }`}
                               >
                                 {opt}
@@ -765,55 +782,55 @@ function CefrTestRunnerInner({
                       </div>
 
                       {gradingError && (
-                        <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-900">
+                        <p className="rounded-xl border border-amber-500/30 bg-[var(--amber-soft)] p-3 text-xs font-bold text-[var(--amber-text)]">
                           {gradingError}
                         </p>
                       )}
 
                       {rubric && (
-                        <div className="space-y-3 rounded-2xl border border-[#4338CA]/30 bg-[#F3F2FF] p-4">
+                        <div className="space-y-3 rounded-2xl border border-[#4338CA]/35 bg-[var(--lm-primary-soft)] p-4">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-base font-black text-[#17153B]">
+                            <span className="text-base font-black text-[var(--lm-ink)]">
                               Schreiben natijasi: {rubric.scorePct}%
                             </span>
-                            <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4338CA]">
+                            <span className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-xs font-bold text-[var(--lm-primary)]">
                               {AI_DISCLAIMER_UZ}
                             </span>
                           </div>
-                          <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                            <div className="rounded-xl bg-white p-2.5">
+                          <div className="grid grid-cols-2 gap-2 text-xs font-bold text-[var(--lm-ink)]">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2.5">
                               Aufgabenerfüllung:{" "}
                               {rubric.criteria.aufgabenerfuellung}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2.5">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2.5">
                               Kohärenz: {rubric.criteria.kohaerenz}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2.5">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2.5">
                               Wortschatz: {rubric.criteria.wortschatz}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2.5">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2.5">
                               Strukturen: {rubric.criteria.strukturen}/5
                             </div>
                           </div>
-                          <p className="text-sm text-[#17153B]">
+                          <p className="text-sm text-[var(--lm-ink)]">
                             {rubric.summaryUz}
                           </p>
                           <div className="space-y-1.5 text-xs">
-                            <p className="font-extrabold text-[#17153B]">
+                            <p className="font-extrabold text-[var(--lm-ink)]">
                               3 ta aniq tuzatish:
                             </p>
                             {rubric.corrections.map((c, i) => (
                               <div
                                 key={i}
-                                className="rounded-xl bg-white p-2.5"
+                                className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2.5"
                               >
-                                <p className="line-through opacity-70">
+                                <p className="line-through text-[var(--lm-ink-muted)]">
                                   {c.original}
                                 </p>
-                                <p className="font-bold text-emerald-700">
+                                <p className="font-bold text-emerald-600 dark:text-emerald-400">
                                   {c.fixed}
                                 </p>
-                                <p className="mt-0.5 text-[var(--muted)]">
+                                <p className="mt-0.5 text-[var(--lm-ink-secondary)]">
                                   {c.noteUz}
                                 </p>
                               </div>
@@ -883,15 +900,26 @@ function CefrTestRunnerInner({
                           onClick={() =>
                             void toggleSpeakRecord(task.id, task.maxSeconds)
                           }
-                          className={`min-h-12 rounded-2xl px-5 text-sm font-extrabold text-white ${
-                            recording ? "bg-amber-600" : "bg-[#4338CA]"
+                          className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-5 text-sm font-extrabold text-white cursor-pointer ${
+                            recording ? "bg-amber-600" : "bg-[#4338CA] dark:bg-[#5B52EE]"
                           }`}
                         >
-                          {recording
-                            ? `⏹ To‘xtatish (${recordSeconds}s / ${task.maxSeconds}s)`
-                            : takes === 0
-                              ? "🎙️ Yozishni boshlash"
-                              : "🔁 Qayta yozish (1 marta)"}
+                          {recording ? (
+                            <>
+                              <LummeoIcon name="clock" className="size-4" />
+                              To‘xtatish ({recordSeconds}s / {task.maxSeconds}s)
+                            </>
+                          ) : takes === 0 ? (
+                            <>
+                              <LummeoIcon name="mic" className="size-4" />
+                              Yozishni boshlash
+                            </>
+                          ) : (
+                            <>
+                              <LummeoIcon name="refresh" className="size-4" />
+                              Qayta yozish (1 marta)
+                            </>
+                          )}
                         </button>
                         {speakingAudioUrl && (
                           <audio
@@ -905,7 +933,7 @@ function CefrTestRunnerInner({
                       <div>
                         <label
                           htmlFor="speak-transcript-opt"
-                          className="mb-1 block text-xs font-bold text-[var(--muted)]"
+                          className="mb-1 block text-xs font-bold text-[var(--lm-ink-muted)]"
                         >
                           Ixtiyoriy: nima deganingizni yozib qo‘yishingiz mumkin
                           (mikrofon ishlamasa ham baholanadi)
@@ -921,44 +949,44 @@ function CefrTestRunnerInner({
                             }))
                           }
                           placeholder="Masalan: Hallo, ich heiße..."
-                          className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-sm text-[var(--text)]"
+                          className="w-full rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3 text-sm text-[var(--lm-ink)]"
                         />
                       </div>
 
                       {gradingError && (
-                        <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-900">
+                        <p className="rounded-xl border border-amber-500/30 bg-[var(--amber-soft)] p-3 text-xs font-bold text-[var(--amber-text)]">
                           {gradingError}
                         </p>
                       )}
 
                       {rubric && (
-                        <div className="space-y-3 rounded-2xl border border-[#4338CA]/30 bg-[#F3F2FF] p-4">
+                        <div className="space-y-3 rounded-2xl border border-[#4338CA]/35 bg-[var(--lm-primary-soft)] p-4">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-base font-black text-[#17153B]">
+                            <span className="text-base font-black text-[var(--lm-ink)]">
                               Sprechen natijasi: {rubric.scorePct}%
                             </span>
-                            <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4338CA]">
+                            <span className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-xs font-bold text-[var(--lm-primary)]">
                               {AI_DISCLAIMER_UZ}
                             </span>
                           </div>
-                          <div className="grid grid-cols-2 gap-2 text-xs font-bold sm:grid-cols-3">
-                            <div className="rounded-xl bg-white p-2">
+                          <div className="grid grid-cols-2 gap-2 text-xs font-bold text-[var(--lm-ink)] sm:grid-cols-3">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2">
                               Aufgabe: {rubric.criteria.aufgabenerfuellung}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2">
                               Flüssigkeit: {rubric.criteria.fluessigkeit}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2">
                               Wortschatz: {rubric.criteria.wortschatz}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2">
                               Strukturen: {rubric.criteria.strukturen}/5
                             </div>
-                            <div className="rounded-xl bg-white p-2">
+                            <div className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-2">
                               Aussprache: {rubric.criteria.aussprache}/5
                             </div>
                           </div>
-                          <p className="text-sm text-[#17153B]">
+                          <p className="text-sm text-[var(--lm-ink)]">
                             {rubric.summaryUz}
                           </p>
                         </div>
@@ -994,27 +1022,26 @@ function CefrTestRunnerInner({
           ) : (
             /* ================= RESULTS SCREEN ================= */
             <div className="space-y-6">
-              <div className="text-center">
-                <div
-                  className={`mx-auto flex size-20 items-center justify-center rounded-3xl text-4xl ${
-                    verdict.passed ? "bg-emerald-100" : "bg-amber-100"
-                  }`}
-                >
-                  {verdict.passed ? "🏆" : "🗺️"}
+              <div className="rounded-3xl border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-6 text-center text-white shadow-md">
+                <div className="mx-auto flex justify-center">
+                  <LumiMascot
+                    pose={verdict.passed ? "trophy" : "cheer"}
+                    size={76}
+                  />
                 </div>
-                <h1 className="mt-3 text-2xl font-black text-[var(--text)]">
+                <span className="mt-2 inline-flex rounded-full bg-[#F59E0B] px-3.5 py-1 text-xs font-extrabold text-[#171449]">
+                  Umumiy natija: {verdict.overallPct}% · {testSet.level}
+                </span>
+                <h1 className="mt-3 font-display text-2xl font-black text-white">
                   {verdict.headlineUz}
                 </h1>
-                <p className="mt-1 text-base font-extrabold text-[#4338CA]">
-                  Umumiy natija: {verdict.overallPct}% · {testSet.level}
-                </p>
-                <p className="mt-1 text-xs text-[var(--muted)]">
+                <p className="mt-1 text-xs text-white/75">
                   {AI_DISCLAIMER_UZ}
                 </p>
               </div>
 
               {/* 4-Skill Bar Chart */}
-              <div className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4">
+              <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
                 {SKILL_ORDER.map((skill) => {
                   const score = scoresBySkill[skill];
                   if (typeof score !== "number") return null;
@@ -1022,21 +1049,24 @@ function CefrTestRunnerInner({
                   return (
                     <div key={skill} className="space-y-1">
                       <div className="flex items-center justify-between text-xs font-extrabold">
-                        <span className="text-[var(--text)]">
-                          {CEFR_SKILL_META[skill].emoji}{" "}
+                        <span className="inline-flex items-center gap-1.5 text-[var(--lm-ink)]">
+                          <LummeoIcon
+                            name={SKILL_ICON[skill]}
+                            className="size-3.5 text-[var(--lm-primary)]"
+                          />
                           {CEFR_SKILL_META[skill].labelDe}
                           {isWeakest && " · (Eng ko‘p e’tibor kerak)"}
                         </span>
-                        <span className="text-[#4338CA]">
+                        <span className="text-[var(--lm-primary)] tabular-nums">
                           {score}% · {bandForScore(testSet.level, score)}
                         </span>
                       </div>
-                      <div className="h-3 overflow-hidden rounded-full bg-white">
+                      <div className="h-3 overflow-hidden rounded-full bg-[var(--card)]">
                         <div
                           className={`h-full rounded-full ${
                             score >= testSet.passThresholdPct
                               ? "bg-emerald-500"
-                              : "bg-amber-500"
+                              : "bg-[#F59E0B]"
                           }`}
                           style={{ width: `${score}%` }}
                         />
@@ -1048,25 +1078,26 @@ function CefrTestRunnerInner({
 
               {/* Personalized Next Steps */}
               <div className="space-y-2.5">
-                <h2 className="text-base font-black text-[var(--text)]">
+                <h2 className="font-display text-base font-black text-[var(--lm-ink)]">
                   Shaxsiy keyingi qadamlar
                 </h2>
                 {verdict.recommendations.map((rec) => (
                   <Link
                     key={rec.skill}
                     href={rec.href}
-                    className="flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4 transition hover:border-[#4338CA]"
+                    className="flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 transition hover:border-[#4338CA]"
                   >
                     <div>
-                      <p className="text-sm font-extrabold text-[var(--text)]">
+                      <p className="text-sm font-extrabold text-[var(--lm-ink)]">
                         {rec.titleUz}
                       </p>
-                      <p className="text-xs text-[var(--muted)]">
+                      <p className="text-xs text-[var(--lm-ink-muted)]">
                         {rec.reasonUz}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs font-extrabold text-[#4338CA]">
-                      Boshlash →
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[var(--lm-primary)]">
+                      Boshlash
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
                     </span>
                   </Link>
                 ))}
@@ -1074,17 +1105,18 @@ function CefrTestRunnerInner({
 
               {/* Post-test Hören Transcripts */}
               {activeModules.includes("hoeren") && (
-                <details className="rounded-2xl border border-[var(--border)] bg-[var(--soft)] p-4">
-                  <summary className="cursor-pointer text-sm font-extrabold text-[var(--text)]">
-                    🎧 Hören transkriptlarini ko‘rish (testdan keyin ochildi)
+                <details className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
+                  <summary className="inline-flex cursor-pointer items-center gap-2 text-sm font-extrabold text-[var(--lm-ink)]">
+                    <LummeoIcon name="headphones" className="size-4 text-[var(--lm-primary)]" />
+                    Hören transkriptlarini ko‘rish (testdan keyin ochildi)
                   </summary>
-                  <div className="mt-3 space-y-2 text-xs text-[var(--muted)]">
+                  <div className="mt-3 space-y-2 text-xs text-[var(--lm-ink-muted)]">
                     {testSet.hoeren.map((h, i) => (
-                      <div key={h.id} className="rounded-xl bg-white p-3">
-                        <p className="font-bold text-[var(--text)]">
+                      <div key={h.id} className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">
+                        <p className="font-bold text-[var(--lm-ink)]">
                           {i + 1}. {h.transcriptDe}
                         </p>
-                        <p className="mt-1 text-emerald-700">
+                        <p className="mt-1 text-emerald-600 dark:text-emerald-400">
                           To‘g‘ri javob: {h.correctAnswer} — {h.explanationUz}
                         </p>
                       </div>
@@ -1099,27 +1131,38 @@ function CefrTestRunnerInner({
                   type="button"
                   onClick={addMissedWordsToQueue}
                   disabled={addedWeakWords}
-                  className="min-h-[52px] flex-1 rounded-2xl border-2 border-[#4338CA]/30 bg-[#F3F2FF] px-4 text-sm font-extrabold text-[#4338CA] disabled:opacity-60"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-[#4338CA]/30 bg-[var(--lm-primary-soft)] px-4 text-sm font-extrabold text-[var(--lm-primary)] disabled:opacity-60 cursor-pointer"
                 >
+                  <LummeoIcon name={addedWeakWords ? "check" : "plus"} className="size-4" />
                   {addedWeakWords
-                    ? "✅ So‘zlar Takrorlashga qo‘shildi"
-                    : "➕ Xato so‘zlarni Takrorlashga qo‘shish"}
+                    ? "So‘zlar Takrorlashga qo‘shildi"
+                    : "Xato so‘zlarni Takrorlashga qo‘shish"}
                 </button>
                 <button
                   type="button"
                   onClick={copyShareCard}
-                  className="min-h-[52px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--text)]"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-5 text-sm font-bold text-[var(--lm-ink)] cursor-pointer"
                 >
-                  {copiedShare ? "✅ Nusxalandi" : "📤 Natijani ulashish"}
+                  <LummeoIcon name={copiedShare ? "check" : "upload"} className="size-4" />
+                  {copiedShare ? "Nusxalandi" : "Natijani ulashish"}
                 </button>
               </div>
 
-              <Link
-                href="/tests/cefr"
-                className="inline-flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
-              >
-                Barcha daraja testlariga qaytish
-              </Link>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <Link
+                  href="/tests/cefr"
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white hover:bg-[#2A2490] dark:bg-[#5B52EE]"
+                >
+                  Barcha CEFR testlariga qaytish
+                </Link>
+                <Link
+                  href="/mock"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-6 text-sm font-extrabold text-[var(--lm-ink)] hover:border-[#4338CA]"
+                >
+                  <LummeoIcon name="arrowLeft" className="size-4" />
+                  MOCK bo‘limiga o‘tish
+                </Link>
+              </div>
             </div>
           )}
         </section>

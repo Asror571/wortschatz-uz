@@ -11,6 +11,7 @@ import {
   ProgressBar,
   Textarea,
 } from "@/components/lummeo";
+import { BrandMark } from "@/components/design/brand";
 import { VoiceInputButton } from "@/components/search/voice-input";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
 import {
@@ -310,35 +311,42 @@ export function MockStationRunner({
 
   return (
     <div className="space-y-5 pb-16">
-      {/* IELTStation-Style Top Exam Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-3 shadow-xs">
+      {/* Lummeo Brand Top Exam Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4338CA]/30 bg-gradient-to-r from-[#171449] via-[#2A2490] to-[#4338CA] px-4 py-3 text-white shadow-md">
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40 cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/20 transition-colors cursor-pointer"
           >
             <LummeoIcon name="arrowLeft" className="size-3.5" />
             Orqaga
           </button>
-          <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+          <BrandMark className="size-7 shrink-0 hidden sm:block" />
+          <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-white/85">
             {headerTitle}
           </span>
-          <Badge tone={target.mode === "EXAM" ? "amber" : "indigo"}>
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+              target.mode === "EXAM"
+                ? "bg-[#F59E0B] text-[#171449]"
+                : "bg-[#5B52EE] text-white border border-white/20"
+            }`}
+          >
             {target.mode === "EXAM" ? "EXAM rejimi (Qat’iy)" : "PRACTICE rejimi"}
-          </Badge>
+          </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-            <span className="size-2 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-[#FFE29A]">
+            <span className="size-2 rounded-full bg-emerald-400" />
             Auto-saved
           </span>
           <span
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-extrabold tabular-nums ${
               secondsLeft < 120
                 ? "bg-rose-500 text-white"
-                : "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                : "border border-white/20 bg-[#0F0D30]/80 text-[#FFE29A]"
             }`}
           >
             <LummeoIcon name="clock" className="size-3.5" />
@@ -602,7 +610,7 @@ export function MockStationRunner({
       {/* ====================== 1B. OBJECTIVE RESULTS + SKILL MAP ===================== */}
       {target.kind === "objective" && finishedObj && (
         <div className="space-y-5">
-          <LummeoCard padding="lg" className="space-y-5">
+          <div className="rounded-3xl border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-6 text-white shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <LumiMascot
@@ -610,27 +618,40 @@ export function MockStationRunner({
                   size={84}
                 />
                 <div>
-                  <Badge tone={finishedObj.scorePct >= 60 ? "indigo" : "amber"}>
+                  <span
+                    className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-extrabold ${
+                      finishedObj.scorePct >= 60
+                        ? "bg-[#F59E0B] text-[#171449]"
+                        : "bg-white/15 text-[#FFE29A] border border-white/20"
+                    }`}
+                  >
                     {target.set.level} · {finishedObj.scorePct}% ({finishedObj.correct} /{" "}
                     {finishedObj.total})
-                  </Badge>
-                  <h2 className="mt-1 font-display text-2xl font-extrabold text-[var(--lm-ink)]">
+                  </span>
+                  <h2 className="mt-2 font-display text-2xl font-extrabold text-white">
                     {finishedObj.scorePct >= 60
                       ? "Barakalla! Imtihon mezonidan o‘tdingiz"
                       : "Yaxshi urinish! Endi xato nuqtalarni tuzatamiz"}
                   </h2>
-                  <p className="text-xs text-[var(--lm-ink-secondary)]">
+                  <p className="mt-1 text-xs text-white/80">
                     Natijangiz Mock Tarixga va Maqsad Daraja kartangizga saqlandi.
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <LummeoButton variant="secondary" size="sm" onClick={onExit}>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#171449] hover:bg-[#FFE29A] transition-colors cursor-pointer"
+                >
                   Mock ro‘yxatiga qaytish
-                </LummeoButton>
+                </button>
               </div>
             </div>
+          </div>
+
+          <LummeoCard padding="lg" className="space-y-5">
 
             {/* Skill Map & Targeted Next Step ("Mock, map, train") */}
             <div className="grid gap-4 md:grid-cols-2">

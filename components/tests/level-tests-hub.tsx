@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
+import { BrandMark } from "@/components/design/brand";
 import {
   createPlacementSession,
   finalizePlacement,
@@ -381,48 +382,61 @@ export function LevelTestsHub() {
         {/* 1. TESTS HOME */}
         {mode === "home" && (
           <>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h1 className="inline-flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
-                    <LummeoIcon name="clipboard" className="size-5" />
-                  </span>
-                  Sinov testlari (A1–B2)
-                </h1>
-                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  Goethe / ÖSD / telc formatidan ilhomlangan mustaqil taymerli
-                  mashq testlari va zaif mavzular diagnostikasi
-                </p>
+            <section className="relative overflow-hidden rounded-[26px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-lg sm:p-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-[#F59E0B]/15 blur-3xl"
+              />
+              <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
+                <div className="max-w-2xl space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <Link
+                      href="/mock"
+                      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-[11px] font-extrabold text-white hover:bg-white/20 transition-colors"
+                    >
+                      <LummeoIcon name="arrowLeft" className="size-3.5" />
+                      MOCK bo‘limi
+                    </Link>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#FFE29A]">
+                      <BrandMark className="size-4" />
+                      TEZKOR MARAFON
+                    </span>
+                  </div>
+                  <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                    Sinov testlari (A1–B2)
+                  </h1>
+                  <p className="text-xs leading-5 text-white/80 sm:text-sm">
+                    Goethe / ÖSD / telc formatidan ilhomlangan mustaqil taymerli
+                    mashq testlari va zaif mavzular diagnostikasi
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlacementState(createPlacementSession(12, 20));
+                      setPlacementResult(null);
+                      setMode("placement");
+                    }}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-extrabold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                  >
+                    <LummeoIcon name="compass" className="size-4 text-[#FFE29A]" />
+                    Daraja aniqlash testi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      startTest(["hoeren", "lesen", "schreiben", "sprechen"])
+                    }
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#F59E0B] px-4 text-xs font-extrabold text-[#171449] shadow-md hover:bg-[#FFE29A] transition-colors cursor-pointer"
+                  >
+                    To‘liq mock test ({selectedLevel})
+                    <LummeoIcon name="arrowRight" className="size-4" />
+                  </button>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/mock"
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40"
-                >
-                  <LummeoIcon name="arrowLeft" className="size-3.5" />
-                  MOCK bo‘limi
-                </Link>
-                <LummeoButton
-                  variant="amber"
-                  onClick={() => {
-                    setPlacementState(createPlacementSession(12, 20));
-                    setPlacementResult(null);
-                    setMode("placement");
-                  }}
-                >
-                  <LummeoIcon name="compass" className="size-4" />
-                  Daraja aniqlash testi
-                </LummeoButton>
-                <LummeoButton
-                  variant="primary"
-                  onClick={() =>
-                    startTest(["hoeren", "lesen", "schreiben", "sprechen"])
-                  }
-                >
-                  To‘liq mock test ({selectedLevel})
-                </LummeoButton>
-              </div>
-            </div>
+            </section>
 
             {/* Level Chips */}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -456,8 +470,8 @@ export function LevelTestsHub() {
                     onClick={() => setSelectedPack(pack.id)}
                     className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
                       active
-                        ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]/50 shadow-sm"
-                        : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--lm-primary)]/40"
+                        ? "border-[#4338CA] bg-[var(--lm-primary-soft)]/70 shadow-sm ring-2 ring-[#4338CA]/15 dark:border-[#7C76F0] dark:bg-[#5B52EE]/20"
+                        : "border-[var(--line)] bg-[var(--card)] hover:-translate-y-0.5 hover:border-[#4338CA]/40"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
