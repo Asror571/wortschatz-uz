@@ -203,8 +203,15 @@ export function TelegramMiniAppProvider() {
           body: JSON.stringify({ initData }),
         });
         if (res.ok) {
+          const json = (await res.json().catch(() => ({}))) as {
+            user?: { onboardingCompleted?: boolean };
+          };
           await refresh();
-          router.refresh();
+          if (json.user?.onboardingCompleted === false && pathname !== "/onboarding") {
+            router.replace("/onboarding");
+          } else {
+            router.refresh();
+          }
         } else {
           trackAnalyticsFailure("auth", "webapp_auth_failed");
         }
@@ -213,7 +220,7 @@ export function TelegramMiniAppProvider() {
         // Silently allow guest browsing if auto-auth fails
       }
     })();
-  }, [status, catalog?.user, refresh, router]);
+  }, [status, catalog?.user, refresh, router, pathname]);
 
   return null;
 }

@@ -195,7 +195,12 @@
     "emailError": "Check email or password. Confirm your email if necessary.",
     "emailRate": "Too many attempts. Please try again in a minute.",
     "emailUnavailable": "The login service is not responding now. Please try again later.",
-    "emailConfirmation": "If a confirmation email has been sent, check your email and Spam folder. If you have an account, use the Login section."
+    "emailConfirmation": "If a confirmation email has been sent, check your email and Spam folder. If you have an account, use the Login section.",
+    "emailForgot": "Forgot password?",
+    "emailForgotSend": "Send reset link",
+    "emailResetSent": "If this email is registered, a password reset link has been sent. Please check your inbox and Spam folder.",
+    "emailBackLogin": "Back to login",
+    "emailBlocked": "This account is blocked. Please contact support."
   },
   "Study": {
     "eyebrow": "LEARN AT YOUR OWN PACE",

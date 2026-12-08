@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLearning } from "@/components/learning/provider";
@@ -10,6 +9,7 @@ import {
   LumiMascot,
   LummeoButton,
   LummeoCard,
+  LummeoIcon,
   ProgressBar,
 } from "@/components/lummeo";
 import { useOnboarding } from "@/lib/onboarding/store";
@@ -19,10 +19,22 @@ import { loadA0Progress, saveA0Progress } from "@/lib/a0/srs-queue";
 import { loadGuestSnapshot, saveGuestSnapshot } from "@/lib/auth/guest-merge";
 import { markPanelEntered } from "@/lib/auth/panel-gate";
 import { trackEvent } from "@/lib/analytics/events";
+import { trackLummeoEvent } from "@/lib/analytics/lummeo-analytics";
 
-type OnboardingLevel = "A0" | "A1" | "A2" | "B1" | "B2" | "placement";
+export type OnboardingLevel = "A0" | "A1" | "A2" | "B1" | "B2" | "placement";
 
-const TOTAL_STEPS = 6;
+export interface OnboardingInitialState {
+  step?: number;
+  goal?: string;
+  level?: OnboardingLevel;
+  dailyGoalMinutes?: 5 | 10 | 20;
+  reminderTime?: string;
+  notificationsEnabled?: boolean;
+  telegramLinked?: boolean;
+  canLinkTelegram?: boolean;
+}
+
+const TOTAL_STEPS = 5;
 
 const GOALS: Array<{
   id: string;
@@ -120,19 +132,104 @@ const DAILY_TIMES: Array<{ min: 5 | 10 | 20; label: string; sub: string }> = [
 
 const REMINDER_TIMES = ["08:00", "13:00", "19:00", "21:00", "O‘chirish"];
 
-export function OnboardingFlow() {
+export function OnboardingFlow({
+  initial,
+}: {
+  initial?: OnboardingInitialState;
+}) {
   const router = useRouter();
   const osReduced = useReducedMotion();
   const { catalog, refresh } = useLearning();
   const reduced = osReduced || catalog?.settings.effects === false;
 
-  // 0: splash, 1: welcome, 2: goal, 3: level, 4: daily goal + reminder, 5: ready
-  const [step, setStep] = useState<number>(0);
-  const [goalId, setGoalId] = useState<string>("move");
-  const [level, setLevel] = useState<OnboardingLevel>("A0");
-  const [dailyMin, setDailyMin] = useState<5 | 10 | 20>(10);
-  const [reminder, setReminder] = useState<string>("19:00");
+  // 0: goal, 1: level, 2: daily goal, 3: notifications & Telegram link, 4: ready
+  const [step, setStep] = useState<number>(
+    Math.min(TOTAL_STEPS - 1, Math.max(0, initial?.step ?? 0)),
+  );
+  const [goalId, setGoalId] = useState<string>(initial?.goal ?? "move");
+  const [level, setLevel] = useState<OnboardingLevel>(initial?.level ?? "A0");
+  const [dailyMin, setDailyMin] = useState<5 | 10 | 20>(
+    initial?.dailyGoalMinutes ?? 10,
+  );
+  const [reminder, setReminder] = useState<string>(
+    initial?.notificationsEnabled === false
+      ? "O‘chirish"
+      : (initial?.reminderTime ?? "19:00"),
+  );
+  const [tgLinked] = useState<boolean>(Boolean(initial?.telegramLinked));
+  const [tgLinking, setTgLinking] = useState(false);
+  const [tgLinkStatus, setTgLinkStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  async function saveStepProgress(
+    nextStep: number,
+    overrides?: {
+      goal?: string;
+      level?: OnboardingLevel;
+      dailyMin?: 5 | 10 | 20;
+      reminder?: string;
+    },
+  ) {
+    const activeReminder = overrides?.reminder ?? reminder;
+    const notifEnabled = activeReminder !== "O‘chirish";
+    trackLummeoEvent({
+      name: "onboarding_step_viewed",
+      props: { step: nextStep + 1 },
+    });
+    try {
+      await fetch("/api/profile/onboarding", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          onboarding_step: nextStep,
+          goal: overrides?.goal ?? goalId,
+          level: overrides?.level ?? level,
+          daily_goal_minutes: overrides?.dailyMin ?? dailyMin,
+          reminder_time: notifEnabled ? activeReminder : null,
+          notifications_enabled: notifEnabled,
+        }),
+      });
+    } catch {
+      // Non-blocking partial step save
+    }
+  }
+
+  function advanceStep(nextStep: number) {
+    const clamped = Math.min(TOTAL_STEPS - 1, Math.max(0, nextStep));
+    setStep(clamped);
+    void saveStepProgress(clamped);
+  }
+
+  async function connectTelegramBot() {
+    if (tgLinking) return;
+    setTgLinking(true);
+    setTgLinkStatus(null);
+    try {
+      const res = await fetch("/api/auth/telegram/link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetPath: "/onboarding" }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.url) {
+        setTgLinkStatus(
+          data.error ?? "Bot havolasini yaratib bo‘lmadi. Keyinroq sozlamalardan ulashingiz mumkin.",
+        );
+        return;
+      }
+      window.open(data.url, "_blank", "noopener,noreferrer");
+      setTgLinkStatus(
+        "Telegram bot ochildi — botda Start tugmasini bosing va shu sahifada davom eting.",
+      );
+    } catch {
+      setTgLinkStatus("Tarmoq xatoligi — keyinroq profildan ulashingiz mumkin.");
+    } finally {
+      setTgLinking(false);
+    }
+  }
 
   async function persistAnswers() {
     const chosenGoal = GOALS.find((g) => g.id === goalId) ?? GOALS[0];
@@ -150,6 +247,7 @@ export function OnboardingFlow() {
       daily_goal: dailyMin,
       topic_ids: [],
     };
+    const notifEnabled = reminder !== "O‘chirish";
 
     try {
       await fetch("/api/profile/onboarding", {
@@ -159,7 +257,8 @@ export function OnboardingFlow() {
           goal: goalId,
           level,
           daily_goal_minutes: dailyMin,
-          reminder_time: reminder === "O‘chirish" ? null : reminder,
+          reminder_time: notifEnabled ? reminder : null,
+          notifications_enabled: notifEnabled,
         }),
       });
       if (catalog?.user) {
@@ -177,15 +276,20 @@ export function OnboardingFlow() {
           goal: goalId,
           level,
           dailyGoalMinutes: dailyMin,
-          reminderTime: reminder === "O‘chirish" ? null : reminder,
+          reminderTime: notifEnabled ? reminder : null,
         },
       });
     } catch {
       // Non-blocking: never trap the user
     }
 
+    trackLummeoEvent({
+      name: "onboarding_completed",
+      props: { level, goal: goalId, daily_minutes: dailyMin },
+    });
     trackEvent("onboarding_level_selected", {
-      entry_choice: level === "A0" ? "zero" : level === "placement" ? "some" : "known",
+      entry_choice:
+        level === "A0" ? "zero" : level === "placement" ? "some" : "known",
       manual_level: level,
       goal: goalId,
       daily_minutes: dailyMin,
@@ -214,20 +318,20 @@ export function OnboardingFlow() {
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[580px] pb-12">
+      <div className="mx-auto max-w-[560px] px-1 pb-12">
         {/* Top bar */}
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-4 flex items-center justify-between gap-3">
           {step > 0 ? (
             <button
               type="button"
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              onClick={() => advanceStep(step - 1)}
               className="min-h-[44px] rounded-xl px-3 text-sm font-bold text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
             >
               ← Ortga
             </button>
           ) : (
             <span className="text-xs font-bold uppercase tracking-widest text-[var(--lm-primary)]">
-              Lummeo
+              Lummeo · Boshlash
             </span>
           )}
           <span className="font-mono text-xs font-bold text-[var(--lm-ink-muted)]">
@@ -239,112 +343,28 @@ export function OnboardingFlow() {
           variant="segmented"
           segments={TOTAL_STEPS}
           value={((step + 1) / TOTAL_STEPS) * 100}
-          className="mb-6"
+          className="mb-5"
         />
 
         <motion.div
           key={step}
           initial={reduced ? false : { opacity: 0, x: 14 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: reduced ? 0 : 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+          transition={{ duration: reduced ? 0 : 0.22, ease: [0.2, 0.8, 0.2, 1] }}
         >
-          {/* STEP 1: SPLASH */}
+          {/* STEP 1: GOAL */}
           {step === 0 && (
-            <LummeoCard padding="lg" className="flex flex-col items-center text-center">
-              <LumiMascot pose="wave" size={132} />
-              <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-[var(--lm-ink)]">
-                Salom! Men Lumiman
-              </h1>
-              <p className="mt-2 max-w-md text-sm leading-6 text-[var(--lm-ink-secondary)]">
-                O‘zbek tilida eng qulay nemis tili platformasi: aqlli lug‘at,
-                interaktiv darslar, artikl o‘yinlari va daraja testlari — barchasi
-                mutlaqo bepul.
-              </p>
-              <LummeoButton
-                size="lg"
-                fullWidth
-                className="mt-7"
-                onClick={() => setStep(1)}
-              >
-                Boshlash
-              </LummeoButton>
-              <Link
-                href="/login"
-                className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--lm-primary)] hover:underline"
-              >
-                Allaqachon hisobingiz bormi? Kirish
-              </Link>
-            </LummeoCard>
-          )}
-
-          {/* STEP 2: WELCOME */}
-          {step === 1 && (
-            <LummeoCard padding="lg" className="space-y-5">
-              <div className="flex items-center gap-4">
-                <LumiMascot pose="cheer" size={76} />
+            <LummeoCard padding="lg" className="space-y-4">
+              <div className="flex items-center gap-3.5">
+                <LumiMascot pose="wave" size={64} />
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
-                    Nima uchun Lummeo?
-                  </h2>
-                  <p className="text-sm text-[var(--lm-ink-secondary)]">
-                    Oddiy tarjima emas — so‘zni to‘g‘ri ishlatishni o‘rgatamiz.
+                  <h1 className="font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
+                    Nemis tilini nima uchun o‘rganyapsiz?
+                  </h1>
+                  <p className="mt-0.5 text-xs text-[var(--lm-ink-secondary)] sm:text-sm">
+                    Maqsadingizga qarab so‘z va darslarni moslaymiz.
                   </p>
                 </div>
-              </div>
-
-              <div className="grid gap-3">
-                {[
-                  {
-                    icon: "🔎",
-                    title: "Nemischa ↔ O‘zbekcha aqlli lug‘at",
-                    desc: "Artikllar (der ■ / die ▲ / das ●), ko‘plik, fe’l tuslanishi va misollar.",
-                  },
-                  {
-                    icon: "🗺️",
-                    title: "A0 dan B2 gacha yo‘l xaritasi",
-                    desc: "Har kuni 5–20 daqiqalik qisqa darslar va ilmiy takrorlash (SRS).",
-                  },
-                  {
-                    icon: "🎁",
-                    title: "Hamma uchun 100% bepul",
-                    desc: "Hech qanday yopiq funksiya yoki obuna to‘lovi yo‘q.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3.5"
-                  >
-                    <span className="text-2xl" aria-hidden="true">
-                      {item.icon}
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-[var(--lm-ink)]">
-                        {item.title}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-5 text-[var(--lm-ink-secondary)]">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <LummeoButton size="lg" fullWidth onClick={() => setStep(2)}>
-                Davom etish
-              </LummeoButton>
-            </LummeoCard>
-          )}
-
-          {/* STEP 3: GOAL */}
-          {step === 2 && (
-            <LummeoCard padding="lg" className="space-y-4">
-              <div>
-                <h2 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
-                  Nemis tilini nima uchun o‘rganyapsiz?
-                </h2>
-                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  Maqsadingizga qarab so‘z va darslarni moslashtiramiz.
-                </p>
               </div>
               <div className="grid gap-2.5">
                 {GOALS.map((g) => {
@@ -355,7 +375,7 @@ export function OnboardingFlow() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setGoalId(g.id)}
-                      className={`flex min-h-[60px] items-center gap-3.5 rounded-[16px] border p-3.5 text-left transition-all cursor-pointer ${
+                      className={`flex min-h-[58px] items-center gap-3.5 rounded-[16px] border p-3.5 text-left transition-all cursor-pointer ${
                         selected
                           ? "border-[var(--lm-primary)] border-b-4 bg-[var(--lm-primary-soft)]"
                           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] hover:bg-[var(--lm-surface-muted)]"
@@ -381,20 +401,33 @@ export function OnboardingFlow() {
                   );
                 })}
               </div>
-              <LummeoButton size="lg" fullWidth onClick={() => setStep(3)}>
-                Davom etish
-              </LummeoButton>
+              <div className="grid gap-2 pt-1">
+                <LummeoButton
+                  size="lg"
+                  fullWidth
+                  onClick={() => advanceStep(1)}
+                >
+                  Davom etish
+                </LummeoButton>
+                <button
+                  type="button"
+                  onClick={() => advanceStep(1)}
+                  className="min-h-[44px] w-full rounded-xl text-xs font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
+                >
+                  Hozircha o‘tkazib yuborish
+                </button>
+              </div>
             </LummeoCard>
           )}
 
-          {/* STEP 4: LEVEL */}
-          {step === 3 && (
+          {/* STEP 2: LEVEL */}
+          {step === 1 && (
             <LummeoCard padding="lg" className="space-y-4">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
+                <h2 className="font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
                   Hozirgi darajangiz qanday?
                 </h2>
-                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
+                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] sm:text-sm">
                   Istalgan vaqtda sozlamalardan o‘zgartirishingiz mumkin.
                 </p>
               </div>
@@ -407,7 +440,7 @@ export function OnboardingFlow() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setLevel(lv.id)}
-                      className={`flex min-h-[58px] items-center gap-3 rounded-[16px] border p-3.5 text-left transition-all cursor-pointer ${
+                      className={`flex min-h-[56px] items-center gap-3 rounded-[16px] border p-3.5 text-left transition-all cursor-pointer ${
                         selected
                           ? "border-[var(--lm-primary)] border-b-4 bg-[var(--lm-primary-soft)]"
                           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] hover:bg-[var(--lm-surface-muted)]"
@@ -428,21 +461,34 @@ export function OnboardingFlow() {
                   );
                 })}
               </div>
-              <LummeoButton size="lg" fullWidth onClick={() => setStep(4)}>
-                Davom etish
-              </LummeoButton>
+              <div className="grid gap-2 pt-1">
+                <LummeoButton
+                  size="lg"
+                  fullWidth
+                  onClick={() => advanceStep(2)}
+                >
+                  Davom etish
+                </LummeoButton>
+                <button
+                  type="button"
+                  onClick={() => advanceStep(2)}
+                  className="min-h-[44px] w-full rounded-xl text-xs font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
+                >
+                  Hozircha o‘tkazib yuborish
+                </button>
+              </div>
             </LummeoCard>
           )}
 
-          {/* STEP 5: DAILY GOAL + REMINDER */}
-          {step === 4 && (
-            <LummeoCard padding="lg" className="space-y-5">
+          {/* STEP 3: DAILY GOAL */}
+          {step === 2 && (
+            <LummeoCard padding="lg" className="space-y-4">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
-                  Kunlik maqsad va eslatma
+                <h2 className="font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
+                  Kunlik maqsadingizni tanlang
                 </h2>
-                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  Har kuni biroz mashq qilish katta natija beradi.
+                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] sm:text-sm">
+                  Har kuni oz-ozdan mashq qilish katta natija beradi.
                 </p>
               </div>
 
@@ -455,7 +501,7 @@ export function OnboardingFlow() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setDailyMin(item.min)}
-                      className={`flex min-h-[54px] items-center justify-between rounded-[16px] border px-4 py-3 text-left transition-all cursor-pointer ${
+                      className={`flex min-h-[58px] items-center justify-between rounded-[16px] border px-4 py-3 text-left transition-all cursor-pointer ${
                         selected
                           ? "border-[var(--lm-primary)] border-b-4 bg-[var(--lm-primary-soft)]"
                           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)]"
@@ -472,9 +518,41 @@ export function OnboardingFlow() {
                 })}
               </div>
 
+              <div className="grid gap-2 pt-1">
+                <LummeoButton
+                  size="lg"
+                  fullWidth
+                  onClick={() => advanceStep(3)}
+                >
+                  Davom etish
+                </LummeoButton>
+                <button
+                  type="button"
+                  onClick={() => advanceStep(3)}
+                  className="min-h-[44px] w-full rounded-xl text-xs font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
+                >
+                  Hozircha o‘tkazib yuborish
+                </button>
+              </div>
+            </LummeoCard>
+          )}
+
+          {/* STEP 4: NOTIFICATIONS + TELEGRAM BOT CONNECT */}
+          {step === 3 && (
+            <LummeoCard padding="lg" className="space-y-5">
               <div>
-                <p className="mb-2 text-sm font-bold text-[var(--lm-ink)]">
-                  Eslatma vaqti
+                <h2 className="font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
+                  Eslatma va Telegram bildirishnomalari
+                </h2>
+                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] sm:text-sm">
+                  Tinch soatlarda (22:00–08:00) hech qanday xabar yuborilmaydi.
+                  Istalgan vaqtda o‘chirishingiz mumkin.
+                </p>
+              </div>
+
+              <div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                  Qulay eslatma vaqti
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {REMINDER_TIMES.map((time) => (
@@ -495,14 +573,63 @@ export function OnboardingFlow() {
                 </div>
               </div>
 
-              <LummeoButton size="lg" fullWidth onClick={() => setStep(5)}>
-                Davom etish
-              </LummeoButton>
+              {initial?.canLinkTelegram && !tgLinked && (
+                <div className="rounded-2xl border border-[#229ED9]/30 bg-[#229ED9]/8 p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[var(--lm-ink)]">
+                    <LummeoIcon name="sparkles" className="size-4 text-[#229ED9]" />
+                    <span>Telegram bot orqali bepul eslatma olish</span>
+                  </div>
+                  <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                    Botni hisobingizga bog‘lab qo‘ysangiz, kunlik seriya va
+                    takrorlash eslatmalarini to‘g‘ridan-to‘g‘ri Telegram’da olasiz.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={tgLinking}
+                    onClick={() => void connectTelegramBot()}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 text-xs font-extrabold text-white hover:bg-[#1B8BC2] disabled:opacity-60 cursor-pointer"
+                  >
+                    {tgLinking ? "Havola tayyorlanmoqda..." : "Telegram botni ulash"}
+                  </button>
+                  {tgLinkStatus && (
+                    <p className="text-xs font-medium text-[var(--lm-ink-secondary)]">
+                      {tgLinkStatus}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {tgLinked && (
+                <p className="rounded-xl bg-emerald-500/12 px-3.5 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  ✓ Telegram bot hisobingizga ulangan — eslatmalar faol.
+                </p>
+              )}
+
+              <div className="grid gap-2">
+                <LummeoButton
+                  size="lg"
+                  fullWidth
+                  onClick={() => advanceStep(4)}
+                >
+                  Davom etish
+                </LummeoButton>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReminder("O‘chirish");
+                    setStep(4);
+                    void saveStepProgress(4, { reminder: "O‘chirish" });
+                  }}
+                  className="min-h-[44px] w-full rounded-xl text-xs font-bold text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)] cursor-pointer"
+                >
+                  Keyinroq sozlayman
+                </button>
+              </div>
             </LummeoCard>
           )}
 
-          {/* STEP 6: PLAN READY */}
-          {step === 5 && (
+          {/* STEP 5: PLAN READY */}
+          {step === 4 && (
             <LummeoCard padding="lg" className="space-y-4">
               <div className="flex flex-col items-center text-center">
                 <LumiMascot pose="trophy" size={96} />
@@ -510,8 +637,8 @@ export function OnboardingFlow() {
                   Shaxsiy rejangiz tayyor!
                 </h2>
                 <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  Kunlik maqsadingiz va darajangiz hisobingizga saqlandi. Hoziroq
-                  birinchi mashg‘ulotni boshlang.
+                  Darajangiz ({level}) va kunlik maqsadingiz ({dailyMin} daq)
+                  saqlandi. Hoziroq birinchi darsni boshlang!
                 </p>
               </div>
 

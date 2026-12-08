@@ -89,8 +89,15 @@ export function Login({
           body: JSON.stringify({ initData: tgInitData }),
         });
         if (!webAppRes.ok) throw new Error("webapp_auth");
+        const webAppJson = (await webAppRes.json().catch(() => ({}))) as {
+          user?: { onboardingCompleted?: boolean };
+        };
         markPanelEntered();
-        window.location.assign(resolvedNext);
+        const dest =
+          webAppJson.user?.onboardingCompleted === false
+            ? "/onboarding"
+            : resolvedNext;
+        window.location.assign(dest);
         return;
       }
       const response = await fetch(`/auth/social/${provider}`, {
@@ -374,6 +381,11 @@ export function AuthComplete() {
 
   useEffect(() => {
     try {
+      const urlNext = new URLSearchParams(window.location.search).get("next");
+      if (urlNext && urlNext.startsWith("/") && !urlNext.startsWith("//")) {
+        queueMicrotask(() => setNextTarget(urlNext));
+        return;
+      }
       const saved = window.sessionStorage.getItem(AUTH_NEXT_STORAGE_KEY);
       if (saved && saved.startsWith("/") && !saved.startsWith("//")) {
         queueMicrotask(() => setNextTarget(saved));
@@ -414,6 +426,19 @@ export function AuthComplete() {
         for (const id of visible)
           useJourney.getState().star("guest", id, false);
       }
+
+      try {
+        const onbRes = await fetch("/api/profile/onboarding", { cache: "no-store" });
+        if (onbRes.ok) {
+          const onb = (await onbRes.json()) as { onboardingCompleted?: boolean };
+          if (onb.onboardingCompleted === false) {
+            setNextTarget("/onboarding");
+          }
+        }
+      } catch {
+        // non-blocking onboarding check
+      }
+
       setState(complete ? "done" : "deferred");
     } catch {
       trackAnalyticsFailure("auth", "auth_merge_failed");
@@ -473,7 +498,11 @@ export function AuthComplete() {
           className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:bg-[#3730A3] transition-colors"
         >
           <span>
-            {nextTarget !== "/" ? "Tanlagan darsingizga qaytish" : "Asosiy panelga o‘tish"}
+            {nextTarget === "/onboarding"
+              ? "Boshlang‘ich sozlashga o‘tish"
+              : nextTarget !== "/"
+                ? "Tanlagan darsingizga qaytish"
+                : "Asosiy panelga o‘tish"}
           </span>
           <LummeoIcon name="arrowRight" className="size-4" />
         </Link>

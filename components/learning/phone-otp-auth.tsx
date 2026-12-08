@@ -51,7 +51,11 @@ export function PhoneOtpAuth({
           token: code.trim(),
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        redirectTo?: string;
+      };
       if (!res.ok || !data.ok) {
         setError(data.error ?? "Kod noto‘g‘ri");
         return;
@@ -59,7 +63,7 @@ export function PhoneOtpAuth({
       if (onSuccess) {
         onSuccess();
       } else {
-        router.push("/auth/complete");
+        router.push(data.redirectTo || "/auth/complete");
       }
     } catch {
       setError("Tasdiqlashda xatolik yuz berdi");

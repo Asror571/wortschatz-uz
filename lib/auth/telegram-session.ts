@@ -1,5 +1,7 @@
 import { createAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { isUserOnboardingCompleted } from "@/lib/auth/bot-deep-link";
+import { sendWelcomeBotMessage } from "@/lib/telegram/reengagement";
 
 export interface TelegramProfile {
   id: string;
@@ -7,11 +9,15 @@ export interface TelegramProfile {
   last_name?: string;
   username?: string;
   photo_url?: string;
+  source?: "telegram_mini_app" | "telegram_bot";
+  chatId?: number;
 }
 
 export async function establishTelegramSession(profile: TelegramProfile) {
   const admin = createAdmin();
   const telegramId = Number(profile.id);
+  const chatId = profile.chatId ?? telegramId;
+  const authSource = profile.source ?? "telegram_mini_app";
   const rawUsername = profile.username
     ? profile.username.replace(/^@+/, "").trim()
     : null;
@@ -26,23 +32,17 @@ export async function establishTelegramSession(profile: TelegramProfile) {
 
   const existing = await admin
     .from("users")
-    .select("id,email")
+    .select("id, email, is_blocked, source")
     .eq("telegram_id", telegramId)
     .maybeSingle();
 
-  if (existing.data?.id) {
-    const blockedCheck = await admin
-      .from("users")
-      .select("is_blocked")
-      .eq("id", existing.data.id)
-      .maybeSingle();
-    if (!blockedCheck.error && blockedCheck.data?.is_blocked) {
-      throw new Error("Account blocked");
-    }
+  if (existing.data?.is_blocked) {
+    throw new Error("Account blocked");
   }
 
   let email = existing.data?.email || fallbackEmail;
   let userId = existing.data?.id;
+  let isNewUser = false;
 
   if (!userId) {
     const created = await admin.auth.admin.createUser({
@@ -55,6 +55,7 @@ export async function establishTelegramSession(profile: TelegramProfile) {
         username: rawUsername,
         telegram_username: rawUsername,
         telegram_id: telegramId,
+        source: authSource,
         auth_provider: "telegram",
       },
     });
@@ -66,6 +67,7 @@ export async function establishTelegramSession(profile: TelegramProfile) {
       email = found.email ?? fallbackEmail;
     } else {
       userId = created.data.user.id;
+      isNewUser = true;
     }
   }
 
@@ -93,15 +95,21 @@ export async function establishTelegramSession(profile: TelegramProfile) {
     }
   }
 
+  const nowIso = new Date().toISOString();
   const fullUpsert = await admin.from("users").upsert(
     {
       id: userId,
       telegram_id: telegramId,
+      telegram_chat_id: chatId,
       auth_provider: "telegram",
+      source: existing.data?.source ?? authSource,
       email,
       display_name: displayName,
       username: safeUsername,
       avatar_url: profile.photo_url ?? null,
+      last_active_at: nowIso,
+      notifications_enabled: true,
+      bot_blocked: false,
     },
     { onConflict: "id" },
   );
@@ -138,5 +146,20 @@ export async function establishTelegramSession(profile: TelegramProfile) {
     throw new Error("Session verification failed");
   }
 
-  return { userId, displayName, avatarUrl: profile.photo_url ?? null };
+  const onboardingCompleted = await isUserOnboardingCompleted(userId);
+  if (isNewUser) {
+    void sendWelcomeBotMessage({
+      userId,
+      chatId,
+      onboardingCompleted,
+    });
+  }
+
+  return {
+    userId,
+    displayName,
+    avatarUrl: profile.photo_url ?? null,
+    isNewUser,
+    onboardingCompleted,
+  };
 }

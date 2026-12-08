@@ -46,13 +46,14 @@ export async function POST(request: Request) {
     const admin = createAdmin();
     const { data: targetUser } = await admin
       .from("users")
-      .select("id, telegram_id, display_name")
+      .select("id, telegram_id, telegram_chat_id, bot_blocked, display_name")
       .eq("id", parsed.data.userId)
       .maybeSingle();
 
-    if (!targetUser?.telegram_id) {
+    const chatId = targetUser?.telegram_chat_id ?? targetUser?.telegram_id;
+    if (!chatId) {
       return NextResponse.json(
-        { error: "Ushbu foydalanuvchida Telegram ID topilmadi." },
+        { error: "Ushbu foydalanuvchida Telegram chat ID topilmadi." },
         { status: 400 },
       );
     }
@@ -64,21 +65,50 @@ export async function POST(request: Request) {
         signal: AbortSignal.timeout(8000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          chat_id: targetUser.telegram_id,
+          chat_id: chatId,
           text: parsed.data.text,
         }),
       },
     );
 
     if (!tgRes.ok) {
+      if (tgRes.status === 403) {
+        await admin
+          .from("users")
+          .update({ bot_blocked: true })
+          .eq("id", parsed.data.userId);
+      }
+      await admin
+        .from("notification_log")
+        .insert({
+          user_id: parsed.data.userId,
+          type: "admin_dm",
+          variant: 0,
+          status: tgRes.status === 403 ? "blocked" : "failed",
+          error_code: `tg_http_${tgRes.status}`,
+        })
+        .then(() => null, () => null);
+
       return NextResponse.json(
         {
           error:
-            "Telegramga yuborib bo‘lmadi (foydalanuvchi botni bloklagan bo‘lishi mumkin).",
+            tgRes.status === 403
+              ? "Foydalanuvchi botni bloklagan (403) — bloklangan sifatida belgilandi."
+              : "Telegramga yuborib bo‘lmadi.",
         },
         { status: 502 },
       );
     }
+
+    await admin
+      .from("notification_log")
+      .insert({
+        user_id: parsed.data.userId,
+        type: "admin_dm",
+        variant: 0,
+        status: "delivered",
+      })
+      .then(() => null, () => null);
 
     await admin.from("audit_log").insert({
       actor_id: UUID_REGEX.test(identity.user.id) ? identity.user.id : null,
@@ -86,7 +116,7 @@ export async function POST(request: Request) {
       row_id: parsed.data.userId,
       operation: "TELEGRAM_DM",
       new_data: {
-        telegram_id: targetUser.telegram_id,
+        telegram_id: chatId,
         preview: parsed.data.text.slice(0, 120),
       },
     });

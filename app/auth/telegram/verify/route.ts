@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { botCodeSchema, codeDigest, digest, opaque } from "@/lib/auth/bot-code";
 import { botConfig, botCookie, browserTransaction, limitedBody, noStore } from "@/lib/auth/bot-server";
-import { rateLimit, sameOrigin } from "@/lib/auth/http";
+import { appOrigin, rateLimit, sameOrigin } from "@/lib/auth/http";
 import { createAdmin } from "@/lib/supabase/admin";
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "origin" }, { status: 403, headers: noStore });
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (error || typeof data !== "string" || !data) throw new Error("invalid");
     const target = data === "enrolled" ? new URL("/login?bot=connected", new URL(cfg.issuer).origin) : new URL(cfg.callback);
     if (data !== "enrolled") { target.searchParams.set("code", authorization); target.searchParams.set("state", data); }
-    (await cookies()).set(botCookie, "", { httpOnly: true, secure: true, sameSite: "lax", path: "/auth/telegram", maxAge: 0 });
+    (await cookies()).set(botCookie, "", { httpOnly: true, secure: appOrigin().startsWith("https:"), sameSite: "lax", path: "/auth/telegram", maxAge: 0 });
     return Response.json({ url: target.toString() }, { headers: noStore });
   } catch { return Response.json({ error: "invalid_or_expired_code" }, { status: 400, headers: noStore }); }
 }

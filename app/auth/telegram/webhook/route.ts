@@ -1,4 +1,5 @@
 import { botUpdateSchema, codeDigest, constantEqual, deliveryCode, opaqueSchema } from "@/lib/auth/bot-code";
+import { consumeTelegramLinkToken } from "@/lib/auth/bot-deep-link";
 import { botConfig, limitedBody, noStore } from "@/lib/auth/bot-server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/auth/http";
@@ -135,13 +136,14 @@ export async function POST(request: Request) {
     if (message.chat.id !== message.from.id) return Response.json({ ok: true });
     const text = (message.text ?? "").trim();
     const match = /^\/start(?:@[A-Za-z0-9_]+)? ([A-Za-z0-9_-]{43})$/.exec(text);
-    const cmdMatch = /^\/(start|help|words|tests|profile|word|quiz)(?:@[A-Za-z0-9_]+)?$/.exec(text);
+    const linkMatch = /^\/start(?:@[A-Za-z0-9_]+)? link_([A-Za-z0-9_-]{16,64})$/.exec(text);
+    const cmdMatch = /^\/(start|help|words|tests|profile|word|quiz|stop|mute)(?:@[A-Za-z0-9_]+)?$/.exec(text);
     const hasOwnContact = Boolean(
       message.contact?.phone_number &&
         (!message.contact.user_id ||
           message.contact.user_id === message.from.id),
     );
-    if (!hasOwnContact && !cmdMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
+    if (!hasOwnContact && !cmdMatch && !linkMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
     const user = String(message.from.id), admin = createAdmin();
     const limited = await admin.rpc("consume_rate_limit", { p_key: `bot-login:${user}`, p_limit: 8, p_seconds: 60 });
     if (limited.error || limited.data !== true) return Response.json({ ok: true });
@@ -207,9 +209,64 @@ export async function POST(request: Request) {
       return Response.json({ ok: true }, { headers: noStore });
     }
 
+    if (linkMatch) {
+      const origin = appOrigin();
+      const linkResult = await consumeTelegramLinkToken({
+        rawToken: linkMatch[1],
+        telegramId: message.from.id,
+        chatId: message.chat.id,
+        username: rawUsername,
+      });
+      const linkText = linkResult.ok
+        ? "✅ Telegram hisobingiz Lummeo profilingizga muvaffaqiyatli bog‘landi! Endi eslatmalar va tezkor kirish tugmalari ishlaydi.\n\n🔕 Eslatmalarni o‘chirish: /stop"
+        : linkResult.reason === "already_bound"
+          ? "⚠️ Ushbu Telegram akkaunti allaqachon boshqa Lummeo hisobiga ulangan. Takroriy hisob yaratish cheklangan."
+          : "⏳ Bog‘lash havolasi eskirgan yoki ishlatilgan. Saytdagi profil yoki sozlash sahifasidan yangi havola oling.";
+      const sent = await sendBotMessage(
+        cfg.token,
+        message.chat.id,
+        linkText,
+        [[{ text: "🚀 Ilovani ochish", web_app: { url: origin } }]],
+      );
+      return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+    }
+
     if (!match) {
       const origin = appOrigin();
       const cmd = cmdMatch?.[1] ?? "start";
+      const canQueryUsers = typeof (admin as { from?: unknown }).from === "function";
+      if (cmd === "stop" || cmd === "mute") {
+        if (canQueryUsers) {
+          try {
+            await admin
+              .from("users")
+              .update({ notifications_enabled: false })
+              .eq("telegram_id", message.from.id);
+          } catch {
+            // Ignore best-effort opt-out DB sync errors in constrained environments
+          }
+        }
+        const sent = await sendBotMessage(
+          cfg.token,
+          message.chat.id,
+          "🔕 Eslatma xabarlari to‘xtatildi. Xohlagan paytingizda /start bosib qayta yoqishingiz mumkin.",
+        );
+        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+      }
+      if (cmd === "start" && canQueryUsers) {
+        try {
+          await admin
+            .from("users")
+            .update({
+              notifications_enabled: true,
+              bot_blocked: false,
+              telegram_chat_id: message.chat.id,
+            })
+            .eq("telegram_id", message.from.id);
+        } catch {
+          // Ignore best-effort re-subscribe DB sync errors
+        }
+      }
       if (cmd === "word") {
         const sent = await sendDailyWord(cfg.token, message.chat.id, origin);
         return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });

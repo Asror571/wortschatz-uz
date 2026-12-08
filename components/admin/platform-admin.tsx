@@ -102,6 +102,28 @@ interface AdminAnalytics {
     activated: number;
     retained: number;
   };
+  notifications?: {
+    total: number;
+    delivered: number;
+    clicked: number;
+    returned: number;
+    blocked: number;
+    failed: number;
+    ctrPct: number;
+    returnPct: number;
+    byType: Record<string, number>;
+    recentLogs: Array<{
+      id: string;
+      user_id: string;
+      type: string;
+      variant: number;
+      status: string;
+      sent_at: string;
+      clicked_at: string | null;
+      returned_at: string | null;
+      error_code: string | null;
+    }>;
+  };
 }
 
 interface AdminFeedback {
@@ -179,6 +201,7 @@ export function PlatformAdmin() {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
   const [tmaStatus, setTmaStatus] = useState<string | null>(null);
+  const [reengageStatus, setReengageStatus] = useState<string | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const notify = useCallback((msg: string) => {
@@ -285,6 +308,38 @@ export function PlatformAdmin() {
       setTmaStatus("Telegram Mini App Menu Button va Webhook sozlandi!");
     } catch {
       setTmaStatus("Telegram sozlashda xatolik (token/secret tekshiring).");
+    }
+  };
+
+  const triggerReengagement = async (ignoreQuietHours = false) => {
+    setReengageStatus("Yuborilmoqda...");
+    try {
+      const res = await fetch("/api/cron/telegram-reengagement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ignoreQuietHours }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        skippedReason?: string;
+        sent?: number;
+        blocked?: number;
+        failed?: number;
+        scanned?: number;
+      };
+      if (!res.ok) throw new Error("reengage_failed");
+      if (data.skippedReason === "quiet_hours") {
+        setReengageStatus("Tinch soatlar (22:00–08:00 UTC+5) — yuborish pauzada.");
+      } else if (data.skippedReason === "missing_bot_token") {
+        setReengageStatus("Serverda TELEGRAM_BOT_TOKEN sozlanmagan.");
+      } else {
+        setReengageStatus(
+          `Tekshirildi: ${data.scanned ?? 0} · Yuborildi: ${data.sent ?? 0} · Bloklangan: ${data.blocked ?? 0} · Xato: ${data.failed ?? 0}`,
+        );
+        await loadData();
+      }
+    } catch {
+      setReengageStatus("Qaytarish xabarlarini yuborib bo‘lmadi.");
     }
   };
 
@@ -1238,17 +1293,101 @@ export function PlatformAdmin() {
                     Telegram Bot Menu tugmasi va `/start` webhook’ini joriy
                     production URL’ga ulash.
                   </p>
-                  <Button
-                    variant="primary3d"
-                    onClick={() => void setupTelegramBot()}
-                  >
-                    Menu Button &amp; Webhook’ni ulash
-                  </Button>
+                  <div className="flex flex-wrap gap-2.5">
+                    <Button
+                      variant="primary3d"
+                      onClick={() => void setupTelegramBot()}
+                    >
+                      Menu Button &amp; Webhook’ni ulash
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => void triggerReengagement(false)}
+                    >
+                      Qaytarish xabarlarini yuborish
+                    </Button>
+                  </div>
                   {tmaStatus ? (
                     <p className="text-xs font-bold text-[var(--indigo)]">
                       {tmaStatus}
                     </p>
                   ) : null}
+                  {reengageStatus ? (
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                      {reengageStatus}
+                    </p>
+                  ) : null}
+                </section>
+
+                <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-lg font-bold text-[var(--text)]">
+                      Bot Qaytarish Statistikasi
+                    </h2>
+                    <span className="text-xs font-bold text-[var(--muted)] tabular-nums">
+                      Jami: {analytics?.notifications?.total ?? 0}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-center">
+                    <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
+                      <div className="text-lg font-extrabold text-emerald-600 tabular-nums">
+                        {analytics?.notifications?.delivered ?? 0}
+                      </div>
+                      <div className="text-[11px] font-semibold text-[var(--muted)]">
+                        Yetkazildi
+                      </div>
+                    </div>
+                    <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
+                      <div className="text-lg font-extrabold text-indigo-500 tabular-nums">
+                        {analytics?.notifications?.clicked ?? 0} ({analytics?.notifications?.ctrPct ?? 0}%)
+                      </div>
+                      <div className="text-[11px] font-semibold text-[var(--muted)]">
+                        Bosildi (CTR)
+                      </div>
+                    </div>
+                    <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
+                      <div className="text-lg font-extrabold text-amber-500 tabular-nums">
+                        {analytics?.notifications?.returned ?? 0} ({analytics?.notifications?.returnPct ?? 0}%)
+                      </div>
+                      <div className="text-[11px] font-semibold text-[var(--muted)]">
+                        Qaytdi
+                      </div>
+                    </div>
+                    <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
+                      <div className="text-lg font-extrabold text-rose-500 tabular-nums">
+                        {analytics?.notifications?.blocked ?? 0} / {analytics?.notifications?.failed ?? 0}
+                      </div>
+                      <div className="text-[11px] font-semibold text-[var(--muted)]">
+                        Blok (403) / Xato
+                      </div>
+                    </div>
+                  </div>
+                  <div className="max-h-56 divide-y divide-[var(--line)] overflow-y-auto">
+                    {(analytics?.notifications?.recentLogs ?? []).length === 0 ? (
+                      <p className="text-xs text-[var(--muted)]">
+                        Hozircha bot xabarlari logi bo‘sh.
+                      </p>
+                    ) : (
+                      (analytics?.notifications?.recentLogs ?? []).map((n) => (
+                        <div key={n.id} className="flex items-center justify-between gap-2 py-2 text-xs">
+                          <div>
+                            <span className="font-bold text-[var(--text)]">{n.type}</span>
+                            <span className="ml-2 text-[11px] text-[var(--muted)]">
+                              v{n.variant + 1} · {n.user_id.slice(0, 8)}
+                            </span>
+                          </div>
+                          <div className="text-right">
+                            <span className="rounded-md bg-[var(--bg)] px-2 py-0.5 text-[11px] font-bold">
+                              {n.status}
+                            </span>
+                            <div className="text-[10px] text-[var(--muted)]">
+                              {new Date(n.sent_at).toLocaleString("uz-UZ")}
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </section>
 
                 <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">

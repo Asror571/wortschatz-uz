@@ -83,6 +83,7 @@ export async function GET(request: Request) {
       reportsRes,
       featuresRes,
       essaysCountRes,
+      notificationLogsRes,
     ] = await Promise.all([
       admin
         .from("users")
@@ -143,6 +144,13 @@ export async function GET(request: Request) {
           .from("essays")
           .select("id", { count: "exact", head: true }),
       ).catch(() => ({ count: 0 })),
+      Promise.resolve(
+        admin
+          .from("notification_log")
+          .select("id,user_id,type,variant,status,sent_at,clicked_at,returned_at,error_code")
+          .order("sent_at", { ascending: false })
+          .limit(100),
+      ).catch(() => ({ data: [] })),
     ]);
 
     const authMap = new Map<
@@ -545,6 +553,32 @@ export async function GET(request: Request) {
       featureRequestsCount: featureRequests.length,
     };
 
+    const notifRows = ((notificationLogsRes as { data?: unknown[] } | null)?.data ?? []) as Array<{
+      id: string;
+      user_id: string;
+      type: string;
+      variant: number;
+      status: string;
+      sent_at: string;
+      clicked_at: string | null;
+      returned_at: string | null;
+      error_code: string | null;
+    }>;
+
+    const notifDelivered = notifRows.filter((n) =>
+      ["delivered", "clicked"].includes(n.status),
+    ).length;
+    const notifClicked = notifRows.filter(
+      (n) => n.status === "clicked" || Boolean(n.clicked_at),
+    ).length;
+    const notifReturned = notifRows.filter((n) => Boolean(n.returned_at)).length;
+    const notifBlocked = notifRows.filter((n) => n.status === "blocked").length;
+    const notifFailed = notifRows.filter((n) => n.status === "failed").length;
+    const notifByType: Record<string, number> = {};
+    for (const n of notifRows) {
+      notifByType[n.type] = (notifByType[n.type] ?? 0) + 1;
+    }
+
     return NextResponse.json(
       {
         kpis,
@@ -560,6 +594,24 @@ export async function GET(request: Request) {
             onboarded: onboardedCount,
             activated: activatedUsers,
             retained: retainedUsers,
+          },
+          notifications: {
+            total: notifRows.length,
+            delivered: notifDelivered,
+            clicked: notifClicked,
+            returned: notifReturned,
+            blocked: notifBlocked,
+            failed: notifFailed,
+            ctrPct:
+              notifDelivered > 0
+                ? Math.round((notifClicked / notifDelivered) * 100)
+                : 0,
+            returnPct:
+              notifDelivered > 0
+                ? Math.round((notifReturned / notifDelivered) * 100)
+                : 0,
+            byType: notifByType,
+            recentLogs: notifRows.slice(0, 20),
           },
         },
         feedback: {

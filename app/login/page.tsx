@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { connectedProviders } from "@/lib/auth/social";
 import { enabledProviders } from "@/lib/auth/providers";
 import { serverEnv } from "@/lib/env/server";
+import { isUserOnboardingCompleted } from "@/lib/auth/bot-deep-link";
+import { safeNext } from "@/lib/auth/telegram";
 import { createAdmin } from "@/lib/supabase/admin";
 
 export default async function Page({
@@ -15,11 +17,11 @@ export default async function Page({
   const client = await createClient();
   const { data } = await client.auth.getUser();
   if (data.user && !params.manage && !params.bot && !params.error) {
-    const safeNext =
-      params.next && params.next.startsWith("/") && !params.next.startsWith("//")
-        ? params.next
-        : "/";
-    redirect(safeNext);
+    const done = await isUserOnboardingCompleted(data.user.id);
+    if (!done) {
+      redirect("/onboarding");
+    }
+    redirect(safeNext(params.next ?? "/"));
   }
   const botCodeEnabled = serverEnv.TELEGRAM_CODE_ENABLED === "true";
   const subject = data.user?.identities?.find(

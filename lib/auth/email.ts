@@ -5,6 +5,26 @@ export const emailCredentials = z.discriminatedUnion("intent", [
   z.object({ intent: z.literal("register"), email: z.email().trim().max(254), password: z.string().min(8).max(128) }).strict(),
 ]);
 
+export const emailForgotSchema = z
+  .object({
+    intent: z.literal("forgot"),
+    email: z.email().trim().max(254),
+  })
+  .strict();
+
+export const emailPasswordUpdateSchema = z
+  .object({
+    intent: z.literal("updatePassword"),
+    password: z.string().min(8).max(128),
+  })
+  .strict();
+
+export const emailAuthActionSchema = z.union([
+  emailCredentials,
+  emailForgotSchema,
+  emailPasswordUpdateSchema,
+]);
+
 /** Bound chunked requests too, not only Content-Length. Passwords never reach logs. */
 export async function readAuthJson(request: Request): Promise<unknown> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) throw new Error("body");

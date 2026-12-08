@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { appOrigin, rateLimit } from "@/lib/auth/http";
+import { safeNext } from "@/lib/auth/telegram";
 
 export async function GET(request: Request) {
   try {
@@ -58,6 +59,7 @@ export async function GET(request: Request) {
             display_name: displayName,
             avatar_url: avatarUrl,
             google_id: googleId,
+            last_active_at: new Date().toISOString(),
           },
           { onConflict: "id" },
         );
@@ -75,6 +77,11 @@ export async function GET(request: Request) {
       } catch {
         // Trigger handle_new_user already provisions the base row
       }
+    }
+
+    const requestedNext = safeNext(params.get("next"));
+    if (requestedNext === "/auth/reset-password") {
+      return NextResponse.redirect(`${appOrigin()}/auth/reset-password`);
     }
 
     return NextResponse.redirect(`${appOrigin()}/auth/complete`);

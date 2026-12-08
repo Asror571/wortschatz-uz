@@ -195,7 +195,12 @@
     "emailError": "Email yoki parolni tekshiring. Kerak bo‘lsa emailingizni tasdiqlang.",
     "emailRate": "Urinishlar ko‘payib ketdi. Bir daqiqadan keyin qayta urinib ko‘ring.",
     "emailUnavailable": "Kirish xizmati hozir javob bermayapti. Birozdan keyin qayta urinib ko‘ring.",
-    "emailConfirmation": "Tasdiqlash xati yuborilgan bo‘lsa, emailingizni va Spam papkasini tekshiring. Hisobingiz bor bo‘lsa, Kirish bo‘limidan foydalaning."
+    "emailConfirmation": "Tasdiqlash xati yuborilgan bo‘lsa, emailingizni va Spam papkasini tekshiring. Hisobingiz bor bo‘lsa, Kirish bo‘limidan foydalaning.",
+    "emailForgot": "Parolni unutdingizmi?",
+    "emailForgotSend": "Tiklash havolasini yuborish",
+    "emailResetSent": "Agar ushbu email ro‘yxatdan o‘tgan bo‘lsa, parolni tiklash havolasi yuborildi. Email va Spam papkasini tekshiring.",
+    "emailBackLogin": "Kirishga qaytish",
+    "emailBlocked": "Ushbu hisob bloklangan. Yordam uchun adminga murojaat qiling."
   },
   "Study": {
     "eyebrow": "O‘Z SUR’ATINGIZDA O‘RGANING",

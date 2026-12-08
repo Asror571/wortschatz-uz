@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { digest } from "@/lib/auth/bot-code";
 import { botCookie, browserTransaction, noStore } from "@/lib/auth/bot-server";
+import { appOrigin } from "@/lib/auth/http";
 import { createAdmin } from "@/lib/supabase/admin";
 import { establishTelegramSession } from "@/lib/auth/telegram-session";
 
@@ -97,24 +98,32 @@ export async function GET() {
       }
     }
 
-    await establishTelegramSession({
+    const session = await establishTelegramSession({
       id: claimed.telegram_id,
       first_name:
         liveProfile?.first_name || principal?.display_name || "Telegram",
       last_name: liveProfile?.last_name,
       username: liveProfile?.username,
+      source: "telegram_bot",
+      chatId: Number(claimed.telegram_id),
     });
 
     (await cookies()).set(botCookie, "", {
       httpOnly: true,
-      secure: true,
+      secure: appOrigin().startsWith("https:"),
       sameSite: "lax",
       path: "/auth/telegram",
       maxAge: 0,
     });
 
     return NextResponse.json(
-      { authenticated: true, redirectTo: "/auth/complete" },
+      {
+        authenticated: true,
+        onboardingCompleted: session.onboardingCompleted,
+        redirectTo: session.onboardingCompleted
+          ? "/auth/complete"
+          : "/auth/complete?next=/onboarding",
+      },
       { headers: noStore },
     );
   } catch {
