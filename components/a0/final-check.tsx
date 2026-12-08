@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
@@ -16,12 +16,34 @@ import {
   updateStreakWithWeekendFreeze,
 } from "@/lib/a0/srs-queue";
 import { trackEvent } from "@/lib/analytics/events";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 
 export function A0FinalCheck() {
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [missedUnits, setMissedUnits] = useState<string[]>([]);
   const [done, setDone] = useState(false);
+  const attemptIdRef = useRef<string>(createAttemptId("a0fc"));
+
+  useEffect(() => {
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "lesson_started",
+        props: {
+          lesson_id: "a0-final-check",
+          level: "A0",
+          unit_id: "unit-8-final-check",
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `lesson_start:a0-final-check:${attemptId}` },
+    );
+  }, []);
 
   const total = A0_FINAL_CHECK_QUESTIONS.length;
   const currentQ = A0_FINAL_CHECK_QUESTIONS[index];
@@ -46,28 +68,65 @@ export function A0FinalCheck() {
       const isPass = finalPct >= A0_FINAL_PASS_PCT;
       const prev = loadA0Progress();
       const streak = updateStreakWithWeekendFreeze(prev);
-      saveA0Progress({
+      const savedOk = saveA0Progress({
         ...prev,
         ...streak,
         xp: prev.xp + (isPass ? 50 : 15),
         finalCheckPassed: prev.finalCheckPassed || isPass,
         finalCheckBestPct: Math.max(prev.finalCheckBestPct, finalPct),
       });
-      trackEvent("a0_lesson_completed", {
-        unit_slug: "unit-8-final-check",
-        lesson_slug: "a0-final-check",
-        score_pct: finalPct,
-        passed: isPass,
-      });
+      if (savedOk) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "lesson_completed",
+            props: {
+              lesson_id: "a0-final-check",
+              level: "A0",
+              unit_id: "unit-8-final-check",
+              attempt_id: attemptId,
+              score: finalPct,
+              stars: isPass ? 3 : finalPct >= 60 ? 2 : 1,
+              offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
+            },
+          },
+          { idempotencyKey: `lesson_completed:a0-final-check:${attemptId}` },
+        );
+        trackEvent("a0_lesson_completed", {
+          unit_slug: "unit-8-final-check",
+          lesson_slug: "a0-final-check",
+          score_pct: finalPct,
+          passed: isPass,
+        });
+      } else {
+        trackAnalyticsFailure("lesson", "lesson_save_failed", {
+          level: "A0",
+          lesson_id: "a0-final-check",
+        });
+      }
       setDone(true);
     }
   }
 
   function retry() {
+    const nextAttempt = createAttemptId("a0fc");
+    attemptIdRef.current = nextAttempt;
     setIndex(0);
     setCorrect(0);
     setMissedUnits([]);
     setDone(false);
+    trackLummeoEvent(
+      {
+        name: "lesson_started",
+        props: {
+          lesson_id: "a0-final-check",
+          level: "A0",
+          unit_id: "unit-8-final-check",
+          attempt_id: nextAttempt,
+        },
+      },
+      { idempotencyKey: `lesson_start:a0-final-check:${nextAttempt}` },
+    );
   }
 
   return (

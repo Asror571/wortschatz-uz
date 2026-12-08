@@ -45,7 +45,7 @@ export function saveLessonCompletionLocal(
   score: number,
   stars: 0 | 1 | 2 | 3,
   xpEarned: number,
-): { record: LessonProgressRecord; event: GamificationEvent } {
+): { record: LessonProgressRecord; event: GamificationEvent; savedOk: boolean } {
   const all = loadRoadmapProgress();
   const prev = all[lessonId];
   const record: LessonProgressRecord = {
@@ -68,6 +68,7 @@ export function saveLessonCompletionLocal(
     createdAt: new Date().toISOString(),
   };
 
+  let savedOk = true;
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
@@ -75,10 +76,10 @@ export function saveLessonCompletionLocal(
       pending.push(event);
       window.localStorage.setItem(PENDING_EVENTS_KEY, JSON.stringify(pending));
     } catch {
-      // ignore storage quota errors
+      savedOk = false;
     }
   }
-  return { record, event };
+  return { record, event, savedOk };
 }
 
 export function loadPendingEvents(): GamificationEvent[] {
@@ -91,7 +92,10 @@ export function loadPendingEvents(): GamificationEvent[] {
   }
 }
 
-export async function flushPendingLessonEvents(): Promise<number> {
+export async function flushPendingLessonEvents(meta?: {
+  level?: string;
+  platform?: "web" | "telegram_mini_app";
+}): Promise<number> {
   if (typeof window === "undefined" || !navigator.onLine) return 0;
   const pending = loadPendingEvents();
   if (pending.length === 0) return 0;
@@ -104,7 +108,12 @@ export async function flushPendingLessonEvents(): Promise<number> {
       const res = await fetch("/api/lesson/progress", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(ev),
+        body: JSON.stringify({
+          ...ev,
+          attemptId: ev.clientEventId,
+          ...(meta?.level ? { level: meta.level } : {}),
+          ...(meta?.platform ? { platform: meta.platform } : {}),
+        }),
       });
       if (res.ok) {
         syncedCount += 1;

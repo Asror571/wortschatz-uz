@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
@@ -17,14 +17,34 @@ import {
   type PlacementState,
 } from "@/lib/cefr-tests/placement";
 import { trackEvent } from "@/lib/analytics/events";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
+
+const PLACEMENT_STORAGE_KEY = "lummeo_placement_last_v1";
 
 export function PlacementTestClient() {
   const [state, setState] = useState<PlacementState>(() =>
     createInitialPlacementState(),
   );
   const [selected, setSelected] = useState<string>("");
+  const attemptIdRef = useRef<string>(createAttemptId("place"));
 
   useEffect(() => {
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "mock_started",
+        props: {
+          kind: "placement",
+          test_id: "cefr-placement",
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `mock_start:placement:${attemptId}` },
+    );
     trackEvent("placement_started", {});
   }, []);
 
@@ -36,12 +56,54 @@ export function PlacementTestClient() {
     state.finished || !currentQuestion ? computePlacementResult(state) : null;
 
   useEffect(() => {
-    if (result) {
-      trackEvent("placement_completed", {
-        estimated_level: result.estimatedLevel,
-        lesen_pct: result.lesenPct,
-        hoeren_pct: result.hoerenPct,
-        early_stopped_a0: state.earlyStoppedToA0,
+    if (!result) return;
+    const attemptId = attemptIdRef.current;
+    let savedOk = true;
+    try {
+      window.localStorage.setItem(
+        PLACEMENT_STORAGE_KEY,
+        JSON.stringify({
+          attemptId,
+          estimatedLevel: result.estimatedLevel,
+          lesenPct: result.lesenPct,
+          hoerenPct: result.hoerenPct,
+          completedAt: new Date().toISOString(),
+        }),
+      );
+    } catch {
+      savedOk = false;
+    }
+
+    if (savedOk) {
+      const score = Math.round((result.lesenPct + result.hoerenPct) / 2);
+      trackLummeoEvent(
+        {
+          name: "mock_completed",
+          props: {
+            kind: "placement",
+            test_id: "cefr-placement",
+            level: result.estimatedLevel,
+            estimated_level: result.estimatedLevel,
+            score,
+            attempt_id: attemptId,
+          },
+        },
+        { idempotencyKey: `mock_done:placement:${attemptId}` },
+      );
+      trackEvent(
+        "placement_completed",
+        {
+          estimated_level: result.estimatedLevel,
+          lesen_pct: result.lesenPct,
+          hoeren_pct: result.hoerenPct,
+          early_stopped_a0: state.earlyStoppedToA0,
+        },
+        { idempotencyKey: `placement_legacy:${attemptId}` },
+      );
+    } else {
+      trackAnalyticsFailure("placement", "placement_save_failed", {
+        test_id: "cefr-placement",
+        kind: "placement",
       });
     }
   }, [result, state.earlyStoppedToA0]);
@@ -61,8 +123,21 @@ export function PlacementTestClient() {
   }
 
   function restart() {
+    const nextAttempt = createAttemptId("place");
+    attemptIdRef.current = nextAttempt;
     setState(createInitialPlacementState());
     setSelected("");
+    trackLummeoEvent(
+      {
+        name: "mock_started",
+        props: {
+          kind: "placement",
+          test_id: "cefr-placement",
+          attempt_id: nextAttempt,
+        },
+      },
+      { idempotencyKey: `mock_start:placement:${nextAttempt}` },
+    );
     trackEvent("placement_started", { retry: true });
   }
 

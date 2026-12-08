@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAnalyticsEventName } from "./lummeo-analytics";
+
 export type AnalyticsEventName =
   | "onboarding_level_selected"
   | "a0_lesson_started"
@@ -24,52 +26,19 @@ export type AnalyticsProperties = Record<
   string | number | boolean | null | undefined
 >;
 
-type PostHogLike = {
-  capture?: (event: string, properties?: AnalyticsProperties) => void;
-};
-
-declare global {
-  interface Window {
-    posthog?: PostHogLike;
-  }
-}
-
-const PII_KEYS = new Set([
-  "email",
-  "phone",
-  "name",
-  "full_name",
-  "username",
-  "telegram_id",
-  "user_id",
-  "ip",
-]);
-
-function stripPii(props?: AnalyticsProperties): AnalyticsProperties {
-  if (!props) return {};
-  const clean: AnalyticsProperties = {};
-  for (const [k, v] of Object.entries(props)) {
-    if (PII_KEYS.has(k.toLowerCase())) continue;
-    if (v !== undefined) clean[k] = v;
-  }
-  return clean;
-}
-
 /**
- * Emits a privacy-safe analytics event (no personal data).
- * Uses PostHog if available on window, and fails silently offline.
+ * Emits a privacy-safe analytics event (no personal data) through the unified PostHog bridge.
+ * Fails silently when offline or unconfigured.
  */
 export function trackEvent(
   event: AnalyticsEventName,
   properties?: AnalyticsProperties,
+  options?: { idempotencyKey?: string },
 ): void {
   if (typeof window === "undefined") return;
-  const payload = stripPii(properties);
-  try {
-    if (typeof window.posthog?.capture === "function") {
-      window.posthog.capture(event, payload);
-    }
-  } catch {
-    // Non-blocking analytics
-  }
+  trackAnalyticsEventName(
+    event,
+    (properties ?? {}) as Record<string, unknown>,
+    options,
+  );
 }

@@ -1,5 +1,10 @@
 "use client";
 import { track } from "@/lib/observability/client";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 import { readRecords, recordKey, saveBest } from "@/lib/games/records";
 import { useEffect, useRef, useState } from "react";
 import { preloadNextAudio } from "@/lib/audio/client-cache";
@@ -107,6 +112,7 @@ export function Study({
   );
   const lock = useRef(false);
   const introductoryStarted = useRef(false);
+  const practiceAttemptIdRef = useRef<string>("");
   const startedAt = useRef(0);
   const shown = useRef(new Set<string>());
   const retries = useRef<Record<string, number>>({});
@@ -191,6 +197,25 @@ export function Study({
     if (initial) {
       setInitialSize(queue.length);
       track("study_start");
+      if (queue.length > 0) {
+        const attemptId = createAttemptId("vocab");
+        practiceAttemptIdRef.current = attemptId;
+        const lessonScope =
+          chosen?.slug ?? (reviewOnly ? "review" : personal ?? "study");
+        trackLummeoEvent(
+          {
+            name: "vocabulary_practice_started",
+            props: {
+              lesson_id: lessonScope,
+              level: queue[0]?.level ?? "A1",
+              mode: selectedMode,
+              total: queue.length,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `vocab_start:${attemptId}` },
+        );
+      }
     }
     setRemaining(queue);
     setFeedback(null);
@@ -362,8 +387,37 @@ export function Study({
       if (next.length) void Promise.resolve().then(() => begin(next, true));
     }
   });
+  const gradedAttempts = firstAttempts(attempts);
+  const success = gradedAttempts.filter((a) => a.result.correct).length;
   useEffect(() => {
-    if (stage === "done" && attempts.length) track("study_complete");
+    if (stage === "done" && attempts.length) {
+      track("study_complete");
+      if (!error && !retry && !busy) {
+        const attemptId =
+          practiceAttemptIdRef.current || createAttemptId("vocab");
+        practiceAttemptIdRef.current = attemptId;
+        const lessonScope =
+          chosen?.slug ?? (reviewOnly ? "review" : personal ?? "study");
+        const score = gradedAttempts.length
+          ? Math.round((success / gradedAttempts.length) * 100)
+          : 100;
+        trackLummeoEvent(
+          {
+            name: "vocabulary_practice_completed",
+            props: {
+              lesson_id: lessonScope,
+              level: attempts[0]?.word.level ?? "A1",
+              mode: selectedMode,
+              score,
+              correct: success,
+              total: gradedAttempts.length,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `vocab_done:${attemptId}` },
+        );
+      }
+    }
     if (introductory && stage === "done" && attempts.length) {
       try {
         useOnboarding.getState().completeLesson();
@@ -371,9 +425,20 @@ export function Study({
         /* Account reviews remain persisted if browser preferences are unavailable. */
       }
     }
-  }, [introductory, stage, attempts.length]);
-  const gradedAttempts = firstAttempts(attempts);
-  const success = gradedAttempts.filter((a) => a.result.correct).length;
+  }, [
+    introductory,
+    stage,
+    attempts,
+    error,
+    retry,
+    busy,
+    chosen?.slug,
+    reviewOnly,
+    personal,
+    selectedMode,
+    gradedAttempts.length,
+    success,
+  ]);
   useEffect(() => {
     if (stage !== "done" || selectedMode === "auto" || !gradedAttempts.length)
       return;
@@ -458,10 +523,18 @@ export function Study({
       lastEvent.current = null;
       return result;
     } catch (cause) {
-      setError(
+      const code =
         cause instanceof Error && cause.message === "dailyLimit"
           ? "dailyLimit"
-          : "saveError",
+          : "saveError";
+      setError(code);
+      trackAnalyticsFailure(
+        "vocabulary_practice",
+        code === "dailyLimit" ? "review_daily_limit" : "review_save_failed",
+        {
+          lesson_id:
+            chosen?.slug ?? (reviewOnly ? "review" : personal ?? "study"),
+        },
       );
       setRetry({ word: target, event });
       return null;

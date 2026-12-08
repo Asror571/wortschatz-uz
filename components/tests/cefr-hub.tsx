@@ -41,14 +41,15 @@ export function loadAttemptHistory(): SavedAttemptSummary[] {
   }
 }
 
-export function saveAttemptHistory(entry: SavedAttemptSummary): void {
-  if (typeof window === "undefined") return;
+export function saveAttemptHistory(entry: SavedAttemptSummary): boolean {
+  if (typeof window === "undefined") return false;
   try {
     const prev = loadAttemptHistory();
     const next = [entry, ...prev].slice(0, 30);
     window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 

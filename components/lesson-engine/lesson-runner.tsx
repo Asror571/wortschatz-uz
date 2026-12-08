@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
+import { useOptionalLearning } from "@/components/learning/provider";
 import type {
   LessonActivityConfig,
   RoadmapLesson,
@@ -23,7 +24,12 @@ import {
   enqueueWrongWordsForSrs,
   recordLearningActivity,
 } from "@/lib/retention/streak-xp-srs";
-import { trackLummeoEvent } from "@/lib/analytics/lummeo-analytics";
+import { detectAnalyticsPlatform } from "@/lib/analytics/campaign";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 import {
   ArticleChip,
   Badge,
@@ -39,8 +45,10 @@ import { ActivityRenderer, type ActivityOutcome } from "./activities";
 export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const learning = useOptionalLearning();
   const dirsParam = searchParams.get("dirs") ?? "lesen,hoeren";
   const includeEssay = searchParams.get("essay") === "1";
+  const attemptIdRef = useRef<string>(createAttemptId("les"));
 
   const activeSequence = useMemo<LessonActivityConfig[]>(() => {
     const dirs = dirsParam.split(",");
@@ -70,10 +78,19 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
 
   // Resume interrupted session if autosaved state exists + log lesson_started
   useEffect(() => {
-    trackLummeoEvent({
-      name: "lesson_started",
-      props: { lesson_id: lesson.id, level: lesson.level },
-    });
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "lesson_started",
+        props: {
+          lesson_id: lesson.id,
+          level: lesson.level,
+          unit_id: lesson.unitId,
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `lesson_start:${lesson.id}:${attemptId}` },
+    );
     const saved = loadAutosavedSession(lesson.id);
     if (saved && saved.activityIndex > 0 && saved.activityIndex < activeSequence.length) {
       queueMicrotask(() => {
@@ -85,7 +102,7 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         setResumedBanner(true);
       });
     }
-  }, [lesson.id, lesson.level, activeSequence.length]);
+  }, [lesson.id, lesson.level, lesson.unitId, activeSequence.length]);
 
   const currentActivity = activeSequence[activityIdx];
 
@@ -141,28 +158,71 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         totalQuestions: Math.max(1, nextTotal),
         activityKind: "lesson",
       });
-      saveLessonCompletionLocal(lesson.id, accuracy, stars, xp.cappedTotal);
+      const localSave = saveLessonCompletionLocal(
+        lesson.id,
+        accuracy,
+        stars,
+        xp.cappedTotal,
+      );
       const retention = recordLearningActivity({ xpEarned: xp.cappedTotal });
-      trackLummeoEvent({
-        name: "lesson_completed",
-        props: {
+      const isOnline = typeof navigator !== "undefined" ? navigator.onLine : true;
+      const isSignedIn = Boolean(learning?.catalog?.user?.id);
+      const completionKey = `lesson_completed:${localSave.event.clientEventId}`;
+
+      const emitCompleted = () => {
+        trackLummeoEvent(
+          {
+            name: "lesson_completed",
+            props: {
+              lesson_id: lesson.id,
+              level: lesson.level,
+              unit_id: lesson.unitId,
+              attempt_id: localSave.event.clientEventId,
+              score: accuracy,
+              stars,
+              offline: !isOnline,
+            },
+          },
+          { idempotencyKey: completionKey },
+        );
+        trackLummeoEvent(
+          {
+            name: "streak_continued",
+            props: {
+              streak_days: retention.streak,
+              freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
+            },
+          },
+          { idempotencyKey: `streak:${retention.todayDate}:${retention.streak}` },
+        );
+      };
+
+      if (!localSave.savedOk) {
+        trackAnalyticsFailure("lesson", "lesson_save_failed", {
+          level: lesson.level,
           lesson_id: lesson.id,
-          score: accuracy,
-          stars,
-          offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
-        },
-      });
-      trackLummeoEvent({
-        name: "streak_continued",
-        props: {
-          streak_days: retention.streak,
-          freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
-        },
-      });
+        });
+      } else if (!isSignedIn || !isOnline) {
+        emitCompleted();
+      } else {
+        void flushPendingLessonEvents({
+          level: lesson.level,
+          platform: detectAnalyticsPlatform(),
+        }).then((syncedCount) => {
+          if (syncedCount > 0) {
+            emitCompleted();
+          } else {
+            trackAnalyticsFailure("lesson", "lesson_server_sync_failed", {
+              level: lesson.level,
+              lesson_id: lesson.id,
+            });
+          }
+        });
+      }
+
       const missedItems = lesson.words.filter((w) => nextWrongs.includes(w.id));
       enqueueWrongWordsForSrs(missedItems);
       clearAutosavedSession(lesson.id);
-      void flushPendingLessonEvents();
       setElapsedSec(Math.max(1, Math.round((Date.now() - startedAtMs) / 1000)));
       setFinished(true);
     }

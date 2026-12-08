@@ -29,6 +29,11 @@ import {
   saveA0Progress,
 } from "@/lib/a0/srs-queue";
 import { trackEvent } from "@/lib/analytics/events";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 
 const SKILL_ORDER: CefrSkill[] = ["lesen", "hoeren", "schreiben", "sprechen"];
 
@@ -130,8 +135,26 @@ function CefrTestRunnerInner({
   const [gradingError, setGradingError] = useState<string | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [addedWeakWords, setAddedWeakWords] = useState(false);
+  const attemptIdRef = useRef<string>(createAttemptId("cefr"));
 
   const currentSkill = activeModules[moduleIdx] ?? "lesen";
+
+  useEffect(() => {
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "mock_started",
+        props: {
+          kind: "mock",
+          test_id: testSet.slug,
+          level: testSet.level,
+          skill: activeModules.length === 1 ? activeModules[0] : "full",
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `mock_start:${testSet.slug}:${attemptId}` },
+    );
+  }, [testSet.slug, testSet.level, activeModules]);
 
   // Restore autosaved draft on mount
   useEffect(() => {
@@ -311,7 +334,7 @@ function CefrTestRunnerInner({
       } catch {
         // ignore
       }
-      saveAttemptHistory({
+      const savedOk = saveAttemptHistory({
         id: `${Date.now()}`,
         setSlug: testSet.slug,
         level: testSet.level,
@@ -320,12 +343,36 @@ function CefrTestRunnerInner({
         passed: verdict.passed,
         scores: scoresBySkill,
       });
-      trackEvent("test_completed", {
-        level: testSet.level,
-        set_slug: testSet.slug,
-        score: verdict.overallPct,
-        passed: verdict.passed,
-      });
+      if (savedOk) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "mock_completed",
+            props: {
+              kind: "mock",
+              test_id: testSet.slug,
+              level: testSet.level,
+              skill: activeModules.length === 1 ? activeModules[0] : "full",
+              score: verdict.overallPct,
+              passed: verdict.passed,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `mock_done:${testSet.slug}:${attemptId}` },
+        );
+        trackEvent("test_completed", {
+          level: testSet.level,
+          set_slug: testSet.slug,
+          score: verdict.overallPct,
+          passed: verdict.passed,
+        });
+      } else {
+        trackAnalyticsFailure("mock", "mock_save_failed", {
+          level: testSet.level,
+          test_id: testSet.slug,
+          kind: "mock",
+        });
+      }
     }
   }
 
@@ -357,6 +404,11 @@ function CefrTestRunnerInner({
       };
       if (!res.ok || !data.rubric) {
         setGradingError(data.error ?? "Baholashda xatolik yuz berdi.");
+        trackAnalyticsFailure("mock", "writing_grade_failed", {
+          level: testSet.level,
+          test_id: testSet.slug,
+          kind: "mock",
+        });
         return;
       }
       setWritingRubrics((prev) => ({ ...prev, [task.id]: data.rubric! }));
@@ -366,6 +418,11 @@ function CefrTestRunnerInner({
       });
     } catch {
       setGradingError("Tarmoq xatoligi — qayta urinib ko‘ring.");
+      trackAnalyticsFailure("mock", "writing_grade_network_failed", {
+        level: testSet.level,
+        test_id: testSet.slug,
+        kind: "mock",
+      });
     } finally {
       setGradingBusy(false);
     }
@@ -445,6 +502,11 @@ function CefrTestRunnerInner({
       };
       if (!res.ok || !data.rubric) {
         setGradingError(data.error ?? "Baholashda xatolik yuz berdi.");
+        trackAnalyticsFailure("mock", "speaking_grade_failed", {
+          level: testSet.level,
+          test_id: testSet.slug,
+          kind: "mock",
+        });
         return;
       }
       setSpeakingRubrics((prev) => ({ ...prev, [task.id]: data.rubric! }));
@@ -454,6 +516,11 @@ function CefrTestRunnerInner({
       });
     } catch {
       setGradingError("Tarmoq xatoligi — qayta urinib ko‘ring.");
+      trackAnalyticsFailure("mock", "speaking_grade_network_failed", {
+        level: testSet.level,
+        test_id: testSet.slug,
+        kind: "mock",
+      });
     } finally {
       setGradingBusy(false);
     }

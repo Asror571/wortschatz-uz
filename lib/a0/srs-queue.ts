@@ -209,12 +209,13 @@ export function loadA0Progress(): A0ProgressState {
   }
 }
 
-export function saveA0Progress(state: A0ProgressState): void {
-  if (typeof window === "undefined") return;
+export function saveA0Progress(state: A0ProgressState): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
   } catch {
-    // Ignore storage quota errors
+    return false;
   }
 }
 

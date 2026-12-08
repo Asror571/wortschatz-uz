@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
@@ -15,6 +15,11 @@ import {
   type ReviewRating,
 } from "@/lib/a0/srs-queue";
 import { trackEvent } from "@/lib/analytics/events";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 
 export function A0ReviewSession() {
   const [cards, setCards] = useState<FsrsCard[]>([]);
@@ -23,12 +28,30 @@ export function A0ReviewSession() {
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [goodCount, setGoodCount] = useState(0);
+  const attemptIdRef = useRef<string>(createAttemptId("a0rev"));
 
   useEffect(() => {
     queueMicrotask(() => {
       const state = loadA0Progress();
-      setCards(getDueReviewCards(state.reviewCards, 10));
+      const due = getDueReviewCards(state.reviewCards, 10);
+      setCards(due);
       setHydrated(true);
+      if (due.length > 0) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "vocabulary_practice_started",
+            props: {
+              lesson_id: "a0-review",
+              level: "A0",
+              mode: "fsrs",
+              total: due.length,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `vocab_start:a0-review:${attemptId}` },
+        );
+      }
     });
   }, []);
 
@@ -53,17 +76,43 @@ export function A0ReviewSession() {
       setRevealed(false);
     } else {
       const streak = updateStreakWithWeekendFreeze(state);
-      saveA0Progress({
+      const savedOk = saveA0Progress({
         ...state,
         ...streak,
         xp: state.xp + 15,
         todayMinutes: state.todayMinutes + 3,
         reviewCards: nextCards,
       });
-      trackEvent("review_session_completed", {
-        cards_reviewed: cards.length,
-        good_count: nextGood,
-      });
+      if (savedOk) {
+        const attemptId = attemptIdRef.current;
+        const score = Math.round(
+          (nextGood / Math.max(1, cards.length)) * 100,
+        );
+        trackLummeoEvent(
+          {
+            name: "vocabulary_practice_completed",
+            props: {
+              lesson_id: "a0-review",
+              level: "A0",
+              mode: "fsrs",
+              score,
+              correct: nextGood,
+              total: cards.length,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `vocab_done:a0-review:${attemptId}` },
+        );
+        trackEvent("review_session_completed", {
+          cards_reviewed: cards.length,
+          good_count: nextGood,
+        });
+      } else {
+        trackAnalyticsFailure("vocabulary_practice", "review_save_failed", {
+          level: "A0",
+          lesson_id: "a0-review",
+        });
+      }
       setCompleted(true);
     }
   }

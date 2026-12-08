@@ -14,6 +14,7 @@ import { PhoneOtpAuth } from "./phone-otp-auth";
 import { AuthFrame, GoogleMark, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
 import { LummeoIcon } from "@/components/lummeo";
+import { trackAnalyticsFailure } from "@/lib/analytics/lummeo-analytics";
 import { clearPanelEntered, markPanelEntered } from "@/lib/auth/panel-gate";
 import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
@@ -53,6 +54,12 @@ export function Login({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(failed);
   const resolvedNext = safeInternalPath(nextPath);
+
+  useEffect(() => {
+    if (failed) {
+      trackAnalyticsFailure("auth", "auth_redirect_failed");
+    }
+  }, [failed]);
 
   useEffect(() => {
     if (nextPath && typeof window !== "undefined") {
@@ -95,6 +102,7 @@ export function Login({
       const raw: unknown = await response.json();
       window.location.assign(z.object({ url: z.url() }).parse(raw).url);
     } catch {
+      trackAnalyticsFailure("auth", `${provider}_login_failed`);
       setError(true);
     } finally {
       setBusy(false);
@@ -109,6 +117,7 @@ export function Login({
       clearPanelEntered();
       window.location.assign("/");
     } catch {
+      trackAnalyticsFailure("auth", "telegram_enroll_failed");
       setError(true);
       setBusy(false);
     }
@@ -123,6 +132,7 @@ export function Login({
       const raw: unknown = await r.json();
       window.location.assign(z.object({ url: z.url() }).parse(raw).url);
     } catch {
+      trackAnalyticsFailure("auth", "telegram_enroll_failed");
       setError(true);
       setBusy(false);
     }
@@ -406,6 +416,7 @@ export function AuthComplete() {
       }
       setState(complete ? "done" : "deferred");
     } catch {
+      trackAnalyticsFailure("auth", "auth_merge_failed");
       setState("error");
     }
   }

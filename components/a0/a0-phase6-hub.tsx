@@ -7,7 +7,11 @@ import a0CurriculumRaw from "@/data/a0_curriculum.json";
 import { A0_ALPHABET, type A0AlphabetLetter } from "@/lib/a0/phase6-curriculum";
 import { saveLessonCompletionLocal } from "@/lib/roadmap/progress-store";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
-import { trackLummeoEvent } from "@/lib/analytics/lummeo-analytics";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 import { evaluateGermanTyping } from "@/packages/gamification";
 import {
   AnswerOption,
@@ -98,12 +102,13 @@ function loadA0Progress(): A0ProgressStore {
   }
 }
 
-function saveA0Progress(store: A0ProgressStore) {
-  if (typeof window === "undefined") return;
+function saveA0Progress(store: A0ProgressStore): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(A0_PROGRESS_KEY, JSON.stringify(store));
+    return true;
   } catch {
-    // ignore storage quota errors
+    return false;
   }
 }
 
@@ -324,21 +329,34 @@ export function A0Phase6Hub() {
     setTypingChecked(null);
   }
 
+  const activeAttemptIdRef = useRef<string>("");
+
   function openLesson(section: A0Section, lesson: A0Lesson) {
+    const attemptId = createAttemptId("a0");
+    activeAttemptIdRef.current = attemptId;
     setActiveLesson({ section, lesson });
     setStage("cards");
     setWordIdx(0);
     resetExerciseStates();
-    trackLummeoEvent({
-      name: "lesson_started",
-      props: { lesson_id: lesson.id, level: "A0" },
-    });
+    trackLummeoEvent(
+      {
+        name: "lesson_started",
+        props: {
+          lesson_id: lesson.id,
+          level: "A0",
+          unit_id: section.id,
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `lesson_start:${lesson.id}:${attemptId}` },
+    );
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function finishActiveLesson() {
     if (!activeLesson) return;
-    const { lesson } = activeLesson;
+    const { lesson, section } = activeLesson;
+    const attemptId = activeAttemptIdRef.current || createAttemptId("a0");
     const alreadyDone = completedSet.has(lesson.id);
     const earned = alreadyDone ? 10 : 25;
     setLessonEarnedXp(earned);
@@ -354,30 +372,47 @@ export function A0Phase6Hub() {
       xp: progress.xp + earned,
     };
     setProgress(updated);
-    saveA0Progress(updated);
+    const a0Saved = saveA0Progress(updated);
     const retention = recordLearningActivity({ xpEarned: earned });
-    trackLummeoEvent({
-      name: "lesson_completed",
-      props: {
-        lesson_id: lesson.id,
-        score: 100,
-        stars: 3,
-        offline: !navigator.onLine,
-      },
-    });
-    trackLummeoEvent({
-      name: "streak_continued",
-      props: {
-        streak_days: retention.streak,
-        freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
-      },
-    });
 
     // Sync with Roadmap A0 progress
-    saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25);
+    const roadmapSave = saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25);
     if (nextCompleted.length >= 5) {
       saveLessonCompletionLocal("a0-u1-l2", 100, 3, 35);
       saveLessonCompletionLocal("a0-u1-cp", 100, 3, 40);
+    }
+
+    if (a0Saved && roadmapSave.savedOk) {
+      trackLummeoEvent(
+        {
+          name: "lesson_completed",
+          props: {
+            lesson_id: lesson.id,
+            level: "A0",
+            unit_id: section.id,
+            attempt_id: attemptId,
+            score: 100,
+            stars: 3,
+            offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
+          },
+        },
+        { idempotencyKey: `lesson_completed:${lesson.id}:${attemptId}` },
+      );
+      trackLummeoEvent(
+        {
+          name: "streak_continued",
+          props: {
+            streak_days: retention.streak,
+            freeze_used: retention.lastFreezeUsedOn === retention.todayDate,
+          },
+        },
+        { idempotencyKey: `streak:${retention.todayDate}:${retention.streak}` },
+      );
+    } else {
+      trackAnalyticsFailure("lesson", "lesson_save_failed", {
+        level: "A0",
+        lesson_id: lesson.id,
+      });
     }
     setStage("done");
   }

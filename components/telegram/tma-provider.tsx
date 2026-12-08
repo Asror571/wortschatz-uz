@@ -3,6 +3,14 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLearning } from "@/components/learning/provider";
+import {
+  parseTelegramStartParam,
+  persistCampaignAttribution,
+} from "@/lib/analytics/campaign";
+import {
+  setAnalyticsContext,
+  trackAnalyticsFailure,
+} from "@/lib/analytics/lummeo-analytics";
 import { markPanelEntered } from "@/lib/auth/panel-gate";
 
 interface TgSafeAreaInset {
@@ -78,6 +86,7 @@ export function TelegramMiniAppProvider() {
       tg.disableVerticalSwipes?.();
       tg.MainButton?.hide?.();
       document.documentElement.dataset.tma = "true";
+      setAnalyticsContext({ platform: "telegram_mini_app" });
 
       const syncViewport = () => {
         if (tg.viewportStableHeight) {
@@ -113,13 +122,32 @@ export function TelegramMiniAppProvider() {
       syncViewport();
       syncTheme();
 
-      // Deep-link support via Telegram startapp parameter
+      // Deep-link + campaign attribution support via Telegram startapp parameter
       const startParam = tg.initDataUnsafe?.start_param;
-      if (startParam === "roadmap") router.replace("/roadmap");
-      else if (startParam === "a0") router.replace("/a0");
-      else if (startParam === "search") router.replace("/search");
-      else if (startParam === "tests") router.replace("/tests");
-      else if (startParam === "words") router.replace("/words");
+      const parsedStart = parseTelegramStartParam(startParam);
+      if (
+        parsedStart.attribution.campaign_id ||
+        parsedStart.attribution.source ||
+        parsedStart.attribution.content_variant
+      ) {
+        const stored = persistCampaignAttribution({
+          source: "telegram_mini_app",
+          ...parsedStart.attribution,
+        });
+        if (stored) {
+          setAnalyticsContext({
+            platform: "telegram_mini_app",
+            ...(stored.campaign_id ? { campaign_id: stored.campaign_id } : {}),
+            ...(stored.source ? { source: stored.source } : {}),
+            ...(stored.content_variant
+              ? { content_variant: stored.content_variant }
+              : {}),
+          });
+        }
+      }
+      if (parsedStart.route) {
+        router.replace(parsedStart.route);
+      }
 
       tg.onEvent?.("viewportChanged", syncViewport);
       tg.onEvent?.("themeChanged", syncTheme);
@@ -177,8 +205,11 @@ export function TelegramMiniAppProvider() {
         if (res.ok) {
           await refresh();
           router.refresh();
+        } else {
+          trackAnalyticsFailure("auth", "webapp_auth_failed");
         }
       } catch {
+        trackAnalyticsFailure("auth", "webapp_auth_error");
         // Silently allow guest browsing if auto-auth fails
       }
     })();

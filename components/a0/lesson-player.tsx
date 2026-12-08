@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
@@ -17,6 +17,11 @@ import {
   updateStreakWithWeekendFreeze,
 } from "@/lib/a0/srs-queue";
 import { trackEvent } from "@/lib/analytics/events";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 
 type Stage = "intro" | "items" | "explain" | "exercises" | "summary";
 
@@ -38,14 +43,30 @@ export function A0LessonPlayer({
   const [exIndex, setExIndex] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [unknownCount, setUnknownCount] = useState(0);
+  const attemptIdRef = useRef<string>(createAttemptId("a0u"));
 
-  useEffect(() => {
+  function startExercises() {
     if (!found) return;
+    const lessonKey = `${unitSlug}:${lessonSlug}`;
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "lesson_started",
+        props: {
+          lesson_id: lessonKey,
+          level: "A0",
+          unit_id: unitSlug,
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `lesson_start:${lessonKey}:${attemptId}` },
+    );
     trackEvent("a0_lesson_started", {
       unit_slug: unitSlug,
       lesson_slug: lessonSlug,
     });
-  }, [found, unitSlug, lessonSlug]);
+    setStage("exercises");
+  }
 
   if (!found) {
     return (
@@ -106,7 +127,7 @@ export function A0LessonPlayer({
       })),
     );
 
-    saveA0Progress({
+    const savedOk = saveA0Progress({
       ...withCards,
       ...streak,
       xp: withCards.xp + xpGain,
@@ -121,12 +142,35 @@ export function A0LessonPlayer({
       },
     });
 
-    trackEvent("a0_lesson_completed", {
-      unit_slug: unit.slug,
-      lesson_slug: lesson.slug,
-      score_pct: scorePct,
-      xp_earned: xpGain,
-    });
+    if (savedOk) {
+      const attemptId = attemptIdRef.current;
+      trackLummeoEvent(
+        {
+          name: "lesson_completed",
+          props: {
+            lesson_id: key,
+            level: "A0",
+            unit_id: unit.slug,
+            attempt_id: attemptId,
+            score: scorePct,
+            stars: scorePct >= 90 ? 3 : scorePct >= 75 ? 2 : scorePct >= 60 ? 1 : 0,
+            offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
+          },
+        },
+        { idempotencyKey: `lesson_completed:${key}:${attemptId}` },
+      );
+      trackEvent("a0_lesson_completed", {
+        unit_slug: unit.slug,
+        lesson_slug: lesson.slug,
+        score_pct: scorePct,
+        xp_earned: xpGain,
+      });
+    } else {
+      trackAnalyticsFailure("lesson", "lesson_save_failed", {
+        level: "A0",
+        lesson_id: key,
+      });
+    }
     setStage("summary");
   }
 
@@ -313,7 +357,7 @@ export function A0LessonPlayer({
               </div>
               <button
                 type="button"
-                onClick={() => setStage("exercises")}
+                onClick={startExercises}
                 className="min-h-[54px] w-full rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white shadow-sm hover:bg-[#2A2490]"
               >
                 Mashqlarni boshlash ({totalExercises} ta) →

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Badge,
@@ -29,6 +29,11 @@ import {
 import { evaluateEssayHeuristic, type EssayCheckOutput } from "@/lib/essay/evaluator";
 import { evaluateSpeakingTranscript, type SpeakingCheckResult } from "@/lib/speaking/evaluator";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
+import {
+  createAttemptId,
+  trackAnalyticsFailure,
+  trackLummeoEvent,
+} from "@/lib/analytics/lummeo-analytics";
 
 export type StationRunnerTarget =
   | { kind: "objective"; set: ObjectiveStationSet; mode: StationMode }
@@ -91,6 +96,44 @@ export function MockStationRunner({
     total: number;
     diagnostics: MockDiagnosticSummary;
   } | null>(null);
+
+  const targetId =
+    target.kind === "objective"
+      ? target.set.id
+      : target.kind === "writing"
+        ? target.card.id
+        : target.card.id;
+  const targetLevel =
+    target.kind === "objective"
+      ? target.set.level
+      : target.kind === "writing"
+        ? target.card.level
+        : target.card.level;
+  const targetSkill =
+    target.kind === "objective"
+      ? target.set.skill
+      : target.kind === "writing"
+        ? "schreiben"
+        : "sprechen";
+  const attemptIdRef = useRef<string>(createAttemptId("mock"));
+
+  useEffect(() => {
+    const attemptId = attemptIdRef.current;
+    trackLummeoEvent(
+      {
+        name: "mock_started",
+        props: {
+          kind: "mock",
+          test_id: targetId,
+          level: targetLevel,
+          skill: targetSkill,
+          mode: target.mode,
+          attempt_id: attemptId,
+        },
+      },
+      { idempotencyKey: `mock_start:${targetId}:${attemptId}` },
+    );
+  }, [targetId, targetLevel, targetSkill, target.mode]);
 
   const isDone =
     Boolean(finishedObj) || Boolean(writingRubric) || Boolean(speakingEval);
@@ -177,6 +220,33 @@ export function MockStationRunner({
         topicBreakdown,
       });
       setSaveFailed(!saveRes.savedOk);
+      if (saveRes.savedOk) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "mock_completed",
+            props: {
+              kind: "mock",
+              test_id: target.set.id,
+              level: target.set.level,
+              skill: target.set.skill,
+              mode: target.mode,
+              score: scorePct,
+              correct,
+              total: qs.length,
+              passed: scorePct >= 60,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `mock_done:${target.set.id}:${attemptId}` },
+        );
+      } else {
+        trackAnalyticsFailure("mock", "mock_save_failed", {
+          level: target.set.level,
+          test_id: target.set.id,
+          kind: "mock",
+        });
+      }
 
       recordLearningActivity({
         xpEarned: Math.max(15, qs.length * 4),
@@ -256,6 +326,33 @@ export function MockStationRunner({
         totalCount: 1,
       });
       setSaveFailed(!saveW.savedOk);
+      if (saveW.savedOk) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "mock_completed",
+            props: {
+              kind: "mock",
+              test_id: target.card.id,
+              level: target.card.level,
+              skill: "schreiben",
+              mode: target.mode,
+              score: scorePct,
+              correct: scorePct >= 60 ? 1 : 0,
+              total: 1,
+              passed: scorePct >= 60,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `mock_done:${target.card.id}:${attemptId}` },
+        );
+      } else {
+        trackAnalyticsFailure("mock", "mock_save_failed", {
+          level: target.card.level,
+          test_id: target.card.id,
+          kind: "mock",
+        });
+      }
 
       recordLearningActivity({
         xpEarned: 25,
@@ -291,6 +388,33 @@ export function MockStationRunner({
         totalCount: 1,
       });
       setSaveFailed(!saveS.savedOk);
+      if (saveS.savedOk) {
+        const attemptId = attemptIdRef.current;
+        trackLummeoEvent(
+          {
+            name: "mock_completed",
+            props: {
+              kind: "mock",
+              test_id: target.card.id,
+              level: target.card.level,
+              skill: "sprechen",
+              mode: target.mode,
+              score: evalRes.overallScore,
+              correct: evalRes.overallScore >= 60 ? 1 : 0,
+              total: 1,
+              passed: evalRes.overallScore >= 60,
+              attempt_id: attemptId,
+            },
+          },
+          { idempotencyKey: `mock_done:${target.card.id}:${attemptId}` },
+        );
+      } else {
+        trackAnalyticsFailure("mock", "mock_save_failed", {
+          level: target.card.level,
+          test_id: target.card.id,
+          kind: "mock",
+        });
+      }
 
       recordLearningActivity({
         xpEarned: 20,

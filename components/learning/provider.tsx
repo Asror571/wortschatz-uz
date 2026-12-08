@@ -327,3 +327,7 @@ export function useLearning() {
   if (!context) throw new Error("LearningProvider required");
   return context;
 }
+
+export function useOptionalLearning() {
+  return useContext(Context);
+}

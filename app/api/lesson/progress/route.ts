@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdmin } from "@/lib/supabase/admin";
+import { captureServerPostHogEvent } from "@/lib/analytics/posthog-server";
 import { awardXpEvents } from "@/lib/xp/server";
 
 const UUID_REGEX =
@@ -10,6 +11,9 @@ const UUID_REGEX =
 const progressEventSchema = z.object({
   clientEventId: z.string().trim().min(4).max(128),
   lessonId: z.string().trim().min(1).max(128),
+  level: z.string().trim().min(1).max(16).optional(),
+  attemptId: z.string().trim().min(1).max(128).optional(),
+  platform: z.enum(["web", "telegram_mini_app"]).optional(),
   score: z.number().int().min(0).max(100),
   stars: z.number().int().min(0).max(3),
   xpEarned: z.number().int().min(0).max(500),
@@ -35,7 +39,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { clientEventId, lessonId, score, stars, xpEarned } = parsed.data;
+  const { clientEventId, lessonId, level, attemptId, platform, score, stars, xpEarned } =
+    parsed.data;
 
   if (seenClientEvents.has(clientEventId)) {
     return NextResponse.json({ ok: true, duplicate: true });
@@ -54,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     if (UUID_REGEX.test(lessonId)) {
       const admin = createAdmin();
-      await admin.from("lesson_progress").upsert(
+      const upsertRes = await admin.from("lesson_progress").upsert(
         {
           user_id: user.id,
           lesson_id: lessonId,
@@ -65,6 +70,9 @@ export async function POST(request: NextRequest) {
         },
         { onConflict: "user_id,lesson_id" },
       );
+      if (upsertRes.error) {
+        throw upsertRes.error;
+      }
     }
 
     let awardResult = null;
@@ -78,6 +86,22 @@ export async function POST(request: NextRequest) {
         },
       ]);
     }
+
+    void captureServerPostHogEvent({
+      distinctId: user.id,
+      event: "lesson_completed",
+      idempotencyKey: `lesson_completed:${attemptId || clientEventId}`,
+      cookieHeader: request.headers.get("cookie"),
+      platform,
+      properties: {
+        lesson_id: lessonId,
+        ...(level ? { level } : {}),
+        ...(attemptId ? { attempt_id: attemptId } : {}),
+        score,
+        stars,
+        offline: false,
+      },
+    });
 
     return NextResponse.json({
       ok: true,
