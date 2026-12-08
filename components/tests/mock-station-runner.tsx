@@ -117,6 +117,31 @@ export function MockStationRunner({
         : "sprechen";
   const attemptIdRef = useRef<string>(createAttemptId("mock"));
 
+  const restoredTargetRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (restoredTargetRef.current === targetId) return;
+    restoredTargetRef.current = targetId;
+    try {
+      const raw = window.localStorage.getItem(AUTOSAVE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as {
+        targetId?: string;
+        answers?: Record<string, number>;
+        essayText?: string;
+      };
+      if (parsed.targetId === targetId) {
+        if (parsed.answers && Object.keys(parsed.answers).length > 0) {
+          queueMicrotask(() => setAnswers(parsed.answers!));
+        }
+        if (parsed.essayText) {
+          queueMicrotask(() => setEssayText(parsed.essayText!));
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [targetId]);
+
   useEffect(() => {
     const attemptId = attemptIdRef.current;
     trackLummeoEvent(
@@ -139,22 +164,38 @@ export function MockStationRunner({
     Boolean(finishedObj) || Boolean(writingRubric) || Boolean(speakingEval);
 
   useEffect(() => {
-    if (isDone) return;
+    if (isDone) {
+      try {
+        window.localStorage.removeItem(AUTOSAVE_KEY);
+      } catch {
+        // ignore
+      }
+      return;
+    }
     const timer = window.setInterval(() => {
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => window.clearInterval(timer);
   }, [isDone]);
 
+  const autoSubmittedRef = useRef(false);
+  useEffect(() => {
+    if (isDone || target.mode !== "EXAM" || secondsLeft > 0 || autoSubmittedRef.current) {
+      return;
+    }
+    autoSubmittedRef.current = true;
+    if (target.kind === "objective") {
+      submitObjectiveSet();
+    } else if (target.kind === "writing") {
+      void submitWritingSet();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDone, secondsLeft, target.mode, target.kind]);
+
   // Auto-save objective & writing drafts
   useEffect(() => {
+    if (isDone) return;
     try {
-      const targetId =
-        target.kind === "objective"
-          ? target.set.id
-          : target.kind === "writing"
-            ? target.card.id
-            : target.card.id;
       window.localStorage.setItem(
         AUTOSAVE_KEY,
         JSON.stringify({ targetId, answers, essayText, updatedAt: Date.now() }),
@@ -162,7 +203,7 @@ export function MockStationRunner({
     } catch {
       // ignore storage errors
     }
-  }, [target, answers, essayText]);
+  }, [isDone, targetId, answers, essayText]);
 
   const currentObjQ = useMemo(() => {
     if (target.kind !== "objective") return null;
@@ -297,17 +338,32 @@ export function MockStationRunner({
             const data = (await res.json()) as {
               rubric?: {
                 scorePct?: number;
+                summaryUz?: string;
+                criteria?: {
+                  aufgabenerfuellung?: number;
+                  kohaerenz?: number;
+                  wortschatz?: number;
+                  strukturen?: number;
+                };
                 taskAchievementUz?: string;
                 grammarNoteUz?: string;
-                vocabNoteUz?: string;
               };
             };
             if (typeof data.rubric?.scorePct === "number") {
               scorePct = Math.round(data.rubric.scorePct);
               summaryUz =
+                data.rubric.summaryUz ??
                 data.rubric.taskAchievementUz ??
                 data.rubric.grammarNoteUz ??
                 summaryUz;
+              if (data.rubric.criteria) {
+                rubric = {
+                  task: Math.round((data.rubric.criteria.aufgabenerfuellung ?? 3) * 20),
+                  coherence: Math.round((data.rubric.criteria.kohaerenz ?? 3) * 20),
+                  vocabulary: Math.round((data.rubric.criteria.wortschatz ?? 3) * 20),
+                  grammar: Math.round((data.rubric.criteria.strukturen ?? 3) * 20),
+                };
+              }
             }
           }
         } catch {
@@ -971,7 +1027,7 @@ export function MockStationRunner({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <LummeoButton
                 variant="primary"
-                disabled={submitting || essayText.trim().length < 10}
+                disabled={submitting || essayText.trim().length < target.card.topic.minChars}
                 onClick={() => void submitWritingSet()}
               >
                 {submitting ? "AI baholamoqda..." : "AI Rubric bilan baholash"}

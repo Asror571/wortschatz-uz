@@ -30,6 +30,7 @@ import {
   loadSavedSearchWords,
   pushRecentSearch,
   toggleSavedSearchWord,
+  saveSearchWord,
   updateSavedWordMeta,
   type SavedSearchWord,
 } from "@/lib/search/saved-words-store";
@@ -251,7 +252,7 @@ export function SearchHub() {
     const nextMastered = !isWordMastered(word);
     const updated = updateSavedWordMeta(word.id, {
       mastered: nextMastered,
-      box: nextMastered ? 5 : 1,
+      box: nextMastered ? 3 : 1,
     });
     setSavedWords(updated);
     fetch("/api/words/state", {
@@ -267,11 +268,22 @@ export function SearchHub() {
 
   function handleAddToGroup(word: RichSearchResult, groupTitle: string) {
     if (!isWordSaved(word)) {
-      handleToggleSave(word);
+      saveSearchWord({
+        id: word.id,
+        lemma: word.lemma,
+        article: word.article ?? null,
+        isPlural: word.isPlural,
+        pos: word.pos,
+        cefr: word.cefr,
+        translationUz: word.translationUz,
+        ipa: word.ipa ?? null,
+      });
     }
-    const found = savedWords.find((s) => s.id === word.id);
-    const nextGroups = Array.from(new Set([...(found?.groups ?? []), groupTitle]));
-    setSavedWords(updateSavedWordMeta(word.id, { groups: nextGroups }));
+    const latest = loadSavedSearchWords().find(
+      (s) => s.id === word.id || s.lemma.toLowerCase() === word.lemma.toLowerCase(),
+    );
+    const nextGroups = Array.from(new Set([...(latest?.groups ?? []), groupTitle]));
+    setSavedWords(updateSavedWordMeta(latest?.id ?? word.id, { groups: nextGroups }));
     fetch("/api/words/state", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -649,7 +661,7 @@ export function SearchHub() {
         onOpenWordLemma={(lemma) => setQuery(lemma)}
         onSaveManyWords={(words) => {
           for (const w of words) {
-            toggleSavedSearchWord({
+            saveSearchWord({
               id: `ocr-${w.lemma.toLowerCase()}`,
               lemma: w.lemma,
               article: w.article ?? null,

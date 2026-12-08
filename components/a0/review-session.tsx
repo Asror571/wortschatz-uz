@@ -20,6 +20,7 @@ import {
   trackAnalyticsFailure,
   trackLummeoEvent,
 } from "@/lib/analytics/lummeo-analytics";
+import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 
 export function A0ReviewSession() {
   const [cards, setCards] = useState<FsrsCard[]>([]);
@@ -29,6 +30,7 @@ export function A0ReviewSession() {
   const [completed, setCompleted] = useState(false);
   const [goodCount, setGoodCount] = useState(0);
   const attemptIdRef = useRef<string>(createAttemptId("a0rev"));
+  const requeuedKeysRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -70,7 +72,14 @@ export function A0ReviewSession() {
     const nextGood = goodCount + (isGood ? 1 : 0);
     setGoodCount(nextGood);
 
-    if (idx + 1 < cards.length) {
+    let nextQueue = cards;
+    if (rating === "again" && !requeuedKeysRef.current.has(currentCard.itemKey)) {
+      requeuedKeysRef.current.add(currentCard.itemKey);
+      nextQueue = [...cards, updatedCard];
+      setCards(nextQueue);
+    }
+
+    if (idx + 1 < nextQueue.length) {
       saveA0Progress({ ...state, reviewCards: nextCards });
       setIdx((i) => i + 1);
       setRevealed(false);
@@ -83,6 +92,7 @@ export function A0ReviewSession() {
         todayMinutes: state.todayMinutes + 3,
         reviewCards: nextCards,
       });
+      recordLearningActivity({ xpEarned: 15, lessonIncrement: 0 });
       if (savedOk) {
         const attemptId = attemptIdRef.current;
         const score = Math.round(

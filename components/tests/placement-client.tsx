@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
+import { useLearning } from "@/components/learning/provider";
 import { Icon } from "@/components/design/icon";
 import { BrandMark } from "@/components/design/brand";
 import { LumiMascot, LummeoIcon } from "@/components/lummeo";
@@ -48,16 +49,35 @@ export function PlacementTestClient() {
     trackEvent("placement_started", {});
   }, []);
 
+  const { catalog, refresh } = useLearning();
   const currentQuestion = state.finished
     ? null
     : selectNextPlacementQuestion(PLACEMENT_POOL, state);
 
-  const result =
-    state.finished || !currentQuestion ? computePlacementResult(state) : null;
+  const result = useMemo(
+    () =>
+      state.finished || !currentQuestion ? computePlacementResult(state) : null,
+    [state, currentQuestion],
+  );
+  const syncedAttemptRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!result) return;
     const attemptId = attemptIdRef.current;
+    if (syncedAttemptRef.current === attemptId) return;
+    syncedAttemptRef.current = attemptId;
+    if (catalog?.user) {
+      void fetch("/api/profile/onboarding", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          level: result.estimatedLevel,
+          markCompleted: true,
+        }),
+      })
+        .then(() => refresh())
+        .catch(() => {});
+    }
     let savedOk = true;
     try {
       window.localStorage.setItem(
@@ -292,11 +312,11 @@ export function PlacementTestClient() {
                   </Link>
                   {result.estimatedLevel !== "A0" && (
                     <Link
-                      href={`/tests/cefr/${result.estimatedLevel.toLowerCase()}-set-1?module=schreiben`}
+                      href={`/tests/cefr/${result.estimatedLevel.toLowerCase()}-set-1`}
                       className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#4338CA]/30 bg-[var(--lm-primary-soft)] px-5 text-sm font-extrabold text-[var(--lm-primary)]"
                     >
                       <LummeoIcon name="pen" className="size-4" />
-                      Yozish va gapirishni ham tekshirish
+                      4 ko‘nikmali to‘liq testni topshirish
                     </Link>
                   )}
                   <button

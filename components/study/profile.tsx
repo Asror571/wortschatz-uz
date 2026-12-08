@@ -55,10 +55,9 @@ export function ProfileHome() {
   const { catalog, status, states, now, events, daily, refresh } =
     useLearning();
 
-  const [online, setOnline] = useState(() =>
-    typeof navigator === "undefined" ? true : navigator.onLine,
-  );
+  const [online, setOnline] = useState(true);
   useEffect(() => {
+    queueMicrotask(() => setOnline(navigator.onLine));
     const on = () => setOnline(true);
     const off = () => setOnline(false);
     window.addEventListener("online", on);

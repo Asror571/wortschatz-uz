@@ -4,15 +4,23 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/design/icon";
 import type { A0Exercise } from "@/lib/a0/curriculum";
 
+let activeExerciseAudio: HTMLAudioElement | null = null;
+
 export function playGermanAudio(text: string): void {
-  if (typeof window === "undefined" || !text.trim()) return;
-  const url = `/api/tts?text=${encodeURIComponent(text.trim())}`;
-  const audio = new Audio(url);
-  audio.play().catch(() => {
+  if (typeof window === "undefined") return;
+  const trimmed = text.trim();
+  if (!trimmed) return;
+
+  if (activeExerciseAudio) {
+    activeExerciseAudio.pause();
+    activeExerciseAudio = null;
+  }
+
+  const speakFallback = () => {
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        const u = new SpeechSynthesisUtterance(trimmed);
         u.lang = "de-DE";
         u.rate = 0.88;
         window.speechSynthesis.speak(u);
@@ -20,7 +28,13 @@ export function playGermanAudio(text: string): void {
     } catch {
       // Audio unavailable
     }
-  });
+  };
+
+  const url = `/api/tts?text=${encodeURIComponent(trimmed)}`;
+  const audio = new Audio(url);
+  activeExerciseAudio = audio;
+  audio.onerror = speakFallback;
+  audio.play().catch(speakFallback);
 }
 
 export function preloadGermanAudio(text?: string): void {
@@ -34,6 +48,9 @@ function normalizeAnswer(value: string): string {
   return value
     .trim()
     .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
     .replace(/ß/g, "ss")
     .replace(/[.,!?‘’'"]/g, "")
     .replace(/\s+/g, " ");

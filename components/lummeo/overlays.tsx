@@ -9,14 +9,24 @@ import { LummeoIcon } from "./icons";
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const openDialogStack: symbol[] = [];
+
 function useDialogA11y(
   open: boolean,
   onClose: () => void,
   containerRef: React.RefObject<HTMLDivElement | null>,
   initialFocusRef?: React.RefObject<HTMLElement | null>,
 ) {
+  const onCloseRef = React.useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
+
+    const dialogToken = Symbol("dialog");
+    openDialogStack.push(dialogToken);
 
     const previousActive = document.activeElement as HTMLElement | null;
     const prevBodyOverflow = document.body.style.overflow;
@@ -33,10 +43,14 @@ function useDialogA11y(
     }, 10);
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const isTopmost = openDialogStack[openDialogStack.length - 1] === dialogToken;
+      if (!isTopmost) return;
+
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
-        onClose();
+        e.stopImmediatePropagation?.();
+        onCloseRef.current();
         return;
       }
       if (e.key === "Tab" && containerRef.current) {
@@ -69,15 +83,19 @@ function useDialogA11y(
 
     document.addEventListener("keydown", onKeyDown, true);
     return () => {
+      const idx = openDialogStack.lastIndexOf(dialogToken);
+      if (idx >= 0) openDialogStack.splice(idx, 1);
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", onKeyDown, true);
-      document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
+      if (openDialogStack.length === 0) {
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      }
       if (previousActive && typeof previousActive.focus === "function") {
         previousActive.focus();
       }
     };
-  }, [open, onClose, containerRef, initialFocusRef]);
+  }, [open, containerRef, initialFocusRef]);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -103,19 +103,21 @@
   --color-border: var(--border);
   --radius-md: var(--radius);
 }
-* {
-  box-sizing: border-box;
-}
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-ui), Arial, Helvetica, sans-serif;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-}
-button,
-a {
-  min-height: 44px;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-ui), Arial, Helvetica, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  a {
+    min-height: 44px;
+  }
 }
 *:focus-visible {
   outline: 3px solid var(--ds-focus);
@@ -823,6 +825,4 @@ body {
 }
 [data-tma="true"] {
   min-height: var(--tg-viewport-stable-height, 100dvh);
-  padding-top: var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px));
-  padding-bottom: var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }

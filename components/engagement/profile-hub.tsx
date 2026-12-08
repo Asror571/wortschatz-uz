@@ -29,12 +29,13 @@ import {
 } from "@/components/lummeo";
 
 export function ProfileHub() {
-  const { catalog } = useLearning();
+  const { catalog, refresh } = useLearning();
   const isGuest = !catalog?.user;
 
-  const [displayName, setDisplayName] = useState(
-    catalog?.user?.display_name ?? "Mehmon",
-  );
+  const [customDisplayName, setCustomDisplayName] = useState<string | null>(null);
+  const [editNameInput, setEditNameInput] = useState("");
+  const displayName = customDisplayName ?? catalog?.user?.display_name ?? "Mehmon";
+  const [savingProfile, setSavingProfile] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [league, setLeague] = useState<LeagueTier>("Bronza");
   const [board, setBoard] = useState<{
@@ -100,7 +101,7 @@ export function ProfileHub() {
 
   useEffect(() => {
     fetch(
-      `/api/leaderboard?league=${encodeURIComponent(league)}&myName=${encodeURIComponent(displayName)}&myXp=210`,
+      `/api/leaderboard?league=${encodeURIComponent(league)}&myName=${encodeURIComponent(displayName)}&myXp=${Math.max(0, totalXp)}`,
     )
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -109,7 +110,7 @@ export function ProfileHub() {
         }
       })
       .catch(() => {});
-  }, [league, displayName]);
+  }, [league, displayName, totalXp]);
 
   const activeAchievement =
     ACHIEVEMENT_RULES.find((a) => a.slug === celebratingSlug) ?? null;
@@ -172,7 +173,10 @@ export function ProfileHub() {
             <LummeoButton
               size="sm"
               variant="secondary"
-              onClick={() => setEditOpen(true)}
+              onClick={() => {
+                setEditNameInput(displayName);
+                setEditOpen(true);
+              }}
             >
               <LummeoIcon name="edit" className="size-4" />
               Profilni tahrirlash
@@ -192,11 +196,19 @@ export function ProfileHub() {
               <LummeoIcon name="share" className="size-4" />
               Natijani ulashish
             </LummeoButton>
-            <Link href="/notifications">
-              <LummeoButton size="sm" variant="ghost">
-                <LummeoIcon name="bell" className="size-4" />
-                Bildirishnomalar
-              </LummeoButton>
+            <Link
+              href="/notifications"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[14px] px-3 text-xs font-extrabold text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-surface-muted)]"
+            >
+              <LummeoIcon name="bell" className="size-4" />
+              Bildirishnomalar
+            </Link>
+            <Link
+              href="/settings"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
+            >
+              <LummeoIcon name="settings" className="size-4" />
+              Sozlamalar
             </Link>
           </div>
         </LummeoCard>
@@ -400,7 +412,29 @@ export function ProfileHub() {
               Bekor
             </LummeoButton>
             <LummeoButton
-              onClick={() => {
+              loading={savingProfile}
+              onClick={async () => {
+                const nextName = editNameInput.trim();
+                if (!nextName) return;
+                if (!isGuest) {
+                  setSavingProfile(true);
+                  try {
+                    const res = await fetch("/api/profile", {
+                      method: "PATCH",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ display_name: nextName }),
+                    });
+                    if (!res.ok) {
+                      setToastMsg("Profilni saqlab bo‘lmadi. Qaytadan urinib ko‘ring.");
+                      return;
+                    }
+                    await refresh();
+                  } finally {
+                    setSavingProfile(false);
+                  }
+                } else {
+                  setCustomDisplayName(nextName);
+                }
                 setEditOpen(false);
                 setToastMsg("Profil ma’lumotlari saqlandi ✓");
               }}
@@ -412,8 +446,8 @@ export function ProfileHub() {
       >
         <Input
           label="Ko‘rinadigan ism"
-          value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
+          value={editNameInput}
+          onChange={(e) => setEditNameInput(e.target.value)}
         />
       </Modal>
 

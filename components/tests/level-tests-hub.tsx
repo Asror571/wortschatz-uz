@@ -165,8 +165,18 @@ export function LevelTestsHub() {
       }
       const raw = window.localStorage.getItem(AUTOSAVE_TEST_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as { answers?: Record<string, number> };
-        if (parsed.answers) queueMicrotask(() => setAnswers(parsed.answers!));
+        const parsed = JSON.parse(raw) as {
+          level?: string;
+          pack?: string;
+          answers?: Record<string, number>;
+        };
+        if (
+          parsed.answers &&
+          (!parsed.level || parsed.level === selectedLevel) &&
+          (!parsed.pack || parsed.pack === selectedPack)
+        ) {
+          queueMicrotask(() => setAnswers(parsed.answers!));
+        }
       }
     } catch {
       // ignore
@@ -205,10 +215,16 @@ export function LevelTestsHub() {
       selectedPack,
     ).length;
     setActiveSkills(skills);
+    setAnswers({});
     setStepIdx(0);
     setFlagged([]);
     setWritingText("");
     setSpeakingText("");
+    try {
+      window.localStorage.removeItem(AUTOSAVE_TEST_KEY);
+    } catch {
+      // ignore
+    }
     setSecondsLeft(
       Math.max(
         360,

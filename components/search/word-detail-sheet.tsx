@@ -20,28 +20,45 @@ import {
 type DetailTab = "soz" | "grammatika" | "kollokatsiya";
 type LangTab = "uz" | "ru" | "en";
 
+let activeWordAudio: HTMLAudioElement | null = null;
+
 export function playGermanAudio(
   text: string,
   speed: "normal" | "slow" = "normal",
   preGeneratedUrl?: string | null,
 ) {
   if (typeof window === "undefined") return;
+  const trimmed = text.trim();
+  if (!trimmed) return;
+
+  if (activeWordAudio) {
+    activeWordAudio.pause();
+    activeWordAudio = null;
+  }
+
+  const speakFallback = () => {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(trimmed);
+        utter.lang = "de-DE";
+        utter.rate = speed === "slow" ? 0.68 : 0.96;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch {
+      // SpeechSynthesis unavailable
+    }
+  };
+
   const url =
     speed === "normal" && preGeneratedUrl
       ? preGeneratedUrl
-      : `/api/tts?text=${encodeURIComponent(text)}&speed=${speed}`;
+      : `/api/tts?text=${encodeURIComponent(trimmed)}&speed=${speed}`;
 
   const audio = new Audio(url);
-  audio.play().catch(() => {
-    // Graceful browser Web Speech fallback if offline/sandboxed
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "de-DE";
-      utter.rate = speed === "slow" ? 0.68 : 0.96;
-      window.speechSynthesis.speak(utter);
-    }
-  });
+  activeWordAudio = audio;
+  audio.onerror = speakFallback;
+  audio.play().catch(speakFallback);
 }
 
 export interface WordDetailContentProps {

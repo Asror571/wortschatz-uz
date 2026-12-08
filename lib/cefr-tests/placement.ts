@@ -165,9 +165,15 @@ export function computePlacementResult(state: PlacementState): PlacementResult {
   }
 
   let estimated: Exclude<CefrLevel, "C1"> = "A0";
-  for (const lvl of PLACEMENT_LEVEL_ORDER) {
+  for (let idx = 0; idx < PLACEMENT_LEVEL_ORDER.length; idx++) {
+    const lvl = PLACEMENT_LEVEL_ORDER[idx];
     const s = levelStats.get(lvl);
-    if (s && s.total > 0 && s.ok / s.total >= 0.5) {
+    if (!s || s.total === 0) continue;
+    const passed =
+      s.total >= 2
+        ? s.ok / s.total >= 0.6
+        : s.ok === 1 && idx <= state.currentLevelIndex;
+    if (passed) {
       estimated = lvl;
     }
   }
@@ -190,9 +196,9 @@ export function computePlacementResult(state: PlacementState): PlacementResult {
     { unit: string; href: string }
   > = {
     A1: { unit: "a1-lektion-1", href: "/study" },
-    A2: { unit: "a2-alltag", href: "/tests/cefr" },
-    B1: { unit: "b1-beruf", href: "/tests/cefr" },
-    B2: { unit: "b2-diskussion", href: "/tests/cefr" },
+    A2: { unit: "a2-alltag", href: "/roadmap?level=A2" },
+    B1: { unit: "b1-beruf", href: "/roadmap?level=B1" },
+    B2: { unit: "b2-diskussion", href: "/roadmap?level=B2" },
   };
 
   const target = routeMap[estimated];

@@ -557,32 +557,31 @@ export function WisdomGermanSearch({
                         open={sIdx === 0}
                         className="group rounded-2xl border border-[var(--border)] bg-[var(--soft)]/70 p-4"
                       >
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                addToReviewQueue(
-                                  activeTitle,
-                                  sense.uzbek,
-                                  activeArticle,
-                                );
-                              }}
-                              title="Shu ma’noni Takrorlashga saqlash"
-                              aria-label="Shu ma’noni saqlash"
-                              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#4338CA]/40 bg-[#F3F2FF] text-sm font-black text-[#4338CA] hover:bg-[#4338CA] hover:text-white"
-                            >
-                              +
-                            </button>
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              addToReviewQueue(
+                                activeTitle,
+                                sense.uzbek,
+                                activeArticle,
+                              );
+                            }}
+                            title="Shu ma’noni Takrorlashga saqlash"
+                            aria-label="Shu ma’noni saqlash"
+                            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#4338CA]/40 bg-[#F3F2FF] text-sm font-black text-[#4338CA] hover:bg-[#4338CA] hover:text-white"
+                          >
+                            +
+                          </button>
+                          <summary className="flex flex-1 cursor-pointer list-none items-center justify-between gap-3">
                             <span className="text-base font-black text-[var(--text)]">
                               {sIdx + 1}. {sense.uzbek}
                             </span>
-                          </div>
-                          <span className="text-xs font-bold text-[var(--muted)] group-open:rotate-180 transition-transform">
-                            ▼
-                          </span>
-                        </summary>
+                            <span className="text-xs font-bold text-[var(--muted)] group-open:rotate-180 transition-transform">
+                              ▼
+                            </span>
+                          </summary>
+                        </div>
 
                         <div className="mt-3 space-y-3 border-t border-[var(--border)] pt-3">
                           <p className="text-xs text-[var(--muted)]">

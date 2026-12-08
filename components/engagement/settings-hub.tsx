@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
+import { clearPanelEntered } from "@/lib/auth/panel-gate";
 import {
   loadDownloadedLessonIds,
   toggleDownloadedLesson,
@@ -89,17 +90,28 @@ export function SettingsHub() {
   }
 
   async function handleLogout() {
+    clearPanelEntered();
     await fetch("/auth/logout", { method: "POST" }).catch(() => {});
-    router.push("/welcome");
+    window.location.assign("/welcome");
   }
 
   async function handleDeleteAccount() {
     setBusyDelete(true);
     try {
-      await fetch("/api/account/delete", { method: "DELETE" });
+      const res = await fetch("/api/account/delete", { method: "DELETE" });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        setToastMsg(
+          body.error || "Hisobni o‘chirib bo‘lmadi. Qaytadan urinib ko‘ring.",
+        );
+        return;
+      }
+      clearPanelEntered();
       window.localStorage.clear();
       setDeleteOpen(false);
-      router.push("/welcome");
+      window.location.assign("/welcome");
+    } catch {
+      setToastMsg("Tarmoq xatosi. Qaytadan urinib ko‘ring.");
     } finally {
       setBusyDelete(false);
     }
@@ -340,6 +352,29 @@ export function SettingsHub() {
               variant="secondary"
               disabled={!feedback.trim()}
               onClick={() => {
+                const trimmed = feedback.trim();
+                try {
+                  const prev = JSON.parse(
+                    window.localStorage.getItem("lummeo_feedback_log_v1") ?? "[]",
+                  ) as Array<{ text: string; createdAt: string }>;
+                  window.localStorage.setItem(
+                    "lummeo_feedback_log_v1",
+                    JSON.stringify([
+                      { text: trimmed, createdAt: new Date().toISOString() },
+                      ...prev.slice(0, 19),
+                    ]),
+                  );
+                } catch {
+                  // ignore storage errors
+                }
+                void fetch("/api/analytics", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    name: "settings_feedback_submitted",
+                    props: { length: trimmed.length, text: trimmed.slice(0, 300) },
+                  }),
+                }).catch(() => {});
                 setFeedback("");
                 setToastMsg("Fikringiz uchun rahmat! Jamoamiz ko‘rib chiqadi.");
               }}

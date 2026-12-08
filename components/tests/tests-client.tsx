@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { Shell } from "@/components/learning/shell";
@@ -52,9 +52,14 @@ export function TestsClient() {
   >({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [onlyMistakes, setOnlyMistakes] = useState(false);
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
+  const selectedAnswersRef = useRef(selectedAnswers);
+  useEffect(() => {
+    selectedAnswersRef.current = selectedAnswers;
+  }, [selectedAnswers]);
 
   useEffect(() => {
     fetch("/api/tests")
@@ -80,6 +85,7 @@ export function TestsClient() {
     ) => {
       if (submitting) return;
       setSubmitting(true);
+      setSubmitError(null);
       const duration =
         elapsedOverride ?? Math.max(1, test.time_limit_seconds - secondsLeft);
       try {
@@ -97,17 +103,28 @@ export function TestsClient() {
             })),
           }),
         });
-        const data = (await res.json()) as SubmissionResult;
-        setResult(data);
-        if (data.xpBreakdown) {
+        const data = (await res.json().catch(() => ({}))) as Partial<SubmissionResult> & {
+          error?: string;
+        };
+        if (!res.ok || !Array.isArray(data.results)) {
+          setSubmitError(
+            data.error || "Test natijasini saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+          );
+          return;
+        }
+        const typed = data as SubmissionResult;
+        setResult(typed);
+        if (typed.xpBreakdown) {
           emitXpGain({
-            amount: data.xpBreakdown.totalAwarded,
-            leveledUp: data.xpBreakdown.leveledUp,
-            newLevel: data.xpBreakdown.levelInfo?.level,
-            capped: data.xpBreakdown.capped,
+            amount: typed.xpBreakdown.totalAwarded,
+            leveledUp: typed.xpBreakdown.leveledUp,
+            newLevel: typed.xpBreakdown.levelInfo?.level,
+            capped: typed.xpBreakdown.capped,
           });
           void queryClient.invalidateQueries({ queryKey: ["xp-summary"] });
         }
+      } catch {
+        setSubmitError("Tarmoq xatosi. Qayta urinib ko‘ring.");
       } finally {
         setSubmitting(false);
       }
@@ -122,7 +139,7 @@ export function TestsClient() {
         if (secondsLeft <= 0) {
           void finishTest(
             activeTest,
-            selectedAnswers,
+            selectedAnswersRef.current,
             activeTest.time_limit_seconds,
           );
         } else {
@@ -132,12 +149,13 @@ export function TestsClient() {
       secondsLeft <= 0 ? 0 : 1000,
     );
     return () => clearTimeout(id);
-  }, [activeTest, result, secondsLeft, selectedAnswers, finishTest]);
+  }, [activeTest, result, secondsLeft, finishTest]);
 
   function startTest(test: QuizTest) {
     setActiveTest(test);
     setCurrentIndex(0);
     setSelectedAnswers({});
+    setSubmitError(null);
     setCheckedIds({});
     setOnlyMistakes(false);
     setSecondsLeft(test.time_limit_seconds);
@@ -515,6 +533,14 @@ export function TestsClient() {
                       )}
                     </div>
                   </div>
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-300"
+                    >
+                      {submitError}
+                    </div>
+                  )}
                 </div>
               );
             })()}

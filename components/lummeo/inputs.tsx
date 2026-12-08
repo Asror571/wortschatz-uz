@@ -3,6 +3,7 @@
 import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 import type { ThemeMode } from "@/packages/ui-tokens";
+import { usePreferences } from "@/lib/preferences/store";
 import { LummeoIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
@@ -283,13 +284,29 @@ export function SegmentedControl<T extends string>({
 
 export function applyThemeMode(mode: ThemeMode) {
   if (typeof document === "undefined") return;
-  document.documentElement.dataset.theme = mode;
-  document.cookie = `wortschatz_theme=${mode}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  const resolved =
+    mode === "system"
+      ? window.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : mode;
+  document.documentElement.dataset.theme = resolved;
+  document.cookie = `wortschatz_theme=${resolved}; Path=/; Max-Age=31536000; SameSite=Lax`;
   try {
     window.localStorage.setItem("lummeo_theme_mode", mode);
   } catch {
     // ignore storage quota errors
   }
+  const prevGuest = usePreferences.getState().guest;
+  usePreferences.getState().setGuest({
+    theme: resolved,
+    effects: prevGuest?.effects ?? true,
+    session_length: prevGuest?.session_length ?? 10,
+    daily_goal: prevGuest?.daily_goal ?? 10,
+    typing_mode: prevGuest?.typing_mode ?? "lenient",
+    autoplay: prevGuest?.autoplay ?? true,
+    dark_mode: resolved === "dark",
+  });
 }
 
 export function ThemeSwitcher({

@@ -375,14 +375,18 @@ export function A0Phase6Hub() {
     const a0Saved = saveA0Progress(updated);
     const retention = recordLearningActivity({ xpEarned: earned });
 
-    // Sync with Roadmap A0 progress
-    const roadmapSave = saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25);
-    if (nextCompleted.length >= 5) {
-      saveLessonCompletionLocal("a0-u1-l2", 100, 3, 35);
-      saveLessonCompletionLocal("a0-u1-cp", 100, 3, 40);
+    // Sync with Roadmap A0 milestones only on first unlock transitions
+    let roadmapSavedOk = true;
+    if (progress.completedLessonIds.length === 0 && nextCompleted.length >= 1) {
+      roadmapSavedOk = saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25).savedOk;
+    }
+    if (progress.completedLessonIds.length < 5 && nextCompleted.length >= 5) {
+      const s2 = saveLessonCompletionLocal("a0-u1-l2", 100, 3, 35);
+      const scp = saveLessonCompletionLocal("a0-u1-cp", 100, 3, 40);
+      roadmapSavedOk = roadmapSavedOk && s2.savedOk && scp.savedOk;
     }
 
-    if (a0Saved && roadmapSave.savedOk) {
+    if (a0Saved && roadmapSavedOk) {
       trackLummeoEvent(
         {
           name: "lesson_completed",
@@ -1425,10 +1429,11 @@ export function A0Phase6Hub() {
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:shrink-0 sm:items-center">
               {a1Unlocked && (
-                <Link href="/roadmap" className="w-full sm:w-auto">
-                  <LummeoButton size="md" variant="amber" fullWidth>
-                    A1 ga o‘tish
-                  </LummeoButton>
+                <Link
+                  href="/roadmap"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[16px] border-b-4 border-[var(--lm-amber-edge)] bg-[var(--lm-amber)] px-4 py-2 text-sm font-extrabold text-[#17153B] transition hover:brightness-105 sm:w-auto"
+                >
+                  A1 ga o‘tish
                 </Link>
               )}
               <LummeoButton
@@ -1707,6 +1712,8 @@ export function A0Phase6Hub() {
                   <div className="flex flex-col items-center">
                     <button
                       type="button"
+                      disabled={!isUnlocked}
+                      aria-disabled={!isUnlocked}
                       aria-label={`${sec.order}-bo‘lim: ${sec.titleUz}`}
                       onClick={() =>
                         isUnlocked &&

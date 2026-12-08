@@ -81,7 +81,11 @@ export function AiTranslatorClient() {
             <div className="flex rounded-2xl bg-[var(--soft)] p-1">
               <button
                 type="button"
-                onClick={() => setDirection("uz-de")}
+                onClick={() => {
+                  setDirection("uz-de");
+                  setResult(null);
+                  setError(null);
+                }}
                 className={`min-h-11 rounded-xl px-4 text-xs font-extrabold ${
                   direction === "uz-de"
                     ? "bg-[#4338CA] text-white"
@@ -92,7 +96,11 @@ export function AiTranslatorClient() {
               </button>
               <button
                 type="button"
-                onClick={() => setDirection("de-uz")}
+                onClick={() => {
+                  setDirection("de-uz");
+                  setResult(null);
+                  setError(null);
+                }}
                 className={`min-h-11 rounded-xl px-4 text-xs font-extrabold ${
                   direction === "de-uz"
                     ? "bg-[#4338CA] text-white"
@@ -127,6 +135,7 @@ export function AiTranslatorClient() {
 
           <textarea
             rows={4}
+            maxLength={1500}
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={

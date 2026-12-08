@@ -63,20 +63,31 @@ export function AiTutorHub() {
   }
 
   async function sendMessage(raw?: string) {
-    const text = (raw ?? input).trim();
-    if (!text || busy) return;
-    setInput("");
+    const text = (raw ?? input).trim().slice(0, 600);
+    if (text.length < 2 || busy) {
+      if (text.length === 1) {
+        setNotice("Savol yoki xabar kamida 2 ta belgidan iborat bo‘lishi kerak.");
+      }
+      return;
+    }
+    if (!raw) setInput("");
     setNotice(null);
 
-    const historyPayload = turns.slice(-8).map((turnItem) => ({
-      role: turnItem.role,
-      text:
-        turnItem.role === "user"
-          ? turnItem.text ?? ""
-          : [turnItem.reply?.replyDe, turnItem.reply?.explanationUz]
-              .filter(Boolean)
-              .join(" "),
-    }));
+    const historyPayload = turns
+      .slice(-8)
+      .map((turnItem) => ({
+        role: turnItem.role,
+        text: (
+          turnItem.role === "user"
+            ? turnItem.text ?? ""
+            : [turnItem.reply?.replyDe, turnItem.reply?.explanationUz]
+                .filter(Boolean)
+                .join(" ")
+        )
+          .trim()
+          .slice(0, 600),
+      }))
+      .filter((item) => item.text.length > 0);
 
     turnSeqRef.current += 1;
     const userTurn: ChatTurn = {
@@ -86,6 +97,11 @@ export function AiTutorHub() {
     };
     setTurns((prev) => [...prev, userTurn]);
     setBusy(true);
+
+    const rollbackUserTurn = () => {
+      setTurns((prev) => prev.filter((item) => item.id !== userTurn.id));
+      if (!raw) setInput(text);
+    };
 
     try {
       const res = await fetch("/api/tutor", {
@@ -99,10 +115,12 @@ export function AiTutorHub() {
       });
       const data = await res.json();
       if (res.status === 429 && data.politeNoticeUz) {
+        rollbackUserTurn();
         setNotice(data.politeNoticeUz);
         return;
       }
       if (!res.ok) {
+        rollbackUserTurn();
         setNotice(data.error ?? "Javob olishda xatolik yuz berdi.");
         return;
       }
@@ -117,6 +135,7 @@ export function AiTutorHub() {
         },
       ]);
     } catch {
+      rollbackUserTurn();
       setNotice("Internet aloqasini tekshirib qayta urinib ko‘ring.");
     } finally {
       setBusy(false);

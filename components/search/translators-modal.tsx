@@ -101,9 +101,14 @@ export function TranslatorsModal({
 
   async function handleImageFile(file: File) {
     setOcrErr(null);
+    setOcrResult(null);
     setOcrBusy(true);
     setSavedAllToast(false);
     const reader = new FileReader();
+    reader.onerror = () => {
+      setOcrBusy(false);
+      setOcrErr("Rasm faylini o‘qib bo‘lmadi.");
+    };
     reader.onload = async () => {
       const dataUrl = String(reader.result ?? "");
       setPreviewUrl(dataUrl);
@@ -199,6 +204,7 @@ export function TranslatorsModal({
           <LummeoButton
             fullWidth
             loading={sentenceBusy}
+            disabled={!sentence.trim()}
             onClick={() => void runSentenceTranslate()}
           >
             Tarjima va AI tushuntirish
@@ -440,6 +446,7 @@ export function TranslatorsModal({
           <LummeoButton
             fullWidth
             loading={voiceBusy}
+            disabled={!voiceTranscript.trim()}
             onClick={() => void runVoiceTranslate(voiceTranscript)}
           >
             Tarjima qilish va eshitish
@@ -453,28 +460,30 @@ export function TranslatorsModal({
               <p className="text-base font-bold text-[var(--lm-ink)]">
                 {voiceResult.translation}
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <LummeoButton
-                  size="sm"
-                  variant="secondary"
-                  onClick={() =>
-                    playGermanAudio(voiceResult.germanTextForTts, "normal")
-                  }
-                >
-                  <LummeoIcon name="volume" className="size-4" />
-                  Oddiy eshitish
-                </LummeoButton>
-                <LummeoButton
-                  size="sm"
-                  variant="secondary"
-                  onClick={() =>
-                    playGermanAudio(voiceResult.germanTextForTts, "slow")
-                  }
-                >
-                  <LummeoIcon name="slow" className="size-4" />
-                  Sekin eshitish
-                </LummeoButton>
-              </div>
+              {voiceResult.germanTextForTts ? (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <LummeoButton
+                    size="sm"
+                    variant="secondary"
+                    onClick={() =>
+                      playGermanAudio(voiceResult.germanTextForTts, "normal")
+                    }
+                  >
+                    <LummeoIcon name="volume" className="size-4" />
+                    Oddiy eshitish
+                  </LummeoButton>
+                  <LummeoButton
+                    size="sm"
+                    variant="secondary"
+                    onClick={() =>
+                      playGermanAudio(voiceResult.germanTextForTts, "slow")
+                    }
+                  >
+                    <LummeoIcon name="slow" className="size-4" />
+                    Sekin eshitish
+                  </LummeoButton>
+                </div>
+              ) : null}
             </LummeoCard>
           )}
         </div>

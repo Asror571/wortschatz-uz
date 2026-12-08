@@ -221,7 +221,7 @@ export function A0FinalCheck() {
                   Qayta urinish
                 </button>
                 <Link
-                  href={passed ? "/study" : "/a0"}
+                  href={passed ? "/roadmap" : "/a0"}
                   className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
                 >
                   {passed ? "A1 darajasiga o‘tish →" : "A0 xaritasiga qaytish"}

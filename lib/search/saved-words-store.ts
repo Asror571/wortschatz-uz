@@ -66,6 +66,30 @@ export function toggleSavedSearchWord(
   return { saved: true, items: next };
 }
 
+export function saveSearchWord(
+  word: Omit<SavedSearchWord, "box" | "mastered" | "groups" | "savedAt">,
+): { added: boolean; items: SavedSearchWord[] } {
+  const existing = loadSavedSearchWords();
+  const idx = existing.findIndex(
+    (w) =>
+      w.id === word.id ||
+      w.lemma.toLowerCase() === word.lemma.toLowerCase(),
+  );
+  if (idx >= 0) {
+    return { added: false, items: existing };
+  }
+  const entry: SavedSearchWord = {
+    ...word,
+    box: 0,
+    mastered: false,
+    groups: [],
+    savedAt: new Date().toISOString(),
+  };
+  const next = [entry, ...existing];
+  saveSearchWordsList(next);
+  return { added: true, items: next };
+}
+
 export function updateSavedWordMeta(
   wordId: string,
   patch: Partial<Pick<SavedSearchWord, "mastered" | "groups" | "box">>,

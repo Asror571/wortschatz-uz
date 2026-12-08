@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, useReducedMotion, type PanInfo } from "framer-motion";
 import type { SavedSearchWord } from "@/lib/search/saved-words-store";
+import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 import {
   ArticleChip,
   Badge,
@@ -34,17 +35,35 @@ export function FlashcardMode({
   const [flipped, setFlipped] = useState(false);
   const [history, setHistory] = useState<HistoryStep[]>([]);
   const [knownCount, setKnownCount] = useState(0);
+  const committedRef = useRef(false);
 
   const current = words[index];
   const finished = index >= words.length;
 
+  function flushCommittedReviews(steps: HistoryStep[]) {
+    if (committedRef.current || steps.length === 0) return;
+    committedRef.current = true;
+    for (const step of steps) {
+      onReview(step.wordId, step.known);
+    }
+    const finalKnown = steps.filter((s) => s.known).length;
+    recordLearningActivity({
+      xpEarned: Math.min(25, 5 + finalKnown * 2),
+      lessonIncrement: 0,
+    });
+  }
+
   function grade(known: boolean) {
     if (!current) return;
-    onReview(current.id, known);
-    setHistory((prev) => [...prev, { index, wordId: current.id, known }]);
+    const nextHistory = [...history, { index, wordId: current.id, known }];
+    setHistory(nextHistory);
     if (known) setKnownCount((c) => c + 1);
     setFlipped(false);
-    setIndex((i) => i + 1);
+    const nextIdx = index + 1;
+    setIndex(nextIdx);
+    if (nextIdx >= words.length) {
+      flushCommittedReviews(nextHistory);
+    }
   }
 
   function undo() {
@@ -54,6 +73,11 @@ export function FlashcardMode({
     if (last.known) setKnownCount((c) => Math.max(0, c - 1));
     setIndex(last.index);
     setFlipped(false);
+  }
+
+  function handleExit() {
+    flushCommittedReviews(history);
+    onClose();
   }
 
   function handleDragEnd(_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) {
@@ -87,7 +111,7 @@ export function FlashcardMode({
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleExit}
           className="min-h-[44px] rounded-xl px-3 text-sm font-bold text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
         >
           ← Ortga

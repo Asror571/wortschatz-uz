@@ -32,20 +32,35 @@ export function LessonStartSheet({
   onClose,
 }: LessonStartSheetProps) {
   const router = useRouter();
-  const [directions, setDirections] = useState<Array<"lesen" | "hoeren">>([
-    "lesen",
-    "hoeren",
-  ]);
-  const [includeEssay, setIncludeEssay] = useState(false);
+  const [sheetPrefs, setSheetPrefs] = useState<{
+    lessonId: string;
+    directions: Array<"lesen" | "hoeren">;
+    includeEssay: boolean;
+  } | null>(null);
 
   if (!lesson) return null;
 
+  const directions: Array<"lesen" | "hoeren"> =
+    sheetPrefs?.lessonId === lesson.id ? sheetPrefs.directions : ["lesen", "hoeren"];
+  const includeEssay =
+    sheetPrefs?.lessonId === lesson.id ? sheetPrefs.includeEssay : false;
+
+  const hasEssayActivity = lesson.activities.some((a) => a.type === "essay");
+  const hasReadingActivity = lesson.activities.some((a) => a.type === "reading");
+  const hasListeningActivity = lesson.activities.some((a) => a.type === "listening");
+
   function toggleDirection(dir: "lesen" | "hoeren") {
-    setDirections((prev) => {
-      if (prev.includes(dir)) {
-        return prev.length === 1 ? prev : prev.filter((d) => d !== dir);
-      }
-      return [...prev, dir];
+    if (!lesson) return;
+    const prev = directions;
+    const next = prev.includes(dir)
+      ? prev.length === 1
+        ? prev
+        : prev.filter((d) => d !== dir)
+      : [...prev, dir];
+    setSheetPrefs({
+      lessonId: lesson.id,
+      directions: next,
+      includeEssay,
     });
   }
 
@@ -160,57 +175,71 @@ export function LessonStartSheet({
                 </p>
               </div>
 
-              <button
-                type="button"
-                aria-pressed={includeEssay}
-                onClick={() => setIncludeEssay((v) => !v)}
-                className={`rounded-[16px] border p-3.5 text-left transition-colors cursor-pointer ${
-                  includeEssay
-                    ? "border-[var(--lm-amber)] bg-[var(--lm-amber-soft)]"
-                    : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)]"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
-                    <LummeoIcon name="pen" className="size-4 text-[var(--lm-amber)]" />
-                    Insho mashqi
-                  </span>
-                  <Badge tone="neutral">Ixtiyoriy</Badge>
-                </div>
-                <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
-                  {includeEssay
-                    ? "Dars oxirida qisqa nemischa insho qo‘shiladi"
-                    : "Qo‘shimcha yozma mashqni yoqish uchun bosing"}
-                </p>
-              </button>
+              {hasEssayActivity && (
+                <button
+                  type="button"
+                  aria-pressed={includeEssay}
+                  onClick={() =>
+                    setSheetPrefs({
+                      lessonId: lesson.id,
+                      directions,
+                      includeEssay: !includeEssay,
+                    })
+                  }
+                  className={`rounded-[16px] border p-3.5 text-left transition-colors cursor-pointer ${
+                    includeEssay
+                      ? "border-[var(--lm-amber)] bg-[var(--lm-amber-soft)]"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--lm-ink)]">
+                      <LummeoIcon name="pen" className="size-4 text-[var(--lm-amber)]" />
+                      Insho mashqi
+                    </span>
+                    <Badge tone="neutral">Ixtiyoriy</Badge>
+                  </div>
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+                    {includeEssay
+                      ? "Dars oxirida qisqa nemischa insho qo‘shiladi"
+                      : "Qo‘shimcha yozma mashqni yoqish uchun bosing"}
+                  </p>
+                </button>
+              )}
             </div>
 
             {/* Direction multi-select (Lesen / Hören) */}
-            <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                Mashq yo‘nalishlari
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Chip
-                  selected={directions.includes("lesen")}
-                  onClick={() => toggleDirection("lesen")}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <LummeoIcon name="book" className="size-3.5" />
-                    Lesen (O‘qish)
-                  </span>
-                </Chip>
-                <Chip
-                  selected={directions.includes("hoeren")}
-                  onClick={() => toggleDirection("hoeren")}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <LummeoIcon name="headphones" className="size-3.5" />
-                    Hören (Tinglash)
-                  </span>
-                </Chip>
+            {(hasReadingActivity || hasListeningActivity) && (
+              <div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                  Mashq yo‘nalishlari
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {hasReadingActivity && (
+                    <Chip
+                      selected={directions.includes("lesen")}
+                      onClick={() => toggleDirection("lesen")}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <LummeoIcon name="book" className="size-3.5" />
+                        Lesen (O‘qish)
+                      </span>
+                    </Chip>
+                  )}
+                  {hasListeningActivity && (
+                    <Chip
+                      selected={directions.includes("hoeren")}
+                      onClick={() => toggleDirection("hoeren")}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <LummeoIcon name="headphones" className="size-3.5" />
+                        Hören (Tinglash)
+                      </span>
+                    </Chip>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </>
         )}
       </div>

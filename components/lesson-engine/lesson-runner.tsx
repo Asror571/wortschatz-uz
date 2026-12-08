@@ -106,6 +106,12 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
 
   const currentActivity = activeSequence[activityIdx];
 
+  function handleMistakePracticeComplete(outcome: ActivityOutcome) {
+    setWrongWordIds(outcome.wrongWordIds);
+    setMistakePracticeMode(false);
+    setFinished(true);
+  }
+
   function handleActivityComplete(outcome: ActivityOutcome) {
     const nextCorrect = correctCount + outcome.correct;
     const nextTotal = totalAnswered + outcome.total;
@@ -129,12 +135,6 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
       });
     }
 
-    if (mistakePracticeMode) {
-      setMistakePracticeMode(false);
-      setFinished(true);
-      return;
-    }
-
     if (activityIdx + 1 < activeSequence.length) {
       const nextIdx = activityIdx + 1;
       setActivityIdx(nextIdx);
@@ -152,6 +152,7 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
       // Lesson finished -> compute XP + stars + save locally + sync idempotently
       const accuracy =
         nextTotal > 0 ? Math.round((nextCorrect / nextTotal) * 100) : 100;
+      const lessonPassed = isLessonPassed(accuracy);
       const stars = calculateStars(accuracy);
       const xp = calculateLessonXp({
         correctAnswers: nextCorrect,
@@ -164,9 +165,13 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
         stars,
         xp.cappedTotal,
       );
-      const retention = recordLearningActivity({ xpEarned: xp.cappedTotal });
       const isOnline = typeof navigator !== "undefined" ? navigator.onLine : true;
       const isSignedIn = Boolean(learning?.catalog?.user?.id);
+      const retention = recordLearningActivity({
+        xpEarned: xp.cappedTotal,
+        lessonIncrement: lessonPassed ? 1 : 0,
+        syncRemote: !(isSignedIn && isOnline),
+      });
       const completionKey = `lesson_completed:${localSave.event.clientEventId}`;
 
       const emitCompleted = () => {
@@ -265,7 +270,8 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
               config: { questionCount: wrongWords.length },
             }}
             words={wrongWords}
-            onComplete={handleActivityComplete}
+            distractorPool={lesson.words}
+            onComplete={handleMistakePracticeComplete}
           />
         </div>
       </Shell>

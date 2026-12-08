@@ -334,15 +334,18 @@ function CefrTestRunnerInner({
       } catch {
         // ignore
       }
-      const savedOk = saveAttemptHistory({
-        id: `${Date.now()}`,
-        setSlug: testSet.slug,
-        level: testSet.level,
-        completedAt: new Date().toISOString(),
-        overallPct: verdict.overallPct,
-        passed: verdict.passed,
-        scores: scoresBySkill,
-      });
+      const savedOk =
+        activeModules.length > 1
+          ? saveAttemptHistory({
+              id: `${Date.now()}`,
+              setSlug: testSet.slug,
+              level: testSet.level,
+              completedAt: new Date().toISOString(),
+              overallPct: verdict.overallPct,
+              passed: verdict.passed,
+              scores: scoresBySkill,
+            })
+          : true;
       if (savedOk) {
         const attemptId = attemptIdRef.current;
         trackLummeoEvent(
@@ -526,21 +529,26 @@ function CefrTestRunnerInner({
     }
   }
 
+  const missedVocab = [...testSet.lesen, ...testSet.hoeren]
+    .filter((item) => {
+      const ans =
+        item.skill === "lesen"
+          ? lesenAnswers[item.id]
+          : hoerenAnswers[item.id];
+      return (
+        item.keyVocab &&
+        (ans ?? "").trim().toLowerCase() !==
+          item.correctAnswer.trim().toLowerCase()
+      );
+    })
+    .map((item) => ({
+      itemKey: `cefr-${item.id}`,
+      german: item.keyVocab!.german,
+      uzbek: item.keyVocab!.uzbek,
+      sourceUnit: testSet.slug,
+    }));
+
   function addMissedWordsToQueue() {
-    const missedVocab = [...testSet.lesen, ...testSet.hoeren]
-      .filter((item) => {
-        const ans =
-          item.skill === "lesen"
-            ? lesenAnswers[item.id]
-            : hoerenAnswers[item.id];
-        return item.keyVocab && ans !== item.correctAnswer;
-      })
-      .map((item) => ({
-        itemKey: `cefr-${item.id}`,
-        german: item.keyVocab!.german,
-        uzbek: item.keyVocab!.uzbek,
-        sourceUnit: testSet.slug,
-      }));
     if (missedVocab.length > 0) {
       const prev = loadA0Progress();
       saveA0Progress(enqueueReviewItems(prev, missedVocab));
@@ -582,16 +590,18 @@ function CefrTestRunnerInner({
                 <LummeoIcon name={SKILL_ICON[currentSkill]} className="size-3.5" />
                 {testSet.level} · {CEFR_SKILL_META[currentSkill].labelDe}
               </span>
-              {!finished && currentSkill === "lesen" && (
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
-                  <LummeoIcon name="clock" className="size-3" />
-                  {formatTimer(remainingSeconds)}
-                </span>
-              )}
-              {!finished && currentSkill !== "lesen" && (
-                <span className="rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
-                  {itemIdx + 1} / {currentItemsCount}
-                </span>
+              {!finished && (
+                <div className="flex items-center gap-1.5">
+                  {currentSkill === "lesen" && (
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
+                      <LummeoIcon name="clock" className="size-3" />
+                      {formatTimer(remainingSeconds)}
+                    </span>
+                  )}
+                  <span className="rounded-lg bg-[#0F0D30]/80 px-2 py-0.5 font-mono text-[11px] text-[#FFE29A] tabular-nums">
+                    {itemIdx + 1} / {currentItemsCount}
+                  </span>
+                </div>
               )}
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-white/15">
@@ -606,8 +616,8 @@ function CefrTestRunnerInner({
         {/* Exit confirmation card */}
         {showExitConfirm && (
           <div
-            role="dialog"
-            aria-modal="true"
+            role="region"
+            aria-label="Testdan chiqishni tasdiqlash"
             className="rounded-3xl border-2 border-[#4338CA] bg-[var(--card)] p-5 shadow-lg"
           >
             <h2 className="font-display text-lg font-black text-[var(--lm-ink)]">
@@ -1078,7 +1088,10 @@ function CefrTestRunnerInner({
                             onClick={goNextItemOrModule}
                             className="min-h-[54px] rounded-2xl bg-emerald-600 px-6 text-base font-extrabold text-white"
                           >
-                            Natijalarni ko‘rish →
+                            {moduleIdx + 1 < activeModules.length ||
+                            itemIdx + 1 < currentItemsCount
+                              ? "Davom etish →"
+                              : "Natijalarni ko‘rish →"}
                           </button>
                         )}
                       </div>
@@ -1194,17 +1207,19 @@ function CefrTestRunnerInner({
 
               {/* Actions */}
               <div className="flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={addMissedWordsToQueue}
-                  disabled={addedWeakWords}
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-[#4338CA]/30 bg-[var(--lm-primary-soft)] px-4 text-sm font-extrabold text-[var(--lm-primary)] disabled:opacity-60 cursor-pointer"
-                >
-                  <LummeoIcon name={addedWeakWords ? "check" : "plus"} className="size-4" />
-                  {addedWeakWords
-                    ? "So‘zlar Takrorlashga qo‘shildi"
-                    : "Xato so‘zlarni Takrorlashga qo‘shish"}
-                </button>
+                {missedVocab.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={addMissedWordsToQueue}
+                    disabled={addedWeakWords}
+                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-[#4338CA]/30 bg-[var(--lm-primary-soft)] px-4 text-sm font-extrabold text-[var(--lm-primary)] disabled:opacity-60 cursor-pointer"
+                  >
+                    <LummeoIcon name={addedWeakWords ? "check" : "plus"} className="size-4" />
+                    {addedWeakWords
+                      ? "So‘zlar Takrorlashga qo‘shildi"
+                      : `Xato so‘zlarni Takrorlashga qo‘shish (${missedVocab.length})`}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={copyShareCard}

@@ -132,6 +132,12 @@ const defaultTransport: TransportFn = async (
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) {
+    if (res.status === 429) {
+      throw new LlmRateLimitError();
+    }
+    if (res.status >= 500) {
+      throw new LlmUnavailableError(`LLM HTTP ${res.status}`);
+    }
     throw new Error(`LLM HTTP ${res.status}`);
   }
   const json = (await res.json()) as {
@@ -229,6 +235,9 @@ export async function callLlmJson<T extends z.ZodTypeAny>(
         attempts: attempt,
       };
     } catch (err) {
+      if (err instanceof LlmRateLimitError || err instanceof LlmUnavailableError) {
+        throw err;
+      }
       lastError = err;
     }
   }

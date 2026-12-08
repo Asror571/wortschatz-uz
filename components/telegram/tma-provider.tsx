@@ -70,6 +70,7 @@ export function TelegramMiniAppProvider() {
   const router = useRouter();
   const { catalog, status, refresh } = useLearning();
   const attemptedAuth = useRef(false);
+  const pendingStartRouteRef = useRef<string | null>(null);
 
   // Initialize Telegram WebApp SDK once
   useEffect(() => {
@@ -122,6 +123,17 @@ export function TelegramMiniAppProvider() {
       syncViewport();
       syncTheme();
 
+      const themeObserver = new MutationObserver(() => {
+        const activeTheme = document.documentElement.dataset.theme;
+        const chromeBg = activeTheme === "dark" ? "#100F26" : "#F8F7FC";
+        tg.setHeaderColor?.(chromeBg);
+        tg.setBackgroundColor?.(chromeBg);
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+
       // Deep-link + campaign attribution support via Telegram startapp parameter
       const startParam = tg.initDataUnsafe?.start_param;
       const parsedStart = parseTelegramStartParam(startParam);
@@ -146,12 +158,17 @@ export function TelegramMiniAppProvider() {
         }
       }
       if (parsedStart.route) {
-        router.replace(parsedStart.route);
+        if (!tg.initData || catalog?.user) {
+          router.replace(parsedStart.route);
+        } else {
+          pendingStartRouteRef.current = parsedStart.route;
+        }
       }
 
       tg.onEvent?.("viewportChanged", syncViewport);
       tg.onEvent?.("themeChanged", syncTheme);
       return () => {
+        themeObserver.disconnect();
         tg.offEvent?.("viewportChanged", syncViewport);
         tg.offEvent?.("themeChanged", syncTheme);
       };
@@ -171,10 +188,23 @@ export function TelegramMiniAppProvider() {
 
     const handleBack = () => {
       tg?.HapticFeedback?.impactOccurred?.("light");
-      router.back();
+      if (window.history.length > 1) {
+        router.back();
+      } else {
+        router.replace("/tg");
+      }
     };
 
-    if (pathname === "/" || pathname === "/tg") {
+    const TOP_LEVEL_ROUTES = new Set([
+      "/",
+      "/tg",
+      "/search",
+      "/roadmap",
+      "/words",
+      "/mock",
+      "/profile",
+    ]);
+    if (TOP_LEVEL_ROUTES.has(pathname)) {
       backBtn.hide();
     } else {
       backBtn.show();
@@ -188,6 +218,14 @@ export function TelegramMiniAppProvider() {
 
   // Auto-authenticate seamlessly via initData inside Telegram Mini App
   useEffect(() => {
+    if (catalog?.user && pendingStartRouteRef.current) {
+      const target = pendingStartRouteRef.current;
+      pendingStartRouteRef.current = null;
+      if (pathname !== target) {
+        router.replace(target);
+      }
+      return;
+    }
     if (attemptedAuth.current) return;
     if (status !== "ready" || catalog?.user) return;
     const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
@@ -202,6 +240,8 @@ export function TelegramMiniAppProvider() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ initData }),
         });
+        const targetAfterAuth = pendingStartRouteRef.current;
+        pendingStartRouteRef.current = null;
         if (res.ok) {
           const json = (await res.json().catch(() => ({}))) as {
             user?: { onboardingCompleted?: boolean };
@@ -209,6 +249,8 @@ export function TelegramMiniAppProvider() {
           await refresh();
           if (json.user?.onboardingCompleted === false && pathname !== "/onboarding") {
             router.replace("/onboarding");
+          } else if (targetAfterAuth && pathname !== targetAfterAuth) {
+            router.replace(targetAfterAuth);
           } else {
             router.refresh();
           }

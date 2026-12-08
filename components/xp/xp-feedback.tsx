@@ -61,6 +61,15 @@ export function XpFeedbackOverlay() {
     return () => window.removeEventListener(XP_EVENT_NAME, handler);
   }, []);
 
+  useEffect(() => {
+    if (levelUpModal === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLevelUpModal(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [levelUpModal]);
+
   return (
     <>
       {/* Floating +XP stack (non-overlapping) */}

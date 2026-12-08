@@ -118,7 +118,7 @@ export function IntroCardsActivity({
           if (idx + 1 < words.length) {
             setIdx((i) => i + 1);
           } else {
-            onComplete({ correct: words.length, total: words.length, wrongWordIds: [] });
+            onComplete({ correct: 0, total: 0, wrongWordIds: [] });
           }
         }}
       >
@@ -279,11 +279,13 @@ interface QueuedQuestion {
 
 export function QuizActivity({
   words,
+  distractorPool,
   mode,
   questionCount = 4,
   onComplete,
 }: {
   words: LessonWordItem[];
+  distractorPool?: LessonWordItem[];
   mode: "quiz_de_uz" | "quiz_uz_de" | "quiz_listening" | "quiz_gap_fill";
   questionCount?: number;
   onComplete: (outcome: ActivityOutcome) => void;
@@ -308,14 +310,14 @@ export function QuizActivity({
     const dir = mode === "quiz_uz_de" || mode === "quiz_gap_fill" ? "uz_de" : "de_uz";
     return buildQuizOptions(
       current.word,
-      words,
+      distractorPool && distractorPool.length > 0 ? distractorPool : words,
       dir,
       cursor + 17,
       mode === "quiz_gap_fill"
         ? { gapSentenceDe: current.word.gapSentenceDe }
         : undefined,
     );
-  }, [current, words, mode, cursor]);
+  }, [current, words, distractorPool, mode, cursor]);
 
   if (!current) return null;
 
@@ -517,7 +519,7 @@ export function TypingActivity({
       setIdx((i) => i + 1);
     } else {
       onComplete({
-        correct: Math.round(scoreSum),
+        correct: Math.floor(scoreSum),
         total: items.length,
         wrongWordIds,
       });
@@ -1066,10 +1068,12 @@ export function EssayActivity({
 export function ActivityRenderer({
   activity,
   words,
+  distractorPool,
   onComplete,
 }: {
   activity: LessonActivityConfig;
   words: LessonWordItem[];
+  distractorPool?: LessonWordItem[];
   onComplete: (outcome: ActivityOutcome) => void;
 }) {
   switch (activity.type) {
@@ -1090,6 +1094,7 @@ export function ActivityRenderer({
       return (
         <QuizActivity
           words={words}
+          distractorPool={distractorPool}
           mode={activity.type}
           questionCount={activity.config?.questionCount ?? 4}
           onComplete={onComplete}

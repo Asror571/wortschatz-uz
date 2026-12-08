@@ -22,7 +22,9 @@ export function LessonDetail({ id }: { id: string }) {
         <LoadingOrEmpty />
       </Shell>
     );
-  const category = catalog.categories.find((c) => c.id === id);
+  const category = catalog.categories.find(
+    (c) => c.id === id || c.slug === id,
+  );
   if (!category)
     return (
       <Shell>

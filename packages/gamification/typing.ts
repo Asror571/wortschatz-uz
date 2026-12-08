@@ -40,14 +40,21 @@ export function evaluateGermanTyping(
     return { accepted: false, credit: 0, warningsUz: [], expectedDisplay };
   }
 
+  const stripTrailingPunct = (s: string) => s.replace(/[?!.,;:]+$/g, "").trim();
+  const normalizedExpected = stripTrailingPunct(expectedLemma);
+  const normalizedExpectedDisplay = article
+    ? `${article} ${normalizedExpected}`
+    : normalizedExpected;
+
   const warningsUz: string[] = [];
-  const rawWithoutArticle = stripArticle(raw);
-  const userHasArticle = /^(der|die|das)\s+/i.test(raw);
-  const expectedFullLower = expectedDisplay.toLowerCase();
-  const expectedLemmaLower = expectedLemma.toLowerCase();
+  const rawClean = stripTrailingPunct(raw);
+  const rawWithoutArticle = stripTrailingPunct(stripArticle(raw));
+  const userHasArticle = /^(der|die|das)\s+/i.test(rawClean);
+  const expectedFullLower = normalizedExpectedDisplay.toLowerCase();
+  const expectedLemmaLower = normalizedExpected.toLowerCase();
 
   // Check exact match (with or without article)
-  const rawLower = raw.toLowerCase();
+  const rawLower = rawClean.toLowerCase();
   const rawNoArtLower = rawWithoutArticle.toLowerCase();
 
   const exactFull = rawLower === expectedFullLower;

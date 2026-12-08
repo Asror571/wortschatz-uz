@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/learning/shell";
 import { ESSAY_TOPICS, type EssayTopic } from "@/lib/essay/topics";
 import type { EssayCheckOutput, EssayCorrection } from "@/lib/essay/evaluator";
-import { toggleSavedSearchWord } from "@/lib/search/saved-words-store";
+import { evaluateEssayHeuristic } from "@/lib/essay/evaluator";
+import { saveSearchWord } from "@/lib/search/saved-words-store";
 import {
   Badge,
   Chip,
@@ -106,7 +107,7 @@ function InlineHighlightedEssay({
 }
 
 export function EssayStudio() {
-  const [levelFilter, setLevelFilter] = useState<"ALL" | "A1" | "A2" | "B1">("ALL");
+  const [levelFilter, setLevelFilter] = useState<"ALL" | "A1" | "A2" | "B1" | "B2">("ALL");
   const [taskFilter, setTaskFilter] = useState<"ALL" | "Task 1" | "Task 2">("ALL");
   const [selectedTopic, setSelectedTopic] = useState<EssayTopic | null>(null);
   const [text, setText] = useState("");
@@ -141,33 +142,18 @@ export function EssayStudio() {
   );
 
   async function submitEssay() {
-    if (!selectedTopic || text.trim().length < selectedTopic.minChars) return;
+    if (!selectedTopic) return;
+    const trimmed = text.trim();
+    if (trimmed.length < selectedTopic.minChars || trimmed.length > 3000) return;
     setBusy(true);
     setError(null);
     setLimitReached(false);
     setActiveBubble(null);
-    try {
-      const res = await fetch("/api/essay/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          topic_id: selectedTopic.id,
-          text: text.trim(),
-        }),
-      });
-      const data = await res.json();
-      if (res.status === 429 && data.limitReached) {
-        setLimitReached(true);
-        setError(data.error ?? "Kunlik bepul tekshiruv limiti tugadi.");
-        return;
-      }
-      if (!res.ok || !data || typeof data.overall_score !== "number" || !Array.isArray(data.corrections)) {
-        setError(data?.error ?? "Hozir tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
-        return;
-      }
-      const normalizedResult = data as EssayCheckOutput;
+
+    const applyEvaluatedResult = (normalizedResult: EssayCheckOutput, notice?: string) => {
       setResult(normalizedResult);
-      const awardKey = `${selectedTopic.id}::${text.trim()}`;
+      if (notice) setToastMsg(notice);
+      const awardKey = `${selectedTopic.id}::${trimmed}`;
       if (!awardedKeysRef.current.has(awardKey)) {
         awardedKeysRef.current.add(awardKey);
         recordLearningActivity({
@@ -182,15 +168,46 @@ export function EssayStudio() {
         topicId: selectedTopic.id,
         topicTitle: selectedTopic.titleUz,
         level: selectedTopic.level,
-        text: text.trim(),
+        text: trimmed,
         result: normalizedResult,
         createdAt: new Date().toISOString(),
       };
       const nextHist = [entry, ...history];
       setHistory(nextHist);
       saveHistory(nextHist);
+    };
+
+    try {
+      const res = await fetch("/api/essay/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic_id: selectedTopic.id,
+          text: trimmed,
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 429 && data.limitReached) {
+        setLimitReached(true);
+        return;
+      }
+      if ((res.status === 503 || data?.unavailable) && selectedTopic) {
+        applyEvaluatedResult(
+          evaluateEssayHeuristic(trimmed, selectedTopic),
+          "AI bandligi sababli oflayn taxminiy tahlil ko‘rsatildi.",
+        );
+        return;
+      }
+      if (!res.ok || !data || typeof data.overall_score !== "number" || !Array.isArray(data.corrections)) {
+        setError(data?.error ?? "Hozir tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
+        return;
+      }
+      applyEvaluatedResult(data as EssayCheckOutput);
     } catch {
-      setError("Hozir tekshirib bo‘lmadi. Qayta urinib ko‘ring.");
+      applyEvaluatedResult(
+        evaluateEssayHeuristic(trimmed, selectedTopic),
+        "Internet uzilgani sababli oflayn taxminiy tahlil ko‘rsatildi.",
+      );
     } finally {
       setBusy(false);
     }
@@ -209,7 +226,7 @@ export function EssayStudio() {
             </h1>
             <p className="text-sm text-[var(--lm-ink-secondary)]">
               Darajangizga mos tekshiruv, xatolarni ajratib ko‘rsatish va o‘zbekcha
-              tushuntirish (kuniga 5 ta bepul)
+              tushuntirish (kuniga 25 ta bepul)
             </p>
           </div>
           {selectedTopic && (
@@ -220,6 +237,7 @@ export function EssayStudio() {
                 setSelectedTopic(null);
                 setResult(null);
                 setActiveBubble(null);
+                setLimitReached(false);
                 setError(null);
               }}
             >
@@ -241,10 +259,10 @@ export function EssayStudio() {
           <LummeoCard padding="lg" className="flex flex-col items-center text-center space-y-3">
             <LumiMascot pose="sleep" size={100} />
             <h2 className="font-display text-xl font-bold text-[var(--lm-ink)]">
-              Bugungi 5 ta AI tekshiruv yakunlandi
+              Bugungi AI tekshiruv limiti tugadi
             </h2>
             <p className="max-w-md text-sm text-[var(--lm-ink-secondary)]">
-              Ertaga yana 5 ta bepul insho tekshiruvi ochiladi. Ungacha eski
+              Ertaga yana bepul insho tekshiruvi ochiladi. Ungacha eski
               insholaringizdagi xatolarni takrorlashingiz mumkin.
             </p>
             <LummeoButton
@@ -261,7 +279,7 @@ export function EssayStudio() {
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
-                {(["ALL", "A1", "A2", "B1"] as const).map((lv) => (
+                {(["ALL", "A1", "A2", "B1", "B2"] as const).map((lv) => (
                   <Chip
                     key={lv}
                     selected={levelFilter === lv}
@@ -300,6 +318,9 @@ export function EssayStudio() {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       setSelectedTopic(topic);
+                      setText("");
+                      setResult(null);
+                      setShowSample(false);
                     }
                   }}
                   className="flex flex-col justify-between gap-3"
@@ -429,7 +450,7 @@ export function EssayStudio() {
               size="lg"
               fullWidth
               loading={busy}
-              disabled={text.trim().length < selectedTopic.minChars}
+              disabled={text.trim().length < selectedTopic.minChars || text.trim().length > 3000}
               onClick={() => void submitEssay()}
             >
               <LummeoIcon name="sparkles" className="size-4" />
@@ -581,7 +602,7 @@ export function EssayStudio() {
                     variant="amber"
                     onClick={() => {
                       for (const nw of result.new_words) {
-                        toggleSavedSearchWord({
+                        saveSearchWord({
                           id: `essay-${nw.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, "-")}`,
                           lemma: nw,
                           pos: "Ibora",

@@ -121,10 +121,15 @@ function buildDynamicTests(
           explanation_uz: `To‘g‘ri shakl: ${w.article} ${w.lemma} — ${w.translation_uz}.`,
         };
       }
-      const distractors = pool
-        .filter((other) => other.id !== w.id && other.translation_uz !== w.translation_uz)
-        .slice(idx * 3 + qIdx, idx * 3 + qIdx + 3)
-        .map((d) => d.translation_uz);
+      const otherPool = pool.filter(
+        (other) => other.id !== w.id && other.translation_uz !== w.translation_uz,
+      );
+      const startOffset =
+        otherPool.length > 0 ? (idx * 3 + qIdx) % otherPool.length : 0;
+      const distractors: string[] = [];
+      for (let d = 0; d < Math.min(3, otherPool.length); d++) {
+        distractors.push(otherPool[(startOffset + d) % otherPool.length].translation_uz);
+      }
       const options = Array.from(
         new Set([w.translation_uz, ...distractors]),
       ).slice(0, 4);

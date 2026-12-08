@@ -178,7 +178,10 @@ export function LugatHub() {
         {tab === "kategoriyalar" && (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {VISUAL_CATEGORIES.map((cat) => (
-              <Link key={cat.slug} href={`/vocabulary/${cat.slug}`}>
+              <Link
+                key={cat.slug}
+                href={`/search?q=${encodeURIComponent(cat.title.split(" ")[0])}`}
+              >
                 <LummeoCard
                   variant="interactive"
                   padding="md"

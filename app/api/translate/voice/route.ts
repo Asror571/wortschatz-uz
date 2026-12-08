@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: err.message }, { status: 429 });
     }
     if (err instanceof LlmUnavailableError) {
-      const germanText = direction === "de-uz" ? transcript : transcript;
+      const germanText = direction === "de-uz" ? transcript : "";
       return NextResponse.json({
         transcript,
         translation:
@@ -73,8 +73,12 @@ export async function POST(request: NextRequest) {
             ? `[O‘zbekcha tarjima] ${transcript}`
             : `[Nemischa tarjima] ${transcript}`,
         germanTextForTts: germanText,
-        noteUz: "Talaffuzni tinglash uchun tugmani bosing.",
-        ttsUrl: `/api/tts?text=${encodeURIComponent(germanText)}&speed=normal`,
+        noteUz: germanText
+          ? "Talaffuzni tinglash uchun tugmani bosing."
+          : "AI tarjima vaqtincha band — nemischa talaffuz hozircha mavjud emas.",
+        ttsUrl: germanText
+          ? `/api/tts?text=${encodeURIComponent(germanText)}&speed=normal`
+          : null,
         source: "preview",
       });
     }
