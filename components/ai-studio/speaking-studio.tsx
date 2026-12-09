@@ -30,6 +30,7 @@ export function SpeakingStudio() {
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const [transcript, setTranscript] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,7 +38,27 @@ export function SpeakingStudio() {
   const [result, setResult] = useState<SpeakingCheckResult | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+
+  useEffect(() => {
+    return () => {
+      if (recorderRef.current && recorderRef.current.state !== "inactive") {
+        try {
+          recorderRef.current.stop();
+        } catch {
+          // ignore
+        }
+      }
+      streamRef.current?.getTracks().forEach((tr) => tr.stop());
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+    };
+  }, [audioUrl]);
 
   useEffect(() => {
     if (!recording) return;
@@ -66,6 +87,7 @@ export function SpeakingStudio() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
       const rec = new MediaRecorder(stream);
       chunksRef.current = [];
       rec.ondataavailable = (e) => {
@@ -73,13 +95,16 @@ export function SpeakingStudio() {
       };
       rec.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        setAudioBlob(blob);
         setAudioUrl(URL.createObjectURL(blob));
         setInputChannel("audio");
         stream.getTracks().forEach((tr) => tr.stop());
+        streamRef.current = null;
       };
       recorderRef.current = rec;
       setSeconds(0);
       setAudioUrl(null);
+      setAudioBlob(null);
       rec.start();
       setRecording(true);
     } catch {
@@ -90,17 +115,46 @@ export function SpeakingStudio() {
   }
 
   async function analyzeSpeech() {
-    if (!transcript.trim()) return;
+    if (!transcript.trim() && !audioBlob) return;
     setBusy(true);
     setSubmitError(null);
+    let effectiveTranscript = transcript.trim();
     const channel: SpeakingInputChannel = audioUrl ? "audio" : inputChannel;
     try {
+      if (!effectiveTranscript && audioBlob) {
+        const form = new FormData();
+        form.set("level", selectedTask.level);
+        form.set("promptDe", selectedTask.targetSentenceDe);
+        form.set("durationSeconds", String(Math.max(1, seconds)));
+        form.set("audio", new File([audioBlob], "speaking.webm", { type: audioBlob.type || "audio/webm" }));
+        const gradeRes = await fetch("/api/tests/grade-speaking", {
+          method: "POST",
+          body: form,
+        });
+        if (gradeRes.ok) {
+          const gradeData = (await gradeRes.json().catch(() => ({}))) as {
+            rubric?: { transcript?: string };
+          };
+          const spoken = gradeData.rubric?.transcript?.trim();
+          if (spoken) {
+            effectiveTranscript = spoken;
+            setTranscript(spoken);
+          }
+        }
+      }
+      if (!effectiveTranscript) {
+        setSubmitError(
+          "Audio matnini aniqlab bo‘lmadi. Qayta gapirib ko‘ring yoki matn maydoniga yozib tekshiring.",
+        );
+        return;
+      }
+
       const res = await fetch("/api/speaking/check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           taskId: selectedTask.id,
-          transcript: transcript.trim(),
+          transcript: effectiveTranscript,
           targetSentenceDe: selectedTask.targetSentenceDe,
           mode: responseMode,
           inputChannel: channel,
@@ -158,6 +212,7 @@ export function SpeakingStudio() {
                   setResult(null);
                   setTranscript("");
                   setAudioUrl(null);
+                  setAudioBlob(null);
                   setInputChannel("text");
                   setSubmitError(null);
                 }}
@@ -165,6 +220,12 @@ export function SpeakingStudio() {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedTask(t);
+                    setResult(null);
+                    setTranscript("");
+                    setAudioUrl(null);
+                    setAudioBlob(null);
+                    setInputChannel("text");
+                    setSubmitError(null);
                   }
                 }}
                 className={
@@ -307,7 +368,7 @@ export function SpeakingStudio() {
             <LummeoButton
               fullWidth
               loading={busy}
-              disabled={!transcript.trim()}
+              disabled={!transcript.trim() && !audioBlob}
               onClick={() => void analyzeSpeech()}
             >
               {audioUrl ? "Audio va javobni tahlil qilish" : "Javobni tahlil qilish"}

@@ -18,7 +18,10 @@ function clampPct(raw: string | null): number | null {
 
 export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
-  const name = escapeXml((sp.get("name") ?? "Lummeo O‘quvchisi").slice(0, 60));
+  const rawName = (sp.get("name") ?? "Lummeo O‘quvchisi").trim();
+  const clampedName =
+    rawName.length > 34 ? `${rawName.slice(0, 33).trimEnd()}…` : rawName;
+  const name = escapeXml(clampedName);
   const level = escapeXml((sp.get("level") ?? "A1").slice(0, 4));
   const score = Math.max(0, Math.min(100, Number(sp.get("score") ?? "82") || 0));
   const code = escapeXml((sp.get("code") ?? "LM-DEMO-2026").slice(0, 24));

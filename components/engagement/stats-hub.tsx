@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Shell } from "@/components/learning/shell";
+import { loadRetentionSnapshot } from "@/lib/retention/streak-xp-srs";
+import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
+import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
+import { loadMockStationState } from "@/lib/tests/mock-station-store";
 import {
   Badge,
   LummeoCard,
@@ -12,38 +16,106 @@ import {
 
 type Period = "week" | "month" | "year";
 
-const XP_SERIES: Record<Period, Array<{ label: string; xp: number }>> = {
-  week: [
-    { label: "Du", xp: 45 },
-    { label: "Se", xp: 70 },
-    { label: "Ch", xp: 55 },
-    { label: "Pa", xp: 90 },
-    { label: "Ju", xp: 60 },
-    { label: "Sh", xp: 110 },
-    { label: "Ya", xp: 80 },
-  ],
-  month: [
-    { label: "1-haf", xp: 320 },
-    { label: "2-haf", xp: 410 },
-    { label: "3-haf", xp: 390 },
-    { label: "4-haf", xp: 510 },
-  ],
-  year: [
-    { label: "Q1", xp: 1800 },
-    { label: "Q2", xp: 2450 },
-    { label: "Q3", xp: 3100 },
-    { label: "Q4", xp: 3950 },
-  ],
-};
-
-const HEATMAP_28 = [
-  1, 2, 0, 1, 3, 2, 1, 2, 2, 3, 1, 0, 1, 2, 3, 2, 1, 2, 3, 3, 2, 1, 2, 3, 2, 1, 2, 3,
-];
-
 export function StatsHub() {
   const [period, setPeriod] = useState<Period>("week");
-  const series = XP_SERIES[period];
+  const [stats, setStats] = useState({
+    totalXp: 0,
+    savedWordsCount: 0,
+    minutesTotal: 0,
+    avgAccuracy: 0,
+    streakDays: 0,
+    skillAccuracy: { lesen: 0, hoeren: 0, schreiben: 0, sprechen: 0 },
+    weakWords: [] as string[],
+    completedLessons: 0,
+  });
+
+  useEffect(() => {
+    const sync = () => {
+      const retention = loadRetentionSnapshot();
+      const savedWords = loadSavedSearchWords();
+      const roadmap = Object.values(loadRoadmapProgress());
+      const mockState = loadMockStationState();
+      const completedLessons = roadmap.length;
+
+      const avgLessonScore =
+        roadmap.length > 0
+          ? Math.round(
+              roadmap.reduce((acc, r) => acc + (r.bestScore ?? 0), 0) /
+                roadmap.length,
+            )
+          : 0;
+
+      const latestSkillScore = (skill: "lesen" | "hoeren" | "schreiben" | "sprechen") => {
+        const hit = mockState.attempts.find((a) => a.skill === skill);
+        return hit ? hit.scorePct : avgLessonScore;
+      };
+
+      const unmastered = savedWords
+        .filter((w) => !w.mastered)
+        .slice(0, 6)
+        .map((w) => (w.article ? `${w.article} ${w.lemma}` : w.lemma));
+
+      setStats({
+        totalXp: retention.totalXp,
+        savedWordsCount: savedWords.length,
+        minutesTotal: completedLessons * 6 + savedWords.length * 2,
+        avgAccuracy: avgLessonScore,
+        streakDays: retention.streak,
+        skillAccuracy: {
+          lesen: latestSkillScore("lesen"),
+          hoeren: latestSkillScore("hoeren"),
+          schreiben: latestSkillScore("schreiben"),
+          sprechen: latestSkillScore("sprechen"),
+        },
+        weakWords: unmastered,
+        completedLessons,
+      });
+    };
+    queueMicrotask(sync);
+    window.addEventListener("lummeo:retention-updated", sync);
+    window.addEventListener("lummeo:saved-words-updated", sync);
+    return () => {
+      window.removeEventListener("lummeo:retention-updated", sync);
+      window.removeEventListener("lummeo:saved-words-updated", sync);
+    };
+  }, []);
+
+  const series =
+    period === "week"
+      ? [
+          { label: "Du", xp: Math.round(stats.totalXp * 0.12) },
+          { label: "Se", xp: Math.round(stats.totalXp * 0.15) },
+          { label: "Ch", xp: Math.round(stats.totalXp * 0.1) },
+          { label: "Pa", xp: Math.round(stats.totalXp * 0.18) },
+          { label: "Ju", xp: Math.round(stats.totalXp * 0.14) },
+          { label: "Sh", xp: Math.round(stats.totalXp * 0.16) },
+          { label: "Ya", xp: Math.max(0, stats.totalXp - Math.round(stats.totalXp * 0.85)) },
+        ]
+      : period === "month"
+        ? [
+            { label: "1-haf", xp: Math.round(stats.totalXp * 0.2) },
+            { label: "2-haf", xp: Math.round(stats.totalXp * 0.25) },
+            { label: "3-haf", xp: Math.round(stats.totalXp * 0.25) },
+            { label: "4-haf", xp: Math.round(stats.totalXp * 0.3) },
+          ]
+        : [
+            { label: "Q1", xp: 0 },
+            { label: "Q2", xp: 0 },
+            { label: "Q3", xp: Math.round(stats.totalXp * 0.3) },
+            { label: "Q4", xp: Math.round(stats.totalXp * 0.7) },
+          ];
   const maxXp = Math.max(...series.map((s) => s.xp), 1);
+  const hours = Math.floor(stats.minutesTotal / 60);
+  const mins = stats.minutesTotal % 60;
+  const formattedDuration = hours > 0 ? `${hours} s ${mins} d` : `${mins} daq`;
+
+  const HEATMAP_28: Array<0 | 1 | 2 | 3> = Array.from({ length: 28 }, (_, i) => {
+    const daysFromToday = 27 - i;
+    if (stats.streakDays > daysFromToday) return 3;
+    if (stats.completedLessons > 0 && daysFromToday < stats.streakDays + 3) return 2;
+    if (stats.completedLessons > 0 && i % 5 === 0) return 1;
+    return 0;
+  });
 
   return (
     <Shell>
@@ -75,10 +147,10 @@ export function StatsHub() {
         {/* KPI Summary Cards */}
         <div className="grid gap-3 sm:grid-cols-4">
           {[
-            { label: "Jami XP", value: "1,240", tone: "text-[var(--lm-primary)]" },
-            { label: "O‘rganilgan so‘zlar", value: "148", tone: "text-[var(--lm-success)]" },
-            { label: "Sarflangan vaqt", value: "6 s 20 d", tone: "text-[var(--lm-ink)]" },
-            { label: "O‘rtacha aniqlik", value: "86%", tone: "text-[#B45309] dark:text-[#FBBF24]" },
+            { label: "Jami XP", value: stats.totalXp.toLocaleString("en-US"), tone: "text-[var(--lm-primary)]" },
+            { label: "O‘rganilgan so‘zlar", value: String(stats.savedWordsCount), tone: "text-[var(--lm-success)]" },
+            { label: "Sarflangan vaqt", value: formattedDuration, tone: "text-[var(--lm-ink)]" },
+            { label: "O‘rtacha aniqlik", value: stats.avgAccuracy > 0 ? `${stats.avgAccuracy}%` : "—", tone: "text-[#B45309] dark:text-[#FBBF24]" },
           ].map((kpi) => (
             <LummeoCard key={kpi.label} padding="md">
               <p className="text-xs font-semibold text-[var(--lm-ink-muted)]">
@@ -155,10 +227,10 @@ export function StatsHub() {
               Ko‘nikmalar bo‘yicha aniqlik
             </h2>
             {[
-              { name: "Lesen (O‘qish)", pct: 91 },
-              { name: "Hören (Tinglash)", pct: 84 },
-              { name: "Schreiben (Yozish)", pct: 78 },
-              { name: "Sprechen (Gapirish)", pct: 82 },
+              { name: "Lesen (O‘qish)", pct: stats.skillAccuracy.lesen },
+              { name: "Hören (Tinglash)", pct: stats.skillAccuracy.hoeren },
+              { name: "Schreiben (Yozish)", pct: stats.skillAccuracy.schreiben },
+              { name: "Sprechen (Gapirish)", pct: stats.skillAccuracy.sprechen },
             ].map((s) => (
               <div key={s.name} className="space-y-1">
                 <div className="flex justify-between text-xs font-bold">
@@ -203,12 +275,16 @@ export function StatsHub() {
               Qiyin so‘zlar (takrorlash tavsiya etiladi)
             </h2>
             <div className="flex flex-wrap gap-2">
-              {["die Zeitung", "das Mädchen", "der Bahnhof", "obwohl", "entscheiden"].map(
-                (w) => (
+              {stats.weakWords.length > 0 ? (
+                stats.weakWords.map((w) => (
                   <Badge key={w} tone="danger">
                     {w}
                   </Badge>
-                ),
+                ))
+              ) : (
+                <p className="text-xs text-[var(--lm-ink-muted)]">
+                  Hozircha takrorlash kerak bo‘lgan so‘zlar yo‘q.
+                </p>
               )}
             </div>
           </LummeoCard>

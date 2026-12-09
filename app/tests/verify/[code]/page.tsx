@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { LummeoCard, LummeoIcon } from "@/components/lummeo";
 import { BrandMark } from "@/components/design/brand";
+import { createAdmin } from "@/lib/supabase/admin";
 
 export default async function VerifyCertificatePage({
   params,
@@ -21,10 +22,62 @@ export default async function VerifyCertificatePage({
 }) {
   const { code } = await params;
   const sp = await searchParams;
-  const name = sp.name ?? "Lummeo O‘quvchisi";
-  const level = sp.level ?? "A1";
-  const score = sp.score ?? "82";
-  const date = sp.date ?? new Date().toISOString().slice(0, 10);
+
+  let dbRecord: {
+    learner_name?: string;
+    level?: string;
+    score?: number;
+    issued_date?: string;
+  } | null = null;
+  try {
+    const admin = createAdmin();
+    const { data } = await admin
+      .from("test_certificates")
+      .select("learner_name, level, score, issued_date")
+      .eq("code", code)
+      .maybeSingle();
+    if (data) dbRecord = data;
+  } catch {
+    // Fallback gracefully to URL parameters when DB row/table isn't populated
+  }
+
+  const hasValidPayload = Boolean(
+    dbRecord || (sp.level && sp.score && Number.isFinite(Number(sp.score))),
+  );
+
+  if (!hasValidPayload) {
+    return (
+      <Shell>
+        <div className="mx-auto max-w-2xl space-y-4 py-12 text-center">
+          <LummeoCard padding="lg" className="space-y-3">
+            <h1 className="font-display text-xl font-bold text-[var(--lm-ink)]">
+              Hisobot topilmadi
+            </h1>
+            <p className="text-sm text-[var(--lm-ink-secondary)]">
+              Ushbu kod ({code}) bo‘yicha tasdiqlangan hisobot topilmadi yoki
+              havola to‘liq emas.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/mock"
+                className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#4338CA] px-5 text-sm font-extrabold text-white"
+              >
+                MOCK bo‘limiga o‘tish
+              </Link>
+            </div>
+          </LummeoCard>
+        </div>
+      </Shell>
+    );
+  }
+
+  const name = dbRecord?.learner_name ?? sp.name ?? "Lummeo O‘quvchisi";
+  const level = dbRecord?.level ?? sp.level ?? "A1";
+  const score = String(
+    typeof dbRecord?.score === "number" ? dbRecord.score : (sp.score ?? "0"),
+  );
+  const date =
+    dbRecord?.issued_date ?? sp.date ?? new Date().toISOString().slice(0, 10);
 
   const qs = new URLSearchParams({
     name,
