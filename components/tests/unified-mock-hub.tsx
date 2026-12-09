@@ -221,12 +221,12 @@ export function UnifiedMockHub() {
             {/* Right Target Card */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-white/15 bg-[#0F0D30]/85 p-5 shadow-2xl backdrop-blur-md">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFE29A]">
                     <LummeoIcon name="sparkles" className="size-3" />
                     Maqsad
                   </span>
-                  <div className="flex gap-1 rounded-xl bg-white/5 p-1">
+                  <div className="flex flex-wrap justify-end gap-1 rounded-xl bg-white/5 p-1">
                     {LEVELS.map((lv) => (
                       <button
                         key={lv}
@@ -293,8 +293,8 @@ export function UnifiedMockHub() {
         </section>
 
         {/* 2. STATION TABS + FILTERS */}
-        <section className="rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-3.5 shadow-xs sm:p-6 space-y-4 sm:space-y-5">
-          <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5 md:flex-wrap">
+        <section className="min-w-0 rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-3.5 shadow-xs sm:p-6 space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5 sm:grid-cols-3 md:flex md:flex-wrap">
             {(
               [
                 { id: "lesen", label: "Lesen", icon: "book" as const },
@@ -318,7 +318,9 @@ export function UnifiedMockHub() {
                       setPartFilter("all");
                     }
                   }}
-                  className={`inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer md:flex-1 sm:text-sm ${
+                  className={`inline-flex min-h-[40px] min-w-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer md:flex-1 sm:px-3.5 sm:text-sm ${
+                    tab.id === "full_mock" ? "col-span-2 sm:col-span-1 " : ""
+                  }${
                     active
                       ? "bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
                       : "text-[var(--lm-ink-muted)] hover:bg-[var(--card)] hover:text-[var(--lm-ink)]"
@@ -379,7 +381,7 @@ export function UnifiedMockHub() {
                 </div>
               </div>
 
-              <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:pb-0">
+              <div className="flex flex-wrap gap-2">
                 {(
                   [
                     { id: "all", label: "Barchasi" },
@@ -630,7 +632,7 @@ export function UnifiedMockHub() {
                   <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
                     To‘liq Mocklar (A1–B2)
                   </h2>
-                  <div className="flex gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     {(["ALL", ...LEVELS] as const).map((lv) => (
                       <button
                         key={lv}

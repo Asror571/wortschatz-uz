@@ -607,7 +607,7 @@ export function Shell({
             </div>
           ) : null}
 
-          <main id="main-content">
+          <main id="main-content" className="min-w-0 overflow-x-clip">
             <PageTransition>{children}</PageTransition>
           </main>
 
