@@ -60,6 +60,7 @@ import { POST as voiceTranslatePost } from "@/app/api/translate/voice/route";
 import { POST as tutorPost } from "@/app/api/tutor/route";
 import { GET as testsGet } from "@/app/api/tests/route";
 import { DELETE as accountDelete } from "@/app/api/account/delete/route";
+import { resolveGuardedRedirect } from "@/lib/auth/route-guard";
 
 function createMemoryStorage() {
   const store = new Map<string, string>();
@@ -304,5 +305,22 @@ describe("QA Flows & Real-User Bug Regression Suite", () => {
     expect(okRes.status).toBe(200);
     const setCookieHeader = okRes.headers.get("set-cookie") ?? "";
     expect(setCookieHeader).toContain("lummeo_entered");
+  });
+
+  it("resolveGuardedRedirect never redirects /sw.js or /lummeo-icon.svg when unauthenticated", () => {
+    expect(
+      resolveGuardedRedirect({
+        pathname: "/sw.js",
+        isAuthenticated: false,
+        onboardingCompleted: false,
+      }),
+    ).toBeNull();
+    expect(
+      resolveGuardedRedirect({
+        pathname: "/lummeo-icon.svg",
+        isAuthenticated: false,
+        onboardingCompleted: false,
+      }),
+    ).toBeNull();
   });
 });
