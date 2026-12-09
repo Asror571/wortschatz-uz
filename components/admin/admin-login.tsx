@@ -67,8 +67,7 @@ export function AdminLoginClient() {
         setError(json.error ?? "Admin panelga kirishda xatolik yuz berdi.");
         return;
       }
-      router.replace(target);
-      router.refresh();
+      window.location.assign(target);
     } catch {
       setError("Server bilan bog‘lanishda xatolik yuz berdi.");
     } finally {

@@ -2,6 +2,8 @@ import { serverEnv } from "./lib/env/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "./lib/env/public";
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from "./lib/admin/access";
+import { localPilotEnabled } from "./lib/pilot/config";
 import {
   ACTIVITY_PING_COOKIE,
   ONBOARDING_DONE_COOKIE,
@@ -17,6 +19,25 @@ export async function proxy(request: NextRequest) {
       request.url,
     );
     return NextResponse.redirect(callbackUrl);
+  }
+
+  // Admin panel always requires explicit lummeo_admin_session login + password cookie
+  if (pathname.startsWith("/admin")) {
+    if (pathname === "/admin/login" || localPilotEnabled()) {
+      const res = NextResponse.next({ request });
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
+    }
+    const adminCookie = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    if (!verifyAdminSessionToken(adminCookie)) {
+      const nextRaw = `${pathname}${request.nextUrl.search}`;
+      return NextResponse.redirect(
+        new URL(`/admin/login?next=${encodeURIComponent(nextRaw)}`, request.url),
+      );
+    }
+    const res = NextResponse.next({ request });
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
   }
 
   let response = NextResponse.next({ request });

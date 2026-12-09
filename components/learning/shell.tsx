@@ -495,11 +495,11 @@ export function Shell({
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 aria-label="Tezkor qidiruv (Ctrl+K)"
-                className="hidden md:inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-semibold text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors cursor-pointer"
+                className="hidden md:inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-semibold text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors cursor-pointer"
               >
-                <Icon name="search" className="size-4" />
-                <span>Qidirish...</span>
-                <kbd className="rounded-md bg-[var(--soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                <Icon name="search" className="size-4 shrink-0" />
+                <span className="whitespace-nowrap">Qidirish...</span>
+                <kbd className="shrink-0 rounded-md bg-[var(--soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold">
                   ⌘K
                 </kbd>
               </button>

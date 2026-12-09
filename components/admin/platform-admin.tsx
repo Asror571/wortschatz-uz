@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { BrandMark } from "@/components/design/brand";
 import { LummeoIcon } from "@/components/lummeo";
 import { Button } from "@/components/ui/button";
@@ -177,7 +176,6 @@ function escapeCsvCell(value: unknown): string {
 }
 
 export function PlatformAdmin() {
-  const router = useRouter();
   const { theme, toggleTheme } = useThemeMode();
 
   const [tab, setTab] = useState<
@@ -400,8 +398,7 @@ export function PlatformAdmin() {
     try {
       await fetch("/api/admin/auth", { method: "DELETE" });
     } finally {
-      router.replace("/admin/login");
-      router.refresh();
+      window.location.assign("/admin/login");
     }
   };
 

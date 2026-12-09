@@ -4,6 +4,7 @@ import { createAdmin } from "@/lib/supabase/admin";
 import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 import { PANEL_ENTERED_COOKIE } from "@/lib/auth/panel-gate";
 import { ONBOARDING_DONE_COOKIE } from "@/lib/auth/route-guard";
+import { ADMIN_COOKIE_NAME } from "@/lib/admin/constants";
 
 /**
  * Hard-delete account endpoint: removes user rows across app tables and deletes auth.users record.
@@ -19,6 +20,7 @@ export async function DELETE(request: Request) {
     const clearGateCookies = (res: NextResponse) => {
       res.cookies.delete(PANEL_ENTERED_COOKIE);
       res.cookies.delete(ONBOARDING_DONE_COOKIE);
+      res.cookies.delete(ADMIN_COOKIE_NAME);
       return res;
     };
 

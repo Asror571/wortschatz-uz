@@ -26,37 +26,9 @@ const loginSchema = z.discriminatedUnion("mode", [
 
 export async function GET(request: Request) {
   const cookieIdentity = await getAdminCookieIdentity(request);
-  let authenticated = Boolean(cookieIdentity);
-  let adminEmail = cookieIdentity?.email ?? null;
-  let adminRole = cookieIdentity?.role ?? null;
-
-  if (!authenticated) {
-    try {
-      const client = await createClient();
-      const {
-        data: { user },
-      } = await client.auth.getUser();
-      if (user) {
-        const { data: profile } = await client
-          .from("users")
-          .select("role")
-          .eq("id", user.id)
-          .maybeSingle();
-        if (
-          profile?.role === "admin" ||
-          profile?.role === "super_admin" ||
-          isAdminEmailAllowlisted(user.email)
-        ) {
-          authenticated = true;
-          adminEmail = user.email ?? null;
-          adminRole =
-            profile?.role === "super_admin" ? "super_admin" : "admin";
-        }
-      }
-    } catch {
-      // unauthenticated
-    }
-  }
+  const authenticated = Boolean(cookieIdentity);
+  const adminEmail = cookieIdentity?.email ?? null;
+  const adminRole = cookieIdentity?.role ?? null;
 
   return NextResponse.json(
     {

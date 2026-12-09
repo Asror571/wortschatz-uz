@@ -60,7 +60,10 @@ import { POST as voiceTranslatePost } from "@/app/api/translate/voice/route";
 import { POST as tutorPost } from "@/app/api/tutor/route";
 import { GET as testsGet } from "@/app/api/tests/route";
 import { DELETE as accountDelete } from "@/app/api/account/delete/route";
+import { POST as apiLogoutPost } from "@/app/api/auth/logout/route";
+import { GET as adminAuthGet } from "@/app/api/admin/auth/route";
 import { resolveGuardedRedirect } from "@/lib/auth/route-guard";
+import { proxy } from "@/proxy";
 
 function createMemoryStorage() {
   const store = new Map<string, string>();
@@ -329,5 +332,37 @@ describe("QA Flows & Real-User Bug Regression Suite", () => {
         onboardingCompleted: false,
       }),
     ).toBeNull();
+  });
+
+  it("proxy enforces /admin -> /admin/login redirect without valid lummeo_admin_session and logout clears admin cookie", async () => {
+    const anonAdminReq = new NextRequest("https://wortschatz-uz.vercel.app/admin");
+    const anonAdminRes = await proxy(anonAdminReq);
+    expect(anonAdminRes.status).toBe(307);
+    expect(anonAdminRes.headers.get("location")).toContain("/admin/login");
+
+    const forgedAdminReq = new NextRequest("https://wortschatz-uz.vercel.app/admin/stats", {
+      headers: { cookie: "lummeo_admin_session=forged.signature" },
+    });
+    const forgedAdminRes = await proxy(forgedAdminReq);
+    expect(forgedAdminRes.status).toBe(307);
+    expect(forgedAdminRes.headers.get("location")).toContain("/admin/login");
+
+    const adminAuthCheck = await adminAuthGet(
+      new Request("https://wortschatz-uz.vercel.app/api/admin/auth"),
+    );
+    const adminAuthJson = await adminAuthCheck.json();
+    expect(adminAuthJson.authenticated).toBe(false);
+
+    const logoutRes = await apiLogoutPost(
+      new Request("https://wortschatz-uz.vercel.app/api/auth/logout", {
+        method: "POST",
+        headers: {
+          origin: "https://wortschatz-uz.vercel.app",
+          host: "wortschatz-uz.vercel.app",
+        },
+      }),
+    );
+    expect(logoutRes.status).toBe(200);
+    expect(logoutRes.headers.get("set-cookie") ?? "").toContain("lummeo_admin_session");
   });
 });

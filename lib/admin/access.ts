@@ -5,8 +5,9 @@ import { createClient } from "../supabase/server";
 import { createAdmin } from "../supabase/admin";
 import { mobileIdentity } from "../mobile/server";
 import { z } from "zod";
+import { ADMIN_COOKIE_NAME } from "./constants";
 
-export const ADMIN_COOKIE_NAME = "lummeo_admin_session";
+export { ADMIN_COOKIE_NAME };
 const ADMIN_SESSION_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 export interface AdminCookiePayload {
