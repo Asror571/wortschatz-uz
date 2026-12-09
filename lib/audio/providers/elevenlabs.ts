@@ -48,7 +48,15 @@ async function requestAudio(apiKey: string, endpoint: string, body: object) {
     !response.ok ||
     !response.headers.get("content-type")?.startsWith("audio/")
   ) {
-    throw new Error(`ElevenLabs audio request failed (${response.status})`);
+    const failure = await response.json().catch(() => null);
+    const code = failure?.detail?.status;
+    const detail =
+      typeof code === "string" && /^[a-z_]{1,64}$/.test(code)
+        ? `: ${code}`
+        : "";
+    throw new Error(
+      `ElevenLabs audio request failed (${response.status})${detail}`,
+    );
   }
   const audio = await response.arrayBuffer();
   if (!audio.byteLength) throw new Error("ElevenLabs returned empty audio");
@@ -77,7 +85,6 @@ export function synthesizeElevenLabs(
     {
       text,
       model_id: config.model,
-      apply_text_normalization: "on",
       voice_settings: { speed: elevenLabsSpeed(speed) },
     },
   );

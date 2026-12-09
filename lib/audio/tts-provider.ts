@@ -141,7 +141,7 @@ class ElevenLabsTtsProvider implements TtsProvider {
         this.config.model,
         this.config.voiceId,
         "mp3_44100_128",
-        "normalization-on",
+        "normalization-auto",
       ]),
       elevenLabsSpeed(options.speed ?? 0.95),
     );
@@ -226,7 +226,17 @@ export async function getOrGenerateGermanAudio(
     }
   }
 
-  const generated = await provider.synthesize(options);
+  let generated: TtsAudioResult;
+  try {
+    generated = await provider.synthesize(options);
+  } catch (error) {
+    if (provider.id !== "elevenlabs" || requireStorage) throw error;
+    console.warn(
+      "ElevenLabs audio unavailable",
+      error instanceof Error ? error.message : "Unknown error",
+    );
+    return new GoogleTranslateTtsProvider().synthesize(options);
+  }
 
   if (storageConfigured) {
     // Await the cache write before the serverless request ends.
