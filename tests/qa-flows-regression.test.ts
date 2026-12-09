@@ -322,5 +322,12 @@ describe("QA Flows & Real-User Bug Regression Suite", () => {
         onboardingCompleted: false,
       }),
     ).toBeNull();
+    expect(
+      resolveGuardedRedirect({
+        pathname: "/tests/verify/LM-TEST-2026",
+        isAuthenticated: false,
+        onboardingCompleted: false,
+      }),
+    ).toBeNull();
   });
 });

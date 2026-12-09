@@ -25,6 +25,7 @@ const PUBLIC_PREFIX_ROUTES = [
   "/api/",
   "/admin",
   "/dev/",
+  "/tests/verify/",
   "/_next/",
 ];
 
