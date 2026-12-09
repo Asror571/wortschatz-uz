@@ -59,7 +59,7 @@ export function MockStationRunner({
 }: {
   target: StationRunnerTarget;
   onExit: () => void;
-  onCompleted: () => void;
+  onCompleted?: () => void;
 }) {
   const initialSeconds =
     target.kind === "objective"
@@ -297,7 +297,7 @@ export function MockStationRunner({
       });
 
       setFinishedObj({ scorePct, correct, total: qs.length, diagnostics });
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
@@ -418,7 +418,7 @@ export function MockStationRunner({
       });
 
       setWritingRubric({ scorePct, summaryUz, rubric });
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
@@ -480,7 +480,7 @@ export function MockStationRunner({
       });
 
       setSpeakingEval(evalRes);
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
