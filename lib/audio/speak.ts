@@ -71,10 +71,7 @@ export function playAudioUrl(
   });
 }
 
-export function speakGerman(
-  text: string,
-  callbacks?: AudioCallbacks,
-): boolean {
+export function speakGerman(text: string, callbacks?: AudioCallbacks): boolean {
   const clean = text.trim();
   if (!clean || typeof window === "undefined") return false;
 
@@ -84,34 +81,27 @@ export function speakGerman(
 
   stopAllAudio();
 
-  const playServerTts = () => {
-    const url = `/api/tts?text=${encodeURIComponent(clean)}`;
-    void playAudioUrl(url, callbacks);
-    return true;
-  };
-
-  if ("speechSynthesis" in window) {
-    const voices = window.speechSynthesis.getVoices();
-    const hasGermanVoice = voices.some((v) =>
-      v.lang.toLowerCase().startsWith("de"),
-    );
-    if (hasGermanVoice || voices.length === 0) {
+  const url = `/api/tts?text=${encodeURIComponent(clean)}`;
+  const showError = callbacks?.onError;
+  void playAudioUrl(url, { ...callbacks, onError: undefined }).then(
+    (played) => {
+      if (played || lastTriggerAt !== now) return;
+      if (!("speechSynthesis" in window)) {
+        showError?.();
+        return;
+      }
       try {
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.lang = "de-DE";
         utterance.rate = 0.95;
         utterance.onstart = () => callbacks?.onStart?.();
         utterance.onend = () => callbacks?.onEnd?.();
-        utterance.onerror = () => {
-          playServerTts();
-        };
+        utterance.onerror = () => showError?.();
         window.speechSynthesis.speak(utterance);
-        return true;
       } catch {
-        return playServerTts();
+        showError?.();
       }
-    }
-  }
-
-  return playServerTts();
+    },
+  );
+  return true;
 }

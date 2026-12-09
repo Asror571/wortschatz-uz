@@ -1,6 +1,6 @@
 /* Lummeo PWA Service Worker: App Shell + Offline Lessons/Audio + Background Sync */
 const SHELL_CACHE = "lummeo-shell-v2";
-const MEDIA_CACHE = "lummeo-media-v2";
+const MEDIA_CACHE = "lummeo-media-v3";
 const SHELL_URLS = ["/", "/roadmap", "/search", "/words", "/a0", "/tests", "/offline"];
 
 self.addEventListener("install", (event) => {

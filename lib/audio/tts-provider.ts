@@ -1,4 +1,11 @@
 import crypto from "node:crypto";
+import {
+  elevenLabsConfig,
+  elevenLabsSpeed,
+  synthesizeElevenLabs,
+  getElevenLabsDialogue,
+  synthesizeElevenLabsDialogue,
+} from "./providers/elevenlabs";
 
 export type TtsProviderId = "openai" | "elevenlabs" | "google-translate";
 
@@ -18,6 +25,7 @@ export interface TtsAudioResult {
 
 export interface TtsProvider {
   id: TtsProviderId;
+  cacheKey?(options: TtsSynthesisOptions): string;
   synthesize(options: TtsSynthesisOptions): Promise<TtsAudioResult>;
 }
 
@@ -102,7 +110,64 @@ class OpenAiTtsProvider implements TtsProvider {
   }
 }
 
+class ElevenLabsTtsProvider implements TtsProvider {
+  readonly id = "elevenlabs";
+  private readonly config = elevenLabsConfig();
+
+  private dialogue(options: TtsSynthesisOptions) {
+    return (options.speed ?? 0.95) === 0.95
+      ? getElevenLabsDialogue(options.text.trim(), this.config.voiceId)
+      : null;
+  }
+
+  cacheKey(options: TtsSynthesisOptions) {
+    const dialogue = this.dialogue(options);
+    if (dialogue) {
+      return buildTtsCacheKey(
+        options.text,
+        JSON.stringify([
+          this.id,
+          "eleven_v3-dialogue",
+          "mp3_44100_128",
+          dialogue.map((turn) => turn.voice_id),
+        ]),
+        1,
+      );
+    }
+    return buildTtsCacheKey(
+      options.text,
+      JSON.stringify([
+        this.id,
+        this.config.model,
+        this.config.voiceId,
+        "mp3_44100_128",
+        "normalization-on",
+      ]),
+      elevenLabsSpeed(options.speed ?? 0.95),
+    );
+  }
+
+  async synthesize(options: TtsSynthesisOptions): Promise<TtsAudioResult> {
+    const dialogue = this.dialogue(options);
+    return {
+      buffer: dialogue
+        ? await synthesizeElevenLabsDialogue(this.config.apiKey, dialogue)
+        : await synthesizeElevenLabs(
+            this.config,
+            options.text,
+            options.speed ?? 0.95,
+          ),
+      contentType: "audio/mpeg",
+      provider: this.id,
+      cacheKey: this.cacheKey(options),
+    };
+  }
+}
+
 export function getActiveTtsProvider(): TtsProvider {
+  if (process.env.LUMMEO_TTS_PROVIDER === "elevenlabs") {
+    return new ElevenLabsTtsProvider();
+  }
   if (
     process.env.OPENAI_API_KEY &&
     process.env.LUMMEO_TTS_PROVIDER === "openai"
@@ -118,59 +183,73 @@ export function getActiveTtsProvider(): TtsProvider {
  */
 export async function getOrGenerateGermanAudio(
   options: TtsSynthesisOptions,
+  requireStorage = false,
 ): Promise<TtsAudioResult> {
   const provider = getActiveTtsProvider();
-  const cacheKey = buildTtsCacheKey(
-    options.text,
-    provider.id,
-    options.speed ?? 0.9,
-  );
+  const cacheKey =
+    provider.cacheKey?.(options) ??
+    buildTtsCacheKey(options.text, provider.id, options.speed ?? 0.9);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const bucket = process.env.LUMMEO_AUDIO_BUCKET ?? "audio-cache";
 
-  if (
-    supabaseUrl &&
-    serviceKey &&
-    !supabaseUrl.includes("example.supabase.co")
-  ) {
-    try {
-      const cachedRes = await fetch(
-        `${supabaseUrl}/storage/v1/object/public/${bucket}/${cacheKey}`,
-        { signal: AbortSignal.timeout(4000) },
-      );
-      if (cachedRes.ok) {
+  const storageConfigured =
+    supabaseUrl && serviceKey && !supabaseUrl.includes("example.supabase.co");
+  if (requireStorage && !storageConfigured) {
+    throw new Error("Server-side Supabase configuration is required");
+  }
+
+  if (storageConfigured) {
+    const cachedRes = await fetch(
+      `${supabaseUrl}/storage/v1/object/${bucket}/${cacheKey}`,
+      {
+        headers: { Authorization: `Bearer ${serviceKey}`, apikey: serviceKey },
+        signal: AbortSignal.timeout(4000),
+      },
+    ).catch(() => undefined);
+    if (cachedRes?.ok) {
+      const buffer = await cachedRes.arrayBuffer();
+      if (buffer.byteLength) {
         return {
-          buffer: await cachedRes.arrayBuffer(),
+          buffer,
           contentType: cachedRes.headers.get("content-type") ?? "audio/mpeg",
           provider: provider.id,
           cacheKey,
         };
       }
-    } catch {
-      // Cache miss or bucket not provisioned yet
+    }
+    if (requireStorage && cachedRes?.status !== 404) {
+      throw new Error(
+        `Audio cache lookup failed (${cachedRes?.status ?? "network error"})`,
+      );
     }
   }
 
   const generated = await provider.synthesize(options);
 
-  if (
-    supabaseUrl &&
-    serviceKey &&
-    !supabaseUrl.includes("example.supabase.co")
-  ) {
-    // Best-effort async upload to Supabase Storage so future requests hit cache
-    void fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${cacheKey}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": generated.contentType,
-        "x-upsert": "true",
+  if (storageConfigured) {
+    // Await the cache write before the serverless request ends.
+    const upload = await fetch(
+      `${supabaseUrl}/storage/v1/object/${bucket}/${cacheKey}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${serviceKey}`,
+          apikey: serviceKey,
+          "Content-Type": generated.contentType,
+          "x-upsert": "true",
+        },
+        body: generated.buffer,
+        signal: AbortSignal.timeout(5000),
       },
-      body: generated.buffer,
-    }).catch(() => undefined);
+    ).catch(() => undefined);
+    if (requireStorage && !upload?.ok) {
+      throw new Error(
+        `Audio cache upload failed (${upload?.status ?? "network error"})`,
+      );
+    }
   }
 
-  return generated;
+  return { ...generated, cacheKey };
 }
