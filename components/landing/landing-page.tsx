@@ -458,12 +458,12 @@ export function LandingPage() {
               </h1>
 
               <p className="max-w-xl text-base leading-7 text-[#565472] sm:text-lg dark:text-[#A5A3C6]">
-                Murakkab qoidalarni o‘zbek tilida sodda qilib tushuntiramiz.{" "}
+                Grammatika qoidalarini o‘zbek tilida sodda tushuntiramiz:{" "}
                 <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
                 <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga
-                5 daqiqalik qisqa darslar, jonli AI Repetitor va sinov testlari
-                — bitta joyda.
+                5 daqiqalik darslar, jonli AI Repetitor va sinov testlari —
+                hammasi bitta ilovada.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">

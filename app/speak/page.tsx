@@ -1,4 +1,4 @@
-import { SpeakPreview } from "@/components/study/speak-preview";
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <SpeakPreview />;
+  redirect("/speaking");
 }

@@ -11,6 +11,7 @@ import { WordPicture } from "@/components/learning/word-picture";
 import { Exercise } from "@/components/learning/exercise";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/design/icon";
+import { LummeoButton, LummeoCard, LummeoIcon } from "@/components/lummeo";
 import {
   practiceWords,
   pictureOptions,
@@ -49,13 +50,15 @@ export function PracticeHub() {
       {mode ? (
         <div className="mx-auto max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
-            <button
+            <LummeoButton
+              variant="secondary"
+              size="sm"
               aria-label={t("exit")}
-              className="btn-press flex size-11 items-center justify-center rounded-xl border border-border bg-[var(--ds-surface)] shadow-xs hover:border-primary transition-all"
+              className="size-11 justify-center px-0"
               onClick={() => setMode(null)}
             >
-              <Icon name="close" />
-            </button>
+              <LummeoIcon name="x" className="size-4" />
+            </LummeoButton>
             <div>
               <p className="eyebrow">{t("practiceOnly")}</p>
               <h1 className="mt-1 text-lg font-bold">{t(`names.${mode}`)}</h1>
@@ -83,10 +86,10 @@ export function PracticeHub() {
         <div className="space-y-8">
           {/* HEADER */}
           <div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-[var(--text)]">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-[var(--lm-ink)]">
               O‘ynang. O‘rganing. Yodingizda qolsin.
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--lm-ink-secondary)]">
               Besh daqiqa zavq — bir umrga bilim.
             </p>
           </div>
@@ -137,17 +140,21 @@ export function PracticeHub() {
           {/* 4 CORE GAMES FROM FIGMA BRIEF PART 3.5 */}
           <section aria-label="Asosiy o‘yinlar">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-black tracking-tight text-[var(--text)]">
+              <h2 className="text-xl font-black tracking-tight text-[var(--lm-ink)]">
                 Laboratoriya o‘yinlari
               </h2>
-              <span className="text-xs font-bold text-[var(--muted)]">
+              <span className="text-xs font-bold text-[var(--lm-ink-secondary)]">
                 4 ta maxsus format
               </span>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
               {/* Game 1: Rasmni taning */}
-              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+              <LummeoCard
+                variant="interactive"
+                padding="lg"
+                className="flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xl shadow-xs">
@@ -158,10 +165,10 @@ export function PracticeHub() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                  <h3 className="mt-4 text-lg font-black text-[var(--lm-ink)]">
                     Rasmni taning
                   </h3>
-                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] leading-5">
                     Suratga qarab, unga mos to‘g‘ri nemischa so‘z va artiklini
                     variantlar orasidan tanlang.
                   </p>
@@ -169,19 +176,26 @@ export function PracticeHub() {
 
                 <div className="mt-6 space-y-3">
                   <GameBest mode="picture_choice" />
-                  <button
-                    type="button"
+                  <LummeoButton
+                    variant="primary"
+                    size="sm"
+                    fullWidth
                     onClick={() => start("picture_choice")}
-                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                    rightIcon={
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
+                    }
                   >
-                    <span>Boshlash</span>
-                    <Icon name="arrow" className="size-3.5" />
-                  </button>
+                    Boshlash
+                  </LummeoButton>
                 </div>
-              </article>
+              </LummeoCard>
 
               {/* Game 2: Xotira juftliklari */}
-              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+              <LummeoCard
+                variant="interactive"
+                padding="lg"
+                className="flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-indigo-500/15 text-primary text-xl shadow-xs">
@@ -192,10 +206,10 @@ export function PracticeHub() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                  <h3 className="mt-4 text-lg font-black text-[var(--lm-ink)]">
                     Xotira juftliklari
                   </h3>
-                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] leading-5">
                     Kartalarni ochib, nemischa so‘z va uning o‘zbekcha tarjimasi
                     juftliklarini imkon qadar kam urinishda toping.
                   </p>
@@ -203,19 +217,26 @@ export function PracticeHub() {
 
                 <div className="mt-6 space-y-3">
                   <GameBest mode="memory_pairs" />
-                  <button
-                    type="button"
+                  <LummeoButton
+                    variant="primary"
+                    size="sm"
+                    fullWidth
                     onClick={() => start("memory_pairs")}
-                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                    rightIcon={
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
+                    }
                   >
-                    <span>Boshlash</span>
-                    <Icon name="arrow" className="size-3.5" />
-                  </button>
+                    Boshlash
+                  </LummeoButton>
                 </div>
-              </article>
+              </LummeoCard>
 
               {/* Game 3: Yozib topish */}
-              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+              <LummeoCard
+                variant="interactive"
+                padding="lg"
+                className="flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 text-xl shadow-xs">
@@ -226,10 +247,10 @@ export function PracticeHub() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                  <h3 className="mt-4 text-lg font-black text-[var(--lm-ink)]">
                     Yozib topish
                   </h3>
-                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] leading-5">
                     O‘zbekcha ma’nosi beriladi — nemischa so‘zni artikli bilan
                     klaviaturadan to‘g‘ri yozib kiritish kerak (ä, ö, ü, ß
                     qo‘llab-quvvatlanadi).
@@ -238,19 +259,26 @@ export function PracticeHub() {
 
                 <div className="mt-6 space-y-3">
                   <GameBest mode="word_builder" />
-                  <button
-                    type="button"
+                  <LummeoButton
+                    variant="primary"
+                    size="sm"
+                    fullWidth
                     onClick={() => start("word_builder")}
-                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                    rightIcon={
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
+                    }
                   >
-                    <span>Boshlash</span>
-                    <Icon name="arrow" className="size-3.5" />
-                  </button>
+                    Boshlash
+                  </LummeoButton>
                 </div>
-              </article>
+              </LummeoCard>
 
               {/* Game 4: Xatolar ustaxonasi */}
-              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+              <LummeoCard
+                variant="interactive"
+                padding="lg"
+                className="flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 text-xl shadow-xs">
@@ -261,10 +289,10 @@ export function PracticeHub() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                  <h3 className="mt-4 text-lg font-black text-[var(--lm-ink)]">
                     Xatolar ustaxonasi
                   </h3>
-                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] leading-5">
                     Avvalgi dars va o‘yinlarda xato qilingan so‘zlarni qayta
                     ishlab, xotirada 100% mustahkamlash navbati.
                   </p>
@@ -272,19 +300,26 @@ export function PracticeHub() {
 
                 <div className="mt-6 space-y-3">
                   <GameBest mode="mistake_recall" />
-                  <button
-                    type="button"
+                  <LummeoButton
+                    variant="primary"
+                    size="sm"
+                    fullWidth
                     onClick={() => start("mistake_recall")}
-                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                    rightIcon={
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
+                    }
                   >
-                    <span>Boshlash</span>
-                    <Icon name="arrow" className="size-3.5" />
-                  </button>
+                    Boshlash
+                  </LummeoButton>
                 </div>
-              </article>
+              </LummeoCard>
 
               {/* Game 5: Mashina poygasi */}
-              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+              <LummeoCard
+                variant="interactive"
+                padding="lg"
+                className="flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600 text-xl shadow-xs">
@@ -295,10 +330,10 @@ export function PracticeHub() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                  <h3 className="mt-4 text-lg font-black text-[var(--lm-ink)]">
                     Mashina poygasi
                   </h3>
-                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                  <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] leading-5">
                     Vaqt tugashidan oldin to‘g‘ri nemischa so‘zni tanlang —
                     mashinangiz tezlashsin, xato yoki kechikish uni to‘xtatadi.
                   </p>
@@ -306,16 +341,19 @@ export function PracticeHub() {
 
                 <div className="mt-6 space-y-3">
                   <GameBest mode="car_race" />
-                  <button
-                    type="button"
+                  <LummeoButton
+                    variant="primary"
+                    size="sm"
+                    fullWidth
                     onClick={() => start("car_race")}
-                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                    rightIcon={
+                      <LummeoIcon name="arrowRight" className="size-3.5" />
+                    }
                   >
-                    <span>Boshlash</span>
-                    <Icon name="arrow" className="size-3.5" />
-                  </button>
+                    Boshlash
+                  </LummeoButton>
                 </div>
-              </article>
+              </LummeoCard>
             </div>
           </section>
 
@@ -360,7 +398,7 @@ export function PracticeHub() {
               </Link>
 
               <Link
-                href="/mock-exams"
+                href="/mock"
                 className="card-3d p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center gap-3 hover:border-primary/40 transition-colors"
               >
                 <span className="flex size-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600">

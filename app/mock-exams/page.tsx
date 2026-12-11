@@ -1,5 +1,5 @@
-import { UnifiedMockHub } from "@/components/tests/unified-mock-hub";
+import { redirect } from "next/navigation";
 
 export default function MockExamsPage() {
-  return <UnifiedMockHub />;
+  redirect("/mock");
 }

@@ -13,6 +13,7 @@ import {
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
 import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
 import { loadRetentionSnapshot } from "@/lib/retention/streak-xp-srs";
+import { fireConfetti } from "@/lib/ui/confetti";
 import {
   Badge,
   Input,
@@ -116,6 +117,10 @@ export function ProfileHub() {
 
   const activeAchievement =
     ACHIEVEMENT_RULES.find((a) => a.slug === celebratingSlug) ?? null;
+
+  useEffect(() => {
+    if (activeAchievement) fireConfetti(2200);
+  }, [activeAchievement]);
 
   return (
     <Shell>

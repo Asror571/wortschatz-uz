@@ -5,36 +5,58 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import {
+  Badge,
   LumiMascot,
   LummeoCard,
   LummeoIcon,
+  ProgressBar,
   SearchField,
 } from "@/components/lummeo";
+import { useLearning } from "@/components/learning/provider";
 import {
   ALL_ROADMAP_LESSONS,
   type RoadmapLesson,
 } from "@/lib/roadmap/curriculum";
 import { isLessonPassed } from "@/packages/gamification";
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
-import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
+import {
+  loadAutosavedSession,
+  loadRoadmapProgress,
+} from "@/lib/roadmap/progress-store";
+import { levelFromXp, type LevelInfo } from "@/lib/xp/config";
+import { loadRetentionSnapshot } from "@/lib/retention/streak-xp-srs";
 
 export function CleanHome() {
   const router = useRouter();
+  const { catalog, daily } = useLearning();
   const [searchQuery, setSearchQuery] = useState("");
   const [savedCount, setSavedCount] = useState(0);
   const [lessonsDone, setLessonsDone] = useState(0);
   const [nextLesson, setNextLesson] = useState<RoadmapLesson | null>(null);
+  const [isResuming, setIsResuming] = useState(false);
+  const [levelInfo, setLevelInfo] = useState<LevelInfo | null>(null);
 
   useEffect(() => {
     queueMicrotask(() => {
       setSavedCount(loadSavedSearchWords().length);
       const progress = loadRoadmapProgress();
       setLessonsDone(Object.keys(progress).length);
+
+      const inProgress = ALL_ROADMAP_LESSONS.find((l) => {
+        if (isLessonPassed(progress[l.id]?.bestScore ?? 0)) return false;
+        const autosave = loadAutosavedSession(l.id);
+        return !!autosave && autosave.activityIndex > 0;
+      });
       const upcoming =
+        inProgress ??
         ALL_ROADMAP_LESSONS.find(
           (l) => !isLessonPassed(progress[l.id]?.bestScore ?? 0),
-        ) ?? ALL_ROADMAP_LESSONS[0];
+        ) ??
+        ALL_ROADMAP_LESSONS[0];
+      setIsResuming(!!inProgress);
       setNextLesson(upcoming ?? null);
+
+      setLevelInfo(levelFromXp(loadRetentionSnapshot().totalXp));
     });
   }, []);
 
@@ -61,6 +83,53 @@ export function CleanHome() {
           </div>
           <LumiMascot pose="wave" size={72} />
         </header>
+
+        <section
+          aria-label="Daraja va kunlik maqsad"
+          className="flex flex-wrap gap-3"
+        >
+          {levelInfo ? (
+            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-2.5">
+              <Badge tone="indigo">Daraja {levelInfo.level}</Badge>
+              <div className="min-w-0 flex-1">
+                <ProgressBar
+                  value={levelInfo.percent}
+                  tone="primary"
+                  label={`Daraja ${levelInfo.level} jarayoni`}
+                />
+              </div>
+              <span className="shrink-0 text-xs font-semibold text-[var(--lm-ink-secondary)]">
+                {levelInfo.remainingXp} XP qoldi
+              </span>
+            </div>
+          ) : null}
+          {catalog ? (
+            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-2.5">
+              <LummeoIcon
+                name="target"
+                className="size-4 shrink-0 text-[var(--lm-amber-edge)]"
+              />
+              <div className="min-w-0 flex-1">
+                <ProgressBar
+                  value={Math.min(
+                    100,
+                    Math.round(
+                      (daily.new_words /
+                        Math.max(1, catalog.settings.daily_goal)) *
+                        100,
+                    ),
+                  )}
+                  tone="amber"
+                  label="Bugungi maqsad"
+                />
+              </div>
+              <span className="shrink-0 text-xs font-semibold text-[var(--lm-ink-secondary)]">
+                {Math.min(daily.new_words, catalog.settings.daily_goal)}/
+                {catalog.settings.daily_goal}
+              </span>
+            </div>
+          ) : null}
+        </section>
 
         <section
           aria-label="Bugungi o‘qish va natijalar"
@@ -92,9 +161,11 @@ export function CleanHome() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--lm-primary)] px-5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
               >
                 <LummeoIcon name="play" className="size-4" />
-                {lessonsDone > 0
+                {isResuming
                   ? "Darsni davom ettirish"
-                  : "Birinchi darsni boshlash"}
+                  : lessonsDone > 0
+                    ? "Keyingi darsni boshlash"
+                    : "Birinchi darsni boshlash"}
                 <LummeoIcon name="arrowRight" className="size-4" />
               </Link>
               <Link
