@@ -44,6 +44,46 @@ function dayDiff(fromDay: string, toDay: string): number {
   return Math.round((b - a) / 86_400_000);
 }
 
+function isoWeekStart(now: Date): string {
+  const day = now.getUTCDay() || 7; // Monday = 1 ... Sunday = 7
+  const monday = new Date(now);
+  monday.setUTCDate(now.getUTCDate() - (day - 1));
+  return monday.toISOString().slice(0, 10);
+}
+
+async function addWeeklyLeaderboardXp(
+  userId: string,
+  amount: number,
+  now: Date,
+): Promise<void> {
+  if (amount <= 0) return;
+  try {
+    const admin = createAdmin();
+    const { data: userRow } = await admin
+      .from("users")
+      .select("display_name")
+      .eq("id", userId)
+      .maybeSingle();
+    const { data: existing } = await admin
+      .from("weekly_leaderboard")
+      .select("weekly_xp")
+      .eq("user_id", userId)
+      .maybeSingle();
+    await admin.from("weekly_leaderboard").upsert(
+      {
+        user_id: userId,
+        display_name: userRow?.display_name ?? "O‘quvchi",
+        weekly_xp: (existing?.weekly_xp ?? 0) + amount,
+        week_start: isoWeekStart(now),
+        updated_at: now.toISOString(),
+      },
+      { onConflict: "user_id" },
+    );
+  } catch {
+    // Leaderboard placement is best-effort; never block XP awarding on it.
+  }
+}
+
 export async function syncServerDailyStatsAndStreak(
   userId: string,
   xpAdded: number,
@@ -68,7 +108,8 @@ export async function syncServerDailyStatsAndStreak(
       .eq("date", today)
       .maybeSingle();
 
-    const isReview = sourceType.includes("review") || sourceType.includes("srs");
+    const isReview =
+      sourceType.includes("review") || sourceType.includes("srs");
     const isLessonOrWord =
       sourceType.includes("lesson") ||
       sourceType.includes("a0") ||
@@ -79,7 +120,8 @@ export async function syncServerDailyStatsAndStreak(
         user_id: userId,
         date: today,
         xp: (Number(prevStat?.xp ?? 0) || 0) + Math.max(0, Math.round(xpAdded)),
-        new_words: (Number(prevStat?.new_words ?? 0) || 0) + (isLessonOrWord ? 1 : 0),
+        new_words:
+          (Number(prevStat?.new_words ?? 0) || 0) + (isLessonOrWord ? 1 : 0),
         reviews: (Number(prevStat?.reviews ?? 0) || 0) + (isReview ? 1 : 0),
         minutes: (Number(prevStat?.minutes ?? 0) || 0) + 2,
       },
@@ -336,6 +378,7 @@ export async function awardXpEvents(
         primarySource,
         now,
       );
+      await addWeeklyLeaderboardXp(userId, awardedTotal, now);
     }
 
     return {

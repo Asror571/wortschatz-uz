@@ -29,7 +29,15 @@ export async function GET(
     const admin = createAdmin();
     const start14d = tashkentDay(new Date(Date.now() - 13 * 86_400_000));
 
-    const [eventsRes, statsRes, wordsStateRes, essaysRes] = await Promise.all([
+    const [
+      eventsRes,
+      statsRes,
+      wordsStateRes,
+      essaysRes,
+      testAttemptsRes,
+      cefrAttemptsRes,
+      gameActivityRes,
+    ] = await Promise.all([
       admin
         .from("xp_events")
         .select("id,type,source_type,amount,created_at")
@@ -53,10 +61,42 @@ export async function GET(
           .select("id", { count: "exact", head: true })
           .eq("user_id", id),
       ).catch(() => ({ count: 0 })),
+      Promise.resolve(
+        admin
+          .from("test_attempts")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", id),
+      ).catch(() => ({ count: 0 })),
+      Promise.resolve(
+        admin
+          .from("cefr_test_attempts")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", id)
+          .eq("status", "completed"),
+      ).catch(() => ({ count: 0 })),
+      Promise.resolve(
+        admin
+          .from("game_activity_log")
+          .select("mode", { count: "exact" })
+          .eq("user_id", id)
+          .limit(500),
+      ).catch(() => ({ data: [], count: 0 })),
     ]);
 
-    const wordRows = (wordsStateRes.data ?? []) as Array<{ mastered?: boolean }>;
+    const wordRows = (wordsStateRes.data ?? []) as Array<{
+      mastered?: boolean;
+    }>;
     const masteredWords = wordRows.filter((w) => w.mastered).length;
+    const gameModeRows = (gameActivityRes.data ?? []) as Array<{
+      mode: string;
+    }>;
+    const gamesByMode = gameModeRows.reduce<Record<string, number>>(
+      (acc, row) => {
+        acc[row.mode] = (acc[row.mode] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
 
     return NextResponse.json(
       {
@@ -65,6 +105,10 @@ export async function GET(
         trackedWords: wordsStateRes.count ?? wordRows.length,
         masteredWords,
         essaysCount: essaysRes.count ?? 0,
+        testsSolved:
+          (testAttemptsRes.count ?? 0) + (cefrAttemptsRes.count ?? 0),
+        gamesPlayed: gameActivityRes.count ?? gameModeRows.length,
+        gamesByMode,
       },
       { headers: { "Cache-Control": "no-store" } },
     );

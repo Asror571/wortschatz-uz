@@ -32,9 +32,12 @@ export function ProfileHub() {
   const { catalog, refresh } = useLearning();
   const isGuest = !catalog?.user;
 
-  const [customDisplayName, setCustomDisplayName] = useState<string | null>(null);
+  const [customDisplayName, setCustomDisplayName] = useState<string | null>(
+    null,
+  );
   const [editNameInput, setEditNameInput] = useState("");
-  const displayName = customDisplayName ?? catalog?.user?.display_name ?? "Mehmon";
+  const displayName =
+    customDisplayName ?? catalog?.user?.display_name ?? "Mehmon";
   const [savingProfile, setSavingProfile] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [league, setLeague] = useState<LeagueTier>("Bronza");
@@ -76,8 +79,9 @@ export function ProfileHub() {
           articlesCorrectCount: wordsCount,
           essaysSubmittedCount: 0,
           lessonsCompletedCount: Math.max(lessonsCount, retention.todayLessons),
-          perfectLessonsCount: progressRecords.filter((r) => r.bestScore === 100)
-            .length,
+          perfectLessonsCount: progressRecords.filter(
+            (r) => r.bestScore === 100,
+          ).length,
         },
         [],
       );
@@ -100,9 +104,7 @@ export function ProfileHub() {
   }, [dailyGoalMin]);
 
   useEffect(() => {
-    fetch(
-      `/api/leaderboard?league=${encodeURIComponent(league)}&myName=${encodeURIComponent(displayName)}&myXp=${Math.max(0, totalXp)}`,
-    )
+    fetch(`/api/leaderboard?league=${encodeURIComponent(league)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.top) {
@@ -110,7 +112,7 @@ export function ProfileHub() {
         }
       })
       .catch(() => {});
-  }, [league, displayName, totalXp]);
+  }, [league]);
 
   const activeAchievement =
     ACHIEVEMENT_RULES.find((a) => a.slug === celebratingSlug) ?? null;
@@ -152,7 +154,10 @@ export function ProfileHub() {
         )}
 
         {/* Profile Header + Share Progress Card */}
-        <LummeoCard padding="lg" className="flex flex-wrap items-center justify-between gap-4">
+        <LummeoCard
+          padding="lg"
+          className="flex flex-wrap items-center justify-between gap-4"
+        >
           <div className="flex items-center gap-4">
             <div className="grid size-16 place-items-center rounded-full bg-[#4F46E5] font-display text-2xl font-extrabold text-white">
               {displayName.charAt(0).toUpperCase()}
@@ -190,7 +195,9 @@ export function ProfileHub() {
                     `Lummeo: ${displayName} — ${streakDays} kunlik seriya, ${totalXp} XP! https://wortschatz-uz.vercel.app`,
                   );
                 }
-                setToastMsg("Natija kartasi nusxalandi! Do‘stlaringiz bilan ulashing.");
+                setToastMsg(
+                  "Natija kartasi nusxalandi! Do‘stlaringiz bilan ulashing.",
+                );
               }}
             >
               <LummeoIcon name="share" className="size-4" />
@@ -218,7 +225,10 @@ export function ProfileHub() {
           <LummeoCard padding="md" className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
-                <LummeoIcon name="target" className="size-4 text-[var(--lm-primary)]" />
+                <LummeoIcon
+                  name="target"
+                  className="size-4 text-[var(--lm-primary)]"
+                />
                 Kunlik maqsad
               </h2>
               <span className="font-mono text-xs font-bold text-[var(--lm-primary)]">
@@ -283,8 +293,8 @@ export function ProfileHub() {
             ) : (
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs text-[var(--lm-ink-secondary)]">
-                  Seriyangiz faol: <strong>{streakDays} kun</strong>. 1 kun o‘tkazib
-                  yuborsangiz, muzlatkich uni himoya qiladi.
+                  Seriyangiz faol: <strong>{streakDays} kun</strong>. 1 kun
+                  o‘tkazib yuborsangiz, muzlatkich uni himoya qiladi.
                 </p>
                 <button
                   type="button"
@@ -302,8 +312,12 @@ export function ProfileHub() {
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
-              <LummeoIcon name="award" className="size-5 text-[var(--lm-amber)]" />
-              Yutuqlar va Nishonlar ({unlockedSlugs.length}/{ACHIEVEMENT_RULES.length})
+              <LummeoIcon
+                name="award"
+                className="size-5 text-[var(--lm-amber)]"
+              />
+              Yutuqlar va Nishonlar ({unlockedSlugs.length}/
+              {ACHIEVEMENT_RULES.length})
             </h2>
             <Link
               href="/stats"
@@ -334,7 +348,10 @@ export function ProfileHub() {
                     }`}
                     aria-hidden="true"
                   >
-                    <LummeoIcon name={unlocked ? "trophy" : "award"} className="size-6" />
+                    <LummeoIcon
+                      name={unlocked ? "trophy" : "award"}
+                      className="size-6"
+                    />
                   </span>
                   <p className="mt-2 font-display text-sm font-bold text-[var(--lm-ink)]">
                     {ach.titleUz}
@@ -342,7 +359,10 @@ export function ProfileHub() {
                   <p className="mt-0.5 text-[11px] text-[var(--lm-ink-muted)]">
                     +{ach.xpReward} XP
                   </p>
-                  <Badge tone={unlocked ? "success" : "neutral"} className="mt-2">
+                  <Badge
+                    tone={unlocked ? "success" : "neutral"}
+                    className="mt-2"
+                  >
                     {unlocked ? "Ochilgan" : "Jarayonda"}
                   </Badge>
                 </button>
@@ -356,7 +376,10 @@ export function ProfileHub() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--lm-ink)]">
-                <LummeoIcon name="trophy" className="size-5 text-[var(--lm-amber)]" />
+                <LummeoIcon
+                  name="trophy"
+                  className="size-5 text-[var(--lm-amber)]"
+                />
                 Haftalik reyting (Top 20)
               </h2>
               <p className="text-xs text-[var(--lm-ink-muted)]">
@@ -391,6 +414,7 @@ export function ProfileHub() {
                   <span className="text-sm font-bold text-[var(--lm-ink)]">
                     {row.displayName} {row.isCurrentUser ? "(Siz)" : ""}
                   </span>
+                  {row.isSample ? <Badge tone="neutral">Namuna</Badge> : null}
                 </div>
                 <span className="font-mono text-sm font-bold text-[var(--lm-primary)]">
                   {row.weeklyXp} XP
@@ -425,7 +449,9 @@ export function ProfileHub() {
                       body: JSON.stringify({ display_name: nextName }),
                     });
                     if (!res.ok) {
-                      setToastMsg("Profilni saqlab bo‘lmadi. Qaytadan urinib ko‘ring.");
+                      setToastMsg(
+                        "Profilni saqlab bo‘lmadi. Qaytadan urinib ko‘ring.",
+                      );
                       return;
                     }
                     await refresh();

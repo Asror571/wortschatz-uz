@@ -53,7 +53,8 @@ const LEVEL_SHOWCASES: Record<PreviewLevel, LevelShowcase> = {
     sampleWordUz: "olma",
     sampleSentenceDe: "Ich esse jeden Morgen einen Apfel.",
     sampleSentenceUz: "Men har kuni ertalab bitta olma yeyman.",
-    grammarHintUz: "Nemis tilida hamma otlar (katta-kichik narsalar) bosh harf bilan yoziladi.",
+    grammarHintUz:
+      "Nemis tilida hamma otlar (katta-kichik narsalar) bosh harf bilan yoziladi.",
     nextHref: "/a0",
     ctaLabelUz: "A0 dan boshlash",
   },
@@ -147,10 +148,8 @@ const LEVEL_SHOWCASES: Record<PreviewLevel, LevelShowcase> = {
     sampleArticle: "die",
     sampleWordDe: "die Voraussetzung",
     sampleWordUz: "zaruriy shart",
-    sampleSentenceDe:
-      "Je mehr man übt, desto sicherer spricht man Deutsch.",
-    sampleSentenceUz:
-      "Qancha ko‘p mashq qilsangiz, shuncha dadil gapirasiz.",
+    sampleSentenceDe: "Je mehr man übt, desto sicherer spricht man Deutsch.",
+    sampleSentenceUz: "Qancha ko‘p mashq qilsangiz, shuncha dadil gapirasiz.",
     grammarHintUz:
       "‘Je’ qismida fe’l oxirida, ‘desto’ qismida esa sifatdan darhol keyin turadi.",
     nextHref: "/tests",
@@ -159,7 +158,8 @@ const LEVEL_SHOWCASES: Record<PreviewLevel, LevelShowcase> = {
   C1: {
     level: "C1",
     pose: "trophy",
-    lumiSayUz: "Eng yuqori bosqich! Endi ilmiy, huquqiy va murakkab matnlarni tahlil qilasiz.",
+    lumiSayUz:
+      "Eng yuqori bosqich! Endi ilmiy, huquqiy va murakkab matnlarni tahlil qilasiz.",
     titleUz: "Ravon ilmiy, kasbiy va madaniy nutq",
     badgeUz: "Yo‘l xaritasi bosqichi · Stilistika · Murakkab argument",
     goalUz:
@@ -314,19 +314,34 @@ export function LandingPage() {
             aria-label="Sahifa bo‘limlari"
             className="hidden items-center gap-6 text-sm font-semibold text-[#565472] dark:text-[#A5A3C6] md:flex"
           >
-            <a href="#darajalar" className="hover:text-[#141328] dark:hover:text-white transition-colors">
+            <a
+              href="#darajalar"
+              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+            >
               Darajalar
             </a>
-            <a href="#imkoniyatlar" className="hover:text-[#141328] dark:hover:text-white transition-colors">
+            <a
+              href="#imkoniyatlar"
+              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+            >
               Imkoniyatlar
             </a>
-            <a href="#ai-repetitor" className="hover:text-[#141328] dark:hover:text-white transition-colors">
+            <a
+              href="#ai-repetitor"
+              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+            >
               AI Repetitor
             </a>
-            <a href="#jarayon" className="hover:text-[#141328] dark:hover:text-white transition-colors">
+            <a
+              href="#jarayon"
+              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+            >
               Qanday ishlaydi
             </a>
-            <a href="#savollar" className="hover:text-[#141328] dark:hover:text-white transition-colors">
+            <a
+              href="#savollar"
+              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+            >
               Savollar
             </a>
           </nav>
@@ -335,7 +350,9 @@ export function LandingPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "Yorug‘ rejimga o‘tish" : "Tungi rejimga o‘tish"}
+              aria-label={
+                isDark ? "Yorug‘ rejimga o‘tish" : "Tungi rejimga o‘tish"
+              }
               title={isDark ? "Yorug‘ rejim" : "Tungi rejim"}
               className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#565472] hover:text-[#141328] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
             >
@@ -363,7 +380,10 @@ export function LandingPage() {
               aria-expanded={mobileMenuOpen}
               className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#141328] md:hidden cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-white"
             >
-              <LummeoIcon name={mobileMenuOpen ? "x" : "grid"} className="size-5" />
+              <LummeoIcon
+                name={mobileMenuOpen ? "x" : "grid"}
+                className="size-5"
+              />
             </button>
           </div>
         </div>
@@ -421,8 +441,13 @@ export function LandingPage() {
                   <span className="size-1.5 rounded-full bg-[#F59E0B]" />
                   Yangi
                 </span>
-                <span className="truncate">OpenAI Repetitor ulandi · Barchasi bepul</span>
-                <LummeoIcon name="arrowRight" className="size-3.5 shrink-0 text-[#4338CA] dark:text-[#A5B4FC]" />
+                <span className="truncate">
+                  OpenAI Repetitor ulandi · Barchasi bepul
+                </span>
+                <LummeoIcon
+                  name="arrowRight"
+                  className="size-3.5 shrink-0 text-[#4338CA] dark:text-[#A5B4FC]"
+                />
               </Link>
 
               <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[#141328] sm:text-5xl lg:text-[52px] dark:text-[#F5F4FF]">
@@ -436,16 +461,17 @@ export function LandingPage() {
                 Murakkab qoidalarni o‘zbek tilida sodda qilib tushuntiramiz.{" "}
                 <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
-                <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga 5 daqiqalik
-                qisqa darslar, jonli AI Repetitor va sinov testlari — bitta joyda.
+                <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga
+                5 daqiqalik qisqa darslar, jonli AI Repetitor va sinov testlari
+                — bitta joyda.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/register"
+                  href="/study/session?start=1"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
                 >
-                  5 daqiqalik darsni sinash
+                  Birinchi darsni hoziroq boshlash
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
                 <Link
@@ -458,15 +484,24 @@ export function LandingPage() {
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#565472] dark:text-[#A5A3C6]">
                 <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                  <LummeoIcon
+                    name="check"
+                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                  />
                   825+ kerakli so‘z
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                  <LummeoIcon
+                    name="check"
+                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                  />
                   125 ta qisqa dars
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon name="check" className="size-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                  <LummeoIcon
+                    name="check"
+                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                  />
                   Kuniga 5–10 daqiqa kifoya
                 </span>
               </div>
@@ -483,7 +518,10 @@ export function LandingPage() {
                 {/* Top Gamified Live Indicators */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
-                    <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
+                    <LummeoIcon
+                      name="bolt"
+                      className="size-3.5 text-[#F59E0B]"
+                    />
                     +25 XP har bir dars
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold text-[#92400E] dark:bg-[#3A2B12] dark:text-[#FCD34D]">
@@ -507,7 +545,12 @@ export function LandingPage() {
                       <button
                         type="button"
                         aria-label="Nemischa misolni tinglash"
-                        onClick={() => playGermanAudio(activeShowcase.sampleSentenceDe, "normal")}
+                        onClick={() =>
+                          playGermanAudio(
+                            activeShowcase.sampleSentenceDe,
+                            "normal",
+                          )
+                        }
                         className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] transition-colors cursor-pointer dark:bg-[#5B52EE]"
                       >
                         <LummeoIcon name="volume" className="size-4" />
@@ -533,7 +576,10 @@ export function LandingPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         {activeShowcase.sampleArticle && (
-                          <ArticleChip article={activeShowcase.sampleArticle} size="sm" />
+                          <ArticleChip
+                            article={activeShowcase.sampleArticle}
+                            size="sm"
+                          />
                         )}
                         <span className="font-display text-base font-extrabold text-[#141328] dark:text-white">
                           {activeShowcase.sampleWordDe}
@@ -585,7 +631,10 @@ export function LandingPage() {
                 key={item.label}
                 className="inline-flex items-center gap-2 text-xs font-bold text-[#565472] sm:text-sm dark:text-[#A5A3C6]"
               >
-                <LummeoIcon name={item.icon} className="size-4 text-[#4338CA] dark:text-[#818CF8]" />
+                <LummeoIcon
+                  name={item.icon}
+                  className="size-4 text-[#4338CA] dark:text-[#818CF8]"
+                />
                 <span>{item.label}</span>
               </div>
             ))}
@@ -593,7 +642,10 @@ export function LandingPage() {
         </section>
 
         {/* 4. LEVEL EXPLORER (#darajalar) */}
-        <section id="darajalar" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+        <section
+          id="darajalar"
+          className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20"
+        >
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
               A0 → C1 Yo‘l xaritasi · MOCK A1–B2
@@ -602,7 +654,8 @@ export function LandingPage() {
               Qaysi darajadan boshlaymiz? 0 dan C1 gacha aniq yo‘l.
             </h2>
             <p className="text-sm leading-6 text-[#565472] sm:text-base dark:text-[#A5A3C6]">
-              O‘zingizga mos darajani bosing — ichida aynan nimalarni o‘rganishingizni ko‘ring.
+              O‘zingizga mos darajani bosing — ichida aynan nimalarni
+              o‘rganishingizni ko‘ring.
             </p>
           </div>
 
@@ -643,7 +696,10 @@ export function LandingPage() {
                     key={topic}
                     className="flex items-start gap-2 rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] p-3 text-xs font-semibold text-[#141328] dark:border-white/10 dark:bg-[#1C1A3B] dark:text-[#F5F4FF]"
                   >
-                    <LummeoIcon name="check" className="mt-0.5 size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]" />
+                    <LummeoIcon
+                      name="check"
+                      className="mt-0.5 size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
+                    />
                     <span>{topic}</span>
                   </li>
                 ))}
@@ -667,7 +723,9 @@ export function LandingPage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => playGermanAudio(activeShowcase.sampleSentenceDe, "normal")}
+                    onClick={() =>
+                      playGermanAudio(activeShowcase.sampleSentenceDe, "normal")
+                    }
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4338CA] shadow-xs cursor-pointer dark:bg-[#14132B] dark:text-[#A5B4FC]"
                   >
                     <LummeoIcon name="volume" className="size-3.5" />
@@ -694,14 +752,17 @@ export function LandingPage() {
         </section>
 
         {/* 5. 4 FEATURE BENTO GRID (#imkoniyatlar) */}
-        <section id="imkoniyatlar" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
+        <section
+          id="imkoniyatlar"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20"
+        >
           <div className="max-w-2xl space-y-2">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
               Yodlab o‘tirmaysiz — amalda ishlatib o‘rganasiz.
             </h2>
             <p className="text-sm leading-6 text-[#565472] sm:text-base dark:text-[#A5A3C6]">
-              Har bir bo‘lim o‘zbek o‘quvchisi qiynaladigan nuqtalar — artikllar,
-              fe’l o‘rni va talaffuzni osonlashtirish uchun qilingan.
+              Har bir bo‘lim o‘zbek o‘quvchisi qiynaladigan nuqtalar —
+              artikllar, fe’l o‘rni va talaffuzni osonlashtirish uchun qilingan.
             </p>
           </div>
 
@@ -747,7 +808,10 @@ export function LandingPage() {
         </section>
 
         {/* 6. BRAND-ALIGNED AI REPETITOR SHOWCASE (#ai-repetitor) */}
-        <section id="ai-repetitor" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
+        <section
+          id="ai-repetitor"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20"
+        >
           <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-6 text-white shadow-xl sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-6">
@@ -756,23 +820,35 @@ export function LandingPage() {
                   OpenAI gpt-4o-mini asosida
                 </span>
                 <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-                  Tushunmagan joyingizni so‘raydigan sabrli AI Repetitor — 24/7 yoningizda
+                  Tushunmagan joyingizni so‘raydigan sabrli AI Repetitor — 24/7
+                  yoningizda
                 </h2>
                 <p className="text-sm leading-6 text-white/80 sm:text-base">
                   Qoida chalkash tuyuldimi? O‘zbekcha yozib so‘rang yoki do‘kon,
-                  shifokor va ish suhbati holatlarida bemalol gaplashib mashq qiling.
+                  shifokor va ish suhbati holatlarida bemalol gaplashib mashq
+                  qiling.
                 </p>
                 <ul className="space-y-2 text-sm text-white/90">
                   <li className="flex items-center gap-2">
-                    <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
+                    <LummeoIcon
+                      name="check"
+                      className="size-4 shrink-0 text-[#4ADE80]"
+                    />
                     O‘zbek tili bilan solishtirib, sodda tilda tushuntiradi
                   </li>
                   <li className="flex items-center gap-2">
-                    <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
-                    Yozgan gappingizdagi xatoni ko‘nglingizni og‘ritmay to‘g‘rilaydi
+                    <LummeoIcon
+                      name="check"
+                      className="size-4 shrink-0 text-[#4ADE80]"
+                    />
+                    Yozgan gappingizdagi xatoni ko‘nglingizni og‘ritmay
+                    to‘g‘rilaydi
                   </li>
                   <li className="flex items-center gap-2">
-                    <LummeoIcon name="check" className="size-4 shrink-0 text-[#4ADE80]" />
+                    <LummeoIcon
+                      name="check"
+                      className="size-4 shrink-0 text-[#4ADE80]"
+                    />
                     Har bir javobni ovoz chiqarib eshitish mumkin
                   </li>
                 </ul>
@@ -789,23 +865,25 @@ export function LandingPage() {
 
               <div className="space-y-3 rounded-2xl border border-white/15 bg-[#0F0E2E]/75 p-4 backdrop-blur-sm lg:col-span-6 sm:p-5">
                 <div className="flex flex-wrap gap-2">
-                  {(["dokonda", "shifokorda", "ish_suhbati"] as const).map((key) => {
-                    const active = activeRoleplay === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setActiveRoleplay(key)}
-                        className={`min-h-[36px] rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? "bg-white text-[#171449]"
-                            : "bg-white/10 text-white/80 hover:bg-white/20"
-                        }`}
-                      >
-                        {ROLEPLAY_PREVIEWS[key].labelUz}
-                      </button>
-                    );
-                  })}
+                  {(["dokonda", "shifokorda", "ish_suhbati"] as const).map(
+                    (key) => {
+                      const active = activeRoleplay === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setActiveRoleplay(key)}
+                          className={`min-h-[36px] rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
+                            active
+                              ? "bg-white text-[#171449]"
+                              : "bg-white/10 text-white/80 hover:bg-white/20"
+                          }`}
+                        >
+                          {ROLEPLAY_PREVIEWS[key].labelUz}
+                        </button>
+                      );
+                    },
+                  )}
                 </div>
 
                 <p className="text-xs font-semibold text-white/70">
@@ -824,7 +902,9 @@ export function LandingPage() {
                       <p className="font-display text-sm font-bold text-white">
                         {roleplay.aiDe}
                       </p>
-                      <p className="mt-0.5 text-xs text-white/75">{roleplay.aiUz}</p>
+                      <p className="mt-0.5 text-xs text-white/75">
+                        {roleplay.aiUz}
+                      </p>
                     </div>
                     <button
                       type="button"
@@ -845,7 +925,10 @@ export function LandingPage() {
         </section>
 
         {/* 7. 4-STEP JOURNEY (#jarayon) */}
-        <section id="jarayon" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
+        <section
+          id="jarayon"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20"
+        >
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
@@ -855,7 +938,8 @@ export function LandingPage() {
                 Bir haftadayoq birinchi gaplaringizni tuzasiz.
               </h2>
               <p className="text-sm leading-6 text-[#565472] dark:text-[#A5A3C6]">
-                Katta kitoblarga chalg‘ib qolmaysiz — hamma qadam tartib bilan tayyor.
+                Katta kitoblarga chalg‘ib qolmaysiz — hamma qadam tartib bilan
+                tayyor.
               </p>
               <div className="flex items-center gap-3 pt-2">
                 <LumiMascot pose="cheer" size={72} />
@@ -922,7 +1006,11 @@ export function LandingPage() {
                 tag: "A0 · Noldan",
                 title: "Mutlaqo boshidan",
                 desc: "Alifbo, ä/ö/ü/ß talaffuzi va 75 ta yengil dars bilan hech qanday bosimsiz boshlang.",
-                bullets: ["15 ta mavzu bo‘limi", "375 ta asosiy so‘z", "Tovush viktorinasi"],
+                bullets: [
+                  "15 ta mavzu bo‘limi",
+                  "375 ta asosiy so‘z",
+                  "Tovush viktorinasi",
+                ],
                 href: "/register?next=/a0",
                 cta: "Bepul boshlash",
                 featured: false,
@@ -931,7 +1019,11 @@ export function LandingPage() {
                 tag: "A1–A2 · Asosiy",
                 title: "Kundalik hayot va ish",
                 desc: "Rangli artikllar, aqlli lug‘at, AI Repetitor va hayotiy suhbatlar bilan tez til chiqaring.",
-                bullets: ["125+ interaktiv dars", "Unutmaslik tizimi (FSRS)", "AI Repetitor va Insho"],
+                bullets: [
+                  "125+ interaktiv dars",
+                  "Unutmaslik tizimi (FSRS)",
+                  "AI Repetitor va Insho",
+                ],
                 href: "/register?next=/roadmap",
                 cta: "Ro‘yxatdan o‘tib boshlash",
                 featured: true,
@@ -940,7 +1032,11 @@ export function LandingPage() {
                 tag: "A1–B2 · Sinov",
                 title: "Imtihonga tayyorgarlik",
                 desc: "Goethe, ÖSD va telc formatidagi 4 ko‘nikmali mock test hamda zaif mavzular tahlili.",
-                bullets: ["Hören, Lesen, Schreiben, Sprechen", "Zaif mavzular diagnostikasi", "Ulashiladigan hisobot"],
+                bullets: [
+                  "Hören, Lesen, Schreiben, Sprechen",
+                  "Zaif mavzular diagnostikasi",
+                  "Ulashiladigan hisobot",
+                ],
                 href: "/register?next=/tests",
                 cta: "Testni sinab ko‘rish",
                 featured: false,
@@ -981,7 +1077,10 @@ export function LandingPage() {
                         key={b}
                         className="flex items-center gap-2 text-xs font-semibold text-[#141328] dark:text-[#F5F4FF]"
                       >
-                        <LummeoIcon name="check" className="size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]" />
+                        <LummeoIcon
+                          name="check"
+                          className="size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
+                        />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -1007,7 +1106,10 @@ export function LandingPage() {
         </section>
 
         {/* 9. FAQ ACCORDION (#savollar) */}
-        <section id="savollar" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-20">
+        <section
+          id="savollar"
+          className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-20"
+        >
           <div className="text-center space-y-2">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
               Ko‘p so‘raladigan savollar
@@ -1057,8 +1159,8 @@ export function LandingPage() {
               Birinchi nemischa gappingizni bugunoq tuzing.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
-              Hoziroq ro‘yxatdan o‘ting — bir daqiqada shaxsiy kabinetingiz ochiladi
-              va Lumi bilan darsni boshlaysiz.
+              Hoziroq ro‘yxatdan o‘ting — bir daqiqada shaxsiy kabinetingiz
+              ochiladi va Lumi bilan darsni boshlaysiz.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -1100,16 +1202,28 @@ export function LandingPage() {
               O‘rganish
             </p>
             <div className="grid gap-1.5 text-[#565472] dark:text-[#A5A3C6]">
-              <Link href="/register?next=/a0" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/a0"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 0 dan boshlash (A0)
               </Link>
-              <Link href="/register?next=/roadmap" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/roadmap"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Yo‘l xaritasi (A0–C1)
               </Link>
-              <Link href="/register?next=/search" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/search"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Aqlli lug‘at va Qidirish
               </Link>
-              <Link href="/register?next=/tests" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/tests"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Sinov testlari (A1–B2)
               </Link>
             </div>
@@ -1120,16 +1234,28 @@ export function LandingPage() {
               AI Imkoniyatlar
             </p>
             <div className="grid gap-1.5 text-[#565472] dark:text-[#A5A3C6]">
-              <Link href="/register?next=/tutor" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/tutor"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 AI Repetitor
               </Link>
-              <Link href="/register?next=/ai-essay" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/ai-essay"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 AI Insho
               </Link>
-              <Link href="/register?next=/speaking" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/speaking"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Sprechen (Talaffuz)
               </Link>
-              <Link href="/register?next=/ai-translate" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register?next=/ai-translate"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Rasm va Gap tarjimasi
               </Link>
             </div>
@@ -1140,22 +1266,40 @@ export function LandingPage() {
               Platforma
             </p>
             <div className="grid gap-1.5 text-[#565472] dark:text-[#A5A3C6]">
-              <Link href="/login" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/login"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Kirish
               </Link>
-              <Link href="/register" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/register"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Ro‘yxatdan o‘tish
               </Link>
-              <Link href="/admin/login" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/admin/login"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Admin panel
               </Link>
-              <Link href="/about" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/about"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Ilova haqida va litsenziyalar
               </Link>
-              <Link href="/privacy" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/privacy"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Maxfiylik siyosati
               </Link>
-              <Link href="/terms" className="hover:text-[#141328] dark:hover:text-white">
+              <Link
+                href="/terms"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
                 Foydalanish shartlari
               </Link>
             </div>

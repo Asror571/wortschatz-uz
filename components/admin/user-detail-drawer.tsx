@@ -23,6 +23,9 @@ interface UserActivityPayload {
   trackedWords: number;
   masteredWords: number;
   essaysCount: number;
+  testsSolved: number;
+  gamesPlayed: number;
+  gamesByMode: Record<string, number>;
 }
 
 const GOAL_LABELS: Record<string, string> = {
@@ -172,8 +175,7 @@ export function UserDetailDrawer({
                 <LummeoIcon name="clipboard" className="size-3" />
               </button>
               <span>
-                Ro‘yxat:{" "}
-                {new Date(user.created_at).toLocaleDateString("uz-UZ")}
+                Ro‘yxat: {new Date(user.created_at).toLocaleDateString("uz-UZ")}
               </span>
               {user.last_sign_in_at ? (
                 <span>
@@ -245,7 +247,7 @@ export function UserDetailDrawer({
           </section>
 
           {/* Metrics Row */}
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {[
               { label: "Jami XP", val: user.xp.totalXp },
               { label: "Seriya", val: `${user.streak.currentDays}k` },
@@ -255,6 +257,14 @@ export function UserDetailDrawer({
                 val: activity
                   ? `${activity.masteredWords}/${activity.essaysCount}`
                   : "…",
+              },
+              {
+                label: "Testlar yechgan",
+                val: activity ? activity.testsSolved : "…",
+              },
+              {
+                label: "O‘yinlar o‘ynagan",
+                val: activity ? activity.gamesPlayed : "…",
               },
             ].map((item) => (
               <div

@@ -93,6 +93,8 @@ export interface LeaderboardEntry {
   displayName: string;
   league: LeagueTier;
   weeklyXp: number;
+  /** True for filler rows shown only when a league has too few real competitors yet. */
+  isSample?: boolean;
 }
 
 export interface RankedLeaderboardRow extends LeaderboardEntry {
@@ -104,7 +106,10 @@ export function capSuspiciousXpGain(
   requestedXp: number,
   xpEarnedLastMinute: number,
 ): { acceptedXp: number; flaggedSuspicious: boolean } {
-  const remaining = Math.max(0, MAX_SUSPICIOUS_XP_PER_MINUTE - xpEarnedLastMinute);
+  const remaining = Math.max(
+    0,
+    MAX_SUSPICIOUS_XP_PER_MINUTE - xpEarnedLastMinute,
+  );
   const acceptedXp = Math.min(Math.max(0, requestedXp), remaining);
   return {
     acceptedXp,
@@ -120,7 +125,10 @@ export function buildLeagueBoard(
 ): { top: RankedLeaderboardRow[]; pinnedUser: RankedLeaderboardRow | null } {
   const inLeague = entries
     .filter((e) => e.league === league)
-    .sort((a, b) => b.weeklyXp - a.weeklyXp || a.displayName.localeCompare(b.displayName));
+    .sort(
+      (a, b) =>
+        b.weeklyXp - a.weeklyXp || a.displayName.localeCompare(b.displayName),
+    );
 
   const ranked: RankedLeaderboardRow[] = inLeague.map((e, idx) => ({
     ...e,

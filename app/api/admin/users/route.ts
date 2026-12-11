@@ -103,7 +103,9 @@ export async function GET(request: Request) {
         .limit(500),
       admin
         .from("streaks")
-        .select("user_id,current_days,longest_days,last_active_date,freeze_count")
+        .select(
+          "user_id,current_days,longest_days,last_active_date,freeze_count",
+        )
         .limit(500),
       admin
         .from("lesson_progress")
@@ -140,14 +142,14 @@ export async function GET(request: Request) {
           .limit(8),
       ).catch(() => ({ data: [] })),
       Promise.resolve(
-        admin
-          .from("essays")
-          .select("id", { count: "exact", head: true }),
+        admin.from("essays").select("id", { count: "exact", head: true }),
       ).catch(() => ({ count: 0 })),
       Promise.resolve(
         admin
           .from("notification_log")
-          .select("id,user_id,type,variant,status,sent_at,clicked_at,returned_at,error_code")
+          .select(
+            "id,user_id,type,variant,status,sent_at,clicked_at,returned_at,error_code",
+          )
           .order("sent_at", { ascending: false })
           .limit(100),
       ).catch(() => ({ data: [] })),
@@ -179,7 +181,9 @@ export async function GET(request: Request) {
         phone: normalizePhone(
           au.phone ??
             (typeof meta.phone === "string" ? meta.phone : null) ??
-            (typeof meta.phone_number === "string" ? meta.phone_number : null) ??
+            (typeof meta.phone_number === "string"
+              ? meta.phone_number
+              : null) ??
             (typeof meta.telegram_phone === "string"
               ? meta.telegram_phone
               : null),
@@ -203,9 +207,7 @@ export async function GET(request: Request) {
       });
     }
 
-    const profileMap = new Map(
-      (profilesRes.data ?? []).map((p) => [p.id, p]),
-    );
+    const profileMap = new Map((profilesRes.data ?? []).map((p) => [p.id, p]));
     const streakMap = new Map(
       (streaksRes.data ?? []).map((s) => [s.user_id, s]),
     );
@@ -246,7 +248,7 @@ export async function GET(request: Request) {
           email: au.email,
           username: au.username,
           telegram_id: null,
-          auth_provider: au.phone ? "phone" : au.provider ?? "email",
+          auth_provider: au.phone ? "phone" : (au.provider ?? "email"),
           role: "learner",
           avatar_url: null,
           is_blocked: false,
@@ -321,7 +323,7 @@ export async function GET(request: Request) {
         const resolvedUsername =
           normalizeUsername(u.username) ??
           au?.username ??
-          (u.telegram_id ? tgBackfillMap.get(u.telegram_id) ?? null : null);
+          (u.telegram_id ? (tgBackfillMap.get(u.telegram_id) ?? null) : null);
         const effectiveProvider =
           phone && u.auth_provider === "email"
             ? "phone"
@@ -329,7 +331,8 @@ export async function GET(request: Request) {
 
         return {
           id: u.id,
-          display_name: u.display_name ?? prof?.display_name ?? au?.fullName ?? null,
+          display_name:
+            u.display_name ?? prof?.display_name ?? au?.fullName ?? null,
           email: u.email ?? au?.email ?? null,
           phone,
           username: resolvedUsername,
@@ -391,7 +394,8 @@ export async function GET(request: Request) {
       })
       .sort((a, b) => {
         if (sort === "xp") return b.xp.totalXp - a.xp.totalXp;
-        if (sort === "streak") return b.streak.currentDays - a.streak.currentDays;
+        if (sort === "streak")
+          return b.streak.currentDays - a.streak.currentDays;
         if (sort === "lessons") return b.completedLessons - a.completedLessons;
         return Date.parse(b.created_at) - Date.parse(a.created_at);
       });
@@ -529,12 +533,12 @@ export async function GET(request: Request) {
       active7d,
       stickyRate,
       phoneUsers,
-      telegramUsers: enrichedAll.filter((u) => u.auth_provider === "telegram")
-        .length,
+      telegramUsers: enrichedAll.filter(
+        (u) => u.auth_provider === "telegram" || !!u.username,
+      ).length,
       googleUsers: enrichedAll.filter((u) => u.auth_provider === "google")
         .length,
-      emailUsers: enrichedAll.filter((u) => u.auth_provider === "email")
-        .length,
+      emailUsers: enrichedAll.filter((u) => u.auth_provider === "email").length,
       onboardedCount,
       pendingOnboardingCount: enrichedAll.length - onboardedCount,
       activatedUsers,
@@ -553,7 +557,8 @@ export async function GET(request: Request) {
       featureRequestsCount: featureRequests.length,
     };
 
-    const notifRows = ((notificationLogsRes as { data?: unknown[] } | null)?.data ?? []) as Array<{
+    const notifRows = ((notificationLogsRes as { data?: unknown[] } | null)
+      ?.data ?? []) as Array<{
       id: string;
       user_id: string;
       type: string;
@@ -571,7 +576,9 @@ export async function GET(request: Request) {
     const notifClicked = notifRows.filter(
       (n) => n.status === "clicked" || Boolean(n.clicked_at),
     ).length;
-    const notifReturned = notifRows.filter((n) => Boolean(n.returned_at)).length;
+    const notifReturned = notifRows.filter((n) =>
+      Boolean(n.returned_at),
+    ).length;
     const notifBlocked = notifRows.filter((n) => n.status === "blocked").length;
     const notifFailed = notifRows.filter((n) => n.status === "failed").length;
     const notifByType: Record<string, number> = {};
@@ -634,7 +641,9 @@ export async function PATCH(request: Request) {
   if (!identity || !isAdminRole(identity.role)) {
     return jsonError("forbidden", 403);
   }
-  if (!(await rateLimit(request, `admin-users-patch:${identity.user.id}`, 40))) {
+  if (
+    !(await rateLimit(request, `admin-users-patch:${identity.user.id}`, 40))
+  ) {
     return jsonError("rateLimit", 429);
   }
 
@@ -663,7 +672,8 @@ export async function PATCH(request: Request) {
     const updates: Record<string, unknown> = {};
     if (body.role !== undefined) updates.role = body.role;
     if (body.is_blocked !== undefined) updates.is_blocked = body.is_blocked;
-    if (body.display_name !== undefined) updates.display_name = body.display_name;
+    if (body.display_name !== undefined)
+      updates.display_name = body.display_name;
 
     let updatedRow: Record<string, unknown> | null = null;
     if (Object.keys(updates).length > 0) {
@@ -697,7 +707,8 @@ export async function PATCH(request: Request) {
         .select("current_days, longest_days, last_active_date, freeze_count")
         .eq("user_id", body.userId)
         .maybeSingle();
-      const nextFreeze = (Number(stRow?.freeze_count ?? 1) || 0) + body.grantFreeze;
+      const nextFreeze =
+        (Number(stRow?.freeze_count ?? 1) || 0) + body.grantFreeze;
       await admin.from("streaks").upsert(
         {
           user_id: body.userId,

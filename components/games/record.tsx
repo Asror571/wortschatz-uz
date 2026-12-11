@@ -30,6 +30,14 @@ export function recordBest(
   } catch {
     /* A record is optional; restricted storage never blocks play. */
   }
+  if (scope !== "guest" && total > 0) {
+    // Admin-visible activity only — no XP, no SRS. Fire-and-forget, failures ignored.
+    void fetch("/api/games/log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, correct, total }),
+    }).catch(() => {});
+  }
 }
 export function GameBest({ mode }: { mode: string }) {
   const t = useTranslations("Screens");

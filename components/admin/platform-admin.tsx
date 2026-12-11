@@ -178,9 +178,9 @@ function escapeCsvCell(value: unknown): string {
 export function PlatformAdmin() {
   const { theme, toggleTheme } = useThemeMode();
 
-  const [tab, setTab] = useState<
-    "users" | "onboarding" | "logs" | "content"
-  >("users");
+  const [tab, setTab] = useState<"users" | "onboarding" | "logs" | "content">(
+    "users",
+  );
   const [kpis, setKpis] = useState<AdminKpis | null>(null);
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
   const [feedback, setFeedback] = useState<AdminFeedback | null>(null);
@@ -327,7 +327,9 @@ export function PlatformAdmin() {
       };
       if (!res.ok) throw new Error("reengage_failed");
       if (data.skippedReason === "quiet_hours") {
-        setReengageStatus("Tinch soatlar (22:00–08:00 UTC+5) — yuborish pauzada.");
+        setReengageStatus(
+          "Tinch soatlar (22:00–08:00 UTC+5) — yuborish pauzada.",
+        );
       } else if (data.skippedReason === "missing_bot_token") {
         setReengageStatus("Serverda TELEGRAM_BOT_TOKEN sozlanmagan.");
       } else {
@@ -403,7 +405,7 @@ export function PlatformAdmin() {
   };
 
   const selectedUser = selectedUserId
-    ? users.find((u) => u.id === selectedUserId) ?? null
+    ? (users.find((u) => u.id === selectedUserId) ?? null)
     : null;
 
   const onboardingRate =
@@ -547,10 +549,10 @@ export function PlatformAdmin() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {[
                 {
-                  label: "O‘quvchilar (DAU/WAU)",
-                  value: kpis?.totalUsers ?? "—",
+                  label: "DAU/WAU",
+                  value: kpis?.activeToday ?? "—",
                   sub: kpis
-                    ? `Bugun: ${kpis.activeToday} · 7k: ${kpis.active7d ?? 0} (${kpis.stickyRate ?? 0}%)`
+                    ? `Jami: ${kpis.totalUsers} · 7k: ${kpis.active7d ?? 0} (${kpis.stickyRate ?? 0}%)`
                     : "Yuklanmoqda",
                   icon: "user" as const,
                   accent: "text-indigo-500 bg-indigo-500/10",
@@ -739,7 +741,9 @@ export function PlatformAdmin() {
                     <thead>
                       <tr className="border-b border-[var(--line)] text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
                         <th className="py-3 pr-4">Foydalanuvchi</th>
-                        <th className="py-3 pr-4">Telefon / Username / Aloqa</th>
+                        <th className="py-3 pr-4">
+                          Telefon / Username / Aloqa
+                        </th>
                         <th className="py-3 pr-4">
                           Onboarding maqsadi &amp; daraja
                         </th>
@@ -970,7 +974,9 @@ export function PlatformAdmin() {
                       {
                         label: "1. Ro‘yxatdan o‘tganlar",
                         count:
-                          analytics?.funnel?.registered ?? kpis?.totalUsers ?? 0,
+                          analytics?.funnel?.registered ??
+                          kpis?.totalUsers ??
+                          0,
                         bar: "bg-indigo-500",
                       },
                       {
@@ -1061,7 +1067,9 @@ export function PlatformAdmin() {
                                 {top.display_name || "Ism kiritilmagan"}
                               </div>
                               <div className="text-[11px] text-[var(--muted)]">
-                                {top.username ? `@${top.username}` : top.phone || "—"}
+                                {top.username
+                                  ? `@${top.username}`
+                                  : top.phone || "—"}
                                 {top.cefrLevel ? ` · ${top.cefrLevel}` : ""}
                               </div>
                             </div>
@@ -1229,7 +1237,8 @@ export function PlatformAdmin() {
                 <section className="lg:col-span-2 grid gap-6 md:grid-cols-2">
                   <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-3">
                     <h2 className="font-display text-base font-bold">
-                      Ochiq so‘z shikoyatlari ({feedback?.openReports.length ?? 0})
+                      Ochiq so‘z shikoyatlari (
+                      {feedback?.openReports.length ?? 0})
                     </h2>
                     {(feedback?.openReports ?? []).length === 0 ? (
                       <p className="text-xs text-[var(--muted)]">
@@ -1256,7 +1265,8 @@ export function PlatformAdmin() {
 
                   <div className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-3">
                     <h2 className="font-display text-base font-bold">
-                      Yo‘l xaritasi takliflari ({feedback?.featureRequests.length ?? 0})
+                      Yo‘l xaritasi takliflari (
+                      {feedback?.featureRequests.length ?? 0})
                     </h2>
                     {(feedback?.featureRequests ?? []).length === 0 ? (
                       <p className="text-xs text-[var(--muted)]">
@@ -1336,7 +1346,8 @@ export function PlatformAdmin() {
                     </div>
                     <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
                       <div className="text-lg font-extrabold text-indigo-500 tabular-nums">
-                        {analytics?.notifications?.clicked ?? 0} ({analytics?.notifications?.ctrPct ?? 0}%)
+                        {analytics?.notifications?.clicked ?? 0} (
+                        {analytics?.notifications?.ctrPct ?? 0}%)
                       </div>
                       <div className="text-[11px] font-semibold text-[var(--muted)]">
                         Bosildi (CTR)
@@ -1344,7 +1355,8 @@ export function PlatformAdmin() {
                     </div>
                     <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
                       <div className="text-lg font-extrabold text-amber-500 tabular-nums">
-                        {analytics?.notifications?.returned ?? 0} ({analytics?.notifications?.returnPct ?? 0}%)
+                        {analytics?.notifications?.returned ?? 0} (
+                        {analytics?.notifications?.returnPct ?? 0}%)
                       </div>
                       <div className="text-[11px] font-semibold text-[var(--muted)]">
                         Qaytdi
@@ -1352,7 +1364,8 @@ export function PlatformAdmin() {
                     </div>
                     <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-3">
                       <div className="text-lg font-extrabold text-rose-500 tabular-nums">
-                        {analytics?.notifications?.blocked ?? 0} / {analytics?.notifications?.failed ?? 0}
+                        {analytics?.notifications?.blocked ?? 0} /{" "}
+                        {analytics?.notifications?.failed ?? 0}
                       </div>
                       <div className="text-[11px] font-semibold text-[var(--muted)]">
                         Blok (403) / Xato
@@ -1360,15 +1373,21 @@ export function PlatformAdmin() {
                     </div>
                   </div>
                   <div className="max-h-56 divide-y divide-[var(--line)] overflow-y-auto">
-                    {(analytics?.notifications?.recentLogs ?? []).length === 0 ? (
+                    {(analytics?.notifications?.recentLogs ?? []).length ===
+                    0 ? (
                       <p className="text-xs text-[var(--muted)]">
                         Hozircha bot xabarlari logi bo‘sh.
                       </p>
                     ) : (
                       (analytics?.notifications?.recentLogs ?? []).map((n) => (
-                        <div key={n.id} className="flex items-center justify-between gap-2 py-2 text-xs">
+                        <div
+                          key={n.id}
+                          className="flex items-center justify-between gap-2 py-2 text-xs"
+                        >
                           <div>
-                            <span className="font-bold text-[var(--text)]">{n.type}</span>
+                            <span className="font-bold text-[var(--text)]">
+                              {n.type}
+                            </span>
                             <span className="ml-2 text-[11px] text-[var(--muted)]">
                               v{n.variant + 1} · {n.user_id.slice(0, 8)}
                             </span>
