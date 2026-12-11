@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { QuickMock } from "@/components/tests/quick-mock";
+import { buildObjectiveStationSets } from "@/lib/tests/mock-station-store";
 import { LandingPage } from "@/components/landing/landing-page";
 import { serializeJsonLd } from "@/lib/security/request";
 
@@ -23,7 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WelcomeLandingPage() {
+export default async function WelcomeLandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ practice?: string }>;
+}) {
+  if ((await searchParams).practice === "lesen") {
+    const sets = buildObjectiveStationSets("lesen").filter(
+      (set) => set.id === "a1-lesen-core" || set.id === "b1-lesen-core",
+    );
+    return <QuickMock sets={sets} />;
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",

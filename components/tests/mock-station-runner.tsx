@@ -26,8 +26,14 @@ import {
   type StationMode,
   type WritingStationCard,
 } from "@/lib/tests/mock-station-store";
-import { evaluateEssayHeuristic, type EssayCheckOutput } from "@/lib/essay/evaluator";
-import { evaluateSpeakingTranscript, type SpeakingCheckResult } from "@/lib/speaking/evaluator";
+import {
+  evaluateEssayHeuristic,
+  type EssayCheckOutput,
+} from "@/lib/essay/evaluator";
+import {
+  evaluateSpeakingTranscript,
+  type SpeakingCheckResult,
+} from "@/lib/speaking/evaluator";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 import {
   createAttemptId,
@@ -59,7 +65,7 @@ export function MockStationRunner({
 }: {
   target: StationRunnerTarget;
   onExit: () => void;
-  onCompleted: () => void;
+  onCompleted?: () => void;
 }) {
   const initialSeconds =
     target.kind === "objective"
@@ -85,7 +91,9 @@ export function MockStationRunner({
 
   // Speaking state
   const [spokenText, setSpokenText] = useState("");
-  const [speakingEval, setSpeakingEval] = useState<SpeakingCheckResult | null>(null);
+  const [speakingEval, setSpeakingEval] = useState<SpeakingCheckResult | null>(
+    null,
+  );
 
   // Completion state
   const [submitting, setSubmitting] = useState(false);
@@ -180,7 +188,12 @@ export function MockStationRunner({
 
   const autoSubmittedRef = useRef(false);
   useEffect(() => {
-    if (isDone || target.mode !== "EXAM" || secondsLeft > 0 || autoSubmittedRef.current) {
+    if (
+      isDone ||
+      target.mode !== "EXAM" ||
+      secondsLeft > 0 ||
+      autoSubmittedRef.current
+    ) {
       return;
     }
     autoSubmittedRef.current = true;
@@ -245,7 +258,10 @@ export function MockStationRunner({
       });
 
       const topicBreakdown: Record<string, number> = {};
-      for (const item of [...diagnostics.weakTopics, ...diagnostics.strongTopics]) {
+      for (const item of [
+        ...diagnostics.weakTopics,
+        ...diagnostics.strongTopics,
+      ]) {
         topicBreakdown[item.topicId] = item.accuracyPct;
       }
 
@@ -297,7 +313,7 @@ export function MockStationRunner({
       });
 
       setFinishedObj({ scorePct, correct, total: qs.length, diagnostics });
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
@@ -358,10 +374,18 @@ export function MockStationRunner({
                 summaryUz;
               if (data.rubric.criteria) {
                 rubric = {
-                  task: Math.round((data.rubric.criteria.aufgabenerfuellung ?? 3) * 20),
-                  coherence: Math.round((data.rubric.criteria.kohaerenz ?? 3) * 20),
-                  vocabulary: Math.round((data.rubric.criteria.wortschatz ?? 3) * 20),
-                  grammar: Math.round((data.rubric.criteria.strukturen ?? 3) * 20),
+                  task: Math.round(
+                    (data.rubric.criteria.aufgabenerfuellung ?? 3) * 20,
+                  ),
+                  coherence: Math.round(
+                    (data.rubric.criteria.kohaerenz ?? 3) * 20,
+                  ),
+                  vocabulary: Math.round(
+                    (data.rubric.criteria.wortschatz ?? 3) * 20,
+                  ),
+                  grammar: Math.round(
+                    (data.rubric.criteria.strukturen ?? 3) * 20,
+                  ),
                 };
               }
             }
@@ -418,7 +442,7 @@ export function MockStationRunner({
       });
 
       setWritingRubric({ scorePct, summaryUz, rubric });
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
@@ -480,7 +504,7 @@ export function MockStationRunner({
       });
 
       setSpeakingEval(evalRes);
-      onCompleted();
+      onCompleted?.();
     } finally {
       setSubmitting(false);
     }
@@ -651,7 +675,9 @@ export function MockStationRunner({
 
               <div className="flex items-center justify-between border-t border-[var(--line)] pt-3 text-xs text-[var(--lm-ink-muted)]">
                 <span>{target.set.level} · Rasmiy format ritmi</span>
-                <span>{idx + 1} / {target.set.questions.length}</span>
+                <span>
+                  {idx + 1} / {target.set.questions.length}
+                </span>
               </div>
             </LummeoCard>
 
@@ -828,15 +854,13 @@ export function MockStationRunner({
                         : "bg-white/15 text-[#FFE29A] border border-white/20"
                     }`}
                   >
-                    {target.set.level} · {finishedObj.scorePct}% ({finishedObj.correct} /{" "}
-                    {finishedObj.total})
+                    {target.set.level} · {finishedObj.scorePct}% (
+                    {finishedObj.correct} / {finishedObj.total})
                   </span>
                   <h2 className="mt-2 font-display text-2xl font-extrabold text-white">
                     {finishedObj.total < 10
                       ? `${target.set.level} ${
-                          target.set.skill === "lesen"
-                            ? "o‘qish"
-                            : "tinglash"
+                          target.set.skill === "lesen" ? "o‘qish" : "tinglash"
                         } mashqi yakunlandi · ${finishedObj.correct}/${finishedObj.total}`
                       : finishedObj.scorePct >= 60
                         ? "Barakalla! Imtihon to‘plamidan o‘tdingiz"
@@ -865,7 +889,6 @@ export function MockStationRunner({
           </div>
 
           <LummeoCard padding="lg" className="space-y-5">
-
             {/* Skill Map & Targeted Next Step ("Mock, map, train") */}
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 space-y-2.5">
@@ -906,7 +929,8 @@ export function MockStationRunner({
                 </h3>
                 {finishedObj.diagnostics.strongTopics.length === 0 ? (
                   <p className="text-xs text-[var(--lm-ink-muted)]">
-                    Hozircha 70%+ bo‘lim yo‘q — pastdagi tahlilni ko‘rib chiqing.
+                    Hozircha 70%+ bo‘lim yo‘q — pastdagi tahlilni ko‘rib
+                    chiqing.
                   </p>
                 ) : (
                   finishedObj.diagnostics.strongTopics.map((st) => (
@@ -915,7 +939,9 @@ export function MockStationRunner({
                       className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--card)] px-3 py-2 text-xs font-bold"
                     >
                       <span>{st.titleUz}</span>
-                      <span className="text-emerald-500">{st.accuracyPct}%</span>
+                      <span className="text-emerald-500">
+                        {st.accuracyPct}%
+                      </span>
                     </div>
                   ))
                 )}
@@ -943,7 +969,9 @@ export function MockStationRunner({
                       <span>
                         {qIdx + 1}. {q.promptUz}
                       </span>
-                      <span className={ok ? "text-emerald-500" : "text-rose-500"}>
+                      <span
+                        className={ok ? "text-emerald-500" : "text-rose-500"}
+                      >
                         {ok ? "To‘g‘ri" : "Xato"}
                       </span>
                     </div>
@@ -954,7 +982,9 @@ export function MockStationRunner({
                         ? ` · Sizning javobingiz: ${q.options[picked]}`
                         : ""}
                     </p>
-                    <p className="text-[var(--lm-ink-muted)]">{q.explanationUz}</p>
+                    <p className="text-[var(--lm-ink-muted)]">
+                      {q.explanationUz}
+                    </p>
                   </div>
                 );
               })}
@@ -1027,16 +1057,17 @@ export function MockStationRunner({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <LummeoButton
                 variant="primary"
-                disabled={submitting || essayText.trim().length < target.card.topic.minChars}
+                disabled={
+                  submitting ||
+                  essayText.trim().length < target.card.topic.minChars
+                }
                 onClick={() => void submitWritingSet()}
               >
                 {submitting ? "AI baholamoqda..." : "AI Rubric bilan baholash"}
               </LummeoButton>
 
               {writingRubric ? (
-                <Badge
-                  tone={writingRubric.scorePct >= 60 ? "indigo" : "amber"}
-                >
+                <Badge tone={writingRubric.scorePct >= 60 ? "indigo" : "amber"}>
                   Natija: {writingRubric.scorePct}%
                 </Badge>
               ) : null}
@@ -1062,7 +1093,10 @@ export function MockStationRunner({
                         label: "Grammatika",
                         val: writingRubric.rubric.grammar,
                       },
-                      { label: "Leksika", val: writingRubric.rubric.vocabulary },
+                      {
+                        label: "Leksika",
+                        val: writingRubric.rubric.vocabulary,
+                      },
                     ].map((r) => (
                       <div
                         key={r.label}
