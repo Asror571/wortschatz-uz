@@ -149,22 +149,26 @@ export async function POST(request: Request) {
       role,
       method: "password",
     });
+    if (!token) {
+      await supabase.auth.signOut({ scope: "local" });
+      return NextResponse.json(
+        { error: "Admin sessiya kaliti serverda sozlanmagan." },
+        { status: 500 },
+      );
+    }
 
     const res = NextResponse.json({
       ok: true,
       role,
       email: data.user.email ?? parsed.data.email,
     });
-
-    if (token) {
-      res.cookies.set(ADMIN_COOKIE_NAME, token, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure,
-        path: "/",
-        maxAge: 60 * 60 * 12,
-      });
-    }
+    res.cookies.set(ADMIN_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure,
+      path: "/",
+      maxAge: 60 * 60 * 12,
+    });
     return res;
   } catch {
     return NextResponse.json(

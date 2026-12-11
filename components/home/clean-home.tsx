@@ -10,7 +10,10 @@ import {
   LummeoIcon,
   SearchField,
 } from "@/components/lummeo";
-import { ALL_ROADMAP_LESSONS, type RoadmapLesson } from "@/lib/roadmap/curriculum";
+import {
+  ALL_ROADMAP_LESSONS,
+  type RoadmapLesson,
+} from "@/lib/roadmap/curriculum";
 import { isLessonPassed } from "@/packages/gamification";
 import { loadSavedSearchWords } from "@/lib/search/saved-words-store";
 import { loadRoadmapProgress } from "@/lib/roadmap/progress-store";
@@ -43,157 +46,293 @@ export function CleanHome() {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-4xl space-y-6 pb-8">
-        {/* HERO: One clear entry point + Instant Search */}
-        <LummeoCard padding="lg" className="space-y-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <LumiMascot pose="wave" size={72} />
-              <div>
-                <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-                  Nemis tilini oson o‘rganing
-                </h1>
-                <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                  So‘z qidiring, qisqa dars boshlang yoki noldan alifboni o‘rganing.
-                </p>
-              </div>
-            </div>
+      <div className="mx-auto max-w-6xl space-y-8 pb-8">
+        <header className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--lm-primary)]">
+              Lummeo · O‘quv maydoni
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-4xl">
+              Bugun nimani o‘rganamiz?
+            </h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--lm-ink-secondary)]">
+              Rejangizni davom ettiring yoki kerakli so‘zni tezda toping.
+            </p>
           </div>
+          <LumiMascot pose="wave" size={72} />
+        </header>
 
-          <form onSubmit={handleSearchSubmit} className="flex items-stretch gap-2">
+        <section
+          aria-label="Bugungi o‘qish va natijalar"
+          className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(240px,0.8fr)]"
+        >
+          <LummeoCard
+            padding="lg"
+            className="flex flex-col justify-between gap-7 overflow-hidden border-[var(--lm-border-strong)] bg-[var(--lm-surface)]"
+          >
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1.5 text-xs font-bold text-[var(--lm-primary)]">
+                <LummeoIcon name="sparkles" className="size-4" />
+                {lessonsDone > 0 ? "Keyingi qadam" : "Boshlash uchun"}
+              </span>
+              <h2 className="mt-5 max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+                {nextLesson?.titleUz ?? "Yo‘l xaritangizni oching"}
+              </h2>
+              <p className="mt-2 text-sm text-[var(--lm-ink-secondary)]">
+                {nextLesson
+                  ? `${nextLesson.level} daraja · taxminan ${nextLesson.estimatedMinutes} daqiqa`
+                  : "Darajangizga mos darslarni tanlang va o‘z sur’atingizda o‘rganing."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={
+                  nextLesson ? `/roadmap?lesson=${nextLesson.id}` : "/roadmap"
+                }
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--lm-primary)] px-5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+              >
+                <LummeoIcon name="play" className="size-4" />
+                {lessonsDone > 0
+                  ? "Darsni davom ettirish"
+                  : "Birinchi darsni boshlash"}
+                <LummeoIcon name="arrowRight" className="size-4" />
+              </Link>
+              <Link
+                href="/a0"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] px-5 text-sm font-bold text-[var(--lm-ink)] transition hover:border-[var(--lm-primary)]"
+              >
+                <LummeoIcon
+                  name="graduation"
+                  className="size-4 text-[var(--lm-primary)]"
+                />
+                Noldan boshlash
+              </Link>
+            </div>
+          </LummeoCard>
+
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+            <Link href="/roadmap" className="group block">
+              <LummeoCard
+                variant="interactive"
+                padding="md"
+                className="h-full border-[var(--lm-border)] transition-colors group-hover:border-[var(--lm-primary)]/50"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                  <LummeoIcon name="book" className="size-5" />
+                </span>
+                <p className="mt-4 text-2xl font-extrabold tabular-nums text-[var(--lm-ink)]">
+                  {lessonsDone}
+                </p>
+                <p className="mt-1 text-xs font-medium text-[var(--lm-ink-secondary)]">
+                  tugallangan dars
+                </p>
+              </LummeoCard>
+            </Link>
+            <Link href="/words" className="group block">
+              <LummeoCard
+                variant="interactive"
+                padding="md"
+                className="h-full border-[var(--lm-border)] transition-colors group-hover:border-amber-500/50"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-300">
+                  <LummeoIcon name="cards" className="size-5" />
+                </span>
+                <p className="mt-4 text-2xl font-extrabold tabular-nums text-[var(--lm-ink)]">
+                  {savedCount}
+                </p>
+                <p className="mt-1 text-xs font-medium text-[var(--lm-ink-secondary)]">
+                  saqlangan so‘z
+                </p>
+              </LummeoCard>
+            </Link>
+          </div>
+        </section>
+
+        <LummeoCard
+          padding="md"
+          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <div className="shrink-0 sm:mr-2">
+            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
+              Lug‘atdan qidirish
+            </h2>
+            <p className="text-xs text-[var(--lm-ink-secondary)]">
+              Nemischa yoki o‘zbekcha so‘z kiriting
+            </p>
+          </div>
+          <form
+            onSubmit={handleSearchSubmit}
+            className="flex min-w-0 flex-1 items-stretch gap-2"
+          >
             <label htmlFor="home-word-search" className="sr-only">
-              So‘z qidiring
+              Nemischa yoki o‘zbekcha so‘z qidiring
             </label>
             <div className="min-w-0 flex-1">
               <SearchField
                 id="home-word-search"
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder="So‘z qidiring"
-                aria-label="So‘z qidiring"
+                placeholder="Masalan: Haus yoki uy"
+                aria-label="Nemischa yoki o‘zbekcha so‘z qidiring"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-[16px] border-b-4 border-[#312BA0] bg-[#4338CA] px-4 sm:px-5 text-sm font-bold text-white shadow-sm hover:bg-[#3730A3] active:translate-y-[1px] transition-all cursor-pointer"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[var(--lm-primary)] px-4 text-sm font-bold text-white transition hover:opacity-90 sm:px-5"
             >
-              Qidirish
+              <LummeoIcon name="search" className="size-4" />
+              <span className="hidden sm:inline">Qidirish</span>
             </button>
           </form>
-
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <Link
-              href={nextLesson ? `/roadmap?lesson=${nextLesson.id}` : "/roadmap"}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] border-b-4 border-[#312BA0] bg-[#4338CA] px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#3730A3] active:translate-y-[1px] transition-all"
-            >
-              <LummeoIcon name="play" className="size-4 shrink-0" />
-              <span>
-                {lessonsDone > 0 && nextLesson
-                  ? `Darsni davom ettirish: ${nextLesson.level} · ${nextLesson.titleUz} (~${nextLesson.estimatedMinutes} daq)`
-                  : nextLesson
-                    ? `1-darsni boshlash: ${nextLesson.level} · ~${nextLesson.estimatedMinutes} daq`
-                    : "1-darsni boshlash"}
-              </span>
-            </Link>
-            <Link
-              href="/a0"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] border border-[var(--lm-border-strong)] border-b-4 bg-[var(--lm-surface)] px-5 py-2 text-sm font-bold text-[var(--lm-ink)] shadow-xs hover:bg-[var(--lm-surface-muted)] active:translate-y-[1px] transition-all"
-            >
-              <LummeoIcon name="graduation" className="size-4 shrink-0 text-[var(--lm-primary)]" />
-              <span>0 dan boshlash (A0)</span>
-            </Link>
-          </div>
         </LummeoCard>
 
-        {/* 4 CORE PILLARS (Clean SVG icons, zero clutter) */}
-        <section aria-label="Asosiy bo‘limlar" className="grid gap-3.5 sm:grid-cols-2">
-          {[
-            {
-              href: "/search",
-              icon: "search" as const,
-              title: "Lug‘at va Qidirish",
-              desc: "Artikllar, grammatika, audio talaffuz va AI tarjimon.",
-              color: "bg-[#EEF0FF] text-[#4F46E5] dark:bg-[#27224F] dark:text-[#A5B4FC]",
-            },
-            {
-              href: "/roadmap",
-              icon: "map" as const,
-              title: "Yo‘l xaritasi (A0–C1)",
-              desc: lessonsDone > 0 ? `${lessonsDone} ta dars yakunlangan` : "Qisqa, bosqichma-bosqich interaktiv darslar.",
-              color: "bg-[#ECFDF5] text-[#22A06B] dark:bg-[#052E16] dark:text-[#6EE7B7]",
-            },
-            {
-              href: "/words",
-              icon: "cards" as const,
-              title: "So‘zlarim va Kartochkalar",
-              desc: savedCount > 0 ? `${savedCount} ta saqlangan so‘z` : "Saqlangan so‘zlarni 3D kartochkalarda yodlang.",
-              color: "bg-[#FFFBEB] text-[#D97706] dark:bg-[#3F2D16] dark:text-[#FCD34D]",
-            },
-            {
-              href: "/mock",
-              icon: "target" as const,
-              title: "MOCK Imtihonlar (A1–B2)",
-              desc: "Ausbildung, Viza, to‘liq CEFR 4-ko‘nikma va daraja aniqlash.",
-              color: "bg-[#FFF1F3] text-[#E11D48] dark:bg-[#4C0519] dark:text-[#FDA4AF]",
-            },
-          ].map((item) => (
-            <Link key={item.href} href={item.href} className="group block">
-              <LummeoCard
-                variant="interactive"
-                padding="md"
-                className="flex items-start gap-4 h-full"
+        <section aria-labelledby="learning-paths-heading">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <h2
+                id="learning-paths-heading"
+                className="font-display text-xl font-extrabold text-[var(--lm-ink)]"
               >
-                <span
-                  className={`grid size-12 shrink-0 place-items-center rounded-[16px] ${item.color}`}
-                >
-                  <LummeoIcon name={item.icon} className="size-6" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-base font-bold text-[var(--lm-ink)] group-hover:text-[var(--lm-primary)]">
-                      {item.title}
-                    </h2>
-                    <LummeoIcon
-                      name="arrowRight"
-                      className="size-4 text-[var(--lm-ink-muted)] transition-transform group-hover:translate-x-0.5"
-                    />
-                  </div>
-                  <p className="mt-1 text-xs leading-5 text-[var(--lm-ink-secondary)]">
-                    {item.desc}
-                  </p>
-                </div>
-              </LummeoCard>
+                O‘rganish bo‘limlari
+              </h2>
+              <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
+                Maqsadingizga mos yo‘nalishni tanlang.
+              </p>
+            </div>
+            <Link
+              href="/study"
+              className="hidden min-h-10 items-center gap-1 text-sm font-bold text-[var(--lm-primary)] hover:underline sm:inline-flex"
+            >
+              Barcha bo‘limlar
+              <LummeoIcon name="arrowRight" className="size-4" />
             </Link>
-          ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                href: "/search",
+                icon: "search" as const,
+                title: "Lug‘at va Qidirish",
+                desc: "Artikllar, grammatika, audio talaffuz va AI tarjimon.",
+                color:
+                  "bg-[#EEF0FF] text-[#4F46E5] dark:bg-[#27224F] dark:text-[#A5B4FC]",
+              },
+              {
+                href: "/roadmap",
+                icon: "map" as const,
+                title: "Yo‘l xaritasi (A0–C1)",
+                desc:
+                  lessonsDone > 0
+                    ? `${lessonsDone} ta dars yakunlangan`
+                    : "Qisqa, bosqichma-bosqich interaktiv darslar.",
+                color:
+                  "bg-[#ECFDF5] text-[#22A06B] dark:bg-[#052E16] dark:text-[#6EE7B7]",
+              },
+              {
+                href: "/words",
+                icon: "cards" as const,
+                title: "So‘zlarim va Kartochkalar",
+                desc:
+                  savedCount > 0
+                    ? `${savedCount} ta saqlangan so‘z`
+                    : "Saqlangan so‘zlarni 3D kartochkalarda yodlang.",
+                color:
+                  "bg-[#FFFBEB] text-[#D97706] dark:bg-[#3F2D16] dark:text-[#FCD34D]",
+              },
+              {
+                href: "/mock",
+                icon: "target" as const,
+                title: "MOCK Imtihonlar (A1–B2)",
+                desc: "Ausbildung, Viza, to‘liq CEFR 4-ko‘nikma va daraja aniqlash.",
+                color:
+                  "bg-[#FFF1F3] text-[#E11D48] dark:bg-[#4C0519] dark:text-[#FDA4AF]",
+              },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} className="group block">
+                <LummeoCard
+                  variant="interactive"
+                  padding="md"
+                  className="flex h-full flex-col items-start gap-4 transition-transform group-hover:-translate-y-0.5"
+                >
+                  <span
+                    className={`grid size-12 shrink-0 place-items-center rounded-2xl ${item.color}`}
+                  >
+                    <LummeoIcon name={item.icon} className="size-6" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-base font-bold text-[var(--lm-ink)] group-hover:text-[var(--lm-primary)]">
+                        {item.title}
+                      </h3>
+                      <LummeoIcon
+                        name="arrowRight"
+                        className="size-4 text-[var(--lm-ink-muted)] transition-transform group-hover:translate-x-0.5"
+                      />
+                    </div>
+                    <p className="mt-1 text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </LummeoCard>
+              </Link>
+            ))}
+          </div>
         </section>
 
-        {/* SECONDARY PRACTICE STRIP */}
-        <section aria-label="Qo‘shimcha mashqlar" className="grid gap-3 sm:grid-cols-3">
-          {[
-            { href: "/tutor", icon: "sparkles" as const, title: "AI Repetitor", sub: "Grammatika va rolli suhbat" },
-            { href: "/ai-essay", icon: "pen" as const, title: "AI Insho", sub: "Yozma xatolarni tekshirish" },
-            { href: "/speaking", icon: "mic" as const, title: "Sprechen", sub: "Talaffuz mashqi" },
-          ].map((extra) => (
-            <Link key={extra.href} href={extra.href} className="block">
-              <LummeoCard
-                variant="default"
-                padding="sm"
-                className="flex items-center gap-3 hover:border-[var(--lm-primary)]/40 transition-colors"
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)]">
-                  <LummeoIcon name={extra.icon} className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-bold text-[var(--lm-ink)]">
-                    {extra.title}
-                  </p>
-                  <p className="truncate text-xs text-[var(--lm-ink-muted)]">
-                    {extra.sub}
-                  </p>
-                </div>
-              </LummeoCard>
-            </Link>
-          ))}
+        <section aria-labelledby="practice-heading">
+          <div className="mb-4">
+            <h2
+              id="practice-heading"
+              className="font-display text-xl font-extrabold text-[var(--lm-ink)]"
+            >
+              Qo‘shimcha mashqlar
+            </h2>
+            <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
+              Gapirish, yozish va savollaringiz ustida ishlang.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                href: "/tutor",
+                icon: "sparkles" as const,
+                title: "AI Repetitor",
+                sub: "Grammatika va rolli suhbat",
+              },
+              {
+                href: "/ai-essay",
+                icon: "pen" as const,
+                title: "AI Insho",
+                sub: "Yozma xatolarni tekshirish",
+              },
+              {
+                href: "/speaking",
+                icon: "mic" as const,
+                title: "Sprechen",
+                sub: "Talaffuz mashqi",
+              },
+            ].map((extra) => (
+              <Link key={extra.href} href={extra.href} className="block">
+                <LummeoCard
+                  variant="default"
+                  padding="sm"
+                  className="flex items-center gap-3 hover:border-[var(--lm-primary)]/40 transition-colors"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)]">
+                    <LummeoIcon name={extra.icon} className="size-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-sm font-bold text-[var(--lm-ink)]">
+                      {extra.title}
+                    </p>
+                    <p className="truncate text-xs text-[var(--lm-ink-muted)]">
+                      {extra.sub}
+                    </p>
+                  </div>
+                </LummeoCard>
+              </Link>
+            ))}
+          </div>
         </section>
       </div>
     </Shell>

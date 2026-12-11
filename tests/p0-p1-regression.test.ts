@@ -12,14 +12,20 @@ import {
   handleEssayCheckRequest,
   resetEssayCheckCache,
 } from "@/app/api/essay/check/route";
-import { evaluateSpeakingTranscript, SPEAKING_TASKS } from "@/lib/speaking/evaluator";
+import {
+  evaluateSpeakingTranscript,
+  SPEAKING_TASKS,
+} from "@/lib/speaking/evaluator";
 import {
   buildOfflineTutorReply,
   getVerifiedStarterGrammarReply,
   sanitizeTutorGrammarReply,
 } from "@/lib/tutor/tutor-engine";
 import { buildQuizOptions } from "@/packages/gamification/distractors";
-import { prepareSearchIndex, searchPreparedIndex } from "@/packages/api-client/search-engine";
+import {
+  prepareSearchIndex,
+  searchPreparedIndex,
+} from "@/packages/api-client/search-engine";
 import { resetLlmClientState } from "@/packages/api-client/llm-client";
 
 const LENA_FLAWED =
@@ -44,7 +50,9 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
     expect(categories).toContain("V2 so‘z tartibi");
     expect(categories).toContain("Ergash gap (fe’l o‘rni)");
     expect(flawed.corrected_text).toContain("Jeden Morgen lerne ich Deutsch");
-    expect(flawed.corrected_text).toContain("weil ich in Deutschland arbeiten möchte");
+    expect(flawed.corrected_text).toContain(
+      "weil ich in Deutschland arbeiten möchte",
+    );
     expect(flawed.overall_score).toBeLessThan(90);
     expect(flawed.rubric.grammar).toBeLessThan(85);
 
@@ -59,8 +67,12 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
       grammar_tips_uz: [],
     });
     expect(reconciled.corrections.length).toBeGreaterThanOrEqual(2);
-    expect(reconciled.corrected_text).toContain("Jeden Morgen lerne ich Deutsch");
-    expect(reconciled.corrected_text).toContain("weil ich in Deutschland arbeiten möchte");
+    expect(reconciled.corrected_text).toContain(
+      "Jeden Morgen lerne ich Deutsch",
+    );
+    expect(reconciled.corrected_text).toContain(
+      "weil ich in Deutschland arbeiten möchte",
+    );
     expect(reconciled.overall_score).toBeLessThan(92);
 
     // 3. Clean control essay gets 0 fabricated errors
@@ -72,12 +84,19 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
     const badTransport = async () => "{not valid json";
     const req = new NextRequest("http://localhost/api/essay/check", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-user-id": "retry-user" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-user-id": "retry-user",
+      },
       body: JSON.stringify({ topic_id: topic.id, text: LENA_FLAWED }),
     });
     const res = await handleEssayCheckRequest(req, badTransport);
     expect(res.status).toBe(503);
-    const body = (await res.json()) as { error?: string; overall_score?: number; unavailable?: boolean };
+    const body = (await res.json()) as {
+      error?: string;
+      overall_score?: number;
+      unavailable?: boolean;
+    };
     expect(body.overall_score).toBeUndefined();
     expect(body.unavailable).toBe(true);
     expect(body.error).toContain("Hozir tekshirib bo‘lmadi");
@@ -114,9 +133,13 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
   });
 
   it("P0.3: AI Repetitor gives vetted nicht/kein explanation, guards contradictions, and keeps dokonda context + replyUz", () => {
-    const vetted = getVerifiedStarterGrammarReply("nicht va kein orasidagi farq nima?");
+    const vetted = getVerifiedStarterGrammarReply(
+      "nicht va kein orasidagi farq nima?",
+    );
     expect(vetted).toBeTruthy();
-    expect(vetted!.explanationUz.toLowerCase()).not.toContain("faqat sanaladigan");
+    expect(vetted!.explanationUz.toLowerCase()).not.toContain(
+      "faqat sanaladigan",
+    );
     expect(vetted!.replyDe).toContain("Ich habe kein Geld");
     expect(vetted!.replyDe).toContain("Das ist nicht gut");
 
@@ -126,7 +149,10 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
     );
     expect(sanitized.explanationUz).not.toContain("faqat sanaladigan");
 
-    const shopTurn1 = buildOfflineTutorReply("dokonda", "Ich möchte bitte Brot und Milch.");
+    const shopTurn1 = buildOfflineTutorReply(
+      "dokonda",
+      "Ich möchte bitte Brot und Milch.",
+    );
     expect(shopTurn1.replyDe).toBeTruthy();
     expect(shopTurn1.replyUz).toBeTruthy();
 
@@ -141,28 +167,77 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
 
   it("P1.4: Gap-fill quiz never produces 'Das das Buch' or 'Der der Apfel' duplicates", () => {
     const pool = [
-      { id: "1", lemma: "Apfel", article: "der" as const, pos: "noun", level: "A1", translationUz: "olma" },
-      { id: "2", lemma: "Buch", article: "das" as const, pos: "noun", level: "A1", translationUz: "kitob" },
-      { id: "3", lemma: "Haus", article: "das" as const, pos: "noun", level: "A1", translationUz: "uy" },
-      { id: "4", lemma: "Straße", article: "die" as const, pos: "noun", level: "A1", translationUz: "ko‘cha" },
+      {
+        id: "1",
+        lemma: "Apfel",
+        article: "der" as const,
+        pos: "noun",
+        level: "A1",
+        translationUz: "olma",
+      },
+      {
+        id: "2",
+        lemma: "Buch",
+        article: "das" as const,
+        pos: "noun",
+        level: "A1",
+        translationUz: "kitob",
+      },
+      {
+        id: "3",
+        lemma: "Haus",
+        article: "das" as const,
+        pos: "noun",
+        level: "A1",
+        translationUz: "uy",
+      },
+      {
+        id: "4",
+        lemma: "Straße",
+        article: "die" as const,
+        pos: "noun",
+        level: "A1",
+        translationUz: "ko‘cha",
+      },
     ];
 
     const optsWithArticle = buildQuizOptions(pool[1], pool, "uz_de", 7, {
       gapSentenceDe: "Das ___ liegt auf dem Tisch.",
     });
     expect(optsWithArticle.find((o) => o.isCorrect)?.label).toBe("Buch");
-    expect(optsWithArticle.every((o) => !/^(der|die|das)\s+/i.test(o.label))).toBe(true);
+    expect(
+      optsWithArticle.every((o) => !/^(der|die|das)\s+/i.test(o.label)),
+    ).toBe(true);
 
     const optsWithoutArticle = buildQuizOptions(pool[0], pool, "uz_de", 7, {
       gapSentenceDe: "___ ist rot und süß.",
     });
-    expect(optsWithoutArticle.find((o) => o.isCorrect)?.label).toBe("der Apfel");
+    expect(optsWithoutArticle.find((o) => o.isCorrect)?.label).toBe(
+      "der Apfel",
+    );
   });
 
   it("P1.5: Searching 'olma' puts der Apfel first cleanly and separates near-spelling Oma; plural Äpfel is not feminine", () => {
     const idx = prepareSearchIndex([
-      { id: "1", lemma: "Oma", article: "die", pos: "Ot (Nomen)", cefr: "A1", translationUz: "buvi", frequencyRank: 40 },
-      { id: "2", lemma: "Apfel", article: "der", pos: "Ot (Nomen)", cefr: "A1", translationUz: "olma", frequencyRank: 45, plural: "die Äpfel" },
+      {
+        id: "1",
+        lemma: "Oma",
+        article: "die",
+        pos: "Ot (Nomen)",
+        cefr: "A1",
+        translationUz: "buvi",
+        frequencyRank: 40,
+      },
+      {
+        id: "2",
+        lemma: "Apfel",
+        article: "der",
+        pos: "Ot (Nomen)",
+        cefr: "A1",
+        translationUz: "olma",
+        frequencyRank: 45,
+        plural: "die Äpfel",
+      },
     ]);
     const res = searchPreparedIndex(idx, "olma", "auto", 10);
     expect(res.results[0].lemma).toBe("Apfel");
@@ -186,14 +261,16 @@ describe("P0 & P1 Regression Suite — Lummeo Audit Fixes", () => {
     );
     expect(overlaySrc).not.toContain('"Oyna"');
     expect(overlaySrc).toContain("useDialogA11y");
-    expect(overlaySrc).toContain("document.body.style.overflow = \"hidden\"");
+    expect(overlaySrc).toContain('document.body.style.overflow = "hidden"');
 
     const cleanHomeSrc = readFileSync(
       new URL("../components/home/clean-home.tsx", import.meta.url),
       "utf8",
     );
-    expect(cleanHomeSrc).not.toContain("<Link href=\"/roadmap\">\n              <LummeoButton");
-    expect(cleanHomeSrc).toContain('placeholder="So‘z qidiring"');
+    expect(cleanHomeSrc).not.toContain(
+      '<Link href="/roadmap">\n              <LummeoButton',
+    );
+    expect(cleanHomeSrc).toContain('placeholder="Masalan: Haus yoki uy"');
 
     const runnerSrc = readFileSync(
       new URL("../components/tests/mock-station-runner.tsx", import.meta.url),

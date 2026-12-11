@@ -8,7 +8,11 @@ import { useLearning } from "./provider";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/design/icon";
 import { BrandLogo, BrandMark } from "@/components/design/brand";
-import { CommandPalette, LummeoIcon, PageTransition } from "@/components/lummeo";
+import {
+  CommandPalette,
+  LummeoIcon,
+  PageTransition,
+} from "@/components/lummeo";
 import { tashkentDay } from "@/lib/srs";
 import { currentStreak } from "@/lib/learning/progress";
 import { XP_RULES } from "@/lib/xp/config";
@@ -27,7 +31,12 @@ const navigation: {
 }[] = [
   { href: "/", label: "home", uzLabel: "Asosiy", icon: "home" },
   { href: "/search", label: "search", uzLabel: "Qidirish", icon: "search" },
-  { href: "/roadmap", label: "roadmap", uzLabel: "Yo‘l xaritasi", icon: "book" },
+  {
+    href: "/roadmap",
+    label: "roadmap",
+    uzLabel: "Yo‘l xaritasi",
+    icon: "book",
+  },
   { href: "/words", label: "dictionary", uzLabel: "So‘zlarim", icon: "cards" },
   { href: "/profile", label: "profileNav", uzLabel: "Profil", icon: "user" },
 ];
@@ -79,8 +88,7 @@ function isTabActive(href: string, path: string): boolean {
     return path.startsWith("/stats") || path === "/progress";
   if (href === "/settings")
     return path.startsWith("/settings") || path === "/profile/settings";
-  if (href === "/profile")
-    return path === "/login" || path === "/profile";
+  if (href === "/profile") return path === "/login" || path === "/profile";
   return path.startsWith(href);
 }
 
@@ -93,8 +101,16 @@ export function Shell({
 }) {
   const t = useTranslations("Learn");
   const path = usePathname();
-  const { catalog, status, events, articlePending, stale, refresh, states, now } =
-    useLearning();
+  const {
+    catalog,
+    status,
+    events,
+    articlePending,
+    stale,
+    refresh,
+    states,
+    now,
+  } = useLearning();
 
   const focus = path === "/study/session";
 
@@ -180,7 +196,8 @@ export function Shell({
         );
       }).length ?? 0;
     const computed =
-      learnedCount * XP_RULES.NEW_WORD + events.length * XP_RULES.REVIEW_CORRECT;
+      learnedCount * XP_RULES.NEW_WORD +
+      events.length * XP_RULES.REVIEW_CORRECT;
     return Math.max(computed, localRetention.totalXp);
   }, [
     catalog?.user,
@@ -301,7 +318,9 @@ export function Shell({
   }, [path]);
 
   const isHydratingSession = status === "loading" && !catalog?.user;
-  const userName = catalog?.user?.display_name || (isHydratingSession ? "Yuklanmoqda..." : "Mehmon");
+  const userName =
+    catalog?.user?.display_name ||
+    (isHydratingSession ? "Yuklanmoqda..." : "Mehmon");
 
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
@@ -379,31 +398,33 @@ export function Shell({
                 MASHQLAR VA HISOB
               </div>
 
-              {desktopExtraNavigation.map(({ href, label: text, icon, badgeDot }) => {
-                const active = isTabActive(href, path);
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    title={text}
-                    aria-label={text}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
-                      active
-                        ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
-                        : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon name={icon} className="size-5 shrink-0" />
-                      <span className="hidden lg:inline">{text}</span>
-                    </div>
-                    {badgeDot && (
-                      <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
-                    )}
-                  </Link>
-                );
-              })}
+              {desktopExtraNavigation.map(
+                ({ href, label: text, icon, badgeDot }) => {
+                  const active = isTabActive(href, path);
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      title={text}
+                      aria-label={text}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                        active
+                          ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                          : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon name={icon} className="size-5 shrink-0" />
+                        <span className="hidden lg:inline">{text}</span>
+                      </div>
+                      {badgeDot && (
+                        <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
+                      )}
+                    </Link>
+                  );
+                },
+              )}
             </nav>
           </div>
 
@@ -438,7 +459,7 @@ export function Shell({
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* TOP HEADER BAR (Mobile/Mini App Top-Left Profile + Global Badges) */}
         <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/92 pt-[var(--tma-safe-top,env(safe-area-inset-top))] backdrop-blur-md transition-colors">
-          <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1280px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
             {/* Left: Breadcrumbs on Tablet/Desktop, Top-Left Profile Pill + Mark on Mobile/Mini App */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="hidden md:flex items-center gap-2 text-sm">
@@ -463,7 +484,9 @@ export function Shell({
                   }`}
                 >
                   <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-xs font-bold text-white shadow-xs">
-                    {isHydratingSession ? "·" : userName.charAt(0).toUpperCase()}
+                    {isHydratingSession
+                      ? "·"
+                      : userName.charAt(0).toUpperCase()}
                     <span
                       aria-hidden="true"
                       className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]"
@@ -522,7 +545,9 @@ export function Shell({
               >
                 <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
                 <span>
-                  {(isHydratingSession || (hasSignedInUser && xpSummaryData === undefined)) && xp === 0
+                  {(isHydratingSession ||
+                    (hasSignedInUser && xpSummaryData === undefined)) &&
+                  xp === 0
                     ? "…"
                     : `${xp.toLocaleString()} XP`}
                 </span>
@@ -555,10 +580,10 @@ export function Shell({
 
         {/* MAIN CONTENT CONTAINER */}
         <div
-          className={`mx-auto w-full px-3.5 sm:px-6 lg:px-8 ${
+          className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
             immersive
               ? "py-4 pb-[calc(24px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] max-w-[900px]"
-              : "py-4 pb-[calc(98px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] md:py-8 md:pb-12 max-w-[1440px]"
+              : "py-4 pb-[calc(98px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] md:py-8 md:pb-12 max-w-[1280px]"
           }`}
         >
           {/* Pending merge alert */}
@@ -688,7 +713,9 @@ export function Shell({
                     </span>
                   ) : null}
                 </span>
-                <span className={`truncate ${isMock ? "font-bold tracking-wide" : ""}`}>
+                <span
+                  className={`truncate ${isMock ? "font-bold tracking-wide" : ""}`}
+                >
                   {uzLabel}
                 </span>
               </Link>
@@ -697,7 +724,10 @@ export function Shell({
         </nav>
       )}
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+      />
     </div>
   );
 }
