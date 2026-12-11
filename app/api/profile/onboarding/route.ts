@@ -75,7 +75,9 @@ export async function GET() {
     if (profileRes.error) {
       profileRes = (await admin
         .from("profiles")
-        .select("goal, cefr_level, daily_goal_minutes, reminder_time, onboarding_completed")
+        .select(
+          "goal, cefr_level, daily_goal_minutes, reminder_time, onboarding_completed",
+        )
         .eq("id", user.id)
         .maybeSingle()) as typeof profileRes;
     }
@@ -91,12 +93,15 @@ export async function GET() {
     const uRow = userRes.data;
     const onboardingCompleted = Boolean(
       uRow?.onboarding_completed_at ||
-        profile?.onboarding_completed ||
-        lpRes.data?.completed_at,
+      profile?.onboarding_completed ||
+      lpRes.data?.completed_at,
     );
     const step = Math.min(
       4,
-      Math.max(0, Number(uRow?.onboarding_step ?? profile?.onboarding_step ?? 0)),
+      Math.max(
+        0,
+        Number(uRow?.onboarding_step ?? profile?.onboarding_step ?? 0),
+      ),
     );
 
     return NextResponse.json(
@@ -252,7 +257,7 @@ export async function POST(request: Request) {
       updated_at: nowIso,
     };
 
-    let [{ error: profileErr }] = await Promise.all([
+    let [{ error: profileErr }, { error: userErr }] = await Promise.all([
       admin.from("profiles").upsert(
         {
           ...baseProfileComplete,
@@ -280,10 +285,17 @@ export async function POST(request: Request) {
         .upsert(baseProfileComplete, { onConflict: "id" });
       profileErr = legacyRes.error;
     }
+    if (userErr) {
+      const legacyRes = await admin
+        .from("users")
+        .update({ onboarding_completed_at: nowIso, last_active_at: nowIso })
+        .eq("id", user.id);
+      userErr = legacyRes.error;
+    }
 
-    if (profileErr) {
+    if (profileErr || userErr) {
       return NextResponse.json(
-        { ok: false, error: profileErr.message },
+        { ok: false, error: (profileErr ?? userErr)!.message },
         { status: 500 },
       );
     }

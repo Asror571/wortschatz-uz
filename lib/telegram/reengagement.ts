@@ -49,7 +49,9 @@ export async function sendTelegramWithRetry(options: {
           body: JSON.stringify({
             chat_id: options.chatId,
             text: options.text,
-            ...(options.replyMarkup ? { reply_markup: options.replyMarkup } : {}),
+            ...(options.replyMarkup
+              ? { reply_markup: options.replyMarkup }
+              : {}),
           }),
         },
       );
@@ -65,11 +67,23 @@ export async function sendTelegramWithRetry(options: {
       };
 
       if (res.status === 403 || errJson.error_code === 403) {
-        return { ok: false, blocked: true, errorCode: "bot_blocked_403" };
+        // Telegram returns 403 both when the user truly blocked the bot and when the
+        // bot has never exchanged a message with that chat (e.g. Mini App login without
+        // ever pressing /start). Only the former should permanently blacklist the user —
+        // the latter is recoverable once they start the bot, so don't conflate them.
+        const neverStarted = /can.?t initiate conversation/i.test(
+          errJson.description ?? "",
+        );
+        return neverStarted
+          ? { ok: false, blocked: false, errorCode: "tg_not_started_403" }
+          : { ok: false, blocked: true, errorCode: "bot_blocked_403" };
       }
 
       if (res.status === 429 && attempt < maxRetries) {
-        const waitSec = Math.min(10, Math.max(1, errJson.parameters?.retry_after ?? 2));
+        const waitSec = Math.min(
+          10,
+          Math.max(1, errJson.parameters?.retry_after ?? 2),
+        );
         await sleep(waitSec * 1000);
         continue;
       }
@@ -99,7 +113,9 @@ async function dispatchTrackedNotification(options: {
   idempotencyKey: string;
   targetPathOverride?: string;
   now?: Date;
-}): Promise<{ status: "sent" | "blocked" | "failed" | "duplicate" | "no_token" }> {
+}): Promise<{
+  status: "sent" | "blocked" | "failed" | "duplicate" | "no_token";
+}> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) return { status: "no_token" };
 
@@ -204,7 +220,9 @@ export async function sendWelcomeBotMessage(options: {
     const admin = createAdmin();
     const { data: u } = await admin
       .from("users")
-      .select("telegram_chat_id, telegram_id, notifications_enabled, bot_blocked")
+      .select(
+        "telegram_chat_id, telegram_id, notifications_enabled, bot_blocked",
+      )
       .eq("id", options.userId)
       .maybeSingle();
 
@@ -272,7 +290,9 @@ export async function runTelegramReengagementBatch(options?: {
 
   const admin = createAdmin();
   const limit = Math.min(200, Math.max(1, options?.maxBatch ?? 100));
-  const sevenDaysAgoIso = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const sevenDaysAgoIso = new Date(
+    now.getTime() - 7 * 86_400_000,
+  ).toISOString();
   const todayStr = tashkentDay(now);
 
   const { data: candidates } = await admin
@@ -288,7 +308,14 @@ export async function runTelegramReengagementBatch(options?: {
 
   const rows = candidates ?? [];
   if (!rows.length) {
-    return { ok: true, scanned: 0, sent: 0, blocked: 0, failed: 0, cappedOrSkipped: 0 };
+    return {
+      ok: true,
+      scanned: 0,
+      sent: 0,
+      blocked: 0,
+      failed: 0,
+      cappedOrSkipped: 0,
+    };
   }
 
   const userIds = rows.map((r) => r.id);
@@ -298,7 +325,10 @@ export async function runTelegramReengagementBatch(options?: {
     .in("user_id", userIds)
     .gte("sent_at", sevenDaysAgoIso);
 
-  const logsByUser = new Map<string, Array<{ type: string; sent_at: string; status: string }>>();
+  const logsByUser = new Map<
+    string,
+    Array<{ type: string; sent_at: string; status: string }>
+  >();
   for (const l of recentLogs ?? []) {
     const arr = logsByUser.get(l.user_id) ?? [];
     arr.push(l);

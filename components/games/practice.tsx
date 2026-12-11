@@ -1,6 +1,7 @@
 "use client";
-import { GameBest } from "./record";
-import { useState } from "react";
+import { GameBest, recordBest } from "./record";
+import { CarRace } from "./car-race";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useLearning } from "@/components/learning/provider";
@@ -36,7 +37,7 @@ export function PracticeHub() {
           value,
           shuffled(words),
           states,
-          value === "memory_pairs" ? 4 : 5,
+          value === "memory_pairs" ? 4 : value === "car_race" ? 8 : 5,
         ),
       ),
     );
@@ -60,14 +61,23 @@ export function PracticeHub() {
               <h1 className="mt-1 text-lg font-bold">{t(`names.${mode}`)}</h1>
             </div>
           </div>
-          <Practice
-            key={seed}
-            mode={mode}
-            typingMode={catalog?.settings.typing_mode ?? "lenient"}
-            words={deck}
-            allWords={words}
-            onBack={() => setMode(null)}
-          />
+          {mode === "car_race" ? (
+            <CarRace
+              key={seed}
+              words={deck}
+              allWords={words}
+              onBack={() => setMode(null)}
+            />
+          ) : (
+            <Practice
+              key={seed}
+              mode={mode}
+              typingMode={catalog?.settings.typing_mode ?? "lenient"}
+              words={deck}
+              allWords={words}
+              onBack={() => setMode(null)}
+            />
+          )}
         </div>
       ) : (
         <div className="space-y-8">
@@ -106,8 +116,9 @@ export function PracticeHub() {
                   Tezkor artikllar o‘yini
                 </h2>
                 <p className="max-w-xl text-xs sm:text-sm text-[var(--muted)] leading-5">
-                  So‘zning artiklini 3 soniya ichida to‘g‘ri toping! Combo to‘plang
-                  va der/die/das artikllarini adashtirmasdan yodda saqlang.
+                  So‘zning artiklini 3 soniya ichida to‘g‘ri toping! Combo
+                  to‘plang va der/die/das artikllarini adashtirmasdan yodda
+                  saqlang.
                 </p>
               </div>
 
@@ -219,8 +230,9 @@ export function PracticeHub() {
                     Yozib topish
                   </h3>
                   <p className="mt-1 text-xs text-[var(--muted)] leading-5">
-                    O‘zbekcha ma’nosi beriladi — nemischa so‘zni artikli bilan klaviaturadan
-                    to‘g‘ri yozib kiritish kerak (ä, ö, ü, ß qo‘llab-quvvatlanadi).
+                    O‘zbekcha ma’nosi beriladi — nemischa so‘zni artikli bilan
+                    klaviaturadan to‘g‘ri yozib kiritish kerak (ä, ö, ü, ß
+                    qo‘llab-quvvatlanadi).
                   </p>
                 </div>
 
@@ -253,8 +265,8 @@ export function PracticeHub() {
                     Xatolar ustaxonasi
                   </h3>
                   <p className="mt-1 text-xs text-[var(--muted)] leading-5">
-                    Avvalgi dars va o‘yinlarda xato qilingan so‘zlarni qayta ishlab,
-                    xotirada 100% mustahkamlash navbati.
+                    Avvalgi dars va o‘yinlarda xato qilingan so‘zlarni qayta
+                    ishlab, xotirada 100% mustahkamlash navbati.
                   </p>
                 </div>
 
@@ -263,6 +275,40 @@ export function PracticeHub() {
                   <button
                     type="button"
                     onClick={() => start("mistake_recall")}
+                    className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
+                  >
+                    <span>Boshlash</span>
+                    <Icon name="arrow" className="size-3.5" />
+                  </button>
+                </div>
+              </article>
+
+              {/* Game 5: Mashina poygasi */}
+              <article className="card-3d card-3d-interactive flex flex-col justify-between p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600 text-xl shadow-xs">
+                      🚗
+                    </span>
+                    <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-black text-sky-600">
+                      Tezkor reja
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-black text-[var(--text)]">
+                    Mashina poygasi
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--muted)] leading-5">
+                    Vaqt tugashidan oldin to‘g‘ri nemischa so‘zni tanlang —
+                    mashinangiz tezlashsin, xato yoki kechikish uni to‘xtatadi.
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <GameBest mode="car_race" />
+                  <button
+                    type="button"
+                    onClick={() => start("car_race")}
                     className="btn-3d btn-3d-primary w-full min-h-[46px] text-xs font-black text-white shadow-[0_3px_0_var(--primary-edge)] flex items-center justify-center gap-2"
                   >
                     <span>Boshlash</span>
@@ -287,8 +333,12 @@ export function PracticeHub() {
                   <Icon name="headphones" className="size-5" />
                 </span>
                 <div>
-                  <h4 className="text-xs font-black text-[var(--text)]">Tinglab tushunish</h4>
-                  <p className="text-[11px] text-[var(--muted)]">Hören mashqlari</p>
+                  <h4 className="text-xs font-black text-[var(--text)]">
+                    Tinglab tushunish
+                  </h4>
+                  <p className="text-[11px] text-[var(--muted)]">
+                    Hören mashqlari
+                  </p>
                 </div>
               </Link>
 
@@ -300,8 +350,12 @@ export function PracticeHub() {
                   <Icon name="spark" className="size-5" />
                 </span>
                 <div>
-                  <h4 className="text-xs font-black text-[var(--text)]">Klassik viktorina</h4>
-                  <p className="text-[11px] text-[var(--muted)]">4 ta variantli test</p>
+                  <h4 className="text-xs font-black text-[var(--text)]">
+                    Klassik viktorina
+                  </h4>
+                  <p className="text-[11px] text-[var(--muted)]">
+                    4 ta variantli test
+                  </p>
                 </div>
               </Link>
 
@@ -313,8 +367,12 @@ export function PracticeHub() {
                   <Icon name="crown" className="size-5" />
                 </span>
                 <div>
-                  <h4 className="text-xs font-black text-[var(--text)]">Mock Imtihonlar</h4>
-                  <p className="text-[11px] text-[var(--muted)]">Goethe / ÖSD / telc</p>
+                  <h4 className="text-xs font-black text-[var(--text)]">
+                    Mock Imtihonlar
+                  </h4>
+                  <p className="text-[11px] text-[var(--muted)]">
+                    Goethe / ÖSD / telc
+                  </p>
                 </div>
               </Link>
             </div>
@@ -353,11 +411,25 @@ function Practice({
   const [solved, setSolved] = useState<string[]>([]);
   const [pairTries, setPairTries] = useState(0);
   const [mismatch, setMismatch] = useState(false);
+  const { catalog } = useLearning();
   const word = words[index];
   const complete =
     mode === "memory_pairs"
       ? solved.length === words.length
       : index >= words.length;
+  const recorded = useRef(false);
+  useEffect(() => {
+    if (!complete || recorded.current || words.length === 0) return;
+    recorded.current = true;
+    recordBest(
+      catalog?.user?.id ?? "guest",
+      mode,
+      mode === "memory_pairs"
+        ? solved.length
+        : results.filter((r) => r.correct).length,
+      mode === "memory_pairs" ? words.length : results.length,
+    );
+  }, [complete, catalog?.user?.id, mode, solved.length, results, words.length]);
   function answer(value: string) {
     if (!word || feedback) return;
     const result = checkTyping(value, word, typingMode);

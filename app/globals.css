@@ -5,42 +5,42 @@
 @import "./design-system.css";
 :root,
 [data-theme="light"] {
-  --primary: #4338CA;
-  --primary-edge: #2A2490;
-  --primary-highlight: #7C76F0;
-  --accent: #F59E0B;
-  --accent-edge: #B45309;
-  --brand-sparkle: #FFE29A;
-  --success: #22C55E;
-  --success-edge: #15803D;
-  --danger: #F43F5E;
-  --danger-edge: #BE123C;
-  --der: #3B82F6;
-  --der-edge: #1D4ED8;
-  --die: #F43F5E;
-  --die-edge: #BE123C;
-  --das: #22C55E;
-  --das-edge: #15803D;
-  --bg: #F8F8FD;
-  --card: #FFFFFF;
-  --text: #17153B;
-  --muted: #4A4770;
-  --line: #E5E3F3;
-  --line-strong: #D2CDED;
-  --soft: #F3F2FF;
-  --track: #E8E5F8;
-  --indigo: #4338CA;
-  --indigo-soft: #F3F2FF;
-  --hero: #17153B;
-  --hero-border: #D2CDED;
-  --amber-soft: #FFF4DE;
+  --primary: #4338ca;
+  --primary-edge: #2a2490;
+  --primary-highlight: #7c76f0;
+  --accent: #f59e0b;
+  --accent-edge: #b45309;
+  --brand-sparkle: #ffe29a;
+  --success: #22c55e;
+  --success-edge: #15803d;
+  --danger: #f43f5e;
+  --danger-edge: #be123c;
+  --der: #3b82f6;
+  --der-edge: #1d4ed8;
+  --die: #f43f5e;
+  --die-edge: #be123c;
+  --das: #22c55e;
+  --das-edge: #15803d;
+  --bg: #f8f8fd;
+  --card: #ffffff;
+  --text: #17153b;
+  --muted: #4a4770;
+  --line: #e5e3f3;
+  --line-strong: #d2cded;
+  --soft: #f3f2ff;
+  --track: #e8e5f8;
+  --indigo: #4338ca;
+  --indigo-soft: #f3f2ff;
+  --hero: #17153b;
+  --hero-border: #d2cded;
+  --amber-soft: #fff4de;
   --amber-text: #875007;
   --radius: 16px;
 
   --background: var(--bg);
   --foreground: var(--text);
-  --primary-hover: #2A2490;
-  --primary-foreground: #FFFFFF;
+  --primary-hover: #2a2490;
+  --primary-foreground: #ffffff;
   --border: var(--line);
   --surface-blue: var(--indigo-soft);
   --accent-blue: var(--indigo-soft);
@@ -60,37 +60,38 @@
   --shadow-card: 0 2px 0 rgba(23, 21, 59, 0.02);
 }
 
-[data-theme="dark"], :root[data-theme="dark"] {
-  --bg: #100F26;
-  --card: #1C1A3D;
-  --text: #F3F2FF;
-  --muted: #BFBCDB;
+[data-theme="dark"],
+:root[data-theme="dark"] {
+  --bg: #100f26;
+  --card: #1c1a3d;
+  --text: #f3f2ff;
+  --muted: #bfbcdb;
   --line: #333057;
-  --line-strong: #4D477A;
+  --line-strong: #4d477a;
   --soft: #252247;
   --track: #343057;
-  --indigo: #B9B1FF;
-  --indigo-soft: #27224F;
-  --hero: #27224F;
-  --hero-border: #4D477A;
-  --amber-soft: #3F2D16;
-  --amber-text: #FFD18A;
+  --indigo: #b9b1ff;
+  --indigo-soft: #27224f;
+  --hero: #27224f;
+  --hero-border: #4d477a;
+  --amber-soft: #3f2d16;
+  --amber-text: #ffd18a;
   --background: var(--bg);
   --foreground: var(--text);
   --border: var(--line);
   --surface-blue: var(--indigo-soft);
-  --primary: #4338CA;
-  --primary-edge: #2A2490;
-  --primary-highlight: #7C76F0;
-  --primary-hover: #5348E0;
-  --accent: #F59E0B;
-  --accent-edge: #B45309;
-  --der: #60A5FA;
-  --der-edge: #2563EB;
-  --die: #FB7185;
-  --die-edge: #E11D48;
-  --das: #4ADE80;
-  --das-edge: #16A34A;
+  --primary: #4338ca;
+  --primary-edge: #2a2490;
+  --primary-highlight: #7c76f0;
+  --primary-hover: #5348e0;
+  --accent: #f59e0b;
+  --accent-edge: #b45309;
+  --der: #60a5fa;
+  --der-edge: #2563eb;
+  --die: #fb7185;
+  --die-edge: #e11d48;
+  --das: #4ade80;
+  --das-edge: #16a34a;
 }
 @theme inline {
   --font-display: var(--font-display), "Outfit", sans-serif;
@@ -530,7 +531,10 @@ summary {
   background-size: 200% 100%;
 }
 .interactive-card {
-  transition: transform var(--ds-motion, 180ms) var(--ds-ease, ease), box-shadow var(--ds-motion, 180ms) var(--ds-ease, ease), border-color var(--ds-motion, 180ms);
+  transition:
+    transform var(--ds-motion, 180ms) var(--ds-ease, ease),
+    box-shadow var(--ds-motion, 180ms) var(--ds-ease, ease),
+    border-color var(--ds-motion, 180ms);
 }
 .interactive-card:hover {
   transform: translateY(-2px);
@@ -546,12 +550,35 @@ summary {
   font-variant-numeric: tabular-nums;
 }
 @keyframes wave-bar {
-  0%, 100% { height: 6px; }
-  50% { height: 18px; }
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 18px;
+  }
 }
-.wave-anim-1 { animation: wave-bar 0.8s ease-in-out infinite; }
-.wave-anim-2 { animation: wave-bar 0.8s ease-in-out 0.2s infinite; }
-.wave-anim-3 { animation: wave-bar 0.8s ease-in-out 0.4s infinite; }
+.wave-anim-1 {
+  animation: wave-bar 0.8s ease-in-out infinite;
+}
+.wave-anim-2 {
+  animation: wave-bar 0.8s ease-in-out 0.2s infinite;
+}
+.wave-anim-3 {
+  animation: wave-bar 0.8s ease-in-out 0.4s infinite;
+}
+@keyframes car-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.car-timer-fill {
+  transform-origin: left;
+  animation: car-timer linear forwards;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .flash-reveal,
@@ -585,7 +612,10 @@ summary {
   cursor: pointer;
   user-select: none;
   text-decoration: none;
-  transition: transform 100ms ease-out, box-shadow 100ms ease-out, filter 100ms ease-out;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    filter 100ms ease-out;
   box-sizing: border-box;
 }
 
@@ -693,7 +723,7 @@ summary {
 
 .btn-3d:disabled {
   opacity: 0.5;
-  box-shadow: 0 4px 0 #CBD5E1;
+  box-shadow: 0 4px 0 #cbd5e1;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -707,22 +737,25 @@ summary {
   border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 4px 0 var(--border);
-  transition: transform 120ms ease-out, box-shadow 120ms ease-out, border-color 120ms ease-out;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    border-color 120ms ease-out;
 }
 .card-3d-banner {
-  background: linear-gradient(135deg, #3730A3 0%, #1E1B4B 100%) !important;
-  color: #FFFFFF !important;
-  border-color: #312E81 !important;
-  box-shadow: 0 4px 0 #1E1B4B !important;
+  background: linear-gradient(135deg, #3730a3 0%, #1e1b4b 100%) !important;
+  color: #ffffff !important;
+  border-color: #312e81 !important;
+  box-shadow: 0 4px 0 #1e1b4b !important;
 }
 .card-3d-banner * {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 .card-3d-banner p {
   color: rgba(255, 255, 255, 0.85) !important;
 }
 .card-3d-banner .banner-cta {
-  color: #FBBF24 !important;
+  color: #fbbf24 !important;
 }
 .card-3d-interactive:hover {
   transform: translateY(-3px);
@@ -741,7 +774,11 @@ summary {
   border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: 0 4px 0 var(--border);
-  transition: transform 100ms ease-out, box-shadow 100ms ease-out, border-color 100ms ease-out, background-color 100ms;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    border-color 100ms ease-out,
+    background-color 100ms;
   cursor: pointer;
   user-select: none;
 }
@@ -773,9 +810,18 @@ summary {
   animation: shake 0.3s ease-in-out;
 }
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-5px); }
-  40%, 80% { transform: translateX(5px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
 }
 
 /* 3D Flashcard Flip utilities */

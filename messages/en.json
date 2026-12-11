@@ -485,23 +485,29 @@
       "picture_recall": "Picture to word",
       "memory_pairs": "Memory pairs",
       "word_builder": "Word Master",
-      "mistake_recall": "Error workshop"
+      "mistake_recall": "Error workshop",
+      "car_race": "Car race"
     },
     "instructions": {
       "picture_choice": "Choose the German word that matches the picture from among the four answers.",
       "picture_recall": "Look at the picture and write the word with its article. If it is difficult, open Uzbek help.",
       "memory_pairs": "Open closed cards. Match the picture and the corresponding German word.",
       "word_builder": "Make a German word from mixed letters. The article of nouns is also part of the word.",
-      "mistake_recall": "Remember the words you missed before by writing them in German."
+      "mistake_recall": "Remember the words you missed before by writing them in German.",
+      "car_race": "Pick the correct German word before time runs out — your car speeds up."
     },
     "benefits": {
       "picture_choice": "You recognize the connection between image, meaning and German form. This is initial help, not yet independent recall.",
       "picture_recall": "You recall words and articles from memory without looking at ready-made answers.",
       "memory_pairs": "You repeatedly check the relationship between the picture and the word. Knowing the location of the cards is not the same as knowing the word.",
       "word_builder": "You pay attention to the order and spelling of the letters in the word. Then it is important to try writing without letters.",
-      "mistake_recall": "You spend time on more difficult words and review the correct form."
+      "mistake_recall": "You spend time on more difficult words and review the correct form.",
+      "car_race": "You practice fast decision-making: see the word, instantly pick the right translation."
     },
     "needImages": "There are not enough picture words for this game. Please try again after the dictionary is loaded.",
+    "carNoWords": "There are not enough words for this race. Choose another exercise.",
+    "carChoose": "Pick the right word for your car!",
+    "carTimeLabel": "Time left",
     "noMistakes": "There are no error messages yet. Do a simple workout first.",
     "articleTitle": "Article workshop",
     "articleDetail": "der ■, die ▲, das ●. Color memory, extra detective, three baskets and optional Sprint.",

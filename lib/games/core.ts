@@ -8,6 +8,7 @@ export const practiceModes = [
   "memory_pairs",
   "word_builder",
   "mistake_recall",
+  "car_race",
 ] as const;
 export type PracticeMode = (typeof practiceModes)[number];
 export type PairCard = { id: string; wordId: string; face: "picture" | "word" };
@@ -71,6 +72,26 @@ export function pictureOptions(
         answer = answerKey(german(candidate));
       if (!image || images.has(image) || answers.has(answer)) return false;
       images.add(image);
+      answers.add(answer);
+      return true;
+    })
+    .slice(0, 3);
+  return distractors.length === 3
+    ? shuffled([word, ...distractors], random)
+    : [];
+}
+
+/** Text-only multiple-choice options for car_race: no picture required, just distinct German forms. */
+export function wordOptions(
+  word: Word,
+  pool: readonly Word[],
+  random: () => number = Math.random,
+): Word[] {
+  const answers = new Set([answerKey(german(word))]);
+  const distractors = shuffled(pool, random)
+    .filter((candidate) => {
+      const answer = answerKey(german(candidate));
+      if (candidate.id === word.id || answers.has(answer)) return false;
       answers.add(answer);
       return true;
     })

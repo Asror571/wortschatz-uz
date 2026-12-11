@@ -485,23 +485,29 @@
       "picture_recall": "Rasmdan so‘zga",
       "memory_pairs": "Xotira juftliklari",
       "word_builder": "So‘z ustasi",
-      "mistake_recall": "Xatolar ustaxonasi"
+      "mistake_recall": "Xatolar ustaxonasi",
+      "car_race": "Mashina poygasi"
     },
     "instructions": {
       "picture_choice": "Rasmga mos nemischa so‘zni to‘rtta javob orasidan tanlang.",
       "picture_recall": "Rasmga qarab, so‘zni artikli bilan yozing. Qiyin bo‘lsa o‘zbekcha yordamni oching.",
       "memory_pairs": "Yopiq kartalarni oching. Rasm va unga mos nemischa so‘zni juftlang.",
       "word_builder": "Aralash harflardan nemischa so‘z tuzing. Otlarning artikli ham so‘zning bir qismi.",
-      "mistake_recall": "Oldin adashgan so‘zlaringizni nemischa yozib qayta eslang."
+      "mistake_recall": "Oldin adashgan so‘zlaringizni nemischa yozib qayta eslang.",
+      "car_race": "Vaqt tugashidan oldin to‘g‘ri nemischa so‘zni tanlang — mashinangiz tezlashsin."
     },
     "benefits": {
       "picture_choice": "Rasm, ma’no va nemischa shakl orasidagi bog‘lanishni taniysiz. Bu boshlang‘ich yordam, hali mustaqil eslash emas.",
       "picture_recall": "Tayyor javoblarni ko‘rmasdan, so‘z va artiklni xotiradan chaqirasiz.",
       "memory_pairs": "Rasm bilan so‘zning o‘zaro aloqasini qayta-qayta tekshirasiz. Kartalarning joyini bilish so‘zni bilish bilan teng emas.",
       "word_builder": "So‘zdagi harflar tartibi va yozilishiga e’tibor berasiz. Keyin harflarsiz yozib ko‘rish muhim.",
-      "mistake_recall": "Ko‘proq qiyinchilik tug‘dirgan so‘zlarga vaqt ajratasiz va to‘g‘ri shaklini ko‘rib chiqasiz."
+      "mistake_recall": "Ko‘proq qiyinchilik tug‘dirgan so‘zlarga vaqt ajratasiz va to‘g‘ri shaklini ko‘rib chiqasiz.",
+      "car_race": "Tezkor qaror qabul qilishni mashq qilasiz: so‘zni ko‘rib, zudlik bilan to‘g‘ri tarjimani tanlaysiz."
     },
     "needImages": "Bu o‘yin uchun yetarli rasmli so‘z yo‘q. Lug‘at yuklangach yana urinib ko‘ring.",
+    "carNoWords": "Bu poyga uchun yetarli so‘z yo‘q. Boshqa mashqni tanlang.",
+    "carChoose": "Mashinangiz uchun to‘g‘ri so‘zni tanlang!",
+    "carTimeLabel": "Qolgan vaqt",
     "noMistakes": "Hozircha xato qayd etilgan so‘z yo‘q. Avval oddiy mashg‘ulotni bajaring.",
     "articleTitle": "Artikl ustaxonasi",
     "articleDetail": "der ■, die ▲, das ●. Rang xotirasi, qo‘shimcha detektivi, uchta savat va ixtiyoriy Sprint.",
