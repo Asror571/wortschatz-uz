@@ -25,7 +25,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 30,
     targetMaxWords: 50,
-    hintWords: ["Ich heiße", "Ich komme aus", "Ich wohne in", "Deutsch lernen", "Viele Grüße"],
+    hintWords: [
+      "Ich heiße",
+      "Ich komme aus",
+      "Ich wohne in",
+      "Deutsch lernen",
+      "Viele Grüße",
+    ],
     sampleAnswerDe:
       "Hallo! Ich heiße Timur und ich komme aus Usbekistan. Ich wohne in Taschkent mit meiner Familie. Ich lerne jeden Tag Deutsch, weil ich in Deutschland studieren möchte. Viele Grüße, Timur.",
   },
@@ -41,7 +47,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 30,
     targetMaxWords: 50,
-    hintWords: ["Liebe Anna", "am Samstag", "um 18 Uhr", "bei mir zu Hause", "mitbringen"],
+    hintWords: [
+      "Liebe Anna",
+      "am Samstag",
+      "um 18 Uhr",
+      "bei mir zu Hause",
+      "mitbringen",
+    ],
     sampleAnswerDe:
       "Liebe Anna, ich lade dich zu meiner Geburtstagsparty ein. Die Party ist am Samstag um 18 Uhr bei mir zu Hause. Kannst du bitte etwas Musik mitbringen? Ich freue mich auf dich!",
   },
@@ -57,7 +69,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 50,
     targetMaxWords: 80,
-    hintWords: ["letzten Sommer", "bin gefahren", "das Wetter war", "habe besucht", "es hat mir gefallen"],
+    hintWords: [
+      "letzten Sommer",
+      "bin gefahren",
+      "das Wetter war",
+      "habe besucht",
+      "es hat mir gefallen",
+    ],
     sampleAnswerDe:
       "Hallo Lukas, letzten Sommer bin ich nach Samarkand gefahren. Das Wetter war sehr warm und sonnig. Ich habe viele alte Gebäude besucht und leckeres Essen gegessen. Der Urlaub hat mir sehr gut gefallen!",
   },
@@ -73,7 +91,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 50,
     targetMaxWords: 80,
-    hintWords: ["Sehr geehrte Frau", "leider kann ich nicht", "weil ich", "Hausaufgaben", "Mit freundlichen Grüßen"],
+    hintWords: [
+      "Sehr geehrte Frau",
+      "leider kann ich nicht",
+      "weil ich",
+      "Hausaufgaben",
+      "Mit freundlichen Grüßen",
+    ],
     sampleAnswerDe:
       "Sehr geehrte Frau Weber, leider kann ich morgen nicht zum Kurs kommen, weil ich einen wichtigen Arzttermin habe. Könnten Sie mir bitte die Hausaufgaben schicken? Vielen Dank und mit freundlichen Grüßen, Madina.",
   },
@@ -89,7 +113,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 80,
     targetMaxWords: 120,
-    hintWords: ["Meiner Meinung nach", "Einerseits", "andererseits", "spart man Zeit", "Zusammenfassend"],
+    hintWords: [
+      "Meiner Meinung nach",
+      "Einerseits",
+      "andererseits",
+      "spart man Zeit",
+      "Zusammenfassend",
+    ],
     sampleAnswerDe:
       "Meiner Meinung nach hat Homeoffice viele Vorteile. Einerseits spart man jeden Tag viel Zeit, weil man nicht zur Arbeit fahren muss. Andererseits fehlt manchmal der persönliche Kontakt zu den Kollegen. Ich arbeite am liebsten zweimal pro Woche im Büro und dreimal zu Hause. Zusammenfassend finde ich eine flexible Lösung am besten.",
   },
@@ -105,7 +135,13 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 20,
     targetMinWords: 80,
     targetMaxWords: 120,
-    hintWords: ["Sehr geehrte Damen und Herren", "ich möchte vorschlagen", "außerdem", "wäre es sinnvoll", "Mit freundlichen Grüßen"],
+    hintWords: [
+      "Sehr geehrte Damen und Herren",
+      "ich möchte vorschlagen",
+      "außerdem",
+      "wäre es sinnvoll",
+      "Mit freundlichen Grüßen",
+    ],
     sampleAnswerDe:
       "Sehr geehrte Damen und Herren, ich fahre täglich mit dem Fahrrad zur Arbeit, aber leider gibt es in unserer Stadt zu wenige sichere Fahrradwege. Ich möchte vorschlagen, im Zentrum neue Radwege zu bauen. Außerdem wäre es sinnvoll, mehr Fahrradparkplätze am Bahnhof einzurichten. Mit freundlichen Grüßen, Jasur.",
   },
@@ -121,9 +157,37 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     minChars: 30,
     targetMinWords: 110,
     targetMaxWords: 160,
-    hintWords: ["Einerseits", "andererseits", "Darüber hinaus", "Meines Erachtens", "Zusammenfassend lässt sich sagen"],
+    hintWords: [
+      "Einerseits",
+      "andererseits",
+      "Darüber hinaus",
+      "Meines Erachtens",
+      "Zusammenfassend lässt sich sagen",
+    ],
     sampleAnswerDe:
       "Digitale Lernplattformen gewinnen im modernen Sprachunterricht immer mehr an Bedeutung. Einerseits ermöglichen sie flexibles und individuelles Lernen unabhängig vom Wohnort. Darüber hinaus erhalten Lernende sofortiges Feedback zu ihren Übungen. Andererseits besteht das Risiko, dass die mündliche Kommunikation in der Gruppe zu kurz kommt. Meines Erachtens ist eine Kombination aus digitalem Training und echten Gesprächen am effektivsten.",
+  },
+  {
+    id: "b2-task2-verkehrsgebuehren",
+    level: "B2",
+    taskType: "Task 2",
+    titleUz: "Transport tariflari oshishi — rasmiy shikoyat xati",
+    promptDe:
+      "Die Verkehrsbetriebe Ihrer Stadt haben die Fahrpreise stark erhöht. Schreiben Sie einen formellen Beschwerdebrief: Beschreiben Sie das Problem, erläutern Sie die Konsequenzen für die Bürger und schlagen Sie konkrete Alternativen vor.",
+    promptUz:
+      "Shahringizdagi transport kompaniyasi chipta narxlarini keskin oshirdi. Rasmiy shikoyat xati yozing: muammoni tasvirlang, bu fuqarolarga qanday ta’sir qilishini tushuntiring va aniq muqobil takliflar bering.",
+    minChars: 30,
+    targetMinWords: 110,
+    targetMaxWords: 160,
+    hintWords: [
+      "Sehr geehrte Damen und Herren",
+      "Ich wende mich an Sie",
+      "Diese Erhöhung führt dazu, dass",
+      "Aus diesem Grund schlage ich vor",
+      "Mit freundlichen Grüßen",
+    ],
+    sampleAnswerDe:
+      "Sehr geehrte Damen und Herren, ich wende mich an Sie, weil die Fahrpreise im öffentlichen Nahverkehr seit letztem Monat erheblich gestiegen sind. Diese Erhöhung führt dazu, dass viele Pendler, besonders Studierende und Rentner, finanziell stark belastet werden. Aus diesem Grund schlage ich vor, vergünstigte Monatstickets für einkommensschwache Gruppen einzuführen und die Preiserhöhung schrittweise statt sofort umzusetzen. Ich hoffe, dass Sie meine Vorschläge berücksichtigen. Mit freundlichen Grüßen, Dilnoza.",
   },
 ];
 
