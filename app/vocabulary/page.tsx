@@ -1,5 +1,5 @@
-import { LugatHub } from "@/components/vocabulary/lugat-hub";
+import { redirect } from "next/navigation";
 
 export default function VocabularyPage() {
-  return <LugatHub />;
+  redirect("/words");
 }
