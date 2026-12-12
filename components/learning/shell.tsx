@@ -388,7 +388,7 @@ export function Shell({
                     </div>
 
                     {badgeDot && (
-                      <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
+                      <span className="hidden lg:inline-block size-2 rounded-full bg-[var(--lm-amber)]" />
                     )}
                   </Link>
                 );
@@ -419,7 +419,7 @@ export function Shell({
                         <span className="hidden lg:inline">{text}</span>
                       </div>
                       {badgeDot && (
-                        <span className="hidden lg:inline-block size-2 rounded-full bg-[#F59E0B]" />
+                        <span className="hidden lg:inline-block size-2 rounded-full bg-[var(--lm-amber)]" />
                       )}
                     </Link>
                   );
@@ -435,7 +435,7 @@ export function Shell({
               title={userName}
               className="flex min-h-11 items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
             >
-              <div className="size-10 rounded-full bg-[#4F46E5] text-white flex items-center justify-center text-sm font-black shrink-0">
+              <div className="size-10 rounded-full bg-[var(--lm-primary)] text-white flex items-center justify-center text-sm font-black shrink-0">
                 {userName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden lg:block min-w-0 flex-1">
@@ -479,17 +479,17 @@ export function Shell({
                   aria-label={`Profil: ${userName}`}
                   className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border pl-1 pr-2.5 py-1 shadow-xs transition-all active:scale-95 ${
                     isTabActive("/profile", path)
-                      ? "border-[#4338CA] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                      : "border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:border-[#4338CA]/50"
+                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                      : "border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--lm-primary)]/50"
                   }`}
                 >
-                  <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-xs font-bold text-white shadow-xs">
+                  <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--lm-primary)] to-[var(--lm-primary-hover)] text-xs font-bold text-white shadow-xs">
                     {isHydratingSession
                       ? "·"
                       : userName.charAt(0).toUpperCase()}
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]"
+                      className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[var(--lm-amber)] ring-2 ring-[var(--card)]"
                     />
                   </span>
                   <span className="max-w-[76px] truncate text-xs font-semibold">
@@ -518,7 +518,7 @@ export function Shell({
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 aria-label="Tezkor qidiruv (Ctrl+K)"
-                className="hidden md:inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-semibold text-[var(--muted)] hover:border-[#4F46E5] hover:text-[var(--text)] transition-colors cursor-pointer"
+                className="hidden md:inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 text-xs font-semibold text-[var(--muted)] hover:border-[var(--lm-primary)] hover:text-[var(--text)] transition-colors cursor-pointer"
               >
                 <Icon name="search" className="size-4 shrink-0" />
                 <span className="whitespace-nowrap">Qidirish...</span>
@@ -532,7 +532,10 @@ export function Shell({
                 href="/stats"
                 className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full bg-[var(--amber-soft)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--amber-text)] tabular-nums hover:opacity-90 transition-opacity"
               >
-                <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
+                <LummeoIcon
+                  name="flame"
+                  className="size-3.5 text-[var(--lm-amber)]"
+                />
                 <span>
                   {isHydratingSession && streak === 0 ? "…" : `${streak} kun`}
                 </span>
@@ -543,7 +546,10 @@ export function Shell({
                 href="/stats"
                 className="flex min-h-[38px] sm:min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-[var(--text)] tabular-nums shadow-xs hover:border-primary/40 transition-colors"
               >
-                <LummeoIcon name="bolt" className="size-3.5 text-[#F59E0B]" />
+                <LummeoIcon
+                  name="bolt"
+                  className="size-3.5 text-[var(--lm-amber)]"
+                />
                 <span>
                   {(isHydratingSession ||
                     (hasSignedInUser && xpSummaryData === undefined)) &&
@@ -558,7 +564,7 @@ export function Shell({
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Rejimni o‘zgartirish (Light / Dark)"
-                className="btn-press flex size-10 sm:size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[#4338CA] transition-colors"
+                className="btn-press flex size-10 sm:size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--lm-primary)] transition-colors"
               >
                 <Icon
                   name={theme === "dark" ? "sun" : "moon"}
@@ -570,7 +576,7 @@ export function Shell({
               <Link
                 href="/profile"
                 aria-label={userName}
-                className="hidden md:flex lg:hidden size-11 items-center justify-center rounded-full bg-[#4338CA] text-white font-bold text-sm shadow-xs"
+                className="hidden md:flex lg:hidden size-11 items-center justify-center rounded-full bg-[var(--lm-primary)] text-white font-bold text-sm shadow-xs"
               >
                 {userName.charAt(0).toUpperCase()}
               </Link>
@@ -602,7 +608,7 @@ export function Shell({
           {catalog?.internal_pilot ? (
             <details className="mb-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-blue)]/60 px-4 py-1 text-xs text-[var(--text)] transition-colors">
               <summary className="flex items-center gap-2 font-semibold">
-                <span className="size-2 rounded-full bg-[#F59E0B]" />
+                <span className="size-2 rounded-full bg-[var(--lm-amber)]" />
                 <span>{t("pilotLabel")}</span>
                 <span className="ml-auto text-[11px] text-[var(--muted)]">
                   {t("details")}
@@ -687,8 +693,8 @@ export function Shell({
                 className={`flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-1.5 text-[10px] sm:text-[11px] font-semibold active:scale-95 transition-all duration-150 ${
                   active
                     ? isMock
-                      ? "bg-gradient-to-br from-[#4338CA] to-[#5B52EE] text-white shadow-md ring-1 ring-[#7C76F0]/40"
-                      : "bg-[#4F46E5] text-white shadow-sm"
+                      ? "bg-gradient-to-br from-[var(--lm-primary)] to-[var(--lm-primary-hover)] text-white shadow-md ring-1 ring-[var(--lm-primary-hover)]/40"
+                      : "bg-[var(--lm-primary)] text-white shadow-sm"
                     : isMock
                       ? "text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]/60"
                       : "text-[var(--muted)] hover:text-[var(--text)]"
@@ -702,12 +708,12 @@ export function Shell({
                     }`}
                   />
                   {badgeDot && !active && (
-                    <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[#F59E0B] ring-2 ring-[var(--card)]" />
+                    <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-[var(--lm-amber)] ring-2 ring-[var(--card)]" />
                   )}
                   {href === "/" && due > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#17153B]"
+                      className="absolute -top-1.5 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[var(--lm-amber)] px-1 text-[10px] font-bold text-[var(--lm-on-amber)]"
                     >
                       {due > 99 ? "99+" : due}
                     </span>

@@ -5,11 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import {
-  Badge,
   LumiMascot,
   LummeoCard,
   LummeoIcon,
-  ProgressBar,
+  ProgressRing,
   SearchField,
 } from "@/components/lummeo";
 import { useLearning } from "@/components/learning/provider";
@@ -89,44 +88,58 @@ export function CleanHome() {
           className="flex flex-wrap gap-3"
         >
           {levelInfo ? (
-            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-2.5">
-              <Badge tone="indigo">Daraja {levelInfo.level}</Badge>
+            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-[var(--lm-radius-xl)] border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-3 shadow-[var(--lm-shadow-card)]">
+              <ProgressRing
+                value={levelInfo.percent}
+                tone="primary"
+                size={48}
+                strokeWidth={5}
+                label={`Daraja ${levelInfo.level} jarayoni`}
+              >
+                <span className="text-xs font-extrabold text-[var(--lm-primary)]">
+                  {levelInfo.level}
+                </span>
+              </ProgressRing>
               <div className="min-w-0 flex-1">
-                <ProgressBar
-                  value={levelInfo.percent}
-                  tone="primary"
-                  label={`Daraja ${levelInfo.level} jarayoni`}
-                />
+                <p className="text-sm font-bold text-[var(--lm-ink)]">
+                  Daraja {levelInfo.level}
+                </p>
+                <p className="text-xs font-semibold text-[var(--lm-ink-secondary)]">
+                  {levelInfo.remainingXp} XP qoldi
+                </p>
               </div>
-              <span className="shrink-0 text-xs font-semibold text-[var(--lm-ink-secondary)]">
-                {levelInfo.remainingXp} XP qoldi
-              </span>
             </div>
           ) : null}
           {catalog ? (
-            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-2.5">
-              <LummeoIcon
-                name="target"
-                className="size-4 shrink-0 text-[var(--lm-amber-edge)]"
-              />
-              <div className="min-w-0 flex-1">
-                <ProgressBar
-                  value={Math.min(
-                    100,
-                    Math.round(
-                      (daily.new_words /
-                        Math.max(1, catalog.settings.daily_goal)) *
-                        100,
-                    ),
-                  )}
-                  tone="amber"
-                  label="Bugungi maqsad"
+            <div className="flex min-w-[220px] flex-1 items-center gap-3 rounded-[var(--lm-radius-xl)] border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-3 shadow-[var(--lm-shadow-card)]">
+              <ProgressRing
+                value={Math.min(
+                  100,
+                  Math.round(
+                    (daily.new_words /
+                      Math.max(1, catalog.settings.daily_goal)) *
+                      100,
+                  ),
+                )}
+                tone="amber"
+                size={48}
+                strokeWidth={5}
+                label="Bugungi maqsad"
+              >
+                <LummeoIcon
+                  name="target"
+                  className="size-4 shrink-0 text-[var(--lm-amber-edge)]"
                 />
+              </ProgressRing>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-[var(--lm-ink)]">
+                  Bugungi maqsad
+                </p>
+                <p className="text-xs font-semibold text-[var(--lm-ink-secondary)]">
+                  {Math.min(daily.new_words, catalog.settings.daily_goal)}/
+                  {catalog.settings.daily_goal}
+                </p>
               </div>
-              <span className="shrink-0 text-xs font-semibold text-[var(--lm-ink-secondary)]">
-                {Math.min(daily.new_words, catalog.settings.daily_goal)}/
-                {catalog.settings.daily_goal}
-              </span>
             </div>
           ) : null}
         </section>
@@ -203,9 +216,9 @@ export function CleanHome() {
               <LummeoCard
                 variant="interactive"
                 padding="md"
-                className="h-full border-[var(--lm-border)] transition-colors group-hover:border-amber-500/50"
+                className="h-full border-[var(--lm-border)] transition-colors group-hover:border-[var(--lm-amber)]/50"
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-300">
+                <span className="grid size-10 place-items-center rounded-xl bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]">
                   <LummeoIcon name="cards" className="size-5" />
                 </span>
                 <p className="mt-4 text-2xl font-extrabold tabular-nums text-[var(--lm-ink)]">
@@ -285,8 +298,7 @@ export function CleanHome() {
                 icon: "search" as const,
                 title: "Lug‘at va Qidirish",
                 desc: "Artikllar, grammatika, audio talaffuz va AI tarjimon.",
-                color:
-                  "bg-[#EEF0FF] text-[#4F46E5] dark:bg-[#27224F] dark:text-[#A5B4FC]",
+                color: "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]",
               },
               {
                 href: "/roadmap",
@@ -296,8 +308,7 @@ export function CleanHome() {
                   lessonsDone > 0
                     ? `${lessonsDone} ta dars yakunlangan`
                     : "Qisqa, bosqichma-bosqich interaktiv darslar.",
-                color:
-                  "bg-[#ECFDF5] text-[#22A06B] dark:bg-[#052E16] dark:text-[#6EE7B7]",
+                color: "bg-[var(--lm-success-soft)] text-[var(--lm-success)]",
               },
               {
                 href: "/words",
@@ -307,16 +318,14 @@ export function CleanHome() {
                   savedCount > 0
                     ? `${savedCount} ta saqlangan so‘z`
                     : "Saqlangan so‘zlarni 3D kartochkalarda yodlang.",
-                color:
-                  "bg-[#FFFBEB] text-[#D97706] dark:bg-[#3F2D16] dark:text-[#FCD34D]",
+                color: "bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]",
               },
               {
                 href: "/mock",
                 icon: "target" as const,
                 title: "MOCK Imtihonlar (A1–B2)",
                 desc: "Ausbildung, Viza, to‘liq CEFR 4-ko‘nikma va daraja aniqlash.",
-                color:
-                  "bg-[#FFF1F3] text-[#E11D48] dark:bg-[#4C0519] dark:text-[#FDA4AF]",
+                color: "bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]",
               },
             ].map((item) => (
               <Link key={item.href} href={item.href} className="group block">

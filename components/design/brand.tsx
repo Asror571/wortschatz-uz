@@ -14,22 +14,22 @@ export function BrandMark({ className = "h-11 w-11" }: { className?: string }) {
         <path
           transform="translate(0 7)"
           d="M40 8H80A34 34 0 0 1 114 42V64A34 34 0 0 1 80 98H56L28 114L40 98A34 34 0 0 1 6 64V42A34 34 0 0 1 40 8Z"
-          fill="#2A2490"
+          fill="#5A4FE0"
         />
         <path
           d="M40 8H80A34 34 0 0 1 114 42V64A34 34 0 0 1 80 98H56L28 114L40 98A34 34 0 0 1 6 64V42A34 34 0 0 1 40 8Z"
-          fill="#4338CA"
+          fill="#6A5CFF"
         />
         <path
           d="M13 42A27 27 0 0 1 40 15"
-          stroke="#7C76F0"
+          stroke="#9C90FF"
           strokeWidth="5"
           strokeLinecap="round"
         />
         <path
           transform="translate(0 -3)"
           d="M34 76V56A13 13 0 0 1 60 56V76M60 56A13 13 0 0 1 86 56V76"
-          stroke="#2A2490"
+          stroke="#5A4FE0"
           strokeOpacity=".45"
           strokeWidth="11"
           strokeLinecap="round"
@@ -43,8 +43,8 @@ export function BrandMark({ className = "h-11 w-11" }: { className?: string }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="73" cy="20" r="6" fill="#F59E0B" />
-        <circle cx="71" cy="18" r="1.8" fill="#FFE29A" />
+        <circle cx="73" cy="20" r="6" fill="#FFB648" />
+        <circle cx="71" cy="18" r="1.8" fill="#FFE7B8" />
       </g>
     </svg>
   );
@@ -91,17 +91,21 @@ export function LummeoHeroGraphic({
   className?: string;
 }) {
   return (
-    <div className={`relative flex items-center justify-center select-none ${className}`}>
+    <div
+      className={`relative flex items-center justify-center select-none ${className}`}
+    >
       <div
-        className="absolute inset-4 rounded-full blur-2xl opacity-35"
-        style={{ background: "radial-gradient(circle, #7C76F0 0%, transparent 70%)" }}
+        className="absolute inset-4 rounded-full blur-2xl opacity-40"
+        style={{
+          background: "radial-gradient(circle, #8577FF 0%, transparent 70%)",
+        }}
         aria-hidden="true"
       />
-      <BrandMark className="relative h-32 w-32 sm:h-36 sm:w-36 drop-shadow-[0_18px_0_rgba(13,12,37,0.28)]" />
-      <span className="absolute -left-2 top-3 -rotate-6 rounded-2xl border border-white/15 bg-white px-3.5 py-1.5 text-sm font-extrabold text-[#17153B] shadow-md">
+      <BrandMark className="relative h-32 w-32 sm:h-36 sm:w-36 drop-shadow-[0_18px_40px_rgba(90,79,224,0.35)]" />
+      <span className="absolute -left-2 top-3 -rotate-6 rounded-2xl border border-white/15 bg-white px-3.5 py-1.5 text-sm font-extrabold text-[#141229] shadow-md">
         Hallo! 🇩🇪
       </span>
-      <span className="absolute -right-2 bottom-4 rotate-3 rounded-2xl border border-[#B45309]/40 bg-[#F59E0B] px-3.5 py-1.5 text-sm font-extrabold text-[#17153B] shadow-[0_3px_0_#B45309]">
+      <span className="absolute -right-2 bottom-4 rotate-3 rounded-2xl border border-[#E09A2E]/40 bg-[#FFB648] px-3.5 py-1.5 text-sm font-extrabold text-[#2B1B02] shadow-[var(--lm-glow-amber)]">
         Salom! 🇺🇿
       </span>
     </div>

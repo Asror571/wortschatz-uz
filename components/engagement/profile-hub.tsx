@@ -164,7 +164,7 @@ export function ProfileHub() {
           className="flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4">
-            <div className="grid size-16 place-items-center rounded-full bg-[#4F46E5] font-display text-2xl font-extrabold text-white">
+            <div className="grid size-16 place-items-center rounded-full bg-[var(--lm-primary)] font-display text-2xl font-extrabold text-white">
               {displayName.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -265,7 +265,10 @@ export function ProfileHub() {
           <LummeoCard padding="md" className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="inline-flex items-center gap-2 font-display text-base font-bold text-[var(--lm-ink)]">
-                <LummeoIcon name="flame" className="size-4 text-[#F59E0B]" />
+                <LummeoIcon
+                  name="flame"
+                  className="size-4 text-[var(--lm-amber)]"
+                />
                 Seriya va Muzlatkich
               </h2>
               <Badge tone="amber">

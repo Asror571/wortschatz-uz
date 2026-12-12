@@ -95,18 +95,18 @@ export function PracticeHub() {
           </div>
 
           {/* TEZKOR ARTIKLLAR 3D BANNER (From Figma Part 3.4 & 3.5) */}
-          <section className="card-3d relative overflow-hidden rounded-[28px] border-2 border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-r from-indigo-50/80 via-white to-purple-50/80 dark:from-indigo-950/40 dark:via-[#151B33] dark:to-purple-950/30 p-6 sm:p-7 shadow-xs">
+          <section className="card-3d relative overflow-hidden rounded-[28px] border-2 border-[var(--lm-border)] bg-gradient-to-r from-[var(--lm-primary-soft)] via-[var(--lm-surface)] to-[var(--lm-amber-soft)] p-6 sm:p-7 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center -space-x-1">
-                    <span className="flex size-6 items-center justify-center rounded-full bg-[#3B82F6] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[var(--lm-der)] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
                       der
                     </span>
-                    <span className="flex size-6 items-center justify-center rounded-full bg-[#F43F5E] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[var(--lm-die)] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
                       die
                     </span>
-                    <span className="flex size-6 items-center justify-center rounded-full bg-[#22C55E] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-[var(--lm-das)] text-[9px] font-black text-white ring-2 ring-white dark:ring-slate-900">
                       das
                     </span>
                   </div>
@@ -495,7 +495,7 @@ function Practice({
   if (complete)
     return (
       <section className="surface p-6 text-center">
-        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#e9f0d7] text-[#50682c]">
+        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-[var(--lm-success-soft)] text-[var(--lm-success)]">
           <Icon name="check" className="size-8" />
         </div>
         <h2 className="text-2xl font-bold">{t("complete")}</h2>
@@ -582,8 +582,13 @@ function Practice({
           })}
         </div>
         {mismatch ? (
-          <div role="status" className="mt-4 rounded-xl bg-[#faf0e7] p-4">
-            <p className="text-sm text-[#865a33]">{t("pairMismatch")}</p>
+          <div
+            role="status"
+            className="mt-4 rounded-xl bg-[var(--lm-amber-soft)] p-4"
+          >
+            <p className="text-sm text-[var(--lm-amber-edge)]">
+              {t("pairMismatch")}
+            </p>
             <Button
               className="mt-3 w-full"
               onClick={() => {
@@ -613,7 +618,7 @@ function Practice({
       {feedback ? (
         <div key={`${word.id}-feedback`} role="status" className="surface p-5">
           <h2
-            className={`mb-4 text-xl font-bold ${feedback.correct && !feedback.hint ? "text-primary" : "text-[#865a33]"}`}
+            className={`mb-4 text-xl font-bold ${feedback.correct && !feedback.hint ? "text-primary" : "text-[var(--lm-amber-edge)]"}`}
           >
             {t(
               feedback.hint

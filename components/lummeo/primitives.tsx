@@ -10,16 +10,11 @@ import { LummeoIcon } from "./icons";
 /* -------------------------------------------------------------------------- */
 
 export type LummeoButtonVariant =
-  | "primary"
-  | "secondary"
-  | "amber"
-  | "ghost"
-  | "destructive";
+  "primary" | "secondary" | "amber" | "ghost" | "destructive";
 
 export type LummeoButtonSize = "sm" | "md" | "lg";
 
-export interface LummeoButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface LummeoButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: LummeoButtonVariant;
   size?: LummeoButtonSize;
   loading?: boolean;
@@ -30,21 +25,21 @@ export interface LummeoButtonProps
 
 const BUTTON_VARIANTS: Record<LummeoButtonVariant, string> = {
   primary:
-    "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] border-b-4 border-[var(--lm-primary-edge)] hover:bg-[var(--lm-primary-hover)] active:translate-y-[2px] active:border-b-2",
+    "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-[var(--lm-glow-primary)] hover:bg-[var(--lm-primary-hover)] hover:brightness-105 active:scale-[0.97] active:brightness-95",
   secondary:
-    "bg-[var(--lm-surface)] text-[var(--lm-ink)] border border-[var(--lm-border-strong)] border-b-4 hover:bg-[var(--lm-surface-muted)] active:translate-y-[2px] active:border-b-2",
+    "bg-[var(--lm-surface)] text-[var(--lm-ink)] border border-[var(--lm-border-strong)] shadow-[var(--lm-shadow-card)] hover:border-[var(--lm-primary)] active:scale-[0.97]",
   amber:
-    "bg-[var(--lm-amber)] text-[var(--lm-on-amber)] border-b-4 border-[var(--lm-amber-edge)] hover:brightness-95 active:translate-y-[2px] active:border-b-2",
+    "bg-[var(--lm-amber)] text-[var(--lm-on-amber)] shadow-[var(--lm-glow-amber)] hover:brightness-105 active:scale-[0.97] active:brightness-95",
   ghost:
     "bg-transparent text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)] active:scale-[0.98]",
   destructive:
-    "bg-[var(--lm-danger)] text-white border-b-4 border-[var(--lm-danger-edge)] hover:brightness-95 active:translate-y-[2px] active:border-b-2",
+    "bg-[var(--lm-danger)] text-white shadow-[var(--lm-shadow-card)] hover:brightness-105 active:scale-[0.97] active:brightness-95",
 };
 
 const BUTTON_SIZES: Record<LummeoButtonSize, string> = {
-  sm: "min-h-[44px] px-3.5 text-sm rounded-[12px]",
-  md: "min-h-[48px] px-5 text-[15px] rounded-[16px]",
-  lg: "min-h-[54px] px-6 text-base rounded-[18px]",
+  sm: "min-h-[44px] px-3.5 text-sm rounded-[14px]",
+  md: "min-h-[48px] px-5 text-[15px] rounded-[18px]",
+  lg: "min-h-[54px] px-6 text-base rounded-[20px]",
 };
 
 export const LummeoButton = React.forwardRef<
@@ -112,9 +107,8 @@ const CARD_VARIANTS = {
   elevated:
     "bg-[var(--lm-surface-elevated)] border border-[var(--lm-border)] shadow-[var(--lm-shadow-floating)]",
   interactive:
-    "bg-[var(--lm-surface)] border border-[var(--lm-border)] border-b-4 border-b-[var(--lm-border-strong)] shadow-[var(--lm-shadow-card)] transition-transform duration-100 hover:-translate-y-0.5 active:translate-y-[1px] cursor-pointer",
-  tinted:
-    "bg-[var(--lm-primary-soft)] border border-[var(--lm-border)]",
+    "bg-[var(--lm-surface)] border border-[var(--lm-border)] shadow-[var(--lm-shadow-card)] transition-all duration-150 hover:-translate-y-1 hover:border-[var(--lm-primary)]/40 hover:shadow-[var(--lm-glow-primary)] active:translate-y-0 active:scale-[0.99] cursor-pointer",
+  tinted: "bg-[var(--lm-primary-soft)] border border-[var(--lm-border)]",
 };
 
 const CARD_PADDING = {
@@ -134,7 +128,7 @@ export function LummeoCard({
   return (
     <div
       className={cn(
-        "rounded-[20px] text-[var(--lm-ink)]",
+        "rounded-[var(--lm-radius-xl)] text-[var(--lm-ink)]",
         CARD_VARIANTS[variant],
         CARD_PADDING[padding],
         className,
@@ -190,7 +184,8 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 const BADGE_TONES = {
   indigo: "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]",
-  amber: "bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)] dark:text-[var(--lm-amber)]",
+  amber:
+    "bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)] dark:text-[var(--lm-amber)]",
   success: "bg-[var(--lm-success-soft)] text-[var(--lm-success)]",
   danger: "bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]",
   neutral: "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]",
@@ -298,23 +293,17 @@ export function StreakChip({
     <span
       aria-label={`${days} kunlik seriya`}
       className={cn(
-        "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--lm-amber-soft)] px-3 py-1 text-sm font-bold text-[#B45309] dark:text-[#FBBF24] border border-[var(--lm-amber)]/30",
+        "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--lm-amber-soft)] px-3 py-1 text-sm font-bold text-[var(--lm-amber-edge)] border border-[var(--lm-amber)]/30",
         className,
       )}
     >
-      <LummeoIcon name="flame" className="size-4 text-[#F59E0B]" />
+      <LummeoIcon name="flame" className="size-4 text-[var(--lm-amber)]" />
       <span className="font-mono">{days}</span>
     </span>
   );
 }
 
-export function XpChip({
-  xp,
-  className,
-}: {
-  xp: number;
-  className?: string;
-}) {
+export function XpChip({ xp, className }: { xp: number; className?: string }) {
   return (
     <span
       aria-label={`${xp} tajriba balli`}

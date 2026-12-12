@@ -31,11 +31,13 @@ export {
 } from "./inputs";
 export {
   ProgressBar,
+  ProgressRing,
   AnswerOption,
   WordCard,
   HexNode,
   TopBar,
   type ProgressBarProps,
+  type ProgressRingProps,
   type AnswerOptionProps,
   type AnswerOptionState,
   type WordCardProps,

@@ -368,7 +368,7 @@ export function LandingPage() {
 
             <Link
               href="/register"
-              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#4338CA] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#6A5CFF] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
             >
               Ro‘yxatdan o‘tish
             </Link>
@@ -417,7 +417,7 @@ export function LandingPage() {
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#4338CA] text-sm font-bold text-white dark:bg-[#5B52EE]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#6A5CFF] text-sm font-bold text-white dark:bg-[#9C90FF]"
                 >
                   Ro‘yxatdan o‘tish
                 </Link>
@@ -435,10 +435,10 @@ export function LandingPage() {
             <div className="space-y-6 lg:col-span-6">
               <Link
                 href="/register?next=/tutor"
-                className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E7E5DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141328] shadow-xs hover:border-[#4338CA]/40 transition-colors dark:border-white/15 dark:bg-[#14132B] dark:text-[#F5F4FF]"
+                className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E7E5DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141328] shadow-xs hover:border-[#6A5CFF]/40 transition-colors dark:border-white/15 dark:bg-[#14132B] dark:text-[#F5F4FF]"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
-                  <span className="size-1.5 rounded-full bg-[#F59E0B]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
+                  <span className="size-1.5 rounded-full bg-[#F2A83D]" />
                   Yangi
                 </span>
                 <span className="truncate">
@@ -446,13 +446,13 @@ export function LandingPage() {
                 </span>
                 <LummeoIcon
                   name="arrowRight"
-                  className="size-3.5 shrink-0 text-[#4338CA] dark:text-[#A5B4FC]"
+                  className="size-3.5 shrink-0 text-[#6A5CFF] dark:text-[#B9AEFF]"
                 />
               </Link>
 
               <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[#141328] sm:text-5xl lg:text-[52px] dark:text-[#F5F4FF]">
                 Nemis tilini 0 dan boshlab{" "}
-                <span className="underline decoration-[#F59E0B] decoration-[4px] underline-offset-[6px]">
+                <span className="underline decoration-[#F2A83D] decoration-[4px] underline-offset-[6px]">
                   oson gapiring.
                 </span>
               </h1>
@@ -469,7 +469,7 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/study/session?start=1"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#6A5CFF] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
                 >
                   Birinchi darsni hoziroq boshlash
                   <LummeoIcon name="arrowRight" className="size-4" />
@@ -486,21 +486,21 @@ export function LandingPage() {
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon
                     name="check"
-                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
                   />
                   825+ kerakli so‘z
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon
                     name="check"
-                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
                   />
                   125 ta qisqa dars
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <LummeoIcon
                     name="check"
-                    className="size-4 text-[#16A34A] dark:text-[#4ADE80]"
+                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
                   />
                   Kuniga 5–10 daqiqa kifoya
                 </span>
@@ -511,20 +511,20 @@ export function LandingPage() {
             <div className="relative lg:col-span-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-[#4338CA]/12 via-[#F59E0B]/10 to-transparent blur-2xl"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-[#6A5CFF]/12 via-[#F2A83D]/10 to-transparent blur-2xl"
               />
 
               <div className="relative overflow-hidden rounded-[32px] border border-[#E7E5DF] bg-white p-6 shadow-xl sm:p-8 dark:border-white/10 dark:bg-[#14132B]">
                 {/* Top Gamified Live Indicators */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECFF] px-3 py-1 text-xs font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
                     <LummeoIcon
                       name="bolt"
-                      className="size-3.5 text-[#F59E0B]"
+                      className="size-3.5 text-[#F2A83D]"
                     />
                     +25 XP har bir dars
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold text-[#92400E] dark:bg-[#3A2B12] dark:text-[#FCD34D]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4E2] px-3 py-1 text-xs font-extrabold text-[#8A5513] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
                     <LummeoIcon name="flame" className="size-3.5" />
                     Kunlik seriya + Himoya
                   </span>
@@ -535,7 +535,7 @@ export function LandingPage() {
                   <div className="relative w-full max-w-md rounded-2xl border border-[#E7E5DF] bg-[#FAF9F6] px-4 py-3 text-left shadow-xs dark:border-white/10 dark:bg-[#1C1A3B]">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6A5CFF] dark:text-[#B9AEFF]">
                           Lumi · Sizning hamrohingiz
                         </p>
                         <p className="mt-0.5 text-sm font-bold leading-5 text-[#141328] dark:text-[#F5F4FF]">
@@ -551,7 +551,7 @@ export function LandingPage() {
                             "normal",
                           )
                         }
-                        className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#4338CA] text-white hover:bg-[#3730A3] transition-colors cursor-pointer dark:bg-[#5B52EE]"
+                        className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#6A5CFF] text-white hover:bg-[#5A4FE0] transition-colors cursor-pointer dark:bg-[#9C90FF]"
                       >
                         <LummeoIcon name="volume" className="size-4" />
                       </button>
@@ -562,7 +562,7 @@ export function LandingPage() {
                   <div className="relative my-3 flex items-center justify-center">
                     <div
                       aria-hidden="true"
-                      className="absolute size-40 rounded-full bg-gradient-to-tr from-[#4338CA]/18 via-[#7C76F0]/15 to-[#F59E0B]/15 blur-xl dark:from-[#6366F1]/25"
+                      className="absolute size-40 rounded-full bg-gradient-to-tr from-[#6A5CFF]/18 via-[#9C90FF]/15 to-[#F2A83D]/15 blur-xl dark:from-[#8577FF]/25"
                     />
                     <LumiMascot
                       pose={activeShowcase.pose}
@@ -572,7 +572,7 @@ export function LandingPage() {
                   </div>
 
                   {/* Interactive German Phrase Pill below Lumi */}
-                  <div className="w-full rounded-2xl border border-[#C7D2FE] bg-[#EEF2FF]/75 px-4 py-3 text-left dark:border-[#4338CA]/40 dark:bg-[#1E1B4B]">
+                  <div className="w-full rounded-2xl border border-[#D7CFFF] bg-[#EFECFF]/75 px-4 py-3 text-left dark:border-[#6A5CFF]/40 dark:bg-[#1E1B4B]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         {activeShowcase.sampleArticle && (
@@ -585,7 +585,7 @@ export function LandingPage() {
                           {activeShowcase.sampleWordDe}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-[#4338CA] dark:text-[#A5B4FC]">
+                      <span className="text-xs font-bold text-[#6A5CFF] dark:text-[#B9AEFF]">
                         — {activeShowcase.sampleWordUz}
                       </span>
                     </div>
@@ -606,7 +606,7 @@ export function LandingPage() {
                         onClick={() => setSelectedLevel(lv)}
                         className={`min-h-[38px] rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                           active
-                            ? "bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
+                            ? "bg-[#6A5CFF] text-white shadow-xs dark:bg-[#9C90FF]"
                             : "text-[#565472] hover:text-[#141328] dark:text-[#A5A3C6] dark:hover:text-white"
                         }`}
                       >
@@ -633,7 +633,7 @@ export function LandingPage() {
               >
                 <LummeoIcon
                   name={item.icon}
-                  className="size-4 text-[#4338CA] dark:text-[#818CF8]"
+                  className="size-4 text-[#6A5CFF] dark:text-[#9C90FF]"
                 />
                 <span>{item.label}</span>
               </div>
@@ -647,7 +647,7 @@ export function LandingPage() {
           className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20"
         >
           <div className="max-w-2xl space-y-2.5">
-            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
+            <span className="inline-flex items-center rounded-full bg-[#EFECFF] px-3 py-1 text-xs font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
               A0 → C1 Yo‘l xaritasi · MOCK A1–B2
             </span>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
@@ -669,7 +669,7 @@ export function LandingPage() {
                   onClick={() => setSelectedLevel(lv)}
                   className={`min-h-[44px] rounded-full border px-5 text-sm font-extrabold transition-all cursor-pointer ${
                     active
-                      ? "border-[#4338CA] bg-[#4338CA] text-white shadow-sm dark:border-[#5B52EE] dark:bg-[#5B52EE]"
+                      ? "border-[#6A5CFF] bg-[#6A5CFF] text-white shadow-sm dark:border-[#9C90FF] dark:bg-[#9C90FF]"
                       : "border-[#D8D6CE] bg-white text-[#565472] hover:text-[#141328] dark:border-white/15 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
                   }`}
                 >
@@ -681,7 +681,7 @@ export function LandingPage() {
 
           <div className="mt-6 grid gap-6 rounded-[28px] border border-[#E7E5DF] bg-white p-6 shadow-sm lg:grid-cols-12 lg:p-8 dark:border-white/10 dark:bg-[#14132B]">
             <div className="space-y-4 lg:col-span-7">
-              <span className="inline-flex items-center rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-extrabold text-[#92400E] dark:bg-[#3A2B12] dark:text-[#FCD34D]">
+              <span className="inline-flex items-center rounded-full bg-[#FFF4E2] px-3 py-1 text-xs font-extrabold text-[#8A5513] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
                 {activeShowcase.badgeUz}
               </span>
               <h3 className="font-display text-2xl font-extrabold text-[#141328] dark:text-[#F5F4FF]">
@@ -698,7 +698,7 @@ export function LandingPage() {
                   >
                     <LummeoIcon
                       name="check"
-                      className="mt-0.5 size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
+                      className="mt-0.5 size-4 shrink-0 text-[#1FAE74] dark:text-[#35D399]"
                     />
                     <span>{topic}</span>
                   </li>
@@ -707,7 +707,7 @@ export function LandingPage() {
               <div className="pt-2">
                 <Link
                   href={`/register?next=${encodeURIComponent(activeShowcase.nextHref)}`}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#4338CA] px-5 text-sm font-bold text-white hover:bg-[#3730A3] transition-colors dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#6A5CFF] px-5 text-sm font-bold text-white hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
                 >
                   {activeShowcase.ctaLabelUz}
                   <LummeoIcon name="arrowRight" className="size-4" />
@@ -718,7 +718,7 @@ export function LandingPage() {
             <div className="flex flex-col justify-between rounded-2xl border border-[#E7E5DF] bg-[#F4F3EE] p-5 lg:col-span-5 dark:border-white/10 dark:bg-[#1C1A3B]">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#4338CA] dark:text-[#A5B4FC]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#6A5CFF] dark:text-[#B9AEFF]">
                     Jonli misol
                   </span>
                   <button
@@ -726,7 +726,7 @@ export function LandingPage() {
                     onClick={() =>
                       playGermanAudio(activeShowcase.sampleSentenceDe, "normal")
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4338CA] shadow-xs cursor-pointer dark:bg-[#14132B] dark:text-[#A5B4FC]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#6A5CFF] shadow-xs cursor-pointer dark:bg-[#14132B] dark:text-[#B9AEFF]"
                   >
                     <LummeoIcon name="volume" className="size-3.5" />
                     Eshitib ko‘ring
@@ -740,7 +740,7 @@ export function LandingPage() {
                 </p>
               </div>
               <div className="mt-5 rounded-xl border border-[#E7E5DF] bg-white p-3.5 dark:border-white/10 dark:bg-[#14132B]">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FCD34D]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#C97F17] dark:text-[#FFD98A]">
                   O‘zbekcha eslatma
                 </p>
                 <p className="mt-1 text-xs leading-5 text-[#565472] dark:text-[#A5A3C6]">
@@ -793,7 +793,7 @@ export function LandingPage() {
                 key={card.title}
                 className="rounded-[24px] border border-[#E7E5DF] bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#14132B]"
               >
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#EEF2FF] text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
+                <span className="grid size-11 place-items-center rounded-2xl bg-[#EFECFF] text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
                   <LummeoIcon name={card.icon} className="size-5" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-extrabold text-[#141328] dark:text-[#F5F4FF]">
@@ -812,10 +812,10 @@ export function LandingPage() {
           id="ai-repetitor"
           className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20"
         >
-          <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-6 text-white shadow-xl sm:p-10">
+          <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#4B3EDB] to-[#6A5CFF] p-6 text-white shadow-xl sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-6">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-[#FDE68A]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-[#FFE7B8]">
                   <LummeoIcon name="sparkles" className="size-3.5" />
                   OpenAI gpt-4o-mini asosida
                 </span>
@@ -832,14 +832,14 @@ export function LandingPage() {
                   <li className="flex items-center gap-2">
                     <LummeoIcon
                       name="check"
-                      className="size-4 shrink-0 text-[#4ADE80]"
+                      className="size-4 shrink-0 text-[#35D399]"
                     />
                     O‘zbek tili bilan solishtirib, sodda tilda tushuntiradi
                   </li>
                   <li className="flex items-center gap-2">
                     <LummeoIcon
                       name="check"
-                      className="size-4 shrink-0 text-[#4ADE80]"
+                      className="size-4 shrink-0 text-[#35D399]"
                     />
                     Yozgan gappingizdagi xatoni ko‘nglingizni og‘ritmay
                     to‘g‘rilaydi
@@ -847,7 +847,7 @@ export function LandingPage() {
                   <li className="flex items-center gap-2">
                     <LummeoIcon
                       name="check"
-                      className="size-4 shrink-0 text-[#4ADE80]"
+                      className="size-4 shrink-0 text-[#35D399]"
                     />
                     Har bir javobni ovoz chiqarib eshitish mumkin
                   </li>
@@ -891,7 +891,7 @@ export function LandingPage() {
                 </p>
 
                 <div className="flex justify-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#4338CA] px-4 py-2.5 text-sm font-medium text-white">
+                  <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#6A5CFF] px-4 py-2.5 text-sm font-medium text-white">
                     {roleplay.userDe}
                   </div>
                 </div>
@@ -915,7 +915,7 @@ export function LandingPage() {
                       <LummeoIcon name="volume" className="size-4" />
                     </button>
                   </div>
-                  <div className="rounded-xl bg-white/10 px-3 py-2 text-xs text-[#FDE68A]">
+                  <div className="rounded-xl bg-white/10 px-3 py-2 text-xs text-[#FFE7B8]">
                     Maslahat: {roleplay.tipUz}
                   </div>
                 </div>
@@ -931,7 +931,7 @@ export function LandingPage() {
         >
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
-              <span className="inline-flex items-center rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]">
+              <span className="inline-flex items-center rounded-full bg-[#EFECFF] px-3 py-1 text-xs font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
                 Qanday boshlaysiz?
               </span>
               <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
@@ -959,7 +959,7 @@ export function LandingPage() {
                     onClick={() => setActiveStep(idx)}
                     className={`w-full rounded-[22px] border p-5 text-left transition-all cursor-pointer ${
                       selected
-                        ? "border-[#4338CA] bg-white shadow-md dark:border-[#6366F1] dark:bg-[#14132B]"
+                        ? "border-[#6A5CFF] bg-white shadow-md dark:border-[#8577FF] dark:bg-[#14132B]"
                         : "border-[#E7E5DF] bg-white/70 hover:bg-white dark:border-white/10 dark:bg-[#14132B]/60 dark:hover:bg-[#14132B]"
                     }`}
                   >
@@ -967,7 +967,7 @@ export function LandingPage() {
                       <span
                         className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono text-xs font-extrabold ${
                           selected
-                            ? "bg-[#4338CA] text-white dark:bg-[#5B52EE]"
+                            ? "bg-[#6A5CFF] text-white dark:bg-[#9C90FF]"
                             : "bg-[#F4F3EE] text-[#565472] dark:bg-[#1C1A3B] dark:text-[#A5A3C6]"
                         }`}
                       >
@@ -992,7 +992,7 @@ export function LandingPage() {
         {/* 8. FREE LEARNING TRACKS */}
         <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
           <div className="max-w-2xl space-y-2.5">
-            <span className="inline-flex items-center rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold text-[#15803D] dark:bg-[#052E16] dark:text-[#6EE7B7]">
+            <span className="inline-flex items-center rounded-full bg-[#E4F7EE] px-3 py-1 text-xs font-extrabold text-[#13835A] dark:bg-[#052E16] dark:text-[#7FE8BC]">
               100% Bepul · Hisob ochib boshlang
             </span>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
@@ -1046,7 +1046,7 @@ export function LandingPage() {
                 key={track.title}
                 className={`flex flex-col justify-between rounded-[26px] border p-6 ${
                   track.featured
-                    ? "border-[#4338CA] bg-white shadow-lg dark:border-[#6366F1] dark:bg-[#14132B]"
+                    ? "border-[#6A5CFF] bg-white shadow-lg dark:border-[#8577FF] dark:bg-[#14132B]"
                     : "border-[#E7E5DF] bg-white shadow-xs dark:border-white/10 dark:bg-[#14132B]"
                 }`}
               >
@@ -1055,13 +1055,13 @@ export function LandingPage() {
                     <span
                       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold ${
                         track.featured
-                          ? "bg-[#EEF2FF] text-[#4338CA] dark:bg-[#4338CA]/30 dark:text-[#A5B4FC]"
+                          ? "bg-[#EFECFF] text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]"
                           : "bg-[#F4F3EE] text-[#565472] dark:bg-[#1C1A3B] dark:text-[#A5A3C6]"
                       }`}
                     >
                       {track.tag}
                     </span>
-                    <span className="text-xs font-extrabold text-[#15803D] dark:text-[#6EE7B7]">
+                    <span className="text-xs font-extrabold text-[#13835A] dark:text-[#7FE8BC]">
                       Bepul
                     </span>
                   </div>
@@ -1079,7 +1079,7 @@ export function LandingPage() {
                       >
                         <LummeoIcon
                           name="check"
-                          className="size-4 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
+                          className="size-4 shrink-0 text-[#1FAE74] dark:text-[#35D399]"
                         />
                         <span>{b}</span>
                       </li>
@@ -1092,7 +1092,7 @@ export function LandingPage() {
                     href={track.href}
                     className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition-colors ${
                       track.featured
-                        ? "bg-[#4338CA] text-white hover:bg-[#3730A3] dark:bg-[#5B52EE] dark:hover:bg-[#4F46E5]"
+                        ? "bg-[#6A5CFF] text-white hover:bg-[#5A4FE0] dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
                         : "border border-[#D8D6CE] bg-[#FAF9F6] text-[#141328] hover:bg-[#EFECE6] dark:border-white/15 dark:bg-[#1C1A3B] dark:text-white dark:hover:bg-[#262350]"
                     }`}
                   >
@@ -1154,7 +1154,7 @@ export function LandingPage() {
 
         {/* 10. FINAL CTA */}
         <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-          <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] px-6 py-10 text-center text-white shadow-xl sm:px-10 sm:py-14">
+          <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#4B3EDB] to-[#6A5CFF] px-6 py-10 text-center text-white shadow-xl sm:px-10 sm:py-14">
             <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
               Birinchi nemischa gappingizni bugunoq tuzing.
             </h2>

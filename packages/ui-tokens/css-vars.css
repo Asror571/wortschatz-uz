@@ -1,144 +1,166 @@
-/* Lummeo Soft 3D UI Tokens — Light, Dark, and System Auto */
+/* Lummeo Aurora UI Tokens — Light, Dark, and System Auto */
 :root,
 :root[data-theme="light"] {
-  --lm-bg: #F4F5FF;
-  --lm-surface: #FFFFFF;
-  --lm-surface-muted: #F3F2FF;
-  --lm-surface-elevated: #FFFFFF;
-  --lm-ink: #100F26;
-  --lm-ink-secondary: #4A4770;
-  --lm-ink-muted: #6C6890;
-  --lm-border: #E3E0F4;
-  --lm-border-strong: #CFCBE8;
+  --lm-bg: #f6f5fc;
+  --lm-surface: #ffffff;
+  --lm-surface-muted: #efecff;
+  --lm-surface-elevated: #ffffff;
+  --lm-ink: #141229;
+  --lm-ink-secondary: #504b78;
+  --lm-ink-muted: #827daa;
+  --lm-border: #e7e4f6;
+  --lm-border-strong: #d3cef0;
 
-  --lm-primary: #4F46E5;
-  --lm-primary-hover: #4338CA;
-  --lm-primary-edge: #3730A3;
-  --lm-primary-soft: #EEF0FF;
-  --lm-on-primary: #FFFFFF;
+  --lm-primary: #6a5cff;
+  --lm-primary-hover: #5848ee;
+  --lm-primary-edge: #4b3edb;
+  --lm-primary-soft: #efecff;
+  --lm-on-primary: #ffffff;
 
-  --lm-amber: #F59E0B;
-  --lm-amber-edge: #B45309;
-  --lm-amber-soft: #FFFBEB;
-  --lm-on-amber: #100F26;
+  --lm-amber: #f2a83d;
+  --lm-amber-edge: #c97f17;
+  --lm-amber-soft: #fff4e2;
+  --lm-on-amber: #2b1b02;
 
-  --lm-success: #22A06B;
-  --lm-success-soft: #ECFDF5;
-  --lm-danger: #F4607A;
-  --lm-danger-edge: #BE123C;
-  --lm-danger-soft: #FFF1F3;
+  --lm-success: #1fae74;
+  --lm-success-soft: #e4f7ee;
+  --lm-danger: #e23b5a;
+  --lm-danger-edge: #b91e3c;
+  --lm-danger-soft: #fce8ec;
 
-  --lm-der: #3B82F6;
-  --lm-der-edge: #1D4ED8;
-  --lm-der-bg: #EFF6FF;
-  --lm-der-text: #1D4ED8;
+  --lm-der: #3d7df0;
+  --lm-der-edge: #255cc9;
+  --lm-der-bg: #ebf1fe;
+  --lm-der-text: #255cc9;
 
-  --lm-die: #F4607A;
-  --lm-die-edge: #BE123C;
-  --lm-die-bg: #FFF1F3;
-  --lm-die-text: #BE123C;
+  --lm-die: #e23b6e;
+  --lm-die-edge: #b91e4e;
+  --lm-die-bg: #fdebf1;
+  --lm-die-text: #b91e4e;
 
-  --lm-das: #22A06B;
-  --lm-das-edge: #15803D;
-  --lm-das-bg: #ECFDF5;
-  --lm-das-text: #15803D;
+  --lm-das: #1fae74;
+  --lm-das-edge: #13835a;
+  --lm-das-bg: #e4f7ee;
+  --lm-das-text: #13835a;
 
-  --lm-focus: #4F46E5;
-  --lm-skeleton: #E6E4F7;
-  --lm-glass: rgba(255, 255, 255, 0.86);
+  --lm-focus: #6a5cff;
+  --lm-skeleton: #efecff;
+  --lm-glass: rgba(255, 255, 255, 0.72);
 
-  --lm-radius-sm: 8px;
-  --lm-radius-default: 12px;
-  --lm-radius-md: 16px;
-  --lm-radius-lg: 20px;
-  --lm-radius-xl: 24px;
+  --lm-aurora: linear-gradient(135deg, #6a5cff 0%, #b48cff 48%, #f2a83d 100%);
+  --lm-glow-primary:
+    0 0 0 1px rgba(106, 92, 255, 0.16), 0 16px 40px rgba(106, 92, 255, 0.2);
+  --lm-glow-amber:
+    0 0 0 1px rgba(242, 168, 61, 0.22), 0 16px 40px rgba(242, 168, 61, 0.22);
+
+  --lm-radius-sm: 10px;
+  --lm-radius-default: 14px;
+  --lm-radius-md: 18px;
+  --lm-radius-lg: 24px;
+  --lm-radius-xl: 28px;
   --lm-radius-full: 9999px;
 
-  --lm-shadow-card: 0 8px 24px -4px rgba(79, 70, 229, 0.08);
-  --lm-shadow-floating: 0 12px 32px -6px rgba(16, 15, 38, 0.16);
-  --lm-shadow-overlay: 0 24px 64px -12px rgba(16, 15, 38, 0.28);
+  --lm-shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 12px 32px -8px rgba(90, 79, 224, 0.16);
+  --lm-shadow-floating: 0 20px 48px -12px rgba(90, 79, 224, 0.22);
+  --lm-shadow-overlay: 0 32px 80px -16px rgba(20, 18, 41, 0.3);
 
-  --lm-motion-squash: 100ms;
+  --lm-motion-squash: 120ms;
   --lm-motion-flip: 350ms;
   --lm-motion-slide: 250ms;
-  --lm-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --lm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme="dark"] {
-  --lm-bg: #100F26;
-  --lm-surface: #1A1938;
-  --lm-surface-muted: #252247;
-  --lm-surface-elevated: #222044;
-  --lm-ink: #F4F5FF;
-  --lm-ink-secondary: #C7C4E3;
-  --lm-ink-muted: #9894B8;
-  --lm-border: #333057;
-  --lm-border-strong: #4D477A;
+  --lm-bg: #0c0b1e;
+  --lm-surface: #16142e;
+  --lm-surface-muted: #19172f;
+  --lm-surface-elevated: #1e1b40;
+  --lm-ink: #f6f5ff;
+  --lm-ink-secondary: #bcb7de;
+  --lm-ink-muted: #8884ad;
+  --lm-border: rgba(255, 255, 255, 0.09);
+  --lm-border-strong: rgba(255, 255, 255, 0.16);
 
-  --lm-primary: #6366F1;
-  --lm-primary-hover: #818CF8;
-  --lm-primary-edge: #4338CA;
-  --lm-primary-soft: #27224F;
-  --lm-on-primary: #FFFFFF;
+  --lm-primary: #8577ff;
+  --lm-primary-hover: #9c90ff;
+  --lm-primary-edge: #5a4fe0;
+  --lm-primary-soft: rgba(133, 119, 255, 0.16);
+  --lm-on-primary: #0c0b1e;
 
-  --lm-amber: #F59E0B;
-  --lm-amber-edge: #B45309;
-  --lm-amber-soft: #3F2D16;
-  --lm-on-amber: #100F26;
+  --lm-amber: #ffb648;
+  --lm-amber-edge: #e09a2e;
+  --lm-amber-soft: rgba(255, 182, 72, 0.14);
+  --lm-on-amber: #17153b;
 
-  --lm-success: #34D399;
-  --lm-success-soft: #064E3B;
-  --lm-danger: #FB7185;
-  --lm-danger-edge: #E11D48;
-  --lm-danger-soft: #4C0519;
+  --lm-success: #35d399;
+  --lm-success-soft: rgba(53, 211, 153, 0.14);
+  --lm-danger: #ff6b81;
+  --lm-danger-edge: #e04560;
+  --lm-danger-soft: rgba(255, 107, 129, 0.14);
 
-  --lm-der: #60A5FA;
-  --lm-der-edge: #2563EB;
-  --lm-der-bg: #172554;
-  --lm-der-text: #93C5FD;
+  --lm-der: #6aa8ff;
+  --lm-der-edge: #3d7df0;
+  --lm-der-bg: rgba(106, 168, 255, 0.14);
+  --lm-der-text: #a9c9ff;
 
-  --lm-die: #FB7185;
-  --lm-die-edge: #E11D48;
-  --lm-die-bg: #4C0519;
-  --lm-die-text: #FDA4AF;
+  --lm-die: #ff6b9b;
+  --lm-die-edge: #e23b6e;
+  --lm-die-bg: rgba(255, 107, 155, 0.14);
+  --lm-die-text: #ffadc4;
 
-  --lm-das: #34D399;
-  --lm-das-edge: #15803D;
-  --lm-das-bg: #052E16;
-  --lm-das-text: #86EFAC;
+  --lm-das: #4fe3a6;
+  --lm-das-edge: #1fae74;
+  --lm-das-bg: rgba(79, 227, 166, 0.14);
+  --lm-das-text: #9defcb;
 
-  --lm-focus: #A5B4FC;
-  --lm-skeleton: #2E2B52;
-  --lm-glass: rgba(26, 25, 56, 0.88);
-  --lm-shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+  --lm-focus: #9c90ff;
+  --lm-skeleton: #1e1b40;
+  --lm-glass: rgba(22, 20, 46, 0.68);
+
+  --lm-aurora: linear-gradient(135deg, #8577ff 0%, #c08cff 48%, #ffb648 100%);
+  --lm-glow-primary:
+    0 0 0 1px rgba(133, 119, 255, 0.3), 0 16px 40px rgba(133, 119, 255, 0.28);
+  --lm-glow-amber:
+    0 0 0 1px rgba(255, 182, 72, 0.3), 0 16px 40px rgba(255, 182, 72, 0.24);
+
+  --lm-shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 48px -8px rgba(5, 4, 16, 0.55);
+  --lm-shadow-floating: 0 24px 56px -12px rgba(5, 4, 16, 0.6);
+  --lm-shadow-overlay: 0 32px 80px -16px rgba(3, 2, 10, 0.7);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
-    --lm-bg: #100F26;
-    --lm-surface: #1A1938;
-    --lm-surface-muted: #252247;
-    --lm-surface-elevated: #222044;
-    --lm-ink: #F4F5FF;
-    --lm-ink-secondary: #C7C4E3;
-    --lm-ink-muted: #9894B8;
-    --lm-border: #333057;
-    --lm-border-strong: #4D477A;
-    --lm-primary: #6366F1;
-    --lm-primary-hover: #818CF8;
-    --lm-primary-edge: #4338CA;
-    --lm-primary-soft: #27224F;
-    --lm-amber-soft: #3F2D16;
-    --lm-der-bg: #172554;
-    --lm-der-text: #93C5FD;
-    --lm-die-bg: #4C0519;
-    --lm-die-text: #FDA4AF;
-    --lm-das-bg: #052E16;
-    --lm-das-text: #86EFAC;
-    --lm-focus: #A5B4FC;
-    --lm-skeleton: #2E2B52;
-    --lm-glass: rgba(26, 25, 56, 0.88);
-    --lm-shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+    --lm-bg: #0c0b1e;
+    --lm-surface: #16142e;
+    --lm-surface-muted: #19172f;
+    --lm-surface-elevated: #1e1b40;
+    --lm-ink: #f6f5ff;
+    --lm-ink-secondary: #bcb7de;
+    --lm-ink-muted: #8884ad;
+    --lm-border: rgba(255, 255, 255, 0.09);
+    --lm-border-strong: rgba(255, 255, 255, 0.16);
+    --lm-primary: #8577ff;
+    --lm-primary-hover: #9c90ff;
+    --lm-primary-edge: #5a4fe0;
+    --lm-primary-soft: rgba(133, 119, 255, 0.16);
+    --lm-amber-soft: rgba(255, 182, 72, 0.14);
+    --lm-der-bg: rgba(106, 168, 255, 0.14);
+    --lm-der-text: #a9c9ff;
+    --lm-die-bg: rgba(255, 107, 155, 0.14);
+    --lm-die-text: #ffadc4;
+    --lm-das-bg: rgba(79, 227, 166, 0.14);
+    --lm-das-text: #9defcb;
+    --lm-focus: #9c90ff;
+    --lm-skeleton: #1e1b40;
+    --lm-glass: rgba(22, 20, 46, 0.68);
+    --lm-aurora: linear-gradient(135deg, #8577ff 0%, #c08cff 48%, #ffb648 100%);
+    --lm-shadow-card:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 20px 48px -8px rgba(5, 4, 16, 0.55);
   }
 }
 

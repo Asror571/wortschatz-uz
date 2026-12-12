@@ -51,9 +51,7 @@ export function ProgressBar({
             key={idx}
             className={cn(
               "h-2.5 flex-1 rounded-full transition-colors duration-200",
-              idx < filledCount
-                ? PROGRESS_FILL[tone]
-                : "bg-[var(--lm-border)]",
+              idx < filledCount ? PROGRESS_FILL[tone] : "bg-[var(--lm-border)]",
             )}
           />
         ))}
@@ -85,18 +83,97 @@ export function ProgressBar({
 }
 
 /* -------------------------------------------------------------------------- */
+/* ProgressRing (radial progress — level, daily goal, lesson complete)       */
+/* -------------------------------------------------------------------------- */
+
+export interface ProgressRingProps {
+  value: number; // 0..100
+  label?: string;
+  tone?: "primary" | "success" | "amber";
+  size?: number;
+  strokeWidth?: number;
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const RING_STROKE = {
+  primary: "var(--lm-primary)",
+  success: "var(--lm-success)",
+  amber: "var(--lm-amber)",
+};
+
+export function ProgressRing({
+  value,
+  label = "Jarayon",
+  tone = "primary",
+  size = 56,
+  strokeWidth = 6,
+  children,
+  className,
+}: ProgressRingProps) {
+  const clamped = Math.max(0, Math.min(100, value));
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - clamped / 100);
+
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={Math.round(clamped)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      className={cn(
+        "relative inline-grid shrink-0 place-items-center",
+        className,
+      )}
+      style={{ width: size, height: size }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        className="-rotate-90"
+        aria-hidden="true"
+      >
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--lm-border)"
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={RING_STROKE[tone]}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          style={{ transition: "stroke-dashoffset 400ms var(--lm-ease-out)" }}
+        />
+      </svg>
+      {children ? (
+        <span className="absolute inset-0 grid place-items-center">
+          {children}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* AnswerOption (default / selected / correct / wrong / disabled)             */
 /* -------------------------------------------------------------------------- */
 
 export type AnswerOptionState =
-  | "default"
-  | "selected"
-  | "correct"
-  | "wrong"
-  | "disabled";
+  "default" | "selected" | "correct" | "wrong" | "disabled";
 
-export interface AnswerOptionProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface AnswerOptionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   state?: AnswerOptionState;
   indexLabel?: string;
   title: string;
@@ -105,13 +182,13 @@ export interface AnswerOptionProps
 
 const ANSWER_STYLES: Record<AnswerOptionState, string> = {
   default:
-    "bg-[var(--lm-surface)] border-[var(--lm-border-strong)] border-b-4 text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)] active:translate-y-[2px] active:border-b-2",
+    "bg-[var(--lm-surface)] border-[var(--lm-border-strong)] text-[var(--lm-ink)] shadow-[var(--lm-shadow-card)] hover:border-[var(--lm-primary)]/50 hover:shadow-[var(--lm-glow-primary)] active:scale-[0.98]",
   selected:
-    "bg-[var(--lm-primary-soft)] border-[var(--lm-primary)] border-b-4 text-[var(--lm-primary)]",
+    "bg-[var(--lm-primary-soft)] border-[var(--lm-primary)] text-[var(--lm-primary)] shadow-[var(--lm-glow-primary)]",
   correct:
-    "bg-[var(--lm-success-soft)] border-[var(--lm-success)] border-b-4 text-[var(--lm-success)]",
+    "bg-[var(--lm-success-soft)] border-[var(--lm-success)] text-[var(--lm-success)] shadow-[var(--lm-glow-primary)]",
   wrong:
-    "bg-[var(--lm-danger-soft)] border-[var(--lm-danger)] border-b-4 text-[var(--lm-danger)]",
+    "bg-[var(--lm-danger-soft)] border-[var(--lm-danger)] text-[var(--lm-danger)]",
   disabled:
     "bg-[var(--lm-surface-muted)] border-[var(--lm-border)] text-[var(--lm-ink-muted)] opacity-60 cursor-not-allowed",
 };
@@ -131,7 +208,7 @@ export function AnswerOption({
       disabled={disabled || state === "disabled"}
       aria-pressed={state === "selected"}
       className={cn(
-        "flex min-h-[56px] w-full items-center gap-3 rounded-[16px] border px-4 py-3 text-left transition-all duration-100 cursor-pointer",
+        "flex min-h-[56px] w-full items-center gap-3 rounded-[var(--lm-radius-md)] border px-4 py-3 text-left transition-all duration-150 cursor-pointer",
         ANSWER_STYLES[state],
         className,
       )}
@@ -149,9 +226,13 @@ export function AnswerOption({
         ) : null}
       </span>
       {state === "correct" ? (
-        <span aria-hidden="true" className="text-base font-bold">✓</span>
+        <span aria-hidden="true" className="text-base font-bold">
+          ✓
+        </span>
       ) : state === "wrong" ? (
-        <span aria-hidden="true" className="text-base font-bold">✕</span>
+        <span aria-hidden="true" className="text-base font-bold">
+          ✕
+        </span>
       ) : null}
     </button>
   );
@@ -195,7 +276,8 @@ export function WordCard({
       onClick={onClick}
       className={cn(
         "flex flex-col gap-3 rounded-[20px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-4 shadow-[var(--lm-shadow-card)] transition-all duration-150",
-        onClick && "cursor-pointer hover:-translate-y-0.5 hover:border-[var(--lm-primary)]/40",
+        onClick &&
+          "cursor-pointer hover:-translate-y-0.5 hover:border-[var(--lm-primary)]/40",
         className,
       )}
     >
@@ -233,7 +315,9 @@ export function WordCard({
           {onToggleSave ? (
             <button
               type="button"
-              aria-label={saved ? "Saqlanganlardan olib tashlash" : "So‘zni saqlash"}
+              aria-label={
+                saved ? "Saqlanganlardan olib tashlash" : "So‘zni saqlash"
+              }
               aria-pressed={saved}
               onClick={(e) => {
                 e.stopPropagation();
@@ -242,11 +326,14 @@ export function WordCard({
               className={cn(
                 "grid size-10 min-h-[44px] min-w-[44px] place-items-center rounded-xl border transition-colors cursor-pointer",
                 saved
-                  ? "border-[var(--lm-amber)] bg-[var(--lm-amber-soft)] text-[#B45309]"
+                  ? "border-[var(--lm-amber)] bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]"
                   : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)]",
               )}
             >
-              <LummeoIcon name={saved ? "starFilled" : "star"} className="size-4" />
+              <LummeoIcon
+                name={saved ? "starFilled" : "star"}
+                className="size-4"
+              />
             </button>
           ) : null}
         </div>
@@ -281,11 +368,14 @@ export interface HexNodeProps {
   className?: string;
 }
 
-const HEX_COLORS: Record<HexNodeStatus, { bg: string; edge: string; text: string }> = {
-  completed: { bg: "#22A06B", edge: "#15803D", text: "#FFFFFF" },
-  active: { bg: "#4F46E5", edge: "#3730A3", text: "#FFFFFF" },
-  milestone: { bg: "#F59E0B", edge: "#B45309", text: "#100F26" },
-  locked: { bg: "#E3E0F4", edge: "#CFCBE8", text: "#6C6890" },
+const HEX_COLORS: Record<
+  HexNodeStatus,
+  { bg: string; edge: string; text: string }
+> = {
+  completed: { bg: "#35D399", edge: "#1FAE74", text: "#06281C" },
+  active: { bg: "#8577FF", edge: "#5A4FE0", text: "#FFFFFF" },
+  milestone: { bg: "#FFB648", edge: "#E09A2E", text: "#2B1B02" },
+  locked: { bg: "#E7E4F6", edge: "#D3CEF0", text: "#827DAA" },
 };
 
 export function HexNode({
@@ -327,8 +417,8 @@ export function HexNode({
           className="absolute inset-0 z-10 flex items-center justify-center pb-1 text-lg font-bold"
           style={{ color: palette.text }}
         >
-          {icon ?? (
-            status === "completed" ? (
+          {icon ??
+            (status === "completed" ? (
               <LummeoIcon name="check" className="size-6" />
             ) : status === "locked" ? (
               <LummeoIcon name="lock" className="size-5" />
@@ -336,8 +426,7 @@ export function HexNode({
               <LummeoIcon name="trophy" className="size-5" />
             ) : (
               <LummeoIcon name="play" className="size-5" />
-            )
-          )}
+            ))}
         </span>
       </div>
       <div className="flex flex-col items-center text-center">
