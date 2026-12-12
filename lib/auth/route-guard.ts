@@ -7,6 +7,7 @@ const PUBLIC_EXACT_ROUTES = new Set<string>([
   "/login",
   "/register",
   "/about",
+  "/ausbildung",
   "/privacy",
   "/terms",
   "/tg",

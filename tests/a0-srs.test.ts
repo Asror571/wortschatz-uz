@@ -66,8 +66,8 @@ describe("A0 FSRS scheduler, weekend freeze, and curriculum", () => {
     expect(due.length).toBe(10);
   });
 
-  it("contains all 7 A0 units and 12-question A0 Final Check", () => {
-    expect(A0_UNITS.length).toBe(7);
+  it("contains all 8 A0 units and 12-question A0 Final Check", () => {
+    expect(A0_UNITS.length).toBe(8);
     expect(A0_FINAL_CHECK_QUESTIONS.length).toBe(12);
     for (const unit of A0_UNITS) {
       expect(unit.lessons.length).toBeGreaterThanOrEqual(5);

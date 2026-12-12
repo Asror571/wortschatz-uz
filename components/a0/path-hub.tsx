@@ -200,7 +200,7 @@ export function A0PathHub() {
               );
             })}
 
-            {/* Unit 8: A0 Final Check */}
+            {/* Final Check, after all content units */}
             <article className="rounded-3xl border-2 border-[#4338CA]/30 bg-gradient-to-br from-[#F3F2FF] to-[var(--surface)] p-5 shadow-sm">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
@@ -209,7 +209,7 @@ export function A0PathHub() {
                   </span>
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-wider text-[#4338CA]">
-                      8-bo‘lim · A0 Yakuniy tekshiruv
+                      {A0_UNITS.length + 1}-bo‘lim · A0 Yakuniy tekshiruv
                     </p>
                     <h3 className="text-lg font-black text-[var(--text)]">
                       A1 darajasini ochish tekshiruvi
