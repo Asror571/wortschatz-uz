@@ -20,64 +20,65 @@ export interface DiagnosticTopicMeta {
   reviewCtaUz: string;
 }
 
-export const DIAGNOSTIC_TOPICS: Record<DiagnosticTopicId, DiagnosticTopicMeta> = {
-  vaqt_transport: {
-    id: "vaqt_transport",
-    titleUz: "Vaqt, soat va transport",
-    adviceUz:
-      "Soat ko‘rsatkichlari (Uhr, Gleis, Abfahrt) va hafta kunlarini tez ilg‘ash ustida mashq qiling.",
-    reviewHref: "/a0",
-    reviewCtaUz: "Vaqt va sonlar darsiga o‘tish",
-  },
-  xarid_kundalik: {
-    id: "xarid_kundalik",
-    titleUz: "Xarid, ovqatlanish va narxlar",
-    adviceUz:
-      "Kundalik e’lonlar, narxlar, chegirmalar va do‘kon muloqotidagi kalit so‘zlarni takrorlang.",
-    reviewHref: "/tutor",
-    reviewCtaUz: "AI Repetitor: Do‘konda suhbat",
-  },
-  ish_oqish: {
-    id: "ish_oqish",
-    titleUz: "Ish, o‘qish va xizmat xabarlari",
-    adviceUz:
-      "Ish jadvali, kurs e’lonlari va kasbiy leksikani Yo‘l xaritasidagi mavzularda mustahkamlang.",
-    reviewHref: "/roadmap",
-    reviewCtaUz: "Yo‘l xaritasi darslarini ochish",
-  },
-  sogliq_uchrashuv: {
-    id: "sogliq_uchrashuv",
-    titleUz: "Sog‘liq va rasmiy uchrashuvlar (Termin)",
-    adviceUz:
-      "Qabul vaqti, ko‘chirish (verschieben) va shifokor qabulidagi iboralarni mashq qiling.",
-    reviewHref: "/tutor",
-    reviewCtaUz: "AI Repetitor: Shifokorda suhbat",
-  },
-  grammatika_boglovchi: {
-    id: "grammatika_boglovchi",
-    titleUz: "Bog‘lovchilar va mantiqiy aloqalar",
-    adviceUz:
-      "Sabab va zidlik bog‘lovchilari (weil, obwohl, trotzdem, je...desto) gap ma’nosini qanday o‘zgartirishiga e’tibor bering.",
-    reviewHref: "/tutor",
-    reviewCtaUz: "AI Repetitordan grammatikani so‘rash",
-  },
-  yozma_ifoda: {
-    id: "yozma_ifoda",
-    titleUz: "Yozma ifoda va xat tuzilishi (Schreiben)",
-    adviceUz:
-      "Kirish salomi, barcha savollarga javob va yakuniy xayrlashuv iboralarini to‘liq yozishni mashq qiling.",
-    reviewHref: "/ai-essay",
-    reviewCtaUz: "AI Insho mashqiga o‘tish",
-  },
-  ogzaki_talaffuz: {
-    id: "ogzaki_talaffuz",
-    titleUz: "Og‘zaki nutq va talaffuz (Sprechen)",
-    adviceUz:
-      "Gaplarni ravon, to‘liq va umlaut tovushlarini (ä, ö, ü) aniq talaffuz qilib aytishni mashq qiling.",
-    reviewHref: "/speaking",
-    reviewCtaUz: "Sprechen talaffuz mashqi",
-  },
-};
+export const DIAGNOSTIC_TOPICS: Record<DiagnosticTopicId, DiagnosticTopicMeta> =
+  {
+    vaqt_transport: {
+      id: "vaqt_transport",
+      titleUz: "Vaqt, soat va transport",
+      adviceUz:
+        "Soat ko‘rsatkichlari (Uhr, Gleis, Abfahrt) va hafta kunlarini tez ilg‘ash ustida mashq qiling.",
+      reviewHref: "/a0",
+      reviewCtaUz: "Vaqt va sonlar darsiga o‘tish",
+    },
+    xarid_kundalik: {
+      id: "xarid_kundalik",
+      titleUz: "Xarid, ovqatlanish va narxlar",
+      adviceUz:
+        "Kundalik e’lonlar, narxlar, chegirmalar va do‘kon muloqotidagi kalit so‘zlarni takrorlang.",
+      reviewHref: "/tutor",
+      reviewCtaUz: "AI Repetitor: Do‘konda suhbat",
+    },
+    ish_oqish: {
+      id: "ish_oqish",
+      titleUz: "Ish, o‘qish va xizmat xabarlari",
+      adviceUz:
+        "Ish jadvali, kurs e’lonlari va kasbiy leksikani Yo‘l xaritasidagi mavzularda mustahkamlang.",
+      reviewHref: "/roadmap",
+      reviewCtaUz: "Yo‘l xaritasi darslarini ochish",
+    },
+    sogliq_uchrashuv: {
+      id: "sogliq_uchrashuv",
+      titleUz: "Sog‘liq va rasmiy uchrashuvlar (Termin)",
+      adviceUz:
+        "Qabul vaqti, ko‘chirish (verschieben) va shifokor qabulidagi iboralarni mashq qiling.",
+      reviewHref: "/tutor",
+      reviewCtaUz: "AI Repetitor: Shifokorda suhbat",
+    },
+    grammatika_boglovchi: {
+      id: "grammatika_boglovchi",
+      titleUz: "Bog‘lovchilar va mantiqiy aloqalar",
+      adviceUz:
+        "Sabab va zidlik bog‘lovchilari (weil, obwohl, trotzdem, je...desto) gap ma’nosini qanday o‘zgartirishiga e’tibor bering.",
+      reviewHref: "/tutor",
+      reviewCtaUz: "AI Repetitordan grammatikani so‘rash",
+    },
+    yozma_ifoda: {
+      id: "yozma_ifoda",
+      titleUz: "Yozma ifoda va xat tuzilishi (Schreiben)",
+      adviceUz:
+        "Kirish salomi, barcha savollarga javob va yakuniy xayrlashuv iboralarini to‘liq yozishni mashq qiling.",
+      reviewHref: "/ai-essay",
+      reviewCtaUz: "AI Insho mashqiga o‘tish",
+    },
+    ogzaki_talaffuz: {
+      id: "ogzaki_talaffuz",
+      titleUz: "Og‘zaki nutq va talaffuz (Sprechen)",
+      adviceUz:
+        "Gaplarni ravon, to‘liq va umlaut tovushlarini (ä, ö, ü) aniq talaffuz qilib aytishni mashq qiling.",
+      reviewHref: "/speaking",
+      reviewCtaUz: "Sprechen talaffuz mashqi",
+    },
+  };
 
 export interface MockObjectiveQuestion {
   id: string;
@@ -101,23 +102,29 @@ export interface MockSpeakingTask {
 export const MOCK_SPEAKING_TASKS: Record<MockExamLevel, MockSpeakingTask> = {
   A1: {
     level: "A1",
-    situationUz: "O‘zingizni va qayerda yashashingizni aniq talaffuz qilib ayting:",
+    situationUz:
+      "O‘zingizni va qayerda yashashingizni aniq talaffuz qilib ayting:",
     targetDe: "Hallo, ich heiße Timur und ich wohne in Taschkent.",
   },
   A2: {
     level: "A2",
-    situationUz: "Shifokor qabuliga yozilish haqidagi gapni ravon o‘qing yoki ayting:",
-    targetDe: "Guten Tag, ich möchte bitte meinen Termin auf Freitag verschieben.",
+    situationUz:
+      "Shifokor qabuliga yozilish haqidagi gapni ravon o‘qing yoki ayting:",
+    targetDe:
+      "Guten Tag, ich möchte bitte meinen Termin auf Freitag verschieben.",
   },
   B1: {
     level: "B1",
     situationUz: "Masofaviy ish bo‘yicha fikrni aniq urg‘u bilan ayting:",
-    targetDe: "Meiner Meinung nach spart man im Homeoffice jeden Tag viel Zeit.",
+    targetDe:
+      "Meiner Meinung nach spart man im Homeoffice jeden Tag viel Zeit.",
   },
   B2: {
     level: "B2",
-    situationUz: "Raqamli ta’lim haqidagi murakkab gapni ravon talaffuz qiling:",
-    targetDe: "Je regelmäßiger man die Sprache im Alltag anwendet, desto sicherer spricht man.",
+    situationUz:
+      "Raqamli ta’lim haqidagi murakkab gapni ravon talaffuz qiling:",
+    targetDe:
+      "Je regelmäßiger man die Sprache im Alltag anwendet, desto sicherer spricht man.",
   },
 };
 
@@ -168,9 +175,15 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     passageDe:
       "Liebe Kolleginnen und Kollegen, am Freitag feiern wir ab 16 Uhr im Café Zentrum unser Sommerfest. Essen und Getränke sind für alle kostenlos.",
     promptUz: "Yozgi bayramda ovqat va ichimliklar narxi qanday?",
-    options: ["Bepul (kostenlos)", "16 yevro", "Faqat ichimlik bepul", "Har kim o‘zi to‘laydi"],
+    options: [
+      "Bepul (kostenlos)",
+      "16 yevro",
+      "Faqat ichimlik bepul",
+      "Har kim o‘zi to‘laydi",
+    ],
     correctIndex: 0,
-    explanationUz: "Matnda 'Essen und Getränke sind für alle kostenlos' (barcha uchun bepul) deyilgan.",
+    explanationUz:
+      "Matnda 'Essen und Getränke sind für alle kostenlos' (barcha uchun bepul) deyilgan.",
   },
   {
     id: "a1-l2",
@@ -187,7 +200,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Dushanba va yakshanba",
     ],
     correctIndex: 3,
-    explanationUz: "'Am Montag und Sonntag bleibt die Bibliothek geschlossen' — dushanba va yakshanba yopiq.",
+    explanationUz:
+      "'Am Montag und Sonntag bleibt die Bibliothek geschlossen' — dushanba va yakshanba yopiq.",
   },
   {
     id: "a1-l3",
@@ -206,6 +220,104 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     correctIndex: 1,
     explanationUz: "'am Samstagvormittag' = shanba kuni tushgacha (ertalab).",
   },
+  {
+    id: "a1-h4",
+    skill: "hoeren",
+    level: "A1",
+    topicId: "ish_oqish",
+    audioTextDe:
+      "Hallo, hier ist Frau Schulz von der Deutschschule. Der Kurs am Montag ist abgesagt, Sie können stattdessen am Mittwoch um achtzehn Uhr kommen.",
+    promptUz:
+      "Dushanba kungi dars bekor qilindi, buning o‘rniga qaysi kuni kelish mumkin?",
+    options: [
+      "Seshanba 18:00",
+      "Chorshanba 18:00",
+      "Payshanba 09:00",
+      "Juma 18:00",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'stattdessen am Mittwoch um achtzehn Uhr' — buning o‘rniga chorshanba kuni soat 18:00 da.",
+  },
+  {
+    id: "a1-h5",
+    skill: "hoeren",
+    level: "A1",
+    topicId: "vaqt_transport",
+    audioTextDe:
+      "Der Bus Nummer sieben kommt heute später. Er fährt nicht um acht Uhr, sondern um Viertel nach acht.",
+    promptUz: "7-avtobus bugun soat nechida keladi?",
+    options: ["Soat 8:00 da", "Soat 8:15 da", "Soat 7:45 da", "Soat 9:00 da"],
+    correctIndex: 1,
+    explanationUz:
+      "'nicht um acht Uhr, sondern um Viertel nach acht' = 8:00 emas, 8:15 da.",
+  },
+  {
+    id: "a1-h6",
+    skill: "hoeren",
+    level: "A1",
+    topicId: "xarid_kundalik",
+    audioTextDe:
+      "Guten Morgen! Ich möchte zwei Brötchen und einen Kaffee, bitte. — Das macht zusammen drei Euro zwanzig.",
+    promptUz: "Xaridor jami qancha to‘lashi kerak?",
+    options: ["2,20 yevro", "3,20 yevro", "3,80 yevro", "4,20 yevro"],
+    correctIndex: 1,
+    explanationUz: "'drei Euro zwanzig' = 3,20 yevro.",
+  },
+  {
+    id: "a1-l4",
+    skill: "lesen",
+    level: "A1",
+    topicId: "sogliq_uchrashuv",
+    passageDe:
+      "Zahnarztpraxis Dr. Berger: Ihr Termin ist am Donnerstag um 14:30 Uhr. Bitte kommen Sie zehn Minuten früher und bringen Sie Ihre Versichertenkarte mit.",
+    promptUz: "Qabulga kelishdan oldin nima qilish so‘ralmoqda?",
+    options: [
+      "O‘n daqiqa oldin kelish va sug‘urta kartasini olib kelish",
+      "Onlayn ro‘yxatdan o‘tish",
+      "Pulni oldindan to‘lash",
+      "Shifokorga qo‘ng‘iroq qilish",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'kommen Sie zehn Minuten früher und bringen Sie Ihre Versichertenkarte mit'.",
+  },
+  {
+    id: "a1-l5",
+    skill: "lesen",
+    level: "A1",
+    topicId: "ish_oqish",
+    passageDe:
+      "Liebe Studierende, die Bibliothek ist in den Semesterferien nur von Montag bis Mittwoch geöffnet. An den anderen Tagen bleibt sie geschlossen.",
+    promptUz: "Semester ta'tilida kutubxona qaysi kunlari ochiq?",
+    options: [
+      "Dushanbadan chorshanbagacha",
+      "Har kuni",
+      "Faqat juma",
+      "Faqat dam olish kunlari",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'nur von Montag bis Mittwoch geöffnet' = faqat dushanbadan chorshanbagacha ochiq.",
+  },
+  {
+    id: "a1-l6",
+    skill: "lesen",
+    level: "A1",
+    topicId: "xarid_kundalik",
+    passageDe:
+      "Second-Hand-Laden: Kinderkleidung in gutem Zustand, Größe 98–104, für zusammen fünfzehn Euro. Nur Abholung, kein Versand.",
+    promptUz: "Bu e'londa qanday xizmat taklif qilinmaydi?",
+    options: [
+      "Pochta orqali yuborish (Versand)",
+      "Shaxsan olib ketish",
+      "Bolalar kiyimi sotish",
+      "Arzon narx",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'Nur Abholung, kein Versand' — faqat shaxsan olib ketish, pochta yo‘q.",
+  },
 
   /* ---------------------------------- A2 ---------------------------------- */
   {
@@ -223,7 +335,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Chiptalar tugagani uchun",
     ],
     correctIndex: 0,
-    explanationUz: "'wegen Reinigung geschlossen' = tozalash ishlari sababli yopiq.",
+    explanationUz:
+      "'wegen Reinigung geschlossen' = tozalash ishlari sababli yopiq.",
   },
   {
     id: "a2-h2",
@@ -232,10 +345,17 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "sogliq_uchrashuv",
     audioTextDe:
       "Guten Tag, Praxis Doktor Lehmann. Herr Rahimov, Ihr Termin am Mittwoch fällt leider aus. Können Sie stattdessen am Donnerstag um elf Uhr kommen?",
-    promptUz: "Shifokor qabulxonasi janob Rahimovga qaysi kunni taklif qilyapti?",
-    options: ["Chorshanba 11:00", "Juma 09:00", "Payshanba 11:00", "Seshanba 14:00"],
+    promptUz:
+      "Shifokor qabulxonasi janob Rahimovga qaysi kunni taklif qilyapti?",
+    options: [
+      "Chorshanba 11:00",
+      "Juma 09:00",
+      "Payshanba 11:00",
+      "Seshanba 14:00",
+    ],
     correctIndex: 2,
-    explanationUz: "'stattdessen am Donnerstag um elf Uhr' = buning o‘rniga payshanba soat 11:00 da.",
+    explanationUz:
+      "'stattdessen am Donnerstag um elf Uhr' = buning o‘rniga payshanba soat 11:00 da.",
   },
   {
     id: "a2-h3",
@@ -245,9 +365,15 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     audioTextDe:
       "Sonderangebot im Supermarkt: Heute kosten alle Bio-Tomaten aus der Region zwanzig Prozent weniger, und beim Kauf von zwei Broten bekommen Sie ein Brötchen gratis.",
     promptUz: "Ikki dona non sotib olgan xaridorga nima bepul beriladi?",
-    options: ["Bir kilo pomidor", "Bir shisha sut", "20 yevro kupon", "Bitta bulochka (Brötchen)"],
+    options: [
+      "Bir kilo pomidor",
+      "Bir shisha sut",
+      "20 yevro kupon",
+      "Bitta bulochka (Brötchen)",
+    ],
     correctIndex: 3,
-    explanationUz: "'bekommen Sie ein Brötchen gratis' — bitta bulochka bepul beriladi.",
+    explanationUz:
+      "'bekommen Sie ein Brötchen gratis' — bitta bulochka bepul beriladi.",
   },
   {
     id: "a2-l1",
@@ -264,7 +390,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Zal juda kichik bo‘lgani uchun",
     ],
     correctIndex: 1,
-    explanationUz: "'weil das Dach repariert wird' — chunki tom ta’mirlanmoqda.",
+    explanationUz:
+      "'weil das Dach repariert wird' — chunki tom ta’mirlanmoqda.",
   },
   {
     id: "a2-l2",
@@ -281,7 +408,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Velosipedlar o‘g‘irlanmasligi uchun",
     ],
     correctIndex: 2,
-    explanationUz: "'damit der Fluchtweg im Notfall immer frei bleibt' — favqulodda chiqish yo‘li bo‘sh qolishi uchun.",
+    explanationUz:
+      "'damit der Fluchtweg im Notfall immer frei bleibt' — favqulodda chiqish yo‘li bo‘sh qolishi uchun.",
   },
   {
     id: "a2-l3",
@@ -291,14 +419,112 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     passageDe:
       "Apotheken-Hinweis: Nehmen Sie diese Tabletten dreimal täglich nach dem Essen mit einem großen Glas Wasser ein. Bitte fahren Sie danach kein Auto, denn das Medikament kann müde machen.",
     promptUz: "Dorini ichgandan keyin nima qilish man etiladi?",
-    options: [
-      "Avtomobil haydash",
-      "Ko‘p suv ichish",
-      "Ovqatlanish",
-      "Uxlash",
-    ],
+    options: ["Avtomobil haydash", "Ko‘p suv ichish", "Ovqatlanish", "Uxlash"],
     correctIndex: 0,
-    explanationUz: "'fahren Sie danach kein Auto, denn das Medikament kann müde machen' — charchoq chaqirishi sababli mashina haydamang.",
+    explanationUz:
+      "'fahren Sie danach kein Auto, denn das Medikament kann müde machen' — charchoq chaqirishi sababli mashina haydamang.",
+  },
+  {
+    id: "a2-h4",
+    skill: "hoeren",
+    level: "A2",
+    topicId: "ish_oqish",
+    audioTextDe:
+      "Liebe Teilnehmer, der Deutschkurs B1 beginnt eine Woche später als geplant, weil der Klassenraum noch renoviert wird. Der neue Starttermin ist der zwölfte September.",
+    promptUz: "B1 kursi nega bir hafta kechiktirildi?",
+    options: [
+      "O‘qituvchi kasal bo‘lgani uchun",
+      "Xona hali ta'mirlanayotgani uchun",
+      "Talabalar kam bo‘lgani uchun",
+      "Kitoblar yetib kelmagani uchun",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'weil der Klassenraum noch renoviert wird' — xona hali ta'mirlanmoqda.",
+  },
+  {
+    id: "a2-h5",
+    skill: "hoeren",
+    level: "A2",
+    topicId: "grammatika_boglovchi",
+    audioTextDe:
+      "Obwohl es heute regnet, findet das Fußballspiel im Stadion statt, denn das Spielfeld hat ein neues Drainagesystem.",
+    promptUz: "Bugun yomg‘ir yog‘sa ham, futbol o‘yini nega o‘tkaziladi?",
+    options: [
+      "Stadion yopiq bo‘lgani uchun",
+      "Maydonda yangi drenaj tizimi bo‘lgani uchun",
+      "O‘yin boshqa kunga ko‘chirilgani uchun",
+      "Muxlislar kam bo‘lgani uchun",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'denn das Spielfeld hat ein neues Drainagesystem' — maydonda yangi drenaj tizimi bor.",
+  },
+  {
+    id: "a2-h6",
+    skill: "hoeren",
+    level: "A2",
+    topicId: "sogliq_uchrashuv",
+    audioTextDe:
+      "Guten Tag, hier ist die Physiotherapie-Praxis. Ihre nächste Behandlung ist am Freitag um halb elf, nicht um elf, wie vorher gesagt.",
+    promptUz: "Keyingi davolanish seansi aslida soat nechada?",
+    options: ["10:30 da", "11:00 da", "10:00 da", "11:30 da"],
+    correctIndex: 0,
+    explanationUz: "'um halb elf' = 10:30 da (11:00 emas, avval aytilganidek).",
+  },
+  {
+    id: "a2-l4",
+    skill: "lesen",
+    level: "A2",
+    topicId: "xarid_kundalik",
+    passageDe:
+      "Online-Bestellung: Ihr Paket wurde heute versendet und kommt voraussichtlich in drei bis fünf Werktagen an. Bei Rückfragen nutzen Sie bitte unser Kontaktformular, nicht die Telefonnummer.",
+    promptUz: "Savol tug‘ilsa, xaridor nima qilishi kerak?",
+    options: [
+      "Telefon qilishi kerak",
+      "Kontakt formasidan foydalanishi kerak",
+      "Do‘konga borishi kerak",
+      "Email yozmasligi kerak",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'nutzen Sie bitte unser Kontaktformular, nicht die Telefonnummer'.",
+  },
+  {
+    id: "a2-l5",
+    skill: "lesen",
+    level: "A2",
+    topicId: "ish_oqish",
+    passageDe:
+      "Praktikumsangebot: Wir suchen eine motivierte Praktikantin oder einen motivierten Praktikanten für drei Monate. Gute Deutschkenntnisse sind erforderlich, Berufserfahrung ist jedoch nicht notwendig.",
+    promptUz: "Amaliyot uchun qanday talab qo‘yilgan?",
+    options: [
+      "Kamida 2 yillik tajriba",
+      "Yaxshi nemis tili bilimi",
+      "Oliy ma'lumot",
+      "Haydovchilik guvohnomasi",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'Gute Deutschkenntnisse sind erforderlich' — yaxshi nemis tili bilimi talab qilinadi.",
+  },
+  {
+    id: "a2-l6",
+    skill: "lesen",
+    level: "A2",
+    topicId: "grammatika_boglovchi",
+    passageDe:
+      "Hausordnung: Nach 22 Uhr muss es im Gebäude ruhig sein, damit alle Bewohnerinnen und Bewohner gut schlafen können.",
+    promptUz: "Soat 22:00dan keyin bino ichida nima talab qilinadi?",
+    options: [
+      "Musiqa balandroq qo‘yilishi",
+      "Jim-jit bo‘lishi",
+      "Mehmon kutib olish",
+      "Eshiklar ochiq qolishi",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'muss es im Gebäude ruhig sein' — bino ichida jimjitlik bo‘lishi kerak.",
   },
 
   /* ---------------------------------- B1 ---------------------------------- */
@@ -317,7 +543,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Safar ertangi kunga qoldiriladi",
     ],
     correctIndex: 2,
-    explanationUz: "'nutzen Sie bitte den Ersatzbus vor dem Haupteingang' — bosh kirish oldidagi avtobusdan foydalaning.",
+    explanationUz:
+      "'nutzen Sie bitte den Ersatzbus vor dem Haupteingang' — bosh kirish oldidagi avtobusdan foydalaning.",
   },
   {
     id: "b1-h2",
@@ -334,7 +561,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Ish vaqtini 1 soatga uzaytirish",
     ],
     correctIndex: 0,
-    explanationUz: "'vorausgesetzt, sie nehmen montags an der gemeinsamen Teambesprechung im Büro teil'.",
+    explanationUz:
+      "'vorausgesetzt, sie nehmen montags an der gemeinsamen Teambesprechung im Büro teil'.",
   },
   {
     id: "b1-h3",
@@ -343,7 +571,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "grammatika_boglovchi",
     audioTextDe:
       "Obwohl der Eintritt zum Open-Air-Konzert frei ist, muss man sich vorher online registrieren, weil die Besucherzahl aus Sicherheitsgründen begrenzt wurde.",
-    promptUz: "Konsert bepul bo‘lsa-da, nega oldindan onlayn ro‘yxatdan o‘tish kerak?",
+    promptUz:
+      "Konsert bepul bo‘lsa-da, nega oldindan onlayn ro‘yxatdan o‘tish kerak?",
     options: [
       "Joy tanlash pullik bo‘lgani uchun",
       "Yomg‘ir yog‘ishi kutilayotgani uchun",
@@ -351,7 +580,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Xavfsizlik sababli tashrif buyuruvchilar soni cheklangani uchun",
     ],
     correctIndex: 3,
-    explanationUz: "'weil die Besucherzahl aus Sicherheitsgründen begrenzt wurde'.",
+    explanationUz:
+      "'weil die Besucherzahl aus Sicherheitsgründen begrenzt wurde'.",
   },
   {
     id: "b1-l1",
@@ -368,7 +598,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "O‘qish atigi uch oy davom etgani uchun",
     ],
     correctIndex: 1,
-    explanationUz: "'ein festes Gehalt bekommen und gleichzeitig praktische Berufserfahrung sammeln'.",
+    explanationUz:
+      "'ein festes Gehalt bekommen und gleichzeitig praktische Berufserfahrung sammeln'.",
   },
   {
     id: "b1-l2",
@@ -385,7 +616,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Eski jihozlarni qayta ishlash zavodiga topshirish",
     ],
     correctIndex: 2,
-    explanationUz: "'defekte Haushaltsgeräte selbst zu reparieren, statt sie sofort wegzuwerfen'.",
+    explanationUz:
+      "'defekte Haushaltsgeräte selbst zu reparieren, statt sie sofort wegzuwerfen'.",
   },
   {
     id: "b1-l3",
@@ -394,7 +626,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "grammatika_boglovchi",
     passageDe:
       "Wer sein Monatsticket bis zum zehnten Werktag des Monats kündigt, erhält den Restbetrag zurück; andernfalls verlängert sich das Abonnement automatisch um einen weiteren Monat.",
-    promptUz: "Agar oylik chipta 10-ish kunigacha bekor qilinmasa, nima sodir bo‘ladi?",
+    promptUz:
+      "Agar oylik chipta 10-ish kunigacha bekor qilinmasa, nima sodir bo‘ladi?",
     options: [
       "Obuna avtomatik yana bir oyga uzayadi",
       "Chipta darhol bloklanadi",
@@ -402,7 +635,117 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Pul to‘liq qaytariladi",
     ],
     correctIndex: 0,
-    explanationUz: "'andernfalls verlängert sich das Abonnement automatisch um einen weiteren Monat'.",
+    explanationUz:
+      "'andernfalls verlängert sich das Abonnement automatisch um einen weiteren Monat'.",
+  },
+  {
+    id: "b1-h4",
+    skill: "hoeren",
+    level: "B1",
+    topicId: "xarid_kundalik",
+    audioTextDe:
+      "Kundinnen und Kunden, die ihre Mitgliedskarte vorzeigen, erhalten diese Woche fünfzehn Prozent Rabatt auf alle Haushaltsgeräte, allerdings nicht auf bereits reduzierte Artikel.",
+    promptUz: "15% chegirma qaysi mahsulotlarga tegishli emas?",
+    options: [
+      "Allaqachon arzonlashtirilgan mahsulotlarga",
+      "Barcha maishiy texnikaga",
+      "Faqat yangi mahsulotlarga",
+      "Faqat onlayn xaridlarga",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'allerdings nicht auf bereits reduzierte Artikel' — allaqachon arzonlashtirilgan mahsulotlarga tegishli emas.",
+  },
+  {
+    id: "b1-h5",
+    skill: "hoeren",
+    level: "B1",
+    topicId: "sogliq_uchrashuv",
+    audioTextDe:
+      "Falls Sie Ihren Termin nicht wahrnehmen können, informieren Sie uns bitte spätestens vierundzwanzig Stunden vorher, sonst wird eine Ausfallgebühr von zwanzig Euro berechnet.",
+    promptUz: "Qabulga kelolmaydigan bemor nima qilishi kerak?",
+    options: [
+      "Hech narsa qilmasligi mumkin",
+      "Kamida 24 soat oldin xabar berishi kerak",
+      "Faqat jarimani to‘lashi kerak",
+      "Boshqa shifokorga murojaat qilishi kerak",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'informieren Sie uns bitte spätestens vierundzwanzig Stunden vorher' — kamida 24 soat oldin xabar bering, aks holda 20 yevro jarima.",
+  },
+  {
+    id: "b1-h6",
+    skill: "hoeren",
+    level: "B1",
+    topicId: "grammatika_boglovchi",
+    audioTextDe:
+      "Nachdem die Baustelle in der Hauptstraße abgeschlossen wurde, fahren die Straßenbahnen wieder nach dem normalen Fahrplan, sodass es ab morgen keine Verspätungen mehr geben sollte.",
+    promptUz: "Qurilish ishlari tugagach, nima o‘zgardi?",
+    options: [
+      "Tramvaylar yangi marshrut bo‘yicha yuradi",
+      "Tramvaylar odatdagi jadval bo‘yicha yuradi",
+      "Tramvaylar butunlay to‘xtatildi",
+      "Chipta narxi oshdi",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'fahren die Straßenbahnen wieder nach dem normalen Fahrplan' — tramvaylar yana odatdagi jadval bo‘yicha yuradi.",
+  },
+  {
+    id: "b1-l4",
+    skill: "lesen",
+    level: "B1",
+    topicId: "vaqt_transport",
+    passageDe:
+      "Fahrgastinformation: Aufgrund von Bauarbeiten verkehrt die Linie 12 bis Ende des Monats nur zwischen Hauptbahnhof und Stadtpark. Für die restliche Strecke setzen Sie bitte auf die Linie 14 um.",
+    promptUz: "12-marshrut oy oxirigacha qayerlar orasida yuradi?",
+    options: [
+      "Faqat Bosh vokzal va Shahar bog‘i orasida",
+      "Butun shahar bo‘ylab",
+      "Faqat markazda",
+      "Faqat tungi vaqtda",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'verkehrt die Linie 12 ... nur zwischen Hauptbahnhof und Stadtpark'.",
+  },
+  {
+    id: "b1-l5",
+    skill: "lesen",
+    level: "B1",
+    topicId: "sogliq_uchrashuv",
+    passageDe:
+      "Gesundheitstipp der Woche: Studien zeigen, dass bereits dreißig Minuten zügiges Gehen pro Tag das Risiko für Herz-Kreislauf-Erkrankungen deutlich senken können, sofern man dabei regelmäßig bleibt.",
+    promptUz:
+      "Yurak-qon tomir kasalliklari xavfini kamaytirish uchun nima tavsiya etiladi?",
+    options: [
+      "Kuniga 30 daqiqa tez yurish",
+      "Haftada bir marta uzoq yugurish",
+      "Faqat dam olish kunlari sport",
+      "Og‘ir mashqlar qilish",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'dreißig Minuten zügiges Gehen pro Tag' — kuniga 30 daqiqa tez yurish, muntazam bo‘lishi sharti bilan.",
+  },
+  {
+    id: "b1-l6",
+    skill: "lesen",
+    level: "B1",
+    topicId: "ish_oqish",
+    passageDe:
+      "Stellenanzeige: Wir bieten flexible Arbeitszeiten und die Möglichkeit, bis zu drei Tage pro Woche im Homeoffice zu arbeiten. Voraussetzung ist mindestens ein Jahr Berufserfahrung in einer ähnlichen Position.",
+    promptUz: "Ish e'lonida qanday shart qo‘yilgan?",
+    options: [
+      "Kamida bir yillik tegishli tajriba",
+      "Nemis tilini bilmaslik",
+      "Har kuni ofisga kelish",
+      "Oliy ma'lumot bo‘lmasligi",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'Voraussetzung ist mindestens ein Jahr Berufserfahrung in einer ähnlichen Position'.",
   },
 
   /* ---------------------------------- B2 ---------------------------------- */
@@ -413,7 +756,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "ish_oqish",
     audioTextDe:
       "Laut einer aktuellen Arbeitsmarktstudie legen Bewerberinnen und Bewerber heute fast ebenso großen Wert auf flexible Arbeitszeiten und Weiterbildungsmöglichkeiten wie auf die Höhe des Einstiegsgehalts.",
-    promptUz: "Tadqiqotga ko‘ra, nomzodlar boshlang‘ich maosh bilan bir qatorda nimani yuqori baholaydilar?",
+    promptUz:
+      "Tadqiqotga ko‘ra, nomzodlar boshlang‘ich maosh bilan bir qatorda nimani yuqori baholaydilar?",
     options: [
       "Xizmat avtomobili berilishini",
       "Shahar markazidagi ofisni",
@@ -430,7 +774,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "grammatika_boglovchi",
     audioTextDe:
       "Zwar konnte der Energieverbrauch in öffentlichen Gebäuden im vergangenen Jahr um zwölf Prozent gesenkt werden, dennoch reichen diese Maßnahmen nach Ansicht von Fachleuten langfristig noch nicht aus.",
-    promptUz: "Mutaxassislar energiya sarfi 12% ga kamayganini qanday baholashmoqda?",
+    promptUz:
+      "Mutaxassislar energiya sarfi 12% ga kamayganini qanday baholashmoqda?",
     options: [
       "Muammo to‘liq hal bo‘ldi deb hisoblashadi",
       "Natija bor, biroq uzoq muddatda bu choralar hali yetarli emas",
@@ -438,7 +783,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Kelasi yili choralarni to‘xtatishni taklif qilishadi",
     ],
     correctIndex: 1,
-    explanationUz: "'Zwar ... gesenkt werden, dennoch reichen diese Maßnahmen langfristig noch nicht aus'.",
+    explanationUz:
+      "'Zwar ... gesenkt werden, dennoch reichen diese Maßnahmen langfristig noch nicht aus'.",
   },
   {
     id: "b2-h3",
@@ -447,7 +793,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "sogliq_uchrashuv",
     audioTextDe:
       "Schlafmediziner weisen darauf hin, dass nicht allein die Schlafdauer entscheidend ist, sondern vor allem ein regelmäßiger Schlafrhythmus die Konzentrationsfähigkeit spürbar verbessert.",
-    promptUz: "Shifokorlarning ta’kidlashicha, diqqatni jamlashga eng ko‘p nima ijobiy ta’sir qiladi?",
+    promptUz:
+      "Shifokorlarning ta’kidlashicha, diqqatni jamlashga eng ko‘p nima ijobiy ta’sir qiladi?",
     options: [
       "Dam olish kunlari 12 soat uxlash",
       "Kechki payt ko‘p sport bilan shug‘ullanish",
@@ -464,7 +811,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "ish_oqish",
     passageDe:
       "Viele Hochschulen setzen verstärkt auf hybride Lehrformate. Während aufgezeichnete Vorlesungen den Studierenden ermöglichen, komplexe Inhalte im eigenen Tempo nachzuarbeiten, bleibt das Präsenzseminar für kritische Diskussionen unverzichtbar.",
-    promptUz: "Matnga ko‘ra, auditoriyadagi jonli seminarlar nima uchun o‘rnini bosib bo‘lmas hisoblanadi?",
+    promptUz:
+      "Matnga ko‘ra, auditoriyadagi jonli seminarlar nima uchun o‘rnini bosib bo‘lmas hisoblanadi?",
     options: [
       "Tanqidiy muhokama va jonli fikr almashish uchun",
       "Imtihonlarni tezroq topshirish uchun",
@@ -472,7 +820,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Davomatni tekshirish oson bo‘lgani uchun",
     ],
     correctIndex: 0,
-    explanationUz: "'bleibt das Präsenzseminar für kritische Diskussionen unverzichtbar'.",
+    explanationUz:
+      "'bleibt das Präsenzseminar für kritische Diskussionen unverzichtbar'.",
   },
   {
     id: "b2-l2",
@@ -489,7 +838,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Aholi rejalashtirishga qancha erta jalb etilsa, qarorlar shuncha yaxshi qabul qilinadi",
     ],
     correctIndex: 3,
-    explanationUz: "'Je früher ... einbeziehen, desto höher fällt ... die spätere Akzeptanz aus'.",
+    explanationUz:
+      "'Je früher ... einbeziehen, desto höher fällt ... die spätere Akzeptanz aus'.",
   },
   {
     id: "b2-l3",
@@ -498,7 +848,8 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
     topicId: "xarid_kundalik",
     passageDe:
       "Verbraucherzentralen raten dazu, bei kostenlosen Probeabonnements unmittelbar nach der Anmeldung die Kündigungsfrist im Kalender zu notieren, da sich zahlreiche Verträge nach Ablauf der Testphase stillschweigend in kostenpflichtige Jahresverträge umwandeln.",
-    promptUz: "Bepul sinov obunalarida nimadan ehtiyot bo‘lish tavsiya etiladi?",
+    promptUz:
+      "Bepul sinov obunalarida nimadan ehtiyot bo‘lish tavsiya etiladi?",
     options: [
       "Parolni tez-tez almashtirishdan",
       "Sinov muddati tugagach shartnoma avtomatik pullik yillik obunaga aylanib ketishidan",
@@ -506,7 +857,119 @@ export const MOCK_OBJECTIVE_QUESTIONS: MockObjectiveQuestion[] = [
       "Reklama xatlari kelishidan",
     ],
     correctIndex: 1,
-    explanationUz: "'da sich zahlreiche Verträge ... stillschweigend in kostenpflichtige Jahresverträge umwandeln'.",
+    explanationUz:
+      "'da sich zahlreiche Verträge ... stillschweigend in kostenpflichtige Jahresverträge umwandeln'.",
+  },
+  {
+    id: "b2-h4",
+    skill: "hoeren",
+    level: "B2",
+    topicId: "xarid_kundalik",
+    audioTextDe:
+      "Verbraucherschützer kritisieren, dass bei vielen Online-Shops die tatsächlichen Versandkosten erst im letzten Schritt des Bestellvorgangs angezeigt werden, wodurch Kundinnen und Kunden ihre Entscheidung oft nicht rechtzeitig überdenken können.",
+    promptUz: "Iste'molchilar himoyachilari nimani tanqid qilmoqda?",
+    options: [
+      "Yetkazib berish narxi faqat buyurtmaning oxirgi bosqichida ko‘rsatilishini",
+      "Mahsulotlar sifatining pastligini",
+      "Onlayn to‘lovlarning xavfsiz emasligini",
+      "Yetkazib berish juda tez bo‘lishini",
+    ],
+    correctIndex: 0,
+    explanationUz:
+      "'die tatsächlichen Versandkosten erst im letzten Schritt ... angezeigt werden'.",
+  },
+  {
+    id: "b2-h5",
+    skill: "hoeren",
+    level: "B2",
+    topicId: "vaqt_transport",
+    audioTextDe:
+      "Verkehrsplaner weisen darauf hin, dass der Ausbau des Radwegenetzes allein die Staus in der Innenstadt kaum reduzieren wird, solange gleichzeitig nicht auch die Taktung des öffentlichen Nahverkehrs verbessert wird.",
+    promptUz:
+      "Transport rejalashtiruvchilarga ko‘ra, nima bo‘lmasa, velosiped yo‘llarini ko‘paytirish tirbandlikni kamaytirmaydi?",
+    options: [
+      "Avtoturargohlar soni oshmasa",
+      "Jamoat transportining qatnov chastotasi yaxshilanmasa",
+      "Benzin narxi tushmasa",
+      "Yangi yo‘l belgilari o‘rnatilmasa",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'solange gleichzeitig nicht auch die Taktung des öffentlichen Nahverkehrs verbessert wird'.",
+  },
+  {
+    id: "b2-h6",
+    skill: "hoeren",
+    level: "B2",
+    topicId: "ish_oqish",
+    audioTextDe:
+      "Personalverantwortliche berichten zunehmend, dass Bewerbungsgespräche heute weniger nach formalen Abschlüssen fragen, sondern verstärkt darauf abzielen, die Problemlösungsfähigkeit der Kandidatinnen und Kandidaten in realistischen Szenarien einzuschätzen.",
+    promptUz: "Zamonaviy suhbatlarda nimaga ko‘proq e'tibor qaratilmoqda?",
+    options: [
+      "Rasmiy diplomlarga",
+      "Nomzodlarning real vaziyatlarda masala yecha olish qobiliyatiga",
+      "Nomzodning yoshiga",
+      "Ilgari ishlagan kompaniyalar soniga",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'verstärkt darauf abzielen, die Problemlösungsfähigkeit ... einzuschätzen'.",
+  },
+  {
+    id: "b2-l4",
+    skill: "lesen",
+    level: "B2",
+    topicId: "sogliq_uchrashuv",
+    passageDe:
+      "Mediziner warnen davor, Schlafmangel durch Koffein dauerhaft kompensieren zu wollen, da dies die zugrunde liegende Erschöpfung lediglich verschleiert, anstatt sie tatsächlich zu beheben.",
+    promptUz: "Shifokorlar kofein haqida nimadan ogohlantirishadi?",
+    options: [
+      "Kofein uyqusizlikni butunlay davolaydi",
+      "Kofein faqat charchoqni yashiradi, uni bartaraf etmaydi",
+      "Kofein ichish umuman zararsiz",
+      "Kofein uyquni yaxshilaydi",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'dies die zugrunde liegende Erschöpfung lediglich verschleiert, anstatt sie tatsächlich zu beheben'.",
+  },
+  {
+    id: "b2-l5",
+    skill: "lesen",
+    level: "B2",
+    topicId: "grammatika_boglovchi",
+    passageDe:
+      "Je transparenter Unternehmen ihre Lieferketten offenlegen, desto eher sind Verbraucherinnen und Verbraucher bereit, für nachhaltig produzierte Produkte einen höheren Preis zu zahlen.",
+    promptUz:
+      "Matndagi 'je ... desto' tuzilmasi qanday bog‘liqlikni ko‘rsatadi?",
+    options: [
+      "Kompaniyalar qanchalik shaffof bo‘lsa, narx shunchalik tushadi",
+      "Ta'minot zanjiri qanchalik ochiq bo‘lsa, xaridorlar shunchalik ko‘proq to‘lashga tayyor",
+      "Mahsulot qanchalik arzon bo‘lsa, sifat shunchalik yaxshi",
+      "Reklama qanchalik ko‘p bo‘lsa, savdo shunchalik oshadi",
+    ],
+    correctIndex: 1,
+    explanationUz:
+      "'Je transparenter ... desto eher sind Verbraucher bereit, einen höheren Preis zu zahlen'.",
+  },
+  {
+    id: "b2-l6",
+    skill: "lesen",
+    level: "B2",
+    topicId: "xarid_kundalik",
+    passageDe:
+      "Eine aktuelle Untersuchung zeigt, dass Gütesiegel auf Lebensmitteln das Kaufverhalten nur dann nachhaltig beeinflussen, wenn Verbraucherinnen und Verbraucher zuvor verstanden haben, wofür das jeweilige Siegel tatsächlich steht.",
+    promptUz:
+      "Sifat belgilari (Gütesiegel) xaridorlar xatti-harakatiga qachon ta'sir qiladi?",
+    options: [
+      "Faqat narx past bo‘lganda",
+      "Faqat belgi qizil rangda bo‘lganda",
+      "Xaridorlar belgining ma'nosini avvaldan tushunganda",
+      "Mahsulot import qilingan bo‘lsa",
+    ],
+    correctIndex: 2,
+    explanationUz:
+      "'wenn Verbraucher zuvor verstanden haben, wofür das jeweilige Siegel tatsächlich steht'.",
   },
 ];
 
@@ -631,7 +1094,10 @@ export function analyzeMockWeakTopics(params: {
     });
   }
 
-  if (params.activeSkills.includes("schreiben") && typeof params.schreibenScore === "number") {
+  if (
+    params.activeSkills.includes("schreiben") &&
+    typeof params.schreibenScore === "number"
+  ) {
     const meta = DIAGNOSTIC_TOPICS.yozma_ifoda;
     items.push({
       topicId: "yozma_ifoda",
@@ -645,7 +1111,10 @@ export function analyzeMockWeakTopics(params: {
     });
   }
 
-  if (params.activeSkills.includes("sprechen") && typeof params.sprechenScore === "number") {
+  if (
+    params.activeSkills.includes("sprechen") &&
+    typeof params.sprechenScore === "number"
+  ) {
     const meta = DIAGNOSTIC_TOPICS.ogzaki_talaffuz;
     items.push({
       topicId: "ogzaki_talaffuz",

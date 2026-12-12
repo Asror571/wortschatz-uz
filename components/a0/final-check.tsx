@@ -8,6 +8,7 @@ import { A0ExerciseCard, type ExerciseResult } from "@/components/a0/exercises";
 import {
   A0_FINAL_CHECK_QUESTIONS,
   A0_FINAL_PASS_PCT,
+  A0_UNITS,
   getUnitBySlug,
 } from "@/lib/a0/curriculum";
 import {
@@ -87,7 +88,8 @@ export function A0FinalCheck() {
               attempt_id: attemptId,
               score: finalPct,
               stars: isPass ? 3 : finalPct >= 60 ? 2 : 1,
-              offline: typeof navigator !== "undefined" ? !navigator.onLine : false,
+              offline:
+                typeof navigator !== "undefined" ? !navigator.onLine : false,
             },
           },
           { idempotencyKey: `lesson_completed:a0-final-check:${attemptId}` },
@@ -155,7 +157,10 @@ export function A0FinalCheck() {
           {!done && currentQ ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-xs font-extrabold text-[#4338CA]">
-                <span>8-bo‘lim · A0 Yakuniy tekshiruv (vaqt chegarasiz)</span>
+                <span>
+                  {A0_UNITS.length + 1}-bo‘lim · A0 Yakuniy tekshiruv (vaqt
+                  chegarasiz)
+                </span>
                 <span>O‘tish bali: {A0_FINAL_PASS_PCT}%</span>
               </div>
               <A0ExerciseCard

@@ -16,41 +16,59 @@ import { GET as getReadinessReportSvg } from "@/app/api/tests/certificate/route"
 
 describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report", () => {
   it("expands Uzbek-tailored scenario packs (ausbildung_ish, hayot_viza, all) while preserving core defaults", () => {
-    expect(ALL_MOCK_OBJECTIVE_QUESTIONS.length).toBe(72);
+    expect(ALL_MOCK_OBJECTIVE_QUESTIONS.length).toBe(96);
     expect(MOCK_PACK_LIST).toHaveLength(4);
 
     const levels: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
     for (const lv of levels) {
-      expect(getMockQuestionsForLevel(lv, ["hoeren"], "ausbildung_ish")).toHaveLength(3);
-      expect(getMockQuestionsForLevel(lv, ["lesen"], "ausbildung_ish")).toHaveLength(3);
-      expect(getMockQuestionsForLevel(lv, ["hoeren"], "hayot_viza")).toHaveLength(3);
-      expect(getMockQuestionsForLevel(lv, ["lesen"], "hayot_viza")).toHaveLength(3);
-      expect(getMockQuestionsForLevel(lv, ["hoeren", "lesen"], "all")).toHaveLength(18);
+      expect(
+        getMockQuestionsForLevel(lv, ["hoeren"], "ausbildung_ish"),
+      ).toHaveLength(3);
+      expect(
+        getMockQuestionsForLevel(lv, ["lesen"], "ausbildung_ish"),
+      ).toHaveLength(3);
+      expect(
+        getMockQuestionsForLevel(lv, ["hoeren"], "hayot_viza"),
+      ).toHaveLength(3);
+      expect(
+        getMockQuestionsForLevel(lv, ["lesen"], "hayot_viza"),
+      ).toHaveLength(3);
+      expect(
+        getMockQuestionsForLevel(lv, ["hoeren", "lesen"], "all"),
+      ).toHaveLength(24);
 
       expect(getEssayTopicForLevel(lv, "ausbildung_ish").level).toBe(lv);
       expect(getEssayTopicForLevel(lv, "hayot_viza").level).toBe(lv);
-      expect(getMockSpeakingTask(lv, "ausbildung_ish").targetDe.length).toBeGreaterThan(20);
-      expect(getMockSpeakingTask(lv, "hayot_viza").targetDe.length).toBeGreaterThan(20);
+      expect(
+        getMockSpeakingTask(lv, "ausbildung_ish").targetDe.length,
+      ).toBeGreaterThan(20);
+      expect(
+        getMockSpeakingTask(lv, "hayot_viza").targetDe.length,
+      ).toBeGreaterThan(20);
     }
 
-    const combinedIndices = new Set(ALL_MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex));
+    const combinedIndices = new Set(
+      ALL_MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex),
+    );
     expect(combinedIndices.size).toBe(4);
   });
 
-  it("provides 3 Hören + 3 Lesen original questions, Schreiben, and Sprechen for every level A1–B2", () => {
+  it("provides 6 Hören + 6 Lesen original questions, Schreiben, and Sprechen for every level A1–B2", () => {
     const levels: MockExamLevel[] = ["A1", "A2", "B1", "B2"];
     for (const lv of levels) {
       const hoeren = getMockQuestionsForLevel(lv, ["hoeren"]);
       const lesen = getMockQuestionsForLevel(lv, ["lesen"]);
-      expect(hoeren).toHaveLength(3);
-      expect(lesen).toHaveLength(3);
+      expect(hoeren).toHaveLength(6);
+      expect(lesen).toHaveLength(6);
 
       const essay = getEssayTopicForLevel(lv);
       expect(essay.level).toBe(lv);
       expect(MOCK_SPEAKING_TASKS[lv].targetDe.length).toBeGreaterThan(15);
     }
 
-    const usedIndices = new Set(MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex));
+    const usedIndices = new Set(
+      MOCK_OBJECTIVE_QUESTIONS.map((q) => q.correctIndex),
+    );
     expect(usedIndices.size).toBe(4);
   });
 
@@ -120,7 +138,7 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
     );
     expect(shellSrc).toContain('{ href: "/mock", label: "MOCK"');
     expect(shellSrc).toContain('{ href: "/mock", uzLabel: "MOCK"');
-    expect(shellSrc).toContain('aria-label={`Profil: ${userName}`}');
+    expect(shellSrc).toContain("aria-label={`Profil: ${userName}`}");
 
     const homeSrc = readFileSync(
       new URL("../components/home/clean-home.tsx", import.meta.url),
@@ -193,15 +211,36 @@ describe("Step 7 — Mock Exam Bank, Weak-Topic Diagnostics & Readiness Report",
       "../app/tests/verify/[code]/page.tsx",
     ];
 
-    const forbiddenEmojis = ["🧭", "📖", "🎧", "✍️", "🎙️", "🌱", "🎯", "🏆", "🗺️", "✅", "📤", "⏹", "🔁"];
+    const forbiddenEmojis = [
+      "🧭",
+      "📖",
+      "🎧",
+      "✍️",
+      "🎙️",
+      "🌱",
+      "🎯",
+      "🏆",
+      "🗺️",
+      "✅",
+      "📤",
+      "⏹",
+      "🔁",
+    ];
 
     for (const relPath of mockUiFiles) {
       const src = readFileSync(new URL(relPath, import.meta.url), "utf8");
       expect(src, `${relPath} should render BrandMark`).toContain("<BrandMark");
-      expect(src, `${relPath} should not use light-only #F3F2FF`).not.toContain("#F3F2FF");
-      expect(src, `${relPath} should not use light-only #17153B`).not.toContain("#17153B");
+      expect(src, `${relPath} should not use light-only #F3F2FF`).not.toContain(
+        "#F3F2FF",
+      );
+      expect(src, `${relPath} should not use light-only #17153B`).not.toContain(
+        "#17153B",
+      );
       for (const emoji of forbiddenEmojis) {
-        expect(src, `${relPath} should replace emoji ${emoji} with SVG icon`).not.toContain(emoji);
+        expect(
+          src,
+          `${relPath} should replace emoji ${emoji} with SVG icon`,
+        ).not.toContain(emoji);
       }
     }
   });

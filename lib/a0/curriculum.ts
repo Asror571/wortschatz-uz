@@ -3726,7 +3726,462 @@ export const A0_UNITS: A0Unit[] = [
             correctAnswer: "Guten Tag, ich habe einen Termin um elf Uhr.",
             hintUz: "Xayrli kun, soat 11 da qabulim bor.",
             whyUz:
-              "Barakalla! Endi Unit 8 — A0 yakuniy tekshiruvini topshirishingiz mumkin.",
+              "Barakalla! Endi keyingi bo‘limga — his-tuyg‘ular va sog‘liqqa o‘ting.",
+          }),
+        ],
+      },
+    ],
+  },
+  // =========================================================
+  // UNIT 8: GEFÜHLE UND GESUNDHEIT
+  // =========================================================
+  {
+    slug: "unit-8-gefuehle-gesundheit",
+    unitNumber: 8,
+    titleDe: "Gefühle und Gesundheit",
+    titleUz: "His-tuyg‘ular va sog‘liq",
+    descriptionUz:
+      "O‘zingizni qanday his qilayotganingizni va sog‘lig‘ingiz haqida oddiy gaplar bilan gapirishni o‘rganing.",
+    iconEmoji: "💬",
+    estimatedMinutes: 11,
+    lessons: [
+      {
+        slug: "u8-l1-gefuehle",
+        lessonNumber: 1,
+        titleDe: "Wie geht es dir? Gefühle ausdrücken",
+        titleUz: "His-tuyg‘ularni ifodalash",
+        estimatedMinutes: 5,
+        xpReward: 25,
+        hookUz:
+          "O‘zingiz haqingizda — charchaganmisiz, baxtlimisiz yoki ochmisiz — gapirishni o‘rganamiz!",
+        explanationUz:
+          "'Ich bin...' (Men ...man) — holatingizni aytish uchun eng oson qolip. 'Ich habe Hunger' kabi ba’zi holatlar esa 'haben' fe’li bilan ifodalanadi.",
+        items: [
+          {
+            key: "u8-muede",
+            german: "Ich bin müde.",
+            uzbek: "Men charchadim.",
+            emoji: "😴",
+          },
+          {
+            key: "u8-gluecklich",
+            german: "Ich bin glücklich.",
+            uzbek: "Men baxtliman.",
+            emoji: "😊",
+          },
+          {
+            key: "u8-hunger",
+            german: "Ich habe Hunger.",
+            uzbek: "Men ochqadim.",
+            emoji: "🍽️",
+          },
+        ],
+        exercises: [
+          ex("u8-l1-e1", "unit-8-gefuehle-gesundheit", "listen_pick", {
+            promptUz: "Audioni tinglang va to‘g‘ri gapni tanlang",
+            audioText: "Ich bin müde.",
+            options: [
+              "Ich bin müde.",
+              "Ich bin glücklich.",
+              "Ich habe Hunger.",
+              "Ich bin krank.",
+            ],
+            correctAnswer: "Ich bin müde.",
+            hintUz: "müde = charchagan.",
+            whyUz: "Ich bin müde — Men charchadim.",
+          }),
+          ex("u8-l1-e2", "unit-8-gefuehle-gesundheit", "word_translation", {
+            promptUz: "'Ich bin glücklich' nimani anglatadi?",
+            germanDisplay: "Ich bin glücklich.",
+            audioText: "Ich bin glücklich.",
+            options: [
+              "Men baxtliman.",
+              "Men charchadim.",
+              "Men ochman.",
+              "Men kasalman.",
+            ],
+            correctAnswer: "Men baxtliman.",
+            hintUz: "glücklich = baxtli.",
+            whyUz: "glücklich — baxtli, xursand.",
+          }),
+          ex("u8-l1-e3", "unit-8-gefuehle-gesundheit", "build_sentence", {
+            promptUz: "'Men ochqadim' gapini tuzing",
+            sentenceWords: ["Ich", "habe", "Hunger."],
+            correctAnswer: "Ich habe Hunger.",
+            hintUz: "'Ich habe' bilan boshlang.",
+            whyUz:
+              "Hunger haben — och bo‘lmoq (so‘zma-so‘z: ochlikka ega bo‘lmoq).",
+          }),
+          ex("u8-l1-e4", "unit-8-gefuehle-gesundheit", "match_pairs", {
+            promptUz: "His-tuyg‘ularni moslashtiring",
+            pairs: [
+              { de: "müde", uz: "charchagan" },
+              { de: "glücklich", uz: "baxtli" },
+              { de: "Hunger", uz: "ochlik" },
+            ],
+            correctAnswer: "matched",
+            hintUz: "Har bir so‘zni mosini toping.",
+            whyUz: "Bu so‘zlar his-tuyg‘ularni ifodalashda juda foydali.",
+          }),
+          ex("u8-l1-e5", "unit-8-gefuehle-gesundheit", "speak_compare", {
+            promptUz: "Tinglang va o‘zingiz qaytarib ayting",
+            germanDisplay: "Ich bin müde, aber glücklich.",
+            audioText: "Ich bin müde, aber glücklich.",
+            correctAnswer: "Ich bin müde, aber glücklich.",
+            hintUz: "Charchagan bo‘lsam ham, baxtliman.",
+            whyUz:
+              "'aber' — lekin, ammo. Ikki tuyg‘uni bitta gapda bog‘lash mumkin.",
+          }),
+        ],
+      },
+      {
+        slug: "u8-l2-gesundheit",
+        lessonNumber: 2,
+        titleDe: "Beim Arzt: Gesundheit",
+        titleUz: "Sog‘liq va tana a’zolari",
+        estimatedMinutes: 6,
+        xpReward: 25,
+        hookUz:
+          "Kasal bo‘lib qolsangiz nima deysiz? Shifokorga borishda kerak bo‘ladigan sodda gaplarni o‘rganamiz.",
+        explanationUz:
+          "'Mir tut ... weh' (... og‘riyapti) — og‘riqni aytishning eng keng tarqalgan usuli. 'Ich bin krank' va 'Ich brauche einen Arzt' esa shifokorga murojaat qilishda yordam beradi.",
+        items: [
+          {
+            key: "u8-kopf-weh",
+            german: "Mir tut der Kopf weh.",
+            uzbek: "Boshim og‘riyapti.",
+            emoji: "🤕",
+          },
+          {
+            key: "u8-krank",
+            german: "Ich bin krank.",
+            uzbek: "Men kasalman.",
+            emoji: "🤒",
+          },
+          {
+            key: "u8-arzt",
+            german: "Ich brauche einen Arzt.",
+            uzbek: "Menga shifokor kerak.",
+            emoji: "👨‍⚕️",
+          },
+        ],
+        exercises: [
+          ex("u8-l2-e1", "unit-8-gefuehle-gesundheit", "listen_pick", {
+            promptUz: "Audioni tinglang va to‘g‘ri gapni tanlang",
+            audioText: "Mir tut der Kopf weh.",
+            options: [
+              "Mir tut der Kopf weh.",
+              "Ich bin glücklich.",
+              "Ich brauche einen Arzt.",
+              "Ich bin müde.",
+            ],
+            correctAnswer: "Mir tut der Kopf weh.",
+            hintUz: "weh tun = og‘rimoq.",
+            whyUz: "Mir tut der Kopf weh — Boshim og‘riyapti.",
+          }),
+          ex("u8-l2-e2", "unit-8-gefuehle-gesundheit", "word_translation", {
+            promptUz: "'Ich bin krank' nimani anglatadi?",
+            germanDisplay: "Ich bin krank.",
+            audioText: "Ich bin krank.",
+            options: [
+              "Men kasalman.",
+              "Men sog‘lomman.",
+              "Men charchadim.",
+              "Men baxtliman.",
+            ],
+            correctAnswer: "Men kasalman.",
+            hintUz: "krank = kasal.",
+            whyUz: "krank — kasal, bemor holatda.",
+          }),
+          ex("u8-l2-e3", "unit-8-gefuehle-gesundheit", "build_sentence", {
+            promptUz: "'Menga shifokor kerak' gapini tuzing",
+            sentenceWords: ["Ich", "brauche", "einen", "Arzt."],
+            correctAnswer: "Ich brauche einen Arzt.",
+            hintUz: "'Ich brauche' bilan boshlang.",
+            whyUz: "brauchen — kerak bo‘lmoq, zarur bo‘lmoq.",
+          }),
+          ex("u8-l2-e4", "unit-8-gefuehle-gesundheit", "match_pairs", {
+            promptUz: "So‘zlarni moslashtiring",
+            pairs: [
+              { de: "der Kopf", uz: "bosh" },
+              { de: "krank", uz: "kasal" },
+              { de: "der Arzt", uz: "shifokor" },
+              { de: "weh tun", uz: "og‘rimoq" },
+            ],
+            correctAnswer: "matched",
+            hintUz: "der Arzt = shifokor.",
+            whyUz: "Bu so‘zlar shifokorga borganda juda kerak bo‘ladi.",
+          }),
+          ex("u8-l2-e5", "unit-8-gefuehle-gesundheit", "speak_compare", {
+            promptUz: "Tinglang va o‘zingiz qaytarib ayting",
+            germanDisplay: "Ich bin krank und brauche einen Arzt.",
+            audioText: "Ich bin krank und brauche einen Arzt.",
+            correctAnswer: "Ich bin krank und brauche einen Arzt.",
+            hintUz: "Men kasalman va menga shifokor kerak.",
+            whyUz:
+              "Bu gapni shifokorga yoki dorixonada ham ishlatishingiz mumkin.",
+          }),
+        ],
+      },
+      {
+        slug: "u8-l3-tana-azolari",
+        lessonNumber: 3,
+        titleDe: "Körperteile: Bauch, Nase, Rücken",
+        titleUz: "Tana a’zolari",
+        estimatedMinutes: 5,
+        xpReward: 25,
+        hookUz:
+          "Yana uchta foydali tana a’zosi — ularsiz og‘riqni aniq aytib bo‘lmaydi!",
+        explanationUz:
+          "'Mir tut ... weh' qolipi istalgan tana a’zosi bilan ishlatiladi. Ba’zi fe’llar (masalan, 'laufen') bu yerda o‘zgacha ma’noda keladi.",
+        items: [
+          {
+            key: "u8-bauch",
+            german: "Mir tut der Bauch weh.",
+            uzbek: "Qorinim og‘riyapti.",
+            emoji: "🤢",
+          },
+          {
+            key: "u8-nase",
+            german: "Meine Nase läuft.",
+            uzbek: "Burnim oqyapti (shamollaganman).",
+            emoji: "🤧",
+          },
+          {
+            key: "u8-ruecken",
+            german: "Mein Rücken tut weh.",
+            uzbek: "Orqam og‘riyapti.",
+            emoji: "🦴",
+          },
+        ],
+        exercises: [
+          ex("u8-l3-e1", "unit-8-gefuehle-gesundheit", "listen_pick", {
+            promptUz: "Audioni tinglang va to‘g‘ri gapni tanlang",
+            audioText: "Mein Rücken tut weh.",
+            options: [
+              "Mein Rücken tut weh.",
+              "Mir tut der Bauch weh.",
+              "Meine Nase läuft.",
+              "Ich bin krank.",
+            ],
+            correctAnswer: "Mein Rücken tut weh.",
+            hintUz: "der Rücken = orqa.",
+            whyUz: "Mein Rücken tut weh — Orqam og‘riyapti.",
+          }),
+          ex("u8-l3-e2", "unit-8-gefuehle-gesundheit", "word_translation", {
+            promptUz: "'Meine Nase läuft' nimani anglatadi?",
+            germanDisplay: "Meine Nase läuft.",
+            audioText: "Meine Nase läuft.",
+            options: [
+              "Burnim oqyapti.",
+              "Boshim og‘riyapti.",
+              "Qorinim og‘riyapti.",
+              "Men sog‘lomman.",
+            ],
+            correctAnswer: "Burnim oqyapti.",
+            hintUz: "'laufen' bu yerda 'oqmoq' ma’nosida.",
+            whyUz: "Meine Nase läuft — odatda shamollaganda aytiladi.",
+          }),
+          ex("u8-l3-e3", "unit-8-gefuehle-gesundheit", "build_sentence", {
+            promptUz: "'Qorinim og‘riyapti' gapini tuzing",
+            sentenceWords: ["Mir", "tut", "der", "Bauch", "weh."],
+            correctAnswer: "Mir tut der Bauch weh.",
+            hintUz: "'Mir tut' bilan boshlang.",
+            whyUz:
+              "'Mir tut ... weh' — tuzilma istalgan tana a’zosi bilan ishlatiladi.",
+          }),
+          ex("u8-l3-e4", "unit-8-gefuehle-gesundheit", "match_pairs", {
+            promptUz: "Tana a’zolarini moslashtiring",
+            pairs: [
+              { de: "der Bauch", uz: "qorin" },
+              { de: "die Nase", uz: "burun" },
+              { de: "der Rücken", uz: "orqa" },
+            ],
+            correctAnswer: "matched",
+            hintUz: "Tana a’zolari.",
+            whyUz: "Bu so‘zlar sog‘liq haqida gapirganda juda foydali.",
+          }),
+          ex("u8-l3-e5", "unit-8-gefuehle-gesundheit", "speak_compare", {
+            promptUz: "Tinglang va o‘zingiz qaytarib ayting",
+            germanDisplay: "Mein Rücken und mein Bauch tun weh.",
+            audioText: "Mein Rücken und mein Bauch tun weh.",
+            correctAnswer: "Mein Rücken und mein Bauch tun weh.",
+            hintUz: "Orqam va qorinim og‘riyapti.",
+            whyUz: "Ikki tana a’zosini bitta gapda birlashtirib bo‘ladi.",
+          }),
+        ],
+      },
+      {
+        slug: "u8-l4-dorixonada",
+        lessonNumber: 4,
+        titleDe: "In der Apotheke",
+        titleUz: "Dorixonada",
+        estimatedMinutes: 5,
+        xpReward: 25,
+        hookUz:
+          "Isitmangiz bo‘lsa yoki dori kerak bo‘lsa — dorixonada qanday gapirish kerak?",
+        explanationUz:
+          "'Ich habe Fieber' va 'Ich brauche Medikamente' — dorixona yoki shifokorda eng ko‘p ishlatiladigan gaplar. 'Gute Besserung!' esa kasal kishiga tilak bildirish uchun ishlatiladi.",
+        items: [
+          {
+            key: "u8-fieber",
+            german: "Ich habe Fieber.",
+            uzbek: "Isitmam bor.",
+            emoji: "🌡️",
+          },
+          {
+            key: "u8-medikamente",
+            german: "Ich brauche Medikamente.",
+            uzbek: "Menga dori kerak.",
+            emoji: "💊",
+          },
+          {
+            key: "u8-besserung",
+            german: "Gute Besserung!",
+            uzbek: "Tezroq tuzalib keting!",
+            emoji: "🌸",
+          },
+        ],
+        exercises: [
+          ex("u8-l4-e1", "unit-8-gefuehle-gesundheit", "listen_pick", {
+            promptUz: "Audioni tinglang va to‘g‘ri gapni tanlang",
+            audioText: "Ich habe Fieber.",
+            options: [
+              "Ich habe Fieber.",
+              "Ich brauche Medikamente.",
+              "Gute Besserung!",
+              "Ich bin müde.",
+            ],
+            correctAnswer: "Ich habe Fieber.",
+            hintUz: "das Fieber = isitma.",
+            whyUz: "Ich habe Fieber — Isitmam bor.",
+          }),
+          ex("u8-l4-e2", "unit-8-gefuehle-gesundheit", "word_translation", {
+            promptUz: "'Ich brauche Medikamente' nimani anglatadi?",
+            germanDisplay: "Ich brauche Medikamente.",
+            audioText: "Ich brauche Medikamente.",
+            options: [
+              "Menga dori kerak.",
+              "Menga shifokor kerak.",
+              "Men dori ichdim.",
+              "Men sog‘lomman.",
+            ],
+            correctAnswer: "Menga dori kerak.",
+            hintUz: "das Medikament = dori.",
+            whyUz: "brauchen + Medikamente — dori kerak bo‘lganda ishlatiladi.",
+          }),
+          ex("u8-l4-e3", "unit-8-gefuehle-gesundheit", "build_sentence", {
+            promptUz: "'Menga dori kerak' gapini tuzing",
+            sentenceWords: ["Ich", "brauche", "Medikamente."],
+            correctAnswer: "Ich brauche Medikamente.",
+            hintUz: "'Ich brauche' bilan boshlang.",
+            whyUz: "Dorixonada juda foydali gap.",
+          }),
+          ex("u8-l4-e4", "unit-8-gefuehle-gesundheit", "match_pairs", {
+            promptUz: "So‘zlarni moslashtiring",
+            pairs: [
+              { de: "das Fieber", uz: "isitma" },
+              { de: "das Medikament", uz: "dori" },
+              { de: "Gute Besserung!", uz: "Tezroq tuzaling!" },
+            ],
+            correctAnswer: "matched",
+            hintUz: "Dorixona va sog‘liq so‘zlari.",
+            whyUz: "Bu so‘zlar dorixonada juda kerak bo‘ladi.",
+          }),
+          ex("u8-l4-e5", "unit-8-gefuehle-gesundheit", "speak_compare", {
+            promptUz: "Tinglang va o‘zingiz qaytarib ayting",
+            germanDisplay: "Ich habe Fieber und brauche Medikamente.",
+            audioText: "Ich habe Fieber und brauche Medikamente.",
+            correctAnswer: "Ich habe Fieber und brauche Medikamente.",
+            hintUz: "Isitmam bor va menga dori kerak.",
+            whyUz: "Shifokorga yoki dorixonaga borganda ishlating.",
+          }),
+        ],
+      },
+      {
+        slug: "u8-l5-qalaysiz",
+        lessonNumber: 5,
+        titleDe: "Wie geht es dir? — Nachfragen und antworten",
+        titleUz: "Qalaysiz? — his-tuyg‘u haqida so‘rash",
+        estimatedMinutes: 5,
+        xpReward: 30,
+        hookUz:
+          "8-bo‘limning oxirgi darsi — do‘stingizdan hol-ahvol so‘rab, javob berishni mustahkamlaymiz!",
+        explanationUz:
+          "'Wie geht es dir?' — yaqin kishiga (du bilan) hol-ahvol so‘rash. Javobda 'gut', 'nicht so gut' kabi so‘zlar holatni aniq ifodalaydi.",
+        items: [
+          {
+            key: "u8-wie-geht-es",
+            german: "Wie geht es dir?",
+            uzbek: "Qalaysiz? (yaqin kishiga)",
+            emoji: "🙋",
+          },
+          {
+            key: "u8-geht-gut",
+            german: "Mir geht es gut, danke.",
+            uzbek: "Yaxshiman, rahmat.",
+            emoji: "👍",
+          },
+          {
+            key: "u8-nicht-so-gut",
+            german: "Mir geht es nicht so gut.",
+            uzbek: "Unchalik yaxshi emasman.",
+            emoji: "😕",
+          },
+        ],
+        exercises: [
+          ex("u8-l5-e1", "unit-8-gefuehle-gesundheit", "listen_pick", {
+            promptUz: "Audioni tinglang va to‘g‘ri gapni tanlang",
+            audioText: "Wie geht es dir?",
+            options: [
+              "Wie geht es dir?",
+              "Mir geht es gut, danke.",
+              "Mir geht es nicht so gut.",
+              "Ich bin krank.",
+            ],
+            correctAnswer: "Wie geht es dir?",
+            hintUz: "Bu — savol.",
+            whyUz: "Wie geht es dir? — Qalaysiz? (do‘stona so‘rov).",
+          }),
+          ex("u8-l5-e2", "unit-8-gefuehle-gesundheit", "word_translation", {
+            promptUz: "'Mir geht es nicht so gut' nimani anglatadi?",
+            germanDisplay: "Mir geht es nicht so gut.",
+            audioText: "Mir geht es nicht so gut.",
+            options: [
+              "Unchalik yaxshi emasman.",
+              "Juda yaxshiman.",
+              "Men kasalman.",
+              "Men baxtliman.",
+            ],
+            correctAnswer: "Unchalik yaxshi emasman.",
+            hintUz: "nicht so gut = unchalik yaxshi emas.",
+            whyUz: "Bu holatni yumshoqroq ifodalash usuli.",
+          }),
+          ex("u8-l5-e3", "unit-8-gefuehle-gesundheit", "build_sentence", {
+            promptUz: "'Yaxshiman, rahmat' gapini tuzing",
+            sentenceWords: ["Mir", "geht", "es", "gut,", "danke."],
+            correctAnswer: "Mir geht es gut, danke.",
+            hintUz: "'Mir geht es' bilan boshlang.",
+            whyUz: "Bu eng ko‘p ishlatiladigan javoblardan biri.",
+          }),
+          ex("u8-l5-e4", "unit-8-gefuehle-gesundheit", "match_pairs", {
+            promptUz: "Savol va javoblarni moslashtiring",
+            pairs: [
+              { de: "Wie geht es dir?", uz: "Qalaysiz?" },
+              { de: "gut", uz: "yaxshi" },
+              { de: "nicht so gut", uz: "unchalik yaxshi emas" },
+            ],
+            correctAnswer: "matched",
+            hintUz: "Holat haqida so‘rash va javob berish.",
+            whyUz: "A0 yo‘lining muhim dialogik qolipi.",
+          }),
+          ex("u8-l5-e5", "unit-8-gefuehle-gesundheit", "speak_compare", {
+            promptUz: "Tinglang va o‘zingiz qaytarib ayting",
+            germanDisplay: "Wie geht es dir? Mir geht es gut, danke.",
+            audioText: "Wie geht es dir? Mir geht es gut, danke.",
+            correctAnswer: "Wie geht es dir? Mir geht es gut, danke.",
+            hintUz: "Qalaysiz? — Yaxshiman, rahmat.",
+            whyUz: "Tabriklaymiz! Siz 8-bo‘limni to‘liq yakunladingiz.",
           }),
         ],
       },
@@ -3735,7 +4190,7 @@ export const A0_UNITS: A0Unit[] = [
 ];
 
 /**
- * Unit 8: A0 Final Check — 12 mixed questions across Units 1–7, no time pressure, 70% to pass.
+ * A0 Final Check — 12 mixed questions across Units 1–8, no time pressure, 70% to pass.
  */
 export const A0_FINAL_CHECK_QUESTIONS: A0Exercise[] = [
   ex("fc-1", "unit-1-aussprache", "listen_pick", {
