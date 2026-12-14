@@ -13,6 +13,7 @@ import {
   ProgressRing,
   SearchField,
 } from "@/components/lummeo";
+import { VideoCover } from "@/components/video-lessons/video-cover";
 import { HOEREN_LEVELS, HOEREN_TRACKS } from "@/lib/hoeren/tracks";
 import {
   computeVideoLibraryStats,
@@ -25,7 +26,7 @@ const FILTER_OPTIONS = ["Barchasi", ...HOEREN_LEVELS] as const;
 
 export function VideoLibraryClient() {
   const [level, setLevel] = useState<string>("Barchasi");
-  const [onlyWithVideo, setOnlyWithVideo] = useState(false);
+  const [onlyPending, setOnlyPending] = useState(false);
   const [query, setQuery] = useState("");
   const [progress, setProgress] = useState<VideoProgressMap>({});
 
@@ -62,7 +63,12 @@ export function VideoLibraryClient() {
     const q = query.trim().toLowerCase();
     return allVideoTracks.filter((t) => {
       if (level !== "Barchasi" && t.level !== level) return false;
-      if (onlyWithVideo && (!t.videos || t.videos.length === 0)) return false;
+      if (
+        onlyPending &&
+        isVideoLessonCompleted(progress[t.id], t.lines?.length ?? 0)
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         t.title_uz.toLowerCase().includes(q) ||
@@ -75,36 +81,46 @@ export function VideoLibraryClient() {
         )
       );
     });
-  }, [allVideoTracks, level, onlyWithVideo, query]);
+  }, [allVideoTracks, level, onlyPending, progress, query]);
 
   return (
     <Shell>
-      <div className="mx-auto max-w-6xl space-y-6 pb-24 md:pb-10">
-        {/* Aurora Hero + Overall Progress */}
-        <section className="relative overflow-hidden rounded-[var(--lm-radius-xl)] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-[var(--lm-shadow-floating)] sm:p-7">
+      <div className="mx-auto max-w-[1380px] space-y-6 pb-24 md:pb-10">
+        {/* Aurora Hero + Featured Cover Preview + Progress */}
+        <section className="relative overflow-hidden rounded-[28px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-[var(--lm-shadow-floating)] sm:p-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full bg-[#F59E0B]/20 blur-3xl"
+            className="pointer-events-none absolute -right-12 -top-12 size-56 rounded-full bg-[#F59E0B]/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 left-1/3 size-48 rounded-full bg-[#7C76F0]/25 blur-3xl"
           />
           <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
-            <div className="min-w-0 space-y-3 lg:col-span-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold text-[#FFE29A]">
-                <LummeoIcon name="play" className="size-3.5" />
-                VIDEO DARSLAR · A1–C2
-              </span>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                Real suhbatlarni tinglab, gapirib o‘rganing
+            <div className="min-w-0 space-y-3.5 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold text-[#FFE29A]">
+                  <LummeoIcon name="play" className="size-3.5" />
+                  VIDEO DARSLAR · {allVideoTracks.length} TA REAL SUHBAT
+                </span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/85">
+                  DW & Easy German
+                </span>
+              </div>
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[34px] lg:leading-tight">
+                Real suhbatlarni ko‘rib, tinglab va gapirib o‘rganing
               </h1>
-              <p className="max-w-2xl text-sm leading-6 text-white/85">
-                Har bir darsda nemischa video/audio, gap-gap subtitr,
-                so‘zlarni «So‘zlarim»ga saqlash, ovozli gapirish mashqi va
-                tushunish testi jamlangan.
+              <p className="max-w-xl text-sm leading-6 text-white/85">
+                Har bir video dars: bosiladigan nemischa subtitrlar, rangli
+                artikllar, 0.5x–1x audio, «So‘zlarim»ga saqlash, qoida tahlili
+                va test.
               </p>
-              {nextTrack ? (
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {nextTrack ? (
                   <Link
                     href={`/video/${nextTrack.id}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-[#F59E0B] px-5 text-sm font-extrabold text-[#171449] shadow-md transition hover:bg-[#FFE29A]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#F59E0B] px-5 text-sm font-extrabold text-[#171449] shadow-md transition hover:bg-[#FFE29A]"
                   >
                     <LummeoIcon name="play" className="size-4" />
                     {stats.completedCount > 0 || stats.watchedCount > 0
@@ -112,33 +128,50 @@ export function VideoLibraryClient() {
                       : `Birinchi darsni boshlash (${nextTrack.level})`}
                     <LummeoIcon name="arrowRight" className="size-4" />
                   </Link>
-                  <Link
-                    href="/hoeren"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/20"
-                  >
-                    <LummeoIcon name="headphones" className="size-4" />
-                    Hören testlari
-                  </Link>
-                </div>
-              ) : null}
+                ) : null}
+                <Link
+                  href="/hoeren"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/20"
+                >
+                  <LummeoIcon name="headphones" className="size-4" />
+                  Hören testlari
+                </Link>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md lg:col-span-4">
-              <div className="flex items-center gap-4">
+            <div className="space-y-3 lg:col-span-5">
+              {/* Featured Next Video Cover */}
+              {nextTrack ? (
+                <Link
+                  href={`/video/${nextTrack.id}`}
+                  className="group block overflow-hidden rounded-2xl border border-white/20 bg-black/30 shadow-lg transition hover:border-[#F59E0B]/60"
+                >
+                  <VideoCover
+                    trackId={nextTrack.id}
+                    level={nextTrack.level}
+                    titleDe={nextTrack.videos?.[0]?.title_de ?? nextTrack.title_uz}
+                    durationLabel={nextTrack.duration_label}
+                    youtubeId={nextTrack.videos?.[0]?.youtubeId}
+                    videoCount={nextTrack.videos?.length ?? 0}
+                  />
+                </Link>
+              ) : null}
+
+              <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
                 <ProgressRing
                   value={stats.completionPct}
                   tone="amber"
-                  size={68}
-                  strokeWidth={6}
+                  size={56}
+                  strokeWidth={5}
                   label="Video darslar jarayoni"
                 >
-                  <span className="font-display text-sm font-extrabold text-white tabular-nums">
+                  <span className="font-display text-xs font-extrabold text-white tabular-nums">
                     {stats.completedCount}/{stats.totalCount}
                   </span>
                 </ProgressRing>
-                <div className="min-w-0 space-y-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#FFE29A]">
-                    Sizning natijangiz
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFE29A]">
+                    Video progress
                   </p>
                   <p className="text-sm font-extrabold text-white">
                     {stats.completedCount} ta dars yakunlandi
@@ -156,7 +189,7 @@ export function VideoLibraryClient() {
         {/* Filters + Search */}
         <div className="space-y-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0 flex-1 sm:max-w-sm">
+            <div className="min-w-0 flex-1 sm:max-w-md">
               <label htmlFor="video-library-search" className="sr-only">
                 Video darslardan qidirish
               </label>
@@ -164,17 +197,17 @@ export function VideoLibraryClient() {
                 id="video-library-search"
                 value={query}
                 onChange={setQuery}
-                placeholder="Mavzu, daraja yoki so‘z qidiring..."
+                placeholder="Mavzu, daraja yoki nemischa so‘z qidiring..."
                 aria-label="Video darslardan qidirish"
               />
             </div>
 
             <Chip
-              selected={onlyWithVideo}
-              onClick={() => setOnlyWithVideo((v) => !v)}
-              icon={<LummeoIcon name="play" className="size-3.5" />}
+              selected={onlyPending}
+              onClick={() => setOnlyPending((v) => !v)}
+              icon={<LummeoIcon name="sparkles" className="size-3.5" />}
             >
-              Faqat videoli
+              Faqat yakunlanmaganlar
             </Chip>
           </div>
 
@@ -196,9 +229,9 @@ export function VideoLibraryClient() {
           </div>
         </div>
 
-        {/* Lesson Grid */}
+        {/* 3-Column Editorial Video Cover Gallery */}
         {tracks.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {tracks.map((track) => {
               const coverVideo = track.videos?.[0];
               const entry = progress[track.id];
@@ -219,101 +252,38 @@ export function VideoLibraryClient() {
                 <LummeoCard
                   key={track.id}
                   padding="none"
-                  className="flex min-w-0 flex-col justify-between overflow-hidden"
+                  className="flex min-w-0 flex-col justify-between overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-[var(--lm-primary)]/45 hover:shadow-[var(--lm-glow-primary)]"
                 >
                   <div>
-                    {/* 16:9 Cover */}
                     <Link
                       href={`/video/${track.id}`}
                       aria-label={`${track.title_uz} darsini ochish`}
-                      className="group relative block aspect-video w-full overflow-hidden bg-[#171449]"
+                      className="group block"
                     >
-                      {coverVideo ? (
-                        <>
-                          {/* eslint-disable-next-line @next/next/no-img-element -- public YouTube thumbnail CDN */}
-                          <img
-                            src={`https://img.youtube.com/vi/${coverVideo.youtubeId}/hqdefault.jpg`}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30 transition-colors group-hover:bg-black/40" />
-                          <span className="absolute inset-0 grid place-items-center">
-                            <span className="grid size-14 place-items-center rounded-full bg-white/95 text-[var(--lm-primary)] shadow-lg transition-transform group-hover:scale-105">
-                              <LummeoIcon
-                                name="play"
-                                className="size-6 translate-x-0.5"
-                              />
-                            </span>
-                          </span>
-                        </>
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] px-6 text-center text-white">
-                          <span className="grid size-13 place-items-center rounded-2xl border border-white/25 bg-white/10">
-                            <LummeoIcon
-                              name="headphones"
-                              className="size-6 text-[#FFE29A]"
-                            />
-                          </span>
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-white/85">
-                            Audio + Interaktiv dialog
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Top Overlay Badges */}
-                      <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center rounded-full bg-[#171449]/90 px-2.5 py-1 text-xs font-extrabold text-white backdrop-blur-xs">
-                            {track.level}
-                          </span>
-                          {track.videos && track.videos.length > 0 ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                              <LummeoIcon name="play" className="size-3" />
-                              {track.videos.length > 1
-                                ? `${track.videos.length} ta video`
-                                : "Video"}
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                              <LummeoIcon
-                                name="headphones"
-                                className="size-3"
-                              />
-                              Audio dars
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums backdrop-blur-xs">
-                          <LummeoIcon name="clock" className="size-3" />
-                          {track.duration_label}
-                        </span>
-                      </div>
-
-                      {done ? (
-                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm">
-                          <LummeoIcon name="check" className="size-3" />
-                          Yakunlangan
-                        </span>
-                      ) : null}
+                      <VideoCover
+                        trackId={track.id}
+                        level={track.level}
+                        titleDe={coverVideo?.title_de ?? track.title_uz}
+                        durationLabel={track.duration_label}
+                        youtubeId={coverVideo?.youtubeId}
+                        videoCount={track.videos?.length ?? 0}
+                        completed={done}
+                      />
                     </Link>
 
                     {/* Body */}
-                    <div className="space-y-3 p-5">
+                    <div className="space-y-3 p-4 sm:p-5">
                       <div className="space-y-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h2 className="font-display text-lg font-extrabold text-[var(--lm-ink)]">
-                            {track.title_uz}
-                          </h2>
-                        </div>
+                        <h2 className="font-display text-base font-extrabold leading-snug text-[var(--lm-ink)] sm:text-lg">
+                          {track.title_uz}
+                        </h2>
                         <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
                           {track.subtitle_uz}
                         </p>
                       </div>
 
                       {track.grammarNotes?.[0] ? (
-                        <div className="rounded-xl border border-[var(--lm-primary)]/20 bg-[var(--lm-primary-soft)]/45 px-3 py-1.5 text-[11px] font-bold text-[var(--lm-primary)]">
+                        <div className="rounded-xl border border-[var(--lm-primary)]/20 bg-[var(--lm-primary-soft)]/50 px-3 py-1.5 text-[11px] font-bold text-[var(--lm-primary)]">
                           Qoida: {track.grammarNotes[0].titleUz}
                         </div>
                       ) : null}
@@ -337,11 +307,11 @@ export function VideoLibraryClient() {
                   </div>
 
                   {/* Progress + CTA */}
-                  <div className="space-y-3 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/45 px-5 py-4">
+                  <div className="space-y-3 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/45 px-4 py-3.5 sm:px-5">
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-[11px] font-bold text-[var(--lm-ink-secondary)] tabular-nums">
                         <span>
-                          Gapirish mashqi: {practicedCount}/{totalLines}
+                          Gapirish: {practicedCount}/{totalLines}
                         </span>
                         <span>
                           {entry?.quizBestPct !== null &&
@@ -349,7 +319,7 @@ export function VideoLibraryClient() {
                             ? `Test: ${entry.quizBestPct}%`
                             : entry?.watched
                               ? "Ko‘rildi"
-                              : "Boshlanmagan"}
+                              : "Yangi"}
                         </span>
                       </div>
                       <ProgressBar
@@ -373,10 +343,10 @@ export function VideoLibraryClient() {
                         className="size-4"
                       />
                       {done
-                        ? "Qayta ko‘rish va takrorlash"
+                        ? "Qayta ko‘rish"
                         : started
                           ? "Davom ettirish"
-                          : "Darsni boshlash"}
+                          : "Ko‘rish va mashq qilish"}
                       <LummeoIcon name="arrowRight" className="size-4" />
                     </Link>
                   </div>
@@ -391,7 +361,7 @@ export function VideoLibraryClient() {
             actionLabel="Barcha darslarni ko‘rish"
             onAction={() => {
               setLevel("Barchasi");
-              setOnlyWithVideo(false);
+              setOnlyPending(false);
               setQuery("");
             }}
           />

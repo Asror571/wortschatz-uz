@@ -109,6 +109,7 @@ describe("Video darslar (/video & /video/[id])", () => {
       expect(track.questions.length).toBeGreaterThanOrEqual(3);
       expect(track.grammarNotes?.length ?? 0).toBeGreaterThanOrEqual(2);
       expect((track.pronunciationTipUz ?? "").length).toBeGreaterThan(15);
+      expect(track.videos?.length ?? 0).toBeGreaterThanOrEqual(1);
       for (const v of track.videos ?? []) {
         expect(v.youtubeId).toMatch(/^[A-Za-z0-9_-]{6,20}$/);
         expect(v.course_url.startsWith("https://")).toBe(true);
@@ -145,6 +146,7 @@ describe("Video darslar (/video & /video/[id])", () => {
       }
     }
 
+    expect(librarySrc).toContain("VideoCover");
     expect(lessonSrc).toContain("key={active.youtubeId}");
     expect(lessonSrc).toContain("toggleSavedSearchWord");
     expect(lessonSrc).toContain("VideoTestModal");

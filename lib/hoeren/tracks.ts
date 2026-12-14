@@ -473,6 +473,17 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "5. Podium muhokamasi: Sun’iy intellekt va bozor",
     subtitle_uz: "Yuqori daraja · Akademik va analitik uslub",
     duration_label: "1:00",
+    videos: [
+      {
+        youtubeId: "Eb4jrk6DD-8",
+        title_de:
+          "The Future of Artificial Intelligence | Learn German with Podcast | Episode 18 | Easy German",
+        source_label_uz:
+          "Manba: Learn German Podcast (Easy German mavzusi) — rasmiy YouTube",
+        course_url: "https://www.easygerman.org/podcast",
+        link_label_uz: "Easy German podkastlar →",
+      },
+    ],
     transcript_de:
       "Es greift zu kurz, künstliche Intelligenz lediglich als Bedrohung für Arbeitsplätze zu betrachten. Vielmehr zieht die Forschung in Betracht, dass Routineaufgaben zunehmend automatisiert werden, während menschliche Urteilskraft und Empathie an Bedeutung gewinnen. Entscheidend ist daher eine kontinuierliche Weiterbildung der Beschäftigten.",
     transcript_uz:
@@ -561,6 +572,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "6. Esse: Til — insonning ichki vatani",
     subtitle_uz: "Ekspert daraja · Stilistika va Konjunktiv I",
     duration_label: "1:05",
+    videos: [
+      {
+        youtubeId: "cOYJ4BniZnY",
+        title_de: "Typical German Idioms | Easy German 94",
+        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+      {
+        youtubeId: "R_C1iGKXVBc",
+        title_de: "Training Dialekte | Hörverstehen C2 | B2 C1 Deutsch",
+        source_label_uz: "Manba: Deutsch lernen mit Max — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=R_C1iGKXVBc",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+    ],
     transcript_de:
       "Man möge nicht verkennen, dass eine Fremdsprache weit mehr sei als ein bloßes Werkzeug zur Informationsübermittlung. Eine bekannte Sprachwissenschaftlerin betonte jüngst, wer eine neue Sprache durchdringe, gewinne gewissermaßen ein zweites Bewusstsein hinzu. Gerade in den scheinbar unscheinbaren Modalpartikeln offenbare sich doch jene kulturelle Feinzeichnung, die kein Wörterbuch restlos zu erfassen vermöge.",
     transcript_uz:
@@ -655,6 +682,23 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "7. Kafeda buyurtma berish va hisob so‘rash",
     subtitle_uz: "A1 amaliyot · Kafe, narx va muloyim murojaat",
     duration_label: "0:40",
+    videos: [
+      {
+        youtubeId: "w-Zea1mverM",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 15: Eine Pizza, bitte!",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "baNJ1euMsRs",
+        title_de:
+          "A1 Deutsch - Wie man im Café oder Restaurant bestellt | Einfaches Deutsch",
+        source_label_uz: "Manba: German for Beginners — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=baNJ1euMsRs",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+    ],
     transcript_de:
       "Guten Tag! Ich hätte gern einen Cappuccino und ein Stück Apfelkuchen. Möchten Sie das hier essen oder mitnehmen? Ich esse hier, bitte. Entschuldigung, ich möchte zahlen! Zusammen oder getrennt? Zusammen, bitte. Das macht sieben Euro fünfzig.",
     transcript_uz:
@@ -750,6 +794,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "8. Uy ijarasi: Xonadon ko‘rish va shartlar",
     subtitle_uz: "A2 hayotiy muloqot · Ijara, kommunal to‘lov va depozit",
     duration_label: "0:48",
+    videos: [
+      {
+        youtubeId: "5Qu4i1syMyg",
+        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 42: Auf Wohnungssuche",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "JmjnyhFLXKg",
+        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 13: Wohngemeinschaft",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
     transcript_de:
       "Willkommen zur Wohnungsbesichtigung! Die Zweizimmerwohnung ist fünfzig Quadratmeter groß und hat einen kleinen Balkon. Die Kaltmiete beträgt sechshundert Euro im Monat. Dazu kommen hundertfünfzig Euro Nebenkosten für Heizung und Wasser. Die Kaution liegt bei zwei Kaltmieten. Ab dem ersten Mai können Sie einziehen.",
     transcript_uz:
@@ -840,6 +900,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "9. Ausbildung suhbati: Motivatsiya va kuchli tomonlar",
     subtitle_uz: "B1 kasbiy tayyorgarlik · Suhbatda o‘zini ko‘rsatish",
     duration_label: "0:55",
+    videos: [
+      {
+        youtubeId: "2Ufp1fCf3Kk",
+        title_de: "Einladung zum Gespräch | Deutsch im Job | B1 | DW Deutsch lernen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "DW kasbiy nemis tili →",
+      },
+      {
+        youtubeId: "m0gtw44eMDI",
+        title_de: "Im Vorstellungsgespräch | Deutsch im Job | B1 | DW Deutsch lernen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "DW kasbiy nemis tili →",
+      },
+    ],
     transcript_de:
       "Warum bewerben Sie sich um eine Ausbildung als Pflegefachkraft? Ich helfe Menschen sehr gern und arbeite zuverlässig im Team. Während meines Praktikums habe ich gemerkt, wie wichtig Geduld und klare Kommunikation sind. Außerdem lerne ich jeden Tag Deutsch, damit ich Patienten noch besser verstehen kann.",
     transcript_uz:
@@ -932,6 +1008,23 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "10. Shifokor, sug‘urta va kasallik varaqasi (Krankenkasse)",
     subtitle_uz: "B2 kundalik tizim · Tibbiy sug‘urta va ish beruvchi qoidalari",
     duration_label: "0:55",
+    videos: [
+      {
+        youtubeId: "zSyQKznluA4",
+        title_de:
+          "Health Insurance in Germany | Krankenversicherung Tipps & Mistakes",
+        source_label_uz: "Manba: Perfect Deutsch — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=zSyQKznluA4",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+      {
+        youtubeId: "40Xxi4Y19KU",
+        title_de: "An der Krankenkasse (Dialog)",
+        source_label_uz: "Manba: American Deutsch — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=40Xxi4Y19KU",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+    ],
     transcript_de:
       "Bitte bringen Sie zu jedem Arztbesuch Ihre elektronische Gesundheitskarte mit. Falls Sie wegen einer Erkrankung nicht arbeiten können, müssen Sie Ihren Arbeitgeber sofort informieren. Seit der Einführung der elektronischen Arbeitsunfähigkeitsbescheinigung übermittelt Ihre Krankenkasse die Krankmeldung direkt an das Unternehmen.",
     transcript_uz:

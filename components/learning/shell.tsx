@@ -331,7 +331,7 @@ export function Shell({
     (isHydratingSession ? "Yuklanmoqda..." : "O‘quvchi");
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
+    <div className="min-h-dvh bg-[var(--bg)] bg-[radial-gradient(ellipse_75%_40%_at_55%_-8%,rgba(96,84,232,0.08),transparent)] dark:bg-[radial-gradient(ellipse_75%_40%_at_55%_-8%,rgba(133,119,255,0.14),transparent)] text-[var(--text)] flex flex-col md:flex-row">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"
@@ -376,7 +376,7 @@ export function Shell({
                     aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                       active
-                        ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                        ? "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] shadow-xs ring-1 ring-[var(--lm-primary)]/15"
                         : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
                     }`}
                   >
@@ -418,7 +418,7 @@ export function Shell({
                       aria-current={active ? "page" : undefined}
                       className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                         active
-                          ? "bg-[var(--indigo-soft)] text-[var(--indigo)]"
+                          ? "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] shadow-xs ring-1 ring-[var(--lm-primary)]/15"
                           : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
                       }`}
                     >
@@ -466,8 +466,8 @@ export function Shell({
       {/* MAIN LAYOUT WRAPPER (Flex-1) */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* TOP HEADER BAR (Mobile/Mini App Top-Left Profile + Global Badges) */}
-        <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/92 pt-[var(--tma-safe-top,env(safe-area-inset-top))] backdrop-blur-md transition-colors">
-          <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1280px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/90 pt-[var(--tma-safe-top,env(safe-area-inset-top))] backdrop-blur-md transition-colors">
+          <div className="mx-auto flex h-14 sm:h-16 w-full max-w-[1380px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
             {/* Left: Breadcrumbs on Tablet/Desktop, Top-Left Profile Pill + Mark on Mobile/Mini App */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="hidden md:flex items-center gap-2 text-sm">
@@ -597,7 +597,7 @@ export function Shell({
           className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${
             immersive
               ? "py-4 pb-[calc(24px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] max-w-[900px]"
-              : "py-4 pb-[calc(98px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] md:py-8 md:pb-12 max-w-[1280px]"
+              : "py-4 pb-[calc(98px+var(--tma-safe-bottom,env(safe-area-inset-bottom)))] md:py-8 md:pb-12 max-w-[1380px]"
           }`}
         >
           {/* Pending merge alert */}

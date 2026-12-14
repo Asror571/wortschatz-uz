@@ -150,9 +150,13 @@ export function CleanHome() {
         >
           <LummeoCard
             padding="lg"
-            className="flex flex-col justify-between gap-7 overflow-hidden border-[var(--lm-border-strong)] bg-[var(--lm-surface)]"
+            className="relative flex flex-col justify-between gap-7 overflow-hidden border-[var(--lm-primary)]/25 bg-gradient-to-br from-[var(--lm-surface)] via-[var(--lm-surface)] to-[var(--lm-primary-soft)]/45 shadow-[var(--lm-shadow-card)]"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[var(--lm-primary)]/12 blur-2xl"
+            />
+            <div className="relative z-10">
               <span className="inline-flex items-center gap-2 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1.5 text-xs font-bold text-[var(--lm-primary)]">
                 <LummeoIcon name="sparkles" className="size-4" />
                 {lessonsDone > 0 ? "Keyingi qadam" : "Boshlash uchun"}
@@ -378,37 +382,43 @@ export function CleanHome() {
                 icon: "play" as const,
                 title: "Video darslar",
                 sub: "Subtitr, so‘zlar va gapirish",
+                tone: "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]",
               },
               {
                 href: "/tutor",
                 icon: "sparkles" as const,
                 title: "AI Repetitor",
                 sub: "Grammatika va rolli suhbat",
+                tone: "bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]",
               },
               {
                 href: "/ai-essay",
                 icon: "pen" as const,
                 title: "AI Insho",
                 sub: "Yozma xatolarni tekshirish",
+                tone: "bg-[var(--lm-success-soft)] text-[var(--lm-success)]",
               },
               {
                 href: "/speaking",
                 icon: "mic" as const,
                 title: "Sprechen",
                 sub: "Talaffuz mashqi",
+                tone: "bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]",
               },
             ].map((extra) => (
-              <Link key={extra.href} href={extra.href} className="block">
+              <Link key={extra.href} href={extra.href} className="group block">
                 <LummeoCard
-                  variant="default"
+                  variant="interactive"
                   padding="sm"
-                  className="flex items-center gap-3 hover:border-[var(--lm-primary)]/40 transition-colors"
+                  className="flex items-center gap-3 transition-transform group-hover:-translate-y-0.5"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)]">
+                  <span
+                    className={`grid size-11 shrink-0 place-items-center rounded-xl ${extra.tone}`}
+                  >
                     <LummeoIcon name={extra.icon} className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-bold text-[var(--lm-ink)]">
+                    <p className="truncate font-display text-sm font-bold text-[var(--lm-ink)] group-hover:text-[var(--lm-primary)]">
                       {extra.title}
                     </p>
                     <p className="truncate text-xs text-[var(--lm-ink-muted)]">

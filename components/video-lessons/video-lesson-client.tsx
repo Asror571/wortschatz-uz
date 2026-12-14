@@ -1033,9 +1033,10 @@ function VideoEmbed({
   onStartPlay: () => void;
 }) {
   const [playing, setPlaying] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-[var(--lm-border)] bg-black shadow-md">
+    <div className="overflow-hidden rounded-[22px] border border-[var(--lm-border)] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] shadow-md">
       <div className="relative aspect-video w-full">
         {playing ? (
           <iframe
@@ -1055,21 +1056,27 @@ function VideoEmbed({
             aria-label={`${video.title_de} — videoni ishga tushirish`}
             className="group absolute inset-0 h-full w-full cursor-pointer"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN */}
-            <img
-              src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
-            />
-            <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
+            {!imgFailed ? (
+              // eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN with gradient fallback
+              <img
+                src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                alt=""
+                onError={() => setImgFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            ) : null}
+            <span className="absolute inset-0 bg-gradient-to-t from-[#0D0A24]/85 via-black/20 to-[#0D0A24]/30 transition-colors group-hover:via-black/35" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid size-16 place-items-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-105">
+              <span className="grid size-16 place-items-center rounded-full border border-white/40 bg-white/95 shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-110">
                 <LummeoIcon
                   name="play"
                   className="size-7 translate-x-0.5 text-[var(--lm-primary)]"
                 />
               </span>
+            </span>
+            <span className="absolute inset-x-4 bottom-3 text-left text-xs font-bold text-white/90 line-clamp-1 drop-shadow-sm">
+              {video.title_de}
             </span>
           </button>
         )}
