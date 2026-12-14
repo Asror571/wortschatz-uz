@@ -99,14 +99,16 @@ describe("Video darslar (/video & /video/[id])", () => {
     }
   });
 
-  it("ensures every video lesson has valid lines, vocab, questions, and safe YouTube embeds", () => {
+  it("ensures every video lesson has valid lines, vocab, grammar notes, questions, and safe YouTube embeds", () => {
     const videoTracks = HOEREN_TRACKS.filter((t) => t.lines && t.lines.length > 0);
-    expect(videoTracks.length).toBeGreaterThanOrEqual(6);
+    expect(videoTracks.length).toBeGreaterThanOrEqual(10);
 
     for (const track of videoTracks) {
       expect(track.lines?.length ?? 0).toBeGreaterThanOrEqual(3);
       expect(track.vocab.length).toBeGreaterThanOrEqual(2);
       expect(track.questions.length).toBeGreaterThanOrEqual(3);
+      expect(track.grammarNotes?.length ?? 0).toBeGreaterThanOrEqual(2);
+      expect((track.pronunciationTipUz ?? "").length).toBeGreaterThan(15);
       for (const v of track.videos ?? []) {
         expect(v.youtubeId).toMatch(/^[A-Za-z0-9_-]{6,20}$/);
         expect(v.course_url.startsWith("https://")).toBe(true);
@@ -145,7 +147,10 @@ describe("Video darslar (/video & /video/[id])", () => {
 
     expect(lessonSrc).toContain("key={active.youtubeId}");
     expect(lessonSrc).toContain("toggleSavedSearchWord");
-    expect(lessonSrc).toContain("TestTab");
+    expect(lessonSrc).toContain("VideoTestModal");
+    expect(lessonSrc).toContain("DialogCinemaStage");
+    expect(lessonSrc).toContain("WordStudyPopoverCard");
+    expect(lessonSrc).toContain("QoidaTab");
     expect(lessonSrc).toContain("Textarea");
     expect(lessonSrc).toContain("MediaRecorder");
 

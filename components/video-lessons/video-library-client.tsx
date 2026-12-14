@@ -312,6 +312,12 @@ export function VideoLibraryClient() {
                         </p>
                       </div>
 
+                      {track.grammarNotes?.[0] ? (
+                        <div className="rounded-xl border border-[var(--lm-primary)]/20 bg-[var(--lm-primary-soft)]/45 px-3 py-1.5 text-[11px] font-bold text-[var(--lm-primary)]">
+                          Qoida: {track.grammarNotes[0].titleUz}
+                        </div>
+                      ) : null}
+
                       {/* Vocab preview chips */}
                       <div className="flex flex-wrap gap-1.5">
                         {track.vocab.slice(0, 3).map((v) => (

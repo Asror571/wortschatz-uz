@@ -12,6 +12,7 @@ export function SpeakButton({
   word,
   kind = "word",
   autoPlay = false,
+  rate,
   label = "Talaffuzni eshitish",
   className = "",
   onTriggered,
@@ -20,6 +21,7 @@ export function SpeakButton({
   word?: Word;
   kind?: AudioKind;
   autoPlay?: boolean;
+  rate?: number;
   label?: string;
   className?: string;
   onTriggered?: () => void;
@@ -58,6 +60,7 @@ export function SpeakButton({
       if (!automatic) onTriggered?.();
 
       const callbacks = {
+        rate,
         onLoading: () => setState("loading"),
         onStart: () => setState("playing"),
         onEnd: () => setState("idle"),
@@ -88,7 +91,7 @@ export function SpeakButton({
         setState("idle");
       }
     },
-    [fallbackText, storagePath, word, kind, onTriggered],
+    [fallbackText, storagePath, word, kind, rate, onTriggered],
   );
 
   useEffect(() => {

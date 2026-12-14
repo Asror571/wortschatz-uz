@@ -2,6 +2,7 @@ let activeAudio: HTMLAudioElement | null = null;
 let lastTriggerAt = 0;
 
 export type AudioCallbacks = {
+  rate?: number;
   onLoading?: () => void;
   onStart?: () => void;
   onEnd?: () => void;
@@ -41,7 +42,11 @@ export function playAudioUrl(
   callbacks?.onLoading?.();
 
   const audio = new Audio(url);
-  audio.playbackRate = 1;
+  const clampedRate =
+    typeof callbacks?.rate === "number" && Number.isFinite(callbacks.rate)
+      ? Math.min(1.5, Math.max(0.5, callbacks.rate))
+      : 1;
+  audio.playbackRate = clampedRate;
   activeAudio = audio;
 
   return new Promise<boolean>((resolve) => {
@@ -93,7 +98,10 @@ export function speakGerman(text: string, callbacks?: AudioCallbacks): boolean {
       try {
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.lang = "de-DE";
-        utterance.rate = 0.95;
+        utterance.rate =
+          typeof callbacks?.rate === "number" && Number.isFinite(callbacks.rate)
+            ? Math.min(1.5, Math.max(0.5, callbacks.rate))
+            : 0.95;
         utterance.onstart = () => callbacks?.onStart?.();
         utterance.onend = () => callbacks?.onEnd?.();
         utterance.onerror = () => showError?.();

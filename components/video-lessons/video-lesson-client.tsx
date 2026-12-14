@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import {
+  ArticleChip,
   Badge,
   LummeoButton,
   LummeoCard,
   LummeoIcon,
   ProgressBar,
-  SegmentedControl,
   Textarea,
   Toast,
 } from "@/components/lummeo";
 import { SpeakButton } from "@/components/audio/speak-button";
 import { VoiceInputButton } from "@/components/search/voice-input";
+import { speakGerman, stopAllAudio } from "@/lib/audio/speak";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
+import {
+  findEnrichmentForLemma,
+  searchUnifiedGermanWords,
+} from "@/lib/search/german-search";
 import {
   loadSavedSearchWords,
   saveSearchWord,
@@ -40,19 +45,85 @@ import type {
   SpeakingInputChannel,
 } from "@/lib/speaking/evaluator";
 
-type Tab = "subtitr" | "sozlar" | "gapirish" | "test";
+type PanelTab = "subtitr" | "sozlar" | "qoida" | "gapirish";
+type StageMode = "video" | "dialog";
+type CaptionMode = "both" | "de" | "off";
+type PlaybackRate = 1 | 0.75 | 0.5;
 
-const TABS: { value: Tab; label: string }[] = [
-  { value: "subtitr", label: "Subtitr" },
-  { value: "sozlar", label: "So‘zlar" },
-  { value: "gapirish", label: "Gapirish" },
-  { value: "test", label: "Test" },
-];
+const SPEED_OPTIONS: PlaybackRate[] = [1, 0.75, 0.5];
+const CAPTION_CYCLE: Record<CaptionMode, CaptionMode> = {
+  both: "de",
+  de: "off",
+  off: "both",
+};
+const CAPTION_LABEL: Record<CaptionMode, string> = {
+  both: "DE + UZ",
+  de: "DE",
+  off: "O‘chiq",
+};
 
 export interface NextVideoTrackSummary {
   id: string;
   level: HoerenLevel;
   title_uz: string;
+}
+
+interface WordLookupInfo {
+  id: string;
+  displayWord: string;
+  lemma: string;
+  article: "der" | "die" | "das" | null;
+  pos: string;
+  cefr: string;
+  translationUz: string;
+  ipa?: string | null;
+  plural?: string;
+  exampleDe?: string;
+  exampleUz?: string;
+  loading?: boolean;
+}
+
+function parseArticleAndLemma(raw: string): {
+  article: "der" | "die" | "das" | null;
+  lemma: string;
+} {
+  const clean = raw.trim();
+  const m = clean.match(/^(der|die|das)\s+(.+)$/i);
+  if (m) {
+    return {
+      article: m[1].toLowerCase() as "der" | "die" | "das",
+      lemma: m[2].trim(),
+    };
+  }
+  return { article: null, lemma: clean };
+}
+
+function normalizeVocabPayload(
+  trackId: string,
+  level: HoerenLevel,
+  v: { de: string; uz: string },
+) {
+  const { article, lemma } = parseArticleAndLemma(v.de);
+  const slug = v.de
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/gi, "-")
+    .replace(/^-|-$/g, "");
+
+  return {
+    id: `video-${trackId}-${slug}`,
+    lemma,
+    article,
+    pos: article ? "noun" : "phrase",
+    cefr: level,
+    translationUz: v.uz,
+  };
+}
+
+function cleanClickedToken(raw: string): string {
+  return raw
+    .replace(/^[\s"'„“«»()[\],.!?;:—–-]+|[\s"'„“«»()[\],.!?;:—–-]+$/g, "")
+    .trim();
 }
 
 export function VideoLessonClient({
@@ -62,28 +133,346 @@ export function VideoLessonClient({
   track: HoerenTrack;
   nextTrack?: NextVideoTrackSummary | null;
 }) {
-  const [tab, setTab] = useState<Tab>("subtitr");
-  const [speakingLineIdx, setSpeakingLineIdx] = useState(0);
-  const [trackProgress, setTrackProgress] = useState<VideoTrackProgress | undefined>(
-    undefined,
+  const lines = useMemo(() => track.lines ?? [], [track.lines]);
+  const hasVideos = Boolean(track.videos && track.videos.length > 0);
+
+  const [stageMode, setStageMode] = useState<StageMode>(
+    hasVideos ? "video" : "dialog",
   );
-  const lines = track.lines ?? [];
+  const [panelTab, setPanelTab] = useState<PanelTab>("subtitr");
+  const [activeLineIdx, setActiveLineIdx] = useState(0);
+  const [captionMode, setCaptionMode] = useState<CaptionMode>("both");
+  const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1);
+  const [isPlayingDialog, setIsPlayingDialog] = useState(false);
+  const [testModalOpen, setTestModalOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const [wordPopover, setWordPopover] = useState<WordLookupInfo | null>(null);
+  const [savedItems, setSavedItems] = useState<SavedSearchWord[]>([]);
+  const [trackProgress, setTrackProgress] = useState<
+    VideoTrackProgress | undefined
+  >(undefined);
+
+  const linesContainerRef = useRef<HTMLDivElement>(null);
+  const dialogAutoPlayRef = useRef(false);
 
   useEffect(() => {
-    const sync = () => {
-      const map = loadVideoProgress();
-      setTrackProgress(map[track.id]);
+    const syncProgress = () => {
+      setTrackProgress(loadVideoProgress()[track.id]);
     };
-    queueMicrotask(sync);
-    window.addEventListener("lummeo:video-progress-updated", sync);
+    const syncWords = () => {
+      setSavedItems(loadSavedSearchWords());
+    };
+    queueMicrotask(() => {
+      syncProgress();
+      syncWords();
+    });
+    window.addEventListener("lummeo:video-progress-updated", syncProgress);
+    window.addEventListener("lummeo:saved-words-updated", syncWords);
     return () => {
-      window.removeEventListener("lummeo:video-progress-updated", sync);
+      stopAllAudio();
+      window.removeEventListener("lummeo:video-progress-updated", syncProgress);
+      window.removeEventListener("lummeo:saved-words-updated", syncWords);
     };
   }, [track.id]);
 
+  // Smooth auto-scroll in right Subtitr panel when active line changes
+  useEffect(() => {
+    if (panelTab !== "subtitr") return;
+    const container = linesContainerRef.current;
+    if (!container) return;
+    const row = container.querySelector<HTMLElement>(
+      `[data-video-line="${activeLineIdx}"]`,
+    );
+    row?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [activeLineIdx, panelTab]);
+
+  const savedSet = useMemo(() => {
+    const s = new Set<string>();
+    for (const item of savedItems) {
+      s.add(item.id);
+      s.add(item.lemma.toLowerCase());
+    }
+    return s;
+  }, [savedItems]);
+
+  const handleMarkWatched = useCallback(() => {
+    const updated = markVideoWatched(track.id);
+    setTrackProgress(updated[track.id]);
+  }, [track.id]);
+
+  const playSingleLine = useCallback(
+    (idx: number, rateOverride?: PlaybackRate) => {
+      const target = lines[idx];
+      if (!target) return;
+      dialogAutoPlayRef.current = false;
+      setIsPlayingDialog(false);
+      setActiveLineIdx(idx);
+      handleMarkWatched();
+      speakGerman(target.de, {
+        rate: rateOverride ?? playbackRate,
+      });
+    },
+    [lines, playbackRate, handleMarkWatched],
+  );
+
+  const playDialogFrom = useCallback(
+    (startIdx: number, rate: PlaybackRate) => {
+      const playStep = (idx: number) => {
+        const line = lines[idx];
+        if (!line) {
+          dialogAutoPlayRef.current = false;
+          setIsPlayingDialog(false);
+          return;
+        }
+        dialogAutoPlayRef.current = true;
+        setIsPlayingDialog(true);
+        setActiveLineIdx(idx);
+        handleMarkWatched();
+
+        speakGerman(line.de, {
+          rate,
+          onEnd: () => {
+            if (!dialogAutoPlayRef.current) return;
+            if (idx + 1 < lines.length) {
+              playStep(idx + 1);
+            } else {
+              dialogAutoPlayRef.current = false;
+              setIsPlayingDialog(false);
+            }
+          },
+          onError: () => {
+            dialogAutoPlayRef.current = false;
+            setIsPlayingDialog(false);
+          },
+        });
+      };
+
+      playStep(startIdx);
+    },
+    [lines, handleMarkWatched],
+  );
+
+  const toggleDialogPlayback = useCallback(() => {
+    if (isPlayingDialog) {
+      dialogAutoPlayRef.current = false;
+      setIsPlayingDialog(false);
+      stopAllAudio();
+      return;
+    }
+    setStageMode("dialog");
+    playDialogFrom(activeLineIdx, playbackRate);
+  }, [isPlayingDialog, activeLineIdx, playbackRate, playDialogFrom]);
+
+  // Keyboard shortcuts for fast study (Space = play/pause, Left/Right = line nav, Esc = close modal/popover)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.closest('input, textarea, select, [contenteditable="true"]') ||
+          (target.tagName === "BUTTON" && e.code === "Space"))
+      ) {
+        return;
+      }
+      if (e.key === "Escape") {
+        if (wordPopover) setWordPopover(null);
+        if (testModalOpen) setTestModalOpen(false);
+        return;
+      }
+      if (testModalOpen) return;
+      if (e.code === "Space" && stageMode === "dialog") {
+        e.preventDefault();
+        toggleDialogPlayback();
+      } else if (e.key === "ArrowLeft" && lines.length > 0) {
+        playSingleLine(Math.max(0, activeLineIdx - 1));
+      } else if (e.key === "ArrowRight" && lines.length > 0) {
+        playSingleLine(Math.min(lines.length - 1, activeLineIdx + 1));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    wordPopover,
+    testModalOpen,
+    stageMode,
+    toggleDialogPlayback,
+    lines.length,
+    activeLineIdx,
+    playSingleLine,
+  ]);
+
+  async function inspectWord(rawToken: string) {
+    const clean = cleanClickedToken(rawToken);
+    if (!clean || clean.length < 2) return;
+
+    // Pause continuous playback so the learner can study the word peacefully
+    if (isPlayingDialog) {
+      dialogAutoPlayRef.current = false;
+      setIsPlayingDialog(false);
+      stopAllAudio();
+    }
+
+    const lower = clean.toLowerCase();
+    // 1. Check track curated vocab first
+    const trackMatch = track.vocab.find((v) => {
+      const normV = v.de.toLowerCase();
+      return (
+        normV === lower ||
+        normV.split(/\s+/).some((part) => part === lower)
+      );
+    });
+
+    if (trackMatch) {
+      const payload = normalizeVocabPayload(track.id, track.level, trackMatch);
+      setWordPopover({
+        id: payload.id,
+        displayWord: trackMatch.de,
+        lemma: payload.lemma,
+        article: payload.article,
+        pos: payload.pos,
+        cefr: track.level,
+        translationUz: trackMatch.uz,
+      });
+      return;
+    }
+
+    // 2. Check local enriched German dictionary
+    const enrichment = findEnrichmentForLemma(clean);
+    if (enrichment) {
+      setWordPopover({
+        id: `dict-${enrichment.lemma.toLowerCase()}`,
+        displayWord: enrichment.article
+          ? `${enrichment.article} ${enrichment.lemma}`
+          : enrichment.lemma,
+        lemma: enrichment.lemma,
+        article: enrichment.article ?? null,
+        pos: enrichment.pos,
+        cefr: enrichment.cefr,
+        translationUz: enrichment.uzbek,
+        ipa: enrichment.ipa,
+        plural: enrichment.plural,
+        exampleDe: enrichment.examples[0]?.de,
+        exampleUz: enrichment.examples[0]?.uz,
+      });
+      return;
+    }
+
+    const hits = searchUnifiedGermanWords(clean, "de", [], 1);
+    const top = hits[0];
+    if (top && top.lemma.toLowerCase().includes(lower)) {
+      setWordPopover({
+        id: top.id,
+        displayWord: top.article ? `${top.article} ${top.lemma}` : top.lemma,
+        lemma: top.lemma,
+        article: top.article ?? null,
+        pos: top.pos,
+        cefr: top.cefr,
+        translationUz: top.uzbek,
+        ipa: top.enrichment?.ipa ?? null,
+        plural: top.plural,
+        exampleDe:
+          top.enrichment?.examples[0]?.de ??
+          top.catalogWord?.example_de ??
+          undefined,
+        exampleUz:
+          top.enrichment?.examples[0]?.uz ??
+          top.catalogWord?.example_uz ??
+          undefined,
+      });
+      return;
+    }
+
+    // 3. Fall back to live dictionary API lookup
+    const placeholderId = `video-word-${lower}`;
+    setWordPopover({
+      id: placeholderId,
+      displayWord: clean,
+      lemma: clean,
+      article: null,
+      pos: "word",
+      cefr: track.level,
+      translationUz: "Lug‘atdan qidirilmoqda...",
+      loading: true,
+    });
+
+    try {
+      const res = await fetch(
+        `/api/words/lookup?q=${encodeURIComponent(clean)}`,
+      );
+      if (!res.ok) throw new Error("lookup_failed");
+      const data = (await res.json()) as {
+        word?: {
+          id?: string;
+          lemma?: string;
+          article?: "der" | "die" | "das" | null;
+          pos?: string;
+          cefr?: string;
+          translation_uz?: string;
+          ipa?: string | null;
+          plural?: string | null;
+          example_de?: string | null;
+          example_uz?: string | null;
+        };
+      };
+      if (data.word?.translation_uz) {
+        setWordPopover({
+          id: data.word.id ?? placeholderId,
+          displayWord: data.word.article
+            ? `${data.word.article} ${data.word.lemma ?? clean}`
+            : (data.word.lemma ?? clean),
+          lemma: data.word.lemma ?? clean,
+          article: data.word.article ?? null,
+          pos: data.word.pos ?? "word",
+          cefr: data.word.cefr ?? track.level,
+          translationUz: data.word.translation_uz,
+          ipa: data.word.ipa ?? null,
+          plural: data.word.plural ?? undefined,
+          exampleDe: data.word.example_de ?? undefined,
+          exampleUz: data.word.example_uz ?? undefined,
+        });
+      } else {
+        setWordPopover({
+          id: placeholderId,
+          displayWord: clean,
+          lemma: clean,
+          article: null,
+          pos: "word",
+          cefr: track.level,
+          translationUz: "Qidirish bo‘limidan batafsil ko‘ring",
+        });
+      }
+    } catch {
+      setWordPopover({
+        id: placeholderId,
+        displayWord: clean,
+        lemma: clean,
+        article: null,
+        pos: "word",
+        cefr: track.level,
+        translationUz: "Qidirish bo‘limidan batafsil ko‘ring",
+      });
+    }
+  }
+
+  async function shareLesson() {
+    if (typeof window === "undefined") return;
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: track.title_uz, url });
+      } else {
+        await navigator.clipboard?.writeText(url);
+        setCopiedLink(true);
+        window.setTimeout(() => setCopiedLink(false), 2000);
+      }
+    } catch {
+      // ignore user cancel
+    }
+  }
+
   const practicedLines = trackProgress?.practicedLines ?? [];
   const lessonCompleted = isVideoLessonCompleted(trackProgress, lines.length);
-
   const stepsDoneCount =
     (trackProgress?.watched ? 1 : 0) +
     (practicedLines.length > 0 ? 1 : 0) +
@@ -96,224 +485,451 @@ export function VideoLessonClient({
     ? 100
     : Math.round((stepsDoneCount / 3) * 100);
 
-  function handleMarkWatched() {
-    const updated = markVideoWatched(track.id);
-    setTrackProgress(updated[track.id]);
-  }
+  const activeLine = lines[activeLineIdx];
 
   return (
     <Shell>
-      <div className="mx-auto max-w-2xl space-y-5 pb-24 md:pb-12">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="mx-auto max-w-[1380px] space-y-5 pb-24 md:pb-12">
+        {/* Top Action Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/video"
-            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3.5 text-xs font-extrabold text-[var(--lm-ink)] transition hover:border-[var(--lm-primary)]"
           >
             <LummeoIcon name="arrowLeft" className="size-3.5" />
-            Barcha video darslar
+            Video darslar
           </Link>
-          {lessonCompleted ? (
-            <Badge tone="success">
-              <LummeoIcon name="check" className="size-3" />
-              Dars yakunlangan
-            </Badge>
-          ) : null}
-        </div>
 
-        {/* Lesson Header */}
-        <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="indigo">{track.level}</Badge>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--lm-ink-muted)] tabular-nums">
-              <LummeoIcon name="headphones" className="size-3.5" />
-              {track.duration_label} · {lines.length || track.questions.length}{" "}
-              gap · {track.questions.length} test
-            </span>
+            {lessonCompleted ? (
+              <Badge tone="success">
+                <LummeoIcon name="check" className="size-3" />
+                Yakunlangan
+              </Badge>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => void shareLesson()}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] transition hover:border-[var(--lm-primary)] hover:text-[var(--lm-ink)] cursor-pointer"
+            >
+              <LummeoIcon name="share" className="size-3.5" />
+              {copiedLink ? "Havola nusxalandi" : "Ulashish"}
+            </button>
+            <LummeoButton
+              size="sm"
+              variant="amber"
+              onClick={() => setTestModalOpen(true)}
+            >
+              <LummeoIcon name="target" className="size-4" />
+              Test ({track.questions.length})
+            </LummeoButton>
           </div>
-          <h1 className="font-display text-xl font-black text-[var(--lm-ink)] sm:text-2xl">
-            {track.title_uz}
-          </h1>
-          <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
-            {track.subtitle_uz}
-          </p>
         </div>
 
-        {/* Lesson Step Progress Strip */}
-        <LummeoCard padding="sm" className="space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-            <span className="text-[var(--lm-ink)]">Dars bosqichlari</span>
-            <span className="text-[var(--lm-ink-secondary)] tabular-nums">
-              {overallStepPct}% bajarildi
-            </span>
-          </div>
-          <ProgressBar
-            value={overallStepPct}
-            tone={lessonCompleted ? "success" : "primary"}
-            label="Video dars jarayoni"
-            className="h-2"
-          />
-          <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 ${
-                trackProgress?.watched
-                  ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                  : "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
-              }`}
-            >
-              <LummeoIcon
-                name={trackProgress?.watched ? "check" : "play"}
-                className="size-3"
-              />
-              {track.videos && track.videos.length > 0 ? "Video" : "Audio"}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 ${
-                practicedLines.length > 0
-                  ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                  : "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
-              }`}
-            >
-              <LummeoIcon
-                name={practicedLines.length > 0 ? "check" : "mic"}
-                className="size-3"
-              />
-              Gapirish ({practicedLines.length}/{lines.length})
-            </span>
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 ${
-                trackProgress?.quizBestPct !== null &&
-                trackProgress?.quizBestPct !== undefined &&
-                trackProgress.quizBestPct >= 60
-                  ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                  : "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
-              }`}
-            >
-              <LummeoIcon
-                name={
-                  trackProgress?.quizBestPct !== null &&
-                  trackProgress?.quizBestPct !== undefined &&
-                  trackProgress.quizBestPct >= 60
-                    ? "check"
-                    : "target"
-                }
-                className="size-3"
-              />
-              Test
-              {trackProgress?.quizBestPct !== null &&
-              trackProgress?.quizBestPct !== undefined
-                ? ` (${trackProgress.quizBestPct}%)`
-                : ""}
-            </span>
-          </div>
-        </LummeoCard>
+        {/* Kitsugo-inspired Split Screen Studio (Left Cinema + Right Interactive Panel) */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+          {/* LEFT: VIDEO / DIALOG CINEMA STAGE + LESSON DETAILS */}
+          <div className="min-w-0 flex-1 space-y-4">
+            {/* Stage Mode Switcher when YouTube videos exist */}
+            {hasVideos ? (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  role="tablist"
+                  aria-label="O‘rganish rejimi"
+                  className="inline-flex rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={stageMode === "video"}
+                    onClick={() => {
+                      dialogAutoPlayRef.current = false;
+                      setIsPlayingDialog(false);
+                      stopAllAudio();
+                      setStageMode("video");
+                    }}
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition cursor-pointer ${
+                      stageMode === "video"
+                        ? "bg-[var(--lm-primary)] text-white shadow-xs"
+                        : "text-[var(--lm-ink-secondary)] hover:text-[var(--lm-ink)]"
+                    }`}
+                  >
+                    <LummeoIcon name="play" className="size-3.5" />
+                    Rasmiy Video
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={stageMode === "dialog"}
+                    onClick={() => setStageMode("dialog")}
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition cursor-pointer ${
+                      stageMode === "dialog"
+                        ? "bg-[var(--lm-primary)] text-white shadow-xs"
+                        : "text-[var(--lm-ink-secondary)] hover:text-[var(--lm-ink)]"
+                    }`}
+                  >
+                    <LummeoIcon name="headphones" className="size-3.5" />
+                    Interaktiv Dialog
+                  </button>
+                </div>
 
-        {/* Video Player or Aurora Audio Card */}
-        {track.videos && track.videos.length > 0 ? (
-          <VideoSection
-            videos={track.videos}
-            onStartPlay={handleMarkWatched}
-          />
-        ) : (
-          <div className="rounded-[20px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-md">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-extrabold text-[#FFE29A]">
-                  <LummeoIcon name="headphones" className="size-3" />
-                  Audio va Interaktiv dialog ({track.level})
+                <span className="text-[11px] font-bold text-[var(--lm-ink-muted)]">
+                  Subtitr so‘zini bosing — tarjima va artikl chiqadi
                 </span>
-                <p className="text-sm font-bold text-white">
-                  {track.level} darajasi uchun maxsus nutq va akademik uslub
-                </p>
-                <p className="text-xs text-white/80">
-                  Avval to‘liq audio matnni tinglang, so‘ng subtitr va testni
-                  bajaring.
-                </p>
               </div>
-              <SpeakButton
-                text={track.transcript_de}
-                label="To‘liq matnni tinglash"
-                onTriggered={handleMarkWatched}
+            ) : null}
+
+            {/* MAIN STAGE */}
+            {stageMode === "video" && hasVideos && track.videos ? (
+              <VideoSection
+                videos={track.videos}
+                onStartPlay={handleMarkWatched}
               />
+            ) : (
+              <DialogCinemaStage
+                track={track}
+                lines={lines}
+                activeLineIdx={activeLineIdx}
+                captionMode={captionMode}
+                playbackRate={playbackRate}
+                isPlaying={isPlayingDialog}
+                wordPopover={wordPopover}
+                savedSet={savedSet}
+                onTogglePlay={toggleDialogPlayback}
+                onSelectLine={(idx) => playSingleLine(idx)}
+                onCycleCaption={() => setCaptionMode((c) => CAPTION_CYCLE[c])}
+                onCycleSpeed={() => {
+                  const next =
+                    SPEED_OPTIONS[
+                      (SPEED_OPTIONS.indexOf(playbackRate) + 1) %
+                        SPEED_OPTIONS.length
+                    ];
+                  setPlaybackRate(next);
+                }}
+                onSlowReplay={() => playSingleLine(activeLineIdx, 0.75)}
+                onInspectWord={(tok) => void inspectWord(tok)}
+                onClosePopover={() => setWordPopover(null)}
+                onToggleSavePopover={(info) => {
+                  const res = toggleSavedSearchWord({
+                    id: info.id,
+                    lemma: info.lemma,
+                    article: info.article,
+                    pos: info.pos,
+                    cefr: info.cefr,
+                    translationUz: info.translationUz,
+                    ipa: info.ipa ?? null,
+                  });
+                  setSavedItems(res.items);
+                }}
+              />
+            )}
+
+            {/* Word Study Popover also reachable when watching YouTube video & tapping subtitle words */}
+            {stageMode === "video" && wordPopover ? (
+              <WordStudyPopoverCard
+                info={wordPopover}
+                isSaved={
+                  savedSet.has(wordPopover.id) ||
+                  savedSet.has(wordPopover.lemma.toLowerCase())
+                }
+                onClose={() => setWordPopover(null)}
+                onToggleSave={() => {
+                  const res = toggleSavedSearchWord({
+                    id: wordPopover.id,
+                    lemma: wordPopover.lemma,
+                    article: wordPopover.article,
+                    pos: wordPopover.pos,
+                    cefr: wordPopover.cefr,
+                    translationUz: wordPopover.translationUz,
+                    ipa: wordPopover.ipa ?? null,
+                  });
+                  setSavedItems(res.items);
+                }}
+              />
+            ) : null}
+
+            {/* Title, Meta & Teacher Pronunciation Tip */}
+            <LummeoCard padding="md" className="space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone="indigo">{track.level}</Badge>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--lm-ink-muted)] tabular-nums">
+                      <LummeoIcon name="clock" className="size-3.5" />
+                      {track.duration_label}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--lm-ink-muted)] tabular-nums">
+                      <LummeoIcon name="headphones" className="size-3.5" />
+                      {lines.length} gap · {track.vocab.length} kalit so‘z
+                    </span>
+                  </div>
+                  <h1 className="font-display text-xl font-black text-[var(--lm-ink)] sm:text-2xl">
+                    {track.title_uz}
+                  </h1>
+                  <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                    {track.subtitle_uz}
+                  </p>
+                </div>
+
+                {activeLine ? (
+                  <div className="flex items-center gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 px-3 py-2">
+                    <div className="text-right">
+                      <p className="text-[10px] font-black uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                        Butun matn
+                      </p>
+                      <p className="text-xs font-bold text-[var(--lm-ink)]">
+                        {playbackRate}x tezlik
+                      </p>
+                    </div>
+                    <SpeakButton
+                      text={track.transcript_de}
+                      rate={playbackRate}
+                      label="Butun matnni tinglash"
+                      onTriggered={handleMarkWatched}
+                    />
+                  </div>
+                ) : null}
+              </div>
+
+              {track.pronunciationTipUz ? (
+                <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--lm-primary)]/25 bg-[var(--lm-primary-soft)]/50 px-3.5 py-2.5">
+                  <LummeoIcon
+                    name="lightbulb"
+                    className="mt-0.5 size-4 shrink-0 text-[var(--lm-primary)]"
+                  />
+                  <div className="min-w-0 text-xs leading-5 text-[var(--lm-ink)]">
+                    <span className="font-extrabold text-[var(--lm-primary)]">
+                      Talaffuz siri:{" "}
+                    </span>
+                    <span className="text-[var(--lm-ink-secondary)]">
+                      {track.pronunciationTipUz}
+                    </span>
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Progress Strip */}
+              <div className="space-y-2 border-t border-[var(--lm-border)] pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <span className="text-[var(--lm-ink)]">
+                    Dars o‘zlashtirish jarayoni
+                  </span>
+                  <span className="text-[var(--lm-ink-secondary)] tabular-nums">
+                    {overallStepPct}% · Gapirish {practicedLines.length}/
+                    {lines.length}
+                    {trackProgress?.quizBestPct !== null &&
+                    trackProgress?.quizBestPct !== undefined
+                      ? ` · Test ${trackProgress.quizBestPct}%`
+                      : ""}
+                  </span>
+                </div>
+                <ProgressBar
+                  value={overallStepPct}
+                  tone={lessonCompleted ? "success" : "primary"}
+                  label="Video dars jarayoni"
+                  className="h-2"
+                />
+              </div>
+            </LummeoCard>
+          </div>
+
+          {/* RIGHT: STICKY INTERACTIVE SIDE PANEL (Subtitr / So‘zlar / Qoida / Gapirish) */}
+          <aside
+            aria-label="Video dars paneli"
+            className="flex w-full shrink-0 flex-col overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)] lg:sticky lg:top-20 lg:h-[min(740px,calc(100dvh-110px))] lg:w-[430px]"
+          >
+            {/* Tabs */}
+            <div
+              role="tablist"
+              aria-label="Dars bo‘limlari"
+              className="grid grid-cols-4 border-b border-[var(--lm-border)] bg-[var(--lm-surface)]"
+            >
+              {(
+                [
+                  { id: "subtitr", label: "Subtitr" },
+                  { id: "sozlar", label: `So‘zlar · ${track.vocab.length}` },
+                  { id: "qoida", label: "Qoida" },
+                  { id: "gapirish", label: "Gapirish" },
+                ] as const
+              ).map((t) => {
+                const selected = panelTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setPanelTab(t.id)}
+                    className={`min-h-12 border-b-2 px-2 text-xs font-extrabold transition cursor-pointer ${
+                      selected
+                        ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]/50 text-[var(--lm-primary)]"
+                        : "border-transparent text-[var(--lm-ink-secondary)] hover:text-[var(--lm-ink)]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
             </div>
-          </div>
-        )}
 
-        {/* Lummeo Practice Dialogue Audio Bar */}
-        <LummeoCard
-          padding="sm"
-          className="flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="min-w-0">
-            <p className="text-sm font-bold text-[var(--lm-ink)]">
-              Lummeo amaliy dialogi ({track.level})
-            </p>
-            <p className="text-xs text-[var(--lm-ink-secondary)]">
-              Matnni nemischa tinglab, gap-gap takrorlang
-            </p>
-          </div>
-          <SpeakButton
-            text={track.transcript_de}
-            label="Butun matnni tinglash"
-            onTriggered={handleMarkWatched}
-          />
-        </LummeoCard>
+            {/* Scrollable Body */}
+            <div className="min-h-0 flex-1 overflow-y-auto p-3.5">
+              {panelTab === "subtitr" && (
+                <div ref={linesContainerRef} className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 pb-1">
+                    <span className="text-[11px] font-bold text-[var(--lm-ink-muted)]">
+                      So‘zni bosing — ma’nosi va artikli chiqadi
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCaptionMode((c) => CAPTION_CYCLE[c])
+                      }
+                      className="rounded-lg border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)] cursor-pointer"
+                    >
+                      {CAPTION_LABEL[captionMode]}
+                    </button>
+                  </div>
 
-        <SegmentedControl<Tab>
-          ariaLabel="Video dars rejimi"
-          value={tab}
-          onChange={setTab}
-          options={TABS}
-        />
+                  {lines.map((line, idx) => {
+                    const isActive = idx === activeLineIdx;
+                    const isPracticed = practicedLines.includes(idx);
+                    return (
+                      <div
+                        key={idx}
+                        data-video-line={idx}
+                        className={`rounded-2xl border p-3 transition ${
+                          isActive
+                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]/45 shadow-xs"
+                            : "border-[var(--lm-border)] bg-[var(--lm-surface)] hover:border-[var(--lm-primary)]/40"
+                        }`}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => playSingleLine(idx)}
+                            aria-label={`${idx + 1}-gapni tinglash`}
+                            className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg text-[11px] font-black transition cursor-pointer ${
+                              isActive
+                                ? "bg-[var(--lm-primary)] text-white"
+                                : isPracticed
+                                  ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                                  : "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)] hover:text-[var(--lm-primary)]"
+                            }`}
+                          >
+                            {isPracticed && !isActive ? (
+                              <LummeoIcon name="check" className="size-3.5" />
+                            ) : (
+                              idx + 1
+                            )}
+                          </button>
 
-        {tab === "subtitr" && (
-          <SubtitrTab
-            lines={lines}
-            practicedLines={practicedLines}
-            onPracticeLine={(idx) => {
-              setSpeakingLineIdx(idx);
-              setTab("gapirish");
-            }}
-          />
-        )}
-        {tab === "sozlar" && <SozlarTab track={track} />}
-        {tab === "gapirish" && (
-          <GapirishTab
-            trackId={track.id}
-            level={track.level}
-            lines={lines}
-            lineIndex={speakingLineIdx}
-            onLineIndexChange={setSpeakingLineIdx}
-            practicedLines={practicedLines}
-            onLinePracticed={(idx) => {
-              const updated = recordVideoLinePracticed(
-                track.id,
-                idx,
-                lines.length,
-              );
-              setTrackProgress(updated[track.id]);
-            }}
-          />
-        )}
-        {tab === "test" && (
-          <TestTab
-            track={track}
-            nextTrack={nextTrack}
-            onCompleted={(pct) => {
-              const updated = recordVideoQuizResult(track.id, pct);
-              setTrackProgress(updated[track.id]);
-            }}
-          />
-        )}
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <p
+                              lang="de"
+                              className="flex flex-wrap gap-x-1 gap-y-0.5 text-sm font-bold leading-6 text-[var(--lm-ink)]"
+                            >
+                              {line.de.split(/\s+/).map((tok, tIdx) => (
+                                <button
+                                  key={`${idx}-${tIdx}`}
+                                  type="button"
+                                  onClick={() => {
+                                    setActiveLineIdx(idx);
+                                    void inspectWord(tok);
+                                  }}
+                                  className="min-h-0 rounded px-0.5 text-left underline decoration-dotted decoration-[var(--lm-primary)]/40 underline-offset-4 hover:bg-[var(--lm-primary-soft)] hover:text-[var(--lm-primary)] cursor-pointer"
+                                >
+                                  {tok}
+                                </button>
+                              ))}
+                            </p>
+                            {captionMode !== "de" && captionMode !== "off" ? (
+                              <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                                {line.uz}
+                              </p>
+                            ) : null}
+                          </div>
 
-        {/* Footer Links (Zero nested button inside <a>) */}
+                          <button
+                            type="button"
+                            onClick={() => playSingleLine(idx)}
+                            aria-label="Gapni eshitish"
+                            className="grid size-9 min-h-[36px] shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)] cursor-pointer"
+                          >
+                            <LummeoIcon name="volume" className="size-4" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {panelTab === "sozlar" && (
+                <SozlarTab
+                  track={track}
+                  savedSet={savedSet}
+                  onWordsChanged={setSavedItems}
+                />
+              )}
+
+              {panelTab === "qoida" && <QoidaTab track={track} />}
+
+              {panelTab === "gapirish" && (
+                <GapirishTab
+                  trackId={track.id}
+                  level={track.level}
+                  lines={lines}
+                  lineIndex={activeLineIdx}
+                  onLineIndexChange={setActiveLineIdx}
+                  practicedLines={practicedLines}
+                  onLinePracticed={(idx) => {
+                    const updated = recordVideoLinePracticed(
+                      track.id,
+                      idx,
+                      lines.length,
+                    );
+                    setTrackProgress(updated[track.id]);
+                  }}
+                />
+              )}
+            </div>
+
+            {/* Pinned Panel Action Footer */}
+            {panelTab !== "gapirish" ? (
+              <div className="flex items-center gap-2 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/55 p-3">
+                <LummeoButton
+                  fullWidth
+                  size="sm"
+                  onClick={() => setPanelTab("gapirish")}
+                >
+                  <LummeoIcon name="mic" className="size-4" />
+                  Shu gapni ayting
+                </LummeoButton>
+                <button
+                  type="button"
+                  onClick={() => playSingleLine(activeLineIdx, 0.75)}
+                  aria-label="0.75x tezlikda sekin takrorlash"
+                  title="0.75x sekin eshitish"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-3 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] cursor-pointer"
+                >
+                  <LummeoIcon name="slow" className="size-4" />
+                  0.75x
+                </button>
+              </div>
+            ) : null}
+          </aside>
+        </div>
+
+        {/* Bottom Next Lesson / Hoeren Strip */}
         <LummeoCard
           padding="sm"
           className="flex flex-wrap items-center justify-between gap-3"
         >
           <p className="text-xs text-[var(--lm-ink-secondary)]">
             {nextTrack
-              ? `Keyingi dars: ${nextTrack.title_uz}`
-              : "Qo‘shimcha tinglab tushunish testlarini ham yechishingiz mumkin."}
+              ? `Keyingi video dars: ${nextTrack.title_uz}`
+              : "Barcha video darslar ro‘yxati yoki Hören testlariga o‘ting."}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -333,14 +949,28 @@ export function VideoLessonClient({
             ) : null}
           </div>
         </LummeoCard>
+
+        {/* Kitsugo-style Interactive Video Quiz Modal */}
+        {testModalOpen ? (
+          <VideoTestModal
+            track={track}
+            nextTrack={nextTrack}
+            onClose={() => setTestModalOpen(false)}
+            onPlayLine={(idx) => playSingleLine(idx, 0.75)}
+            onCompleted={(pct) => {
+              const updated = recordVideoQuizResult(track.id, pct);
+              setTrackProgress(updated[track.id]);
+            }}
+          />
+        ) : null}
       </div>
     </Shell>
   );
 }
 
 /**
- * Click-to-load YouTube embed: shows the real video's own public thumbnail
- * first and only mounts the actual iframe once the learner taps play.
+ * Click-to-load YouTube embed: shows the real video's public thumbnail
+ * first and only mounts the iframe once the learner taps play.
  */
 function VideoSection({
   videos,
@@ -405,7 +1035,7 @@ function VideoEmbed({
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-[18px] border border-[var(--lm-border)] bg-black shadow-sm">
+    <div className="overflow-hidden rounded-[22px] border border-[var(--lm-border)] bg-black shadow-md">
       <div className="relative aspect-video w-full">
         {playing ? (
           <iframe
@@ -425,14 +1055,14 @@ function VideoEmbed({
             aria-label={`${video.title_de} — videoni ishga tushirish`}
             className="group absolute inset-0 h-full w-full cursor-pointer"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN, not a local/optimizable asset */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN */}
             <img
               src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
               loading="lazy"
             />
-            <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/35" />
+            <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid size-16 place-items-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-105">
                 <LummeoIcon
@@ -448,153 +1078,288 @@ function VideoEmbed({
   );
 }
 
-function SubtitrTab({
+function DialogCinemaStage({
+  track,
   lines,
-  practicedLines,
-  onPracticeLine,
+  activeLineIdx,
+  captionMode,
+  playbackRate,
+  isPlaying,
+  wordPopover,
+  savedSet,
+  onTogglePlay,
+  onSelectLine,
+  onCycleCaption,
+  onCycleSpeed,
+  onSlowReplay,
+  onInspectWord,
+  onClosePopover,
+  onToggleSavePopover,
 }: {
+  track: HoerenTrack;
   lines: { de: string; uz: string }[];
-  practicedLines: number[];
-  onPracticeLine: (index: number) => void;
+  activeLineIdx: number;
+  captionMode: CaptionMode;
+  playbackRate: PlaybackRate;
+  isPlaying: boolean;
+  wordPopover: WordLookupInfo | null;
+  savedSet: Set<string>;
+  onTogglePlay: () => void;
+  onSelectLine: (idx: number) => void;
+  onCycleCaption: () => void;
+  onCycleSpeed: () => void;
+  onSlowReplay: () => void;
+  onInspectWord: (token: string) => void;
+  onClosePopover: () => void;
+  onToggleSavePopover: (info: WordLookupInfo) => void;
 }) {
-  const [showUzbek, setShowUzbek] = useState(true);
-
-  if (!lines.length) {
-    return (
-      <LummeoCard padding="md">
-        <p className="text-sm text-[var(--lm-ink-secondary)]">
-          Bu dars uchun gap-gap matn hali tayyorlanmagan.
-        </p>
-      </LummeoCard>
-    );
-  }
+  const active = lines[activeLineIdx];
+  const progressPct =
+    lines.length > 0 ? Math.round(((activeLineIdx + 1) / lines.length) * 100) : 0;
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-bold text-[var(--lm-ink-secondary)]">
-          Har bir gapni tinglang yoki to‘g‘ridan-to‘g‘ri talaffuz mashqiga
-          o‘ting.
-        </p>
-        <button
-          type="button"
-          aria-pressed={showUzbek}
-          onClick={() => setShowUzbek((v) => !v)}
-          className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition cursor-pointer ${
-            showUzbek
-              ? "border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-              : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-          }`}
-        >
-          <LummeoIcon name="globe" className="size-3.5" />
-          {showUzbek ? "Tarjimani yashirish" : "Tarjimani ko‘rsatish"}
-        </button>
-      </div>
+    <div className="relative overflow-hidden rounded-[22px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] text-white shadow-lg">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full bg-[#F59E0B]/20 blur-3xl"
+      />
+      <div className="relative flex min-h-[270px] flex-col justify-between p-4 sm:aspect-video sm:p-6">
+        {/* Stage Top Meta */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold text-[#FFE29A]">
+            <LummeoIcon name="headphones" className="size-3.5" />
+            {track.level} · Interaktiv dialog
+          </span>
+          <span className="rounded-full bg-black/35 px-2.5 py-1 font-mono text-[11px] font-bold text-white/90 tabular-nums">
+            {activeLineIdx + 1} / {lines.length}
+          </span>
+        </div>
 
-      <div className="space-y-2.5">
-        {lines.map((line, idx) => {
-          const isPracticed = practicedLines.includes(idx);
-          return (
-            <LummeoCard
-              key={idx}
-              padding="sm"
-              className="flex flex-wrap items-start gap-3 sm:flex-nowrap"
+        {/* Center Subtitle Karaoke Stage */}
+        {active && captionMode !== "off" ? (
+          <div className="my-auto flex flex-col items-center gap-2.5 py-4 text-center">
+            <div
+              lang="de"
+              className="flex flex-wrap justify-center gap-x-1.5 gap-y-1 font-display text-lg font-extrabold leading-snug text-white sm:text-2xl"
             >
-              <span
-                className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg text-[11px] font-black ${
-                  isPracticed
-                    ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                    : "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)]"
-                }`}
-                title={isPracticed ? "Gapirish mashqida bajarilgan" : undefined}
-              >
-                {isPracticed ? (
-                  <LummeoIcon name="check" className="size-3.5" />
-                ) : (
-                  idx + 1
-                )}
-              </span>
-              <div className="min-w-0 flex-1 space-y-1">
-                <p lang="de" className="text-sm font-bold text-[var(--lm-ink)]">
-                  {line.de}
-                </p>
-                {showUzbek ? (
-                  <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
-                    {line.uz}
-                  </p>
-                ) : null}
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <SpeakButton
-                  text={line.de}
-                  label="Shu gapni tinglash"
-                  className="h-10 w-10"
-                />
+              {active.de.split(/\s+/).map((tok, i) => (
                 <button
+                  key={`${activeLineIdx}-${i}`}
                   type="button"
-                  onClick={() => onPracticeLine(idx)}
-                  aria-label={`${idx + 1}-gapni gapirib mashq qilish`}
-                  className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-2.5 text-xs font-bold text-[var(--lm-primary)] transition hover:border-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)] cursor-pointer"
+                  onClick={() => onInspectWord(tok)}
+                  className="min-h-0 rounded-lg px-1.5 py-0.5 transition hover:bg-white/20 hover:text-[#FFE29A] cursor-pointer"
                 >
-                  <LummeoIcon name="mic" className="size-3.5" />
-                  <span className="hidden sm:inline">Mashq</span>
+                  {tok}
                 </button>
-              </div>
-            </LummeoCard>
-          );
-        })}
+              ))}
+            </div>
+            {captionMode === "both" ? (
+              <p className="max-w-xl text-xs font-semibold leading-5 text-white/85 sm:text-sm">
+                {active.uz}
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <div className="my-auto py-6 text-center">
+            <p className="text-sm font-bold text-white/80">
+              Subtitr yashirilgan — tinglab tushunish mashqi
+            </p>
+          </div>
+        )}
+
+        {/* Word Study Popover inside Cinema Stage */}
+        {wordPopover ? (
+          <div className="mb-3">
+            <WordStudyPopoverCard
+              info={wordPopover}
+              isSaved={
+                savedSet.has(wordPopover.id) ||
+                savedSet.has(wordPopover.lemma.toLowerCase())
+              }
+              onClose={onClosePopover}
+              onToggleSave={() => onToggleSavePopover(wordPopover)}
+            />
+          </div>
+        ) : null}
+
+        {/* Bottom Cinema Controls */}
+        <div className="space-y-2.5">
+          {/* Sentence Segment Scrubber */}
+          <div
+            role="group"
+            aria-label="Gaplar bo‘yicha o‘tish"
+            className="flex gap-1"
+          >
+            {lines.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`${idx + 1}-gapga o‘tish`}
+                onClick={() => onSelectLine(idx)}
+                className={`h-2 min-h-[8px] flex-1 rounded-full transition cursor-pointer ${
+                  idx < activeLineIdx
+                    ? "bg-[#F59E0B]"
+                    : idx === activeLineIdx
+                      ? "bg-[#FFE29A]"
+                      : "bg-white/25 hover:bg-white/45"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onTogglePlay}
+                aria-label={
+                  isPlaying ? "Dialogni pauza qilish" : "Dialogni boshlash"
+                }
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#F59E0B] px-3.5 text-xs font-extrabold text-[#171449] shadow-sm transition hover:bg-[#FFE29A] cursor-pointer"
+              >
+                <LummeoIcon
+                  name={isPlaying ? "stop" : "play"}
+                  className="size-4"
+                />
+                {isPlaying ? "To‘xtatish" : "Tinglash"}
+              </button>
+              <button
+                type="button"
+                onClick={onSlowReplay}
+                aria-label="Shu gapni 0.75x tezlikda qayta tinglash"
+                className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-white/20 bg-white/10 px-2.5 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+              >
+                <LummeoIcon name="refresh" className="size-3.5" />
+                0.75x
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={onCycleCaption}
+                className="min-h-9 rounded-xl border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white hover:bg-white/20 cursor-pointer"
+              >
+                Subtitr: {CAPTION_LABEL[captionMode]}
+              </button>
+              <button
+                type="button"
+                onClick={onCycleSpeed}
+                aria-label={`Tezlik ${playbackRate}x`}
+                className="min-h-9 rounded-xl border border-white/20 bg-white/10 px-2.5 font-mono text-[11px] font-bold text-[#FFE29A] hover:bg-white/20 cursor-pointer"
+              >
+                {playbackRate}x
+              </button>
+              <span className="hidden sm:inline font-mono text-[11px] text-white/75 tabular-nums">
+                {progressPct}%
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function normalizeVocabPayload(
-  trackId: string,
-  level: HoerenLevel,
-  v: { de: string; uz: string },
-) {
-  const cleanDe = v.de.trim();
-  const articleMatch = cleanDe.match(/^(der|die|das)\s+(.+)$/i);
-  const article = articleMatch
-    ? (articleMatch[1].toLowerCase() as "der" | "die" | "das")
-    : null;
-  const lemma = articleMatch ? articleMatch[2].trim() : cleanDe;
-  const slug = cleanDe
-    .toLowerCase()
-    .replace(/[^a-z0-9äöüß]+/gi, "-")
-    .replace(/^-|-$/g, "");
+function WordStudyPopoverCard({
+  info,
+  isSaved,
+  onClose,
+  onToggleSave,
+}: {
+  info: WordLookupInfo;
+  isSaved: boolean;
+  onClose: () => void;
+  onToggleSave: () => void;
+}) {
+  return (
+    <div
+      role="region"
+      aria-label={`${info.displayWord} tarjimasi`}
+      className="rounded-2xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] p-4 text-[var(--lm-ink)] shadow-xl"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            {info.article ? <ArticleChip article={info.article} size="sm" /> : null}
+            <p lang="de" className="font-display text-lg font-extrabold">
+              {info.lemma}
+            </p>
+            <Badge tone="indigo">{info.cefr}</Badge>
+            {info.ipa ? (
+              <span className="font-mono text-xs text-[var(--lm-ink-muted)]">
+                {info.ipa}
+              </span>
+            ) : null}
+          </div>
+          <p className="text-sm font-bold text-[var(--lm-primary)]">
+            {info.loading ? "Yuklanmoqda..." : info.translationUz}
+          </p>
+          {info.plural ? (
+            <p className="text-xs text-[var(--lm-ink-secondary)]">
+              Ko‘plik: <span lang="de" className="font-bold">{info.plural}</span>
+            </p>
+          ) : null}
+          {info.exampleDe ? (
+            <p className="text-xs text-[var(--lm-ink-secondary)]">
+              Misol: <span lang="de" className="font-semibold">{info.exampleDe}</span>
+              {info.exampleUz ? ` — ${info.exampleUz}` : ""}
+            </p>
+          ) : null}
+        </div>
 
-  return {
-    id: `video-${trackId}-${slug}`,
-    lemma,
-    article,
-    pos: article ? "noun" : "phrase",
-    cefr: level,
-    translationUz: v.uz,
-  };
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Yopish"
+          className="grid size-9 shrink-0 place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
+        >
+          <LummeoIcon name="close" className="size-4" />
+        </button>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <SpeakButton
+          text={info.displayWord}
+          rate={0.8}
+          label={`${info.displayWord} talaffuzini tinglash`}
+          className="h-10 w-10"
+        />
+        <button
+          type="button"
+          onClick={onToggleSave}
+          aria-pressed={isSaved}
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-extrabold transition cursor-pointer ${
+            isSaved
+              ? "border-[var(--lm-success)]/40 bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+              : "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white hover:bg-[var(--lm-primary-hover)]"
+          }`}
+        >
+          <LummeoIcon name={isSaved ? "check" : "plus"} className="size-3.5" />
+          {isSaved ? "So‘zlarimda saqlangan" : "So‘zlarimga saqlash"}
+        </button>
+        <Link
+          href={`/search?q=${encodeURIComponent(info.lemma)}`}
+          className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-[var(--lm-border)] px-3 text-xs font-bold text-[var(--lm-primary)] hover:border-[var(--lm-primary)]"
+        >
+          Lug‘atda ko‘rish
+          <LummeoIcon name="arrowRight" className="size-3" />
+        </Link>
+      </div>
+    </div>
+  );
 }
 
-function SozlarTab({ track }: { track: HoerenTrack }) {
-  const [savedItems, setSavedItems] = useState<SavedSearchWord[]>([]);
+function SozlarTab({
+  track,
+  savedSet,
+  onWordsChanged,
+}: {
+  track: HoerenTrack;
+  savedSet: Set<string>;
+  onWordsChanged: (items: SavedSearchWord[]) => void;
+}) {
   const [bulkStatus, setBulkStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    const sync = () => setSavedItems(loadSavedSearchWords());
-    queueMicrotask(sync);
-    window.addEventListener("lummeo:saved-words-updated", sync);
-    return () => {
-      window.removeEventListener("lummeo:saved-words-updated", sync);
-    };
-  }, []);
-
-  const savedSet = useMemo(() => {
-    const set = new Set<string>();
-    for (const item of savedItems) {
-      set.add(item.id);
-      set.add(item.lemma.toLowerCase());
-    }
-    return set;
-  }, [savedItems]);
 
   function handleSaveAll() {
     let addedCount = 0;
@@ -603,7 +1368,7 @@ function SozlarTab({ track }: { track: HoerenTrack }) {
       const res = saveSearchWord(payload);
       if (res.added) addedCount += 1;
     }
-    setSavedItems(loadSavedSearchWords());
+    onWordsChanged(loadSavedSearchWords());
     setBulkStatus(
       addedCount > 0
         ? `${addedCount} ta so‘z «So‘zlarim» ro‘yxatiga qo‘shildi`
@@ -612,29 +1377,24 @@ function SozlarTab({ track }: { track: HoerenTrack }) {
   }
 
   return (
-    <LummeoCard padding="md" className="space-y-4">
+    <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-sm font-black text-[var(--lm-ink)]">
-            Kalit so‘zlar · {track.vocab.length}
-          </h2>
-          <p className="text-xs text-[var(--lm-ink-secondary)]">
-            So‘zlarni «So‘zlarim» kartochkalariga bir bosishda qo‘shing.
-          </p>
-        </div>
+        <p className="text-xs font-bold text-[var(--lm-ink-secondary)]">
+          Muhim so‘zlarni kartochkalarga saqlang
+        </p>
         <button
           type="button"
           onClick={handleSaveAll}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] px-3 text-xs font-extrabold text-[var(--lm-primary)] transition hover:bg-[var(--lm-primary)] hover:text-white cursor-pointer"
+          className="inline-flex min-h-9 items-center gap-1 rounded-xl border border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] px-3 text-xs font-extrabold text-[var(--lm-primary)] transition hover:bg-[var(--lm-primary)] hover:text-white cursor-pointer"
         >
           <LummeoIcon name="plus" className="size-3.5" />
-          Barchasini saqlash
+          Hammasini saqlash
         </button>
       </div>
 
       {bulkStatus ? <Toast tone="success" title={bulkStatus} /> : null}
 
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {track.vocab.map((v) => {
           const payload = normalizeVocabPayload(track.id, track.level, v);
           const isSaved =
@@ -643,31 +1403,38 @@ function SozlarTab({ track }: { track: HoerenTrack }) {
           return (
             <div
               key={v.de}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 px-3.5 py-2.5"
+              className="flex items-center justify-between gap-2.5 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/55 p-3"
             >
-              <div className="min-w-0 flex-1">
-                <p
-                  lang="de"
-                  className="text-sm font-extrabold text-[var(--lm-ink)]"
-                >
-                  {v.de}
-                </p>
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {payload.article ? (
+                    <ArticleChip article={payload.article} size="sm" />
+                  ) : null}
+                  <p
+                    lang="de"
+                    className="text-sm font-extrabold text-[var(--lm-ink)]"
+                  >
+                    {payload.lemma}
+                  </p>
+                </div>
                 <p className="text-xs text-[var(--lm-ink-secondary)]">{v.uz}</p>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <SpeakButton
                   text={v.de}
+                  rate={0.85}
                   label={`${v.de} so‘zini tinglash`}
-                  className="h-10 w-10"
+                  className="h-9 w-9"
                 />
                 <button
                   type="button"
                   aria-pressed={isSaved}
+                  aria-label={isSaved ? "Saqlangan" : "So‘zlarimga saqlash"}
                   onClick={() => {
                     const res = toggleSavedSearchWord(payload);
-                    setSavedItems(res.items);
+                    onWordsChanged(res.items);
                   }}
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition cursor-pointer ${
+                  className={`grid size-9 min-h-[36px] place-items-center rounded-xl border transition cursor-pointer ${
                     isSaved
                       ? "border-[var(--lm-success)]/40 bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
                       : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
@@ -675,9 +1442,8 @@ function SozlarTab({ track }: { track: HoerenTrack }) {
                 >
                   <LummeoIcon
                     name={isSaved ? "check" : "plus"}
-                    className="size-3.5"
+                    className="size-4"
                   />
-                  {isSaved ? "Saqlangan" : "Saqlash"}
                 </button>
               </div>
             </div>
@@ -685,16 +1451,58 @@ function SozlarTab({ track }: { track: HoerenTrack }) {
         })}
       </div>
 
-      <div className="border-t border-[var(--lm-border)] pt-3">
-        <Link
-          href="/words"
-          className="inline-flex min-h-10 items-center gap-1.5 text-xs font-extrabold text-[var(--lm-primary)] hover:underline"
+      <Link
+        href="/words"
+        className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--lm-border)] text-xs font-extrabold text-[var(--lm-primary)] hover:border-[var(--lm-primary)]"
+      >
+        «So‘zlarim»da kartochkalar bilan takrorlash
+        <LummeoIcon name="arrowRight" className="size-3.5" />
+      </Link>
+    </div>
+  );
+}
+
+function QoidaTab({ track }: { track: HoerenTrack }) {
+  const notes = track.grammarNotes ?? [];
+  return (
+    <div className="space-y-3">
+      {notes.map((note, idx) => (
+        <div
+          key={idx}
+          className="space-y-1.5 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/55 p-3.5"
         >
-          «So‘zlarim» bo‘limida kartochkalarda takrorlash
-          <LummeoIcon name="arrowRight" className="size-3.5" />
-        </Link>
-      </div>
-    </LummeoCard>
+          <span className="inline-block rounded-lg bg-[var(--lm-primary-soft)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--lm-primary)]">
+            {note.patternDe}
+          </span>
+          <h2 className="text-sm font-extrabold text-[var(--lm-ink)]">
+            {note.titleUz}
+          </h2>
+          <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+            {note.explanationUz}
+          </p>
+        </div>
+      ))}
+
+      {track.pronunciationTipUz ? (
+        <div className="space-y-1 rounded-2xl border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)]/50 p-3.5">
+          <p className="text-xs font-extrabold text-[var(--lm-amber-edge)]">
+            Talaffuz va urg‘u maslahati
+          </p>
+          <p className="text-xs leading-5 text-[var(--lm-ink)]">
+            {track.pronunciationTipUz}
+          </p>
+        </div>
+      ) : null}
+
+      <Link
+        href="/tutor"
+        className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-xs font-extrabold text-[var(--lm-primary)] hover:border-[var(--lm-primary)]"
+      >
+        <LummeoIcon name="sparkles" className="size-3.5" />
+        AI Repetitorda batafsil so‘rash
+        <LummeoIcon name="arrowRight" className="size-3.5" />
+      </Link>
+    </div>
   );
 }
 
@@ -758,11 +1566,9 @@ function GapirishTab({
 
   if (!lines.length) {
     return (
-      <LummeoCard padding="md">
-        <p className="text-sm text-[var(--lm-ink-secondary)]">
-          Bu dars uchun gapirish mashqi hali tayyorlanmagan.
-        </p>
-      </LummeoCard>
+      <p className="p-4 text-sm text-[var(--lm-ink-secondary)]">
+        Bu dars uchun gapirish mashqi hali tayyorlanmagan.
+      </p>
     );
   }
 
@@ -909,202 +1715,207 @@ function GapirishTab({
   }
 
   return (
-    <div className="space-y-3">
-      <LummeoCard padding="md" className="space-y-4">
-        {/* Line Selector Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {lines.map((_, i) => {
-              const practiced = practicedLines.includes(i);
-              const current = i === safeIdx;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => {
-                    onLineIndexChange(i);
-                    resetAttempt();
-                  }}
-                  aria-label={`${i + 1}-gapni tanlash`}
-                  aria-current={current ? "step" : undefined}
-                  className={`grid size-8 place-items-center rounded-xl border text-xs font-extrabold transition cursor-pointer ${
-                    current
-                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
-                      : practiced
-                        ? "border-[var(--lm-success)]/40 bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                        : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
-                  }`}
-                >
-                  {i + 1}
-                </button>
-              );
-            })}
-          </div>
-          <SpeakButton text={activeLine.de} label="Namunani eshitish" />
+    <div className="space-y-3.5">
+      {/* Line Pills + Slow Shadowing */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {lines.map((_, i) => {
+            const practiced = practicedLines.includes(i);
+            const current = i === safeIdx;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => {
+                  onLineIndexChange(i);
+                  resetAttempt();
+                }}
+                aria-label={`${i + 1}-gapni tanlash`}
+                aria-current={current ? "step" : undefined}
+                className={`grid size-8 place-items-center rounded-xl border text-xs font-extrabold transition cursor-pointer ${
+                  current
+                    ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                    : practiced
+                      ? "border-[var(--lm-success)]/40 bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
+                }`}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="rounded-[16px] bg-[var(--lm-surface-muted)] p-3.5">
-          <p className="text-[11px] font-black uppercase tracking-wider text-[var(--lm-ink-muted)]">
-            Gap {safeIdx + 1} / {lines.length}
-          </p>
-          <p lang="de" className="mt-1 text-sm font-bold text-[var(--lm-ink)]">
-            “{activeLine.de}”
-          </p>
-          <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
-            {activeLine.uz}
-          </p>
-        </div>
+        <SpeakButton
+          text={activeLine.de}
+          rate={0.75}
+          label="Namunani 0.75x sekin eshitish"
+          className="h-9 w-9"
+        />
+      </div>
 
-        {/* Voice Controls (Web Speech STT + MediaRecorder fallback) */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <VoiceInputButton
-            locale="de-DE"
-            onTranscript={(spoken) => {
-              setTranscript(spoken);
-              setInputChannel("stt");
-              setAudioBlob(null);
-              setAudioUrl(null);
-              setResult(null);
-              setError(null);
-            }}
-            onUnsupported={(msg) => setMicMsg(msg)}
-          />
-          <button
-            type="button"
-            onClick={() => void toggleAudioRecording()}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-[14px] border px-3.5 text-xs font-bold transition cursor-pointer ${
-              recording
-                ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]"
-                : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
-            }`}
-          >
-            <LummeoIcon
-              name={recording ? "stop" : "headphones"}
-              className="size-4"
-            />
-            {recording
-              ? `Yozilmoqda · ${seconds}s`
-              : audioUrl
-                ? "Qayta ovoz yozish"
-                : "Audio yozish"}
-          </button>
-        </div>
+      <div className="rounded-2xl bg-[var(--lm-surface-muted)] p-3.5">
+        <p className="text-[11px] font-black uppercase tracking-wider text-[var(--lm-ink-muted)]">
+          Gap {safeIdx + 1} / {lines.length} · Takrorlang
+        </p>
+        <p lang="de" className="mt-1 text-sm font-bold text-[var(--lm-ink)]">
+          “{activeLine.de}”
+        </p>
+        <p className="mt-1 text-xs text-[var(--lm-ink-secondary)]">
+          {activeLine.uz}
+        </p>
+      </div>
 
-        {audioUrl ? (
-          <div className="rounded-[14px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 p-3 space-y-2">
-            <p className="text-[11px] font-bold text-[var(--lm-ink-secondary)]">
-              Yozib olingan ovoz:
-            </p>
-            <audio src={audioUrl} controls className="h-9 w-full" />
-          </div>
-        ) : null}
-
-        {/* Text / Transcript Fallback (Always accessible on Telegram WebView & Desktop) */}
-        <Textarea
-          label="Gapirgan yoki yozgan javobingiz (nemischa)"
-          value={transcript}
-          onChange={(e) => {
-            setTranscript(e.target.value);
-            if (!audioBlob && inputChannel !== "stt") {
-              setInputChannel("text");
-            }
+      <div className="flex flex-wrap items-center gap-2">
+        <VoiceInputButton
+          locale="de-DE"
+          onTranscript={(spoken) => {
+            setTranscript(spoken);
+            setInputChannel("stt");
+            setAudioBlob(null);
+            setAudioUrl(null);
             setResult(null);
             setError(null);
           }}
-          rows={2}
-          maxChars={320}
-          placeholder="Mikrofon bilan ayting yoki bu yerga nemischa gapni yozing..."
+          onUnsupported={(msg) => setMicMsg(msg)}
         />
-
-        {micMsg && (
-          <Toast tone="warning" title="Mikrofon holati" description={micMsg} />
-        )}
-        {error && <Toast tone="error" title={error} />}
-
-        <LummeoButton
-          fullWidth
-          loading={busy}
-          disabled={!transcript.trim() && !audioBlob}
-          onClick={() => void checkLine()}
+        <button
+          type="button"
+          onClick={() => void toggleAudioRecording()}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-[14px] border px-3.5 text-xs font-bold transition cursor-pointer ${
+            recording
+              ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]"
+              : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
+          }`}
         >
-          <LummeoIcon name="mic" className="size-4" />
-          Tekshirish va ball olish
-        </LummeoButton>
+          <LummeoIcon
+            name={recording ? "stop" : "headphones"}
+            className="size-4"
+          />
+          {recording
+            ? `Yozilmoqda · ${seconds}s`
+            : audioUrl
+              ? "Qayta ovoz yozish"
+              : "Audio yozish"}
+        </button>
+      </div>
 
-        {result && (
-          <div className="space-y-2.5 border-t border-[var(--lm-border)] pt-3">
-            <div className="flex items-center justify-between gap-2">
-              <Badge tone={result.pronunciationMeasured ? "indigo" : "amber"}>
-                {result.evaluationLabelUz}
-              </Badge>
-              <span className="font-display text-lg font-black text-[var(--lm-ink)] tabular-nums">
-                {result.overallScore}%
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {result.words.map((w, idx) => (
-                <span
-                  key={`${w.word}-${idx}`}
-                  className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${
-                    w.status === "green"
-                      ? "border-[#22A06B]/40 bg-[#ECFDF5] text-[#15803D] dark:bg-[#052E16] dark:text-[#4ADE80]"
-                      : w.status === "amber"
-                        ? "border-[#F59E0B]/40 bg-[#FFFBEB] text-[#B45309] dark:bg-[#3F2D16] dark:text-[#FBBF24]"
-                        : "border-[#F4607A]/40 bg-[#FFF1F3] text-[#BE123C] dark:bg-[#4C0519] dark:text-[#FDA4AF]"
-                  }`}
-                >
-                  {w.word}
-                </span>
-              ))}
-            </div>
-            <ul className="list-disc space-y-1 pl-5 text-xs leading-5 text-[var(--lm-ink-secondary)]">
-              {result.tipsUz.map((tip, i) => (
-                <li key={i}>{tip}</li>
-              ))}
-            </ul>
+      {audioUrl ? (
+        <audio src={audioUrl} controls className="h-9 w-full" />
+      ) : null}
+
+      <Textarea
+        label="Gapirgan yoki yozgan javobingiz"
+        value={transcript}
+        onChange={(e) => {
+          setTranscript(e.target.value);
+          if (!audioBlob && inputChannel !== "stt") {
+            setInputChannel("text");
+          }
+          setResult(null);
+          setError(null);
+        }}
+        rows={2}
+        maxChars={320}
+        placeholder="Mikrofon bilan ayting yoki bu yerga nemischa yozing..."
+      />
+
+      {micMsg && (
+        <Toast tone="warning" title="Mikrofon holati" description={micMsg} />
+      )}
+      {error && <Toast tone="error" title={error} />}
+
+      <LummeoButton
+        fullWidth
+        size="sm"
+        loading={busy}
+        disabled={!transcript.trim() && !audioBlob}
+        onClick={() => void checkLine()}
+      >
+        <LummeoIcon name="mic" className="size-4" />
+        Tekshirish va ball olish
+      </LummeoButton>
+
+      {result && (
+        <div className="space-y-2.5 border-t border-[var(--lm-border)] pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <Badge tone={result.pronunciationMeasured ? "indigo" : "amber"}>
+              {result.evaluationLabelUz}
+            </Badge>
+            <span className="font-display text-lg font-black text-[var(--lm-ink)] tabular-nums">
+              {result.overallScore}%
+            </span>
           </div>
-        )}
-
-        <div className="flex gap-2">
-          <LummeoButton
-            variant="secondary"
-            disabled={safeIdx === 0}
-            onClick={() => {
-              onLineIndexChange(Math.max(0, safeIdx - 1));
-              resetAttempt();
-            }}
-          >
-            <LummeoIcon name="arrowLeft" className="size-4" />
-            Oldingi
-          </LummeoButton>
-          <LummeoButton
-            variant="secondary"
-            fullWidth
-            disabled={safeIdx === lines.length - 1}
-            onClick={() => {
-              onLineIndexChange(Math.min(lines.length - 1, safeIdx + 1));
-              resetAttempt();
-            }}
-          >
-            Keyingi gap
-            <LummeoIcon name="arrowRight" className="size-4" />
-          </LummeoButton>
+          <div className="flex flex-wrap gap-1.5">
+            {result.words.map((w, idx) => (
+              <span
+                key={`${w.word}-${idx}`}
+                className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${
+                  w.status === "green"
+                    ? "border-[#22A06B]/40 bg-[#ECFDF5] text-[#15803D] dark:bg-[#052E16] dark:text-[#4ADE80]"
+                    : w.status === "amber"
+                      ? "border-[#F59E0B]/40 bg-[#FFFBEB] text-[#B45309] dark:bg-[#3F2D16] dark:text-[#FBBF24]"
+                      : "border-[#F4607A]/40 bg-[#FFF1F3] text-[#BE123C] dark:bg-[#4C0519] dark:text-[#FDA4AF]"
+                }`}
+              >
+                {w.word}
+              </span>
+            ))}
+          </div>
+          <ul className="list-disc space-y-1 pl-4 text-xs leading-5 text-[var(--lm-ink-secondary)]">
+            {result.tipsUz.map((tip, i) => (
+              <li key={i}>{tip}</li>
+            ))}
+          </ul>
         </div>
-      </LummeoCard>
+      )}
+
+      <div className="flex gap-2">
+        <LummeoButton
+          variant="secondary"
+          size="sm"
+          disabled={safeIdx === 0}
+          onClick={() => {
+            onLineIndexChange(Math.max(0, safeIdx - 1));
+            resetAttempt();
+          }}
+        >
+          <LummeoIcon name="arrowLeft" className="size-4" />
+          Oldingi
+        </LummeoButton>
+        <LummeoButton
+          variant="secondary"
+          size="sm"
+          fullWidth
+          disabled={safeIdx === lines.length - 1}
+          onClick={() => {
+            onLineIndexChange(Math.min(lines.length - 1, safeIdx + 1));
+            resetAttempt();
+          }}
+        >
+          Keyingi gap
+          <LummeoIcon name="arrowRight" className="size-4" />
+        </LummeoButton>
+      </div>
     </div>
   );
 }
 
-function TestTab({
+function VideoTestModal({
   track,
   nextTrack,
+  onClose,
+  onPlayLine,
   onCompleted,
 }: {
   track: HoerenTrack;
   nextTrack: NextVideoTrackSummary | null;
+  onClose: () => void;
+  onPlayLine: (lineIdx: number) => void;
   onCompleted: (pct: number) => void;
 }) {
   const questions = track.questions;
+  const lines = track.lines ?? [];
   const [qIdx, setQIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
@@ -1112,15 +1923,9 @@ function TestTab({
   const [finished, setFinished] = useState(false);
   const awardedQuizRef = useRef(false);
 
-  if (!questions.length) {
-    return (
-      <LummeoCard padding="md">
-        <p className="text-sm text-[var(--lm-ink-secondary)]">
-          Bu dars uchun tushunish savollari hali qo‘shilmagan.
-        </p>
-      </LummeoCard>
-    );
-  }
+  const q = questions[qIdx];
+  const contextLineIdx = lines.length > 0 ? Math.min(qIdx, lines.length - 1) : -1;
+  const isCorrect = checked && selected === q?.correct_answer;
 
   function restart() {
     setQIdx(0);
@@ -1130,58 +1935,8 @@ function TestTab({
     setFinished(false);
   }
 
-  if (finished) {
-    const total = questions.length;
-    const pct = Math.round((score / total) * 100);
-    const passed = pct >= 60;
-    return (
-      <LummeoCard padding="lg" className="space-y-4 text-center">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${
-            passed
-              ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-              : "bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]"
-          }`}
-        >
-          <LummeoIcon
-            name={passed ? "trophy" : "target"}
-            className="size-3.5"
-          />
-          {track.level} · TEST NATIJASI
-        </span>
-        <h2 className="font-display text-3xl font-black text-[var(--lm-ink)] tabular-nums">
-          {pct}% ({score}/{total})
-        </h2>
-        <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
-          {passed
-            ? "Zo‘r! Matn mazmunini yaxshi tushundingiz."
-            : "Subtitr va kalit so‘zlarni ko‘rib, testni qayta yechib ko‘ring."}
-        </p>
-        <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-          <LummeoButton variant="secondary" onClick={restart}>
-            <LummeoIcon name="refresh" className="size-4" />
-            Qayta ishlash
-          </LummeoButton>
-          {nextTrack ? (
-            <Link
-              href={`/video/${nextTrack.id}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[18px] bg-[var(--lm-primary)] px-5 text-sm font-bold text-[var(--lm-on-primary)] shadow-[var(--lm-glow-primary)] hover:bg-[var(--lm-primary-hover)]"
-            >
-              Keyingi dars ({nextTrack.level})
-              <LummeoIcon name="arrowRight" className="size-4" />
-            </Link>
-          ) : null}
-        </div>
-      </LummeoCard>
-    );
-  }
-
-  const q = questions[qIdx];
-  const progressPct = Math.round(((qIdx + 1) / questions.length) * 100);
-  const isCorrect = checked && selected === q.correct_answer;
-
   function checkAnswer() {
-    if (!selected || checked) return;
+    if (!selected || checked || !q) return;
     setChecked(true);
     if (selected === q.correct_answer) {
       setScore((s) => s + 1);
@@ -1211,90 +1966,167 @@ function TestTab({
   }
 
   return (
-    <LummeoCard padding="md" className="space-y-4">
-      <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-[var(--lm-ink-secondary)]">
-        <span>
-          Savol {qIdx + 1} / {questions.length}
-        </span>
-        <span className="tabular-nums">{progressPct}%</span>
-      </div>
-      <ProgressBar
-        value={progressPct}
-        label="Video test jarayoni"
-        className="h-2"
-      />
-
-      <h2 className="font-display text-base font-extrabold text-[var(--lm-ink)]">
-        {q.prompt_uz}
-      </h2>
-
-      <div className="space-y-2">
-        {q.options.map((opt) => {
-          const picked = selected === opt;
-          const showRight = checked && opt === q.correct_answer;
-          const showWrong = checked && picked && opt !== q.correct_answer;
-          return (
-            <button
-              key={opt}
-              type="button"
-              disabled={checked}
-              aria-pressed={picked}
-              onClick={() => setSelected(opt)}
-              className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left text-sm font-bold transition cursor-pointer disabled:cursor-default ${
-                showRight
-                  ? "border-[var(--lm-success)] bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                  : showWrong
-                    ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]"
-                    : picked
-                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                      : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/50"
-              }`}
-            >
-              <span>{opt}</span>
-              {showRight ? (
-                <LummeoIcon name="check" className="size-4 shrink-0" />
-              ) : showWrong ? (
-                <LummeoIcon name="x" className="size-4 shrink-0" />
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
-
-      {checked ? (
-        <div
-          role="status"
-          className={`rounded-2xl border p-3.5 text-xs leading-5 ${
-            isCorrect
-              ? "border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)] text-[var(--lm-ink)]"
-              : "border-[var(--lm-danger)]/35 bg-[var(--lm-danger-soft)] text-[var(--lm-ink)]"
-          }`}
-        >
-          <p className="font-extrabold">
-            {isCorrect
-              ? "To‘g‘ri javob!"
-              : `Noto‘g‘ri. To‘g‘ri javob: ${q.correct_answer}`}
-          </p>
-          <p className="mt-1 text-[var(--lm-ink-secondary)]">
-            {q.explanation_uz}
-          </p>
+    <div
+      className="fixed inset-0 z-[80] grid place-items-center bg-black/55 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video bo‘yicha test"
+      onClick={onClose}
+    >
+      <div
+        className="max-h-[min(88dvh,calc(100dvh-24px))] w-full max-w-lg space-y-4 overflow-y-auto rounded-[26px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 text-[var(--lm-ink)] shadow-2xl sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <Badge tone="indigo">VIDEO BO‘YICHA TEST · {track.level}</Badge>
+          <button
+            type="button"
+            aria-label="Yopish"
+            onClick={onClose}
+            className="grid size-10 place-items-center rounded-xl text-[var(--lm-ink-muted)] hover:bg-[var(--lm-surface-muted)] cursor-pointer"
+          >
+            <LummeoIcon name="close" className="size-5" />
+          </button>
         </div>
-      ) : null}
 
-      {!checked ? (
-        <LummeoButton
-          fullWidth
-          disabled={!selected}
-          onClick={checkAnswer}
-        >
-          Tekshirish
-        </LummeoButton>
-      ) : (
-        <LummeoButton fullWidth onClick={nextQuestion}>
-          {qIdx + 1 >= questions.length ? "Natijani ko‘rish" : "Keyingi savol"}
-          <LummeoIcon name="arrowRight" className="size-4" />
-        </LummeoButton>
-      )}
-    </LummeoCard>
+        {finished ? (
+          <div className="space-y-4 py-3 text-center">
+            <h2 className="font-display text-3xl font-black tabular-nums">
+              {Math.round((score / questions.length) * 100)}% ({score}/
+              {questions.length})
+            </h2>
+            <p className="text-sm text-[var(--lm-ink-secondary)]">
+              {score === questions.length
+                ? "Ajoyib! Barcha savollarga aniq javob berdingiz."
+                : "Xato qilgan joylaringizni subtitr va qoidalardan qayta ko‘ring."}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5 pt-2">
+              <LummeoButton variant="secondary" onClick={restart}>
+                <LummeoIcon name="refresh" className="size-4" />
+                Qayta ishlash
+              </LummeoButton>
+              {nextTrack ? (
+                <Link
+                  href={`/video/${nextTrack.id}`}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[18px] bg-[var(--lm-primary)] px-5 text-sm font-bold text-[var(--lm-on-primary)] hover:bg-[var(--lm-primary-hover)]"
+                >
+                  Keyingi dars ({nextTrack.level})
+                  <LummeoIcon name="arrowRight" className="size-4" />
+                </Link>
+              ) : (
+                <LummeoButton onClick={onClose}>Darsga qaytish</LummeoButton>
+              )}
+            </div>
+          </div>
+        ) : q ? (
+          <>
+            <div className="flex gap-1.5">
+              {questions.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 flex-1 rounded-full ${
+                    i < qIdx
+                      ? "bg-[var(--lm-primary)]"
+                      : i === qIdx
+                        ? "bg-[var(--lm-primary)]/50"
+                        : "bg-[var(--lm-border)]"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <h2 className="font-display text-lg font-extrabold leading-snug">
+              {q.prompt_uz}
+            </h2>
+
+            {contextLineIdx >= 0 && lines[contextLineIdx] ? (
+              <button
+                type="button"
+                onClick={() => onPlayLine(contextLineIdx)}
+                className="flex w-full items-center justify-between gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 px-3.5 py-2.5 text-left hover:border-[var(--lm-primary)] cursor-pointer"
+              >
+                <span className="text-xs font-bold text-[var(--lm-primary)]">
+                  ▶ Tegishli gapni 0.75x tezlikda eshitish
+                </span>
+                <LummeoIcon
+                  name="volume"
+                  className="size-4 shrink-0 text-[var(--lm-primary)]"
+                />
+              </button>
+            ) : null}
+
+            <div className="space-y-2">
+              {q.options.map((opt) => {
+                const picked = selected === opt;
+                const showRight = checked && opt === q.correct_answer;
+                const showWrong = checked && picked && opt !== q.correct_answer;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    disabled={checked}
+                    aria-pressed={picked}
+                    onClick={() => setSelected(opt)}
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left text-sm font-bold transition cursor-pointer disabled:cursor-default ${
+                      showRight
+                        ? "border-[var(--lm-success)] bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                        : showWrong
+                          ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]"
+                          : picked
+                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                            : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/50"
+                    }`}
+                  >
+                    <span>{opt}</span>
+                    {showRight ? (
+                      <LummeoIcon name="check" className="size-4 shrink-0" />
+                    ) : showWrong ? (
+                      <LummeoIcon name="x" className="size-4 shrink-0" />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            {checked ? (
+              <div
+                role="status"
+                className={`rounded-2xl border p-3.5 text-xs leading-5 ${
+                  isCorrect
+                    ? "border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)]"
+                    : "border-[var(--lm-danger)]/35 bg-[var(--lm-danger-soft)]"
+                }`}
+              >
+                <p className="font-extrabold">
+                  {isCorrect
+                    ? "To‘g‘ri javob!"
+                    : `Noto‘g‘ri. To‘g‘ri javob: ${q.correct_answer}`}
+                </p>
+                <p className="mt-1 text-[var(--lm-ink-secondary)]">
+                  {q.explanation_uz}
+                </p>
+              </div>
+            ) : null}
+
+            {!checked ? (
+              <LummeoButton
+                fullWidth
+                disabled={!selected}
+                onClick={checkAnswer}
+              >
+                Tekshirish
+              </LummeoButton>
+            ) : (
+              <LummeoButton fullWidth onClick={nextQuestion}>
+                {qIdx + 1 >= questions.length
+                  ? "Natijani ko‘rish"
+                  : "Keyingi savol"}
+                <LummeoIcon name="arrowRight" className="size-4" />
+              </LummeoButton>
+            )}
+          </>
+        ) : null}
+      </div>
+    </div>
   );
 }
