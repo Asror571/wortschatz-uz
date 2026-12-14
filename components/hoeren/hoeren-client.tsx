@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/design/icon";
@@ -362,14 +363,24 @@ export function HoerenClient() {
                   {track.subtitle_uz}
                 </p>
               </div>
-              <Button
-                variant="primary3d"
-                size="md"
-                className="mt-4 w-full"
-                onClick={() => startTrack(track)}
-              >
-                Tinglash va yechish
-              </Button>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button
+                  variant="primary3d"
+                  size="md"
+                  className="flex-1"
+                  onClick={() => startTrack(track)}
+                >
+                  Tinglash va yechish
+                </Button>
+                {track.lines && track.lines.length > 0 ? (
+                  <Link
+                    href={`/video/${track.id}`}
+                    className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--soft)] px-3.5 text-xs font-extrabold text-[var(--indigo)] transition hover:border-[var(--indigo)]"
+                  >
+                    Video dars
+                  </Link>
+                ) : null}
+              </div>
             </div>
           ))}
         </div>

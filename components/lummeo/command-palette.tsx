@@ -57,12 +57,28 @@ const COMMAND_ITEMS: CommandItem[] = [
     icon: "graduation",
   },
   {
+    id: "video",
+    title: "Video darslar",
+    subtitle: "Real suhbatlar, subtitr, gapirish va test",
+    href: "/video",
+    keywords: "video darslar subtitr hoeren tinglash dw nicos weg",
+    icon: "play",
+  },
+  {
     id: "mock",
     title: "MOCK",
     subtitle: "Goethe, telc, CEFR va daraja aniqlash",
     href: "/mock",
     keywords: "mock tests imtihon cefr placement ausbildung viza",
     icon: "target",
+  },
+  {
+    id: "tutor",
+    title: "AI Repetitor",
+    subtitle: "Grammatika savollari va rolli suhbat",
+    href: "/tutor",
+    keywords: "ai tutor repetitor ustoz grammatika suhbat",
+    icon: "sparkles",
   },
   {
     id: "ai-essay",

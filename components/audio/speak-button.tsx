@@ -14,6 +14,7 @@ export function SpeakButton({
   autoPlay = false,
   label = "Talaffuzni eshitish",
   className = "",
+  onTriggered,
 }: {
   text?: string;
   word?: Word;
@@ -21,6 +22,7 @@ export function SpeakButton({
   autoPlay?: boolean;
   label?: string;
   className?: string;
+  onTriggered?: () => void;
 }) {
   const [state, setState] = useState<AudioState>("idle");
   const [toast, setToast] = useState(false);
@@ -53,6 +55,7 @@ export function SpeakButton({
       const now = Date.now();
       if (!automatic && now - lastClickRef.current < 150) return;
       lastClickRef.current = now;
+      if (!automatic) onTriggered?.();
 
       const callbacks = {
         onLoading: () => setState("loading"),
@@ -85,7 +88,7 @@ export function SpeakButton({
         setState("idle");
       }
     },
-    [fallbackText, storagePath, word, kind],
+    [fallbackText, storagePath, word, kind, onTriggered],
   );
 
   useEffect(() => {

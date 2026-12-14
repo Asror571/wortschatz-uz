@@ -371,8 +371,14 @@ export function CleanHome() {
               Gapirish, yozish va savollaringiz ustida ishlang.
             </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
+              {
+                href: "/video",
+                icon: "play" as const,
+                title: "Video darslar",
+                sub: "Subtitr, so‘zlar va gapirish",
+              },
               {
                 href: "/tutor",
                 icon: "sparkles" as const,

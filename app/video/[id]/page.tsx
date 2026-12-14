@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HOEREN_TRACKS } from "@/lib/hoeren/tracks";
 import { VideoLessonClient } from "@/components/video-lessons/video-lesson-client";
@@ -5,16 +6,58 @@ import { serializeJsonLd } from "@/lib/security/request";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const track = HOEREN_TRACKS.find((t) => t.id === id);
+  if (!track) {
+    return { title: "Video dars topilmadi — Lummeo" };
+  }
+  const coverVideo = track.videos?.[0];
+  return {
+    title: `${track.title_uz} (${track.level}) — Video darslar | Lummeo`,
+    description: `${track.subtitle_uz}. Subtitr, kalit so‘zlar, ovozli gapirish mashqi va test.`,
+    openGraph: coverVideo
+      ? {
+          title: `${track.title_uz} (${track.level}) — Lummeo`,
+          description: track.subtitle_uz,
+          images: [
+            {
+              url: `https://img.youtube.com/vi/${coverVideo.youtubeId}/hqdefault.jpg`,
+            },
+          ],
+        }
+      : undefined,
+  };
+}
+
 export default async function VideoLessonPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const track = HOEREN_TRACKS.find((t) => t.id === id);
+  const videoTracks = HOEREN_TRACKS.filter((t) => t.lines && t.lines.length > 0);
+  const trackIdx = videoTracks.findIndex((t) => t.id === id);
+  const track = trackIdx >= 0 ? videoTracks[trackIdx] : undefined;
   if (!track || !track.lines || track.lines.length === 0) {
     notFound();
   }
+
+  const nextCandidate =
+    trackIdx >= 0 && trackIdx + 1 < videoTracks.length
+      ? videoTracks[trackIdx + 1]
+      : null;
+  const nextTrack = nextCandidate
+    ? {
+        id: nextCandidate.id,
+        level: nextCandidate.level,
+        title_uz: nextCandidate.title_uz,
+      }
+    : null;
 
   const videos = track.videos ?? [];
   const jsonLdList = videos.map((video) => ({
@@ -36,7 +79,7 @@ export default async function VideoLessonPage({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       ))}
-      <VideoLessonClient track={track} />
+      <VideoLessonClient track={track} nextTrack={nextTrack} />
     </>
   );
 }
