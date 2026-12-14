@@ -79,7 +79,7 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
                 rel="noopener noreferrer"
                 className="text-[11px] font-extrabold text-[var(--lm-primary)] hover:underline"
               >
-                To‘liq kurs va rasmiy matn (DW) →
+                {track.video.link_label_uz}
               </a>
             </div>
           </div>

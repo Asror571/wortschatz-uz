@@ -30,6 +30,7 @@ export type HoerenVideo = {
   title_de: string;
   source_label_uz: string;
   course_url: string;
+  link_label_uz: string;
 };
 
 export type HoerenTrack = {
@@ -69,6 +70,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       title_de: "Deutsch lernen (A1): Ganzer Film auf Deutsch – „Nicos Weg“",
       source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
       course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
     },
     transcript_de:
       "Hallo! Ich heiße Dilshod und komme aus Taschkent. Ich wohne jetzt in Berlin und lerne jeden Tag Deutsch. Morgen treffe ich meine Freundin Anna um halb zehn am Alexanderplatz. Danach trinken wir zusammen einen Kaffee.",
@@ -141,6 +143,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       title_de: "Deutsch lernen (A2): Ganzer Film auf Deutsch – „Nicos Weg“",
       source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
       course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
     },
     transcript_de:
       "Guten Tag, Praxis Doktor Weber. Hier spricht Jasur Karimov. Ich habe am Donnerstag um elf Uhr einen Termin bei Ihnen. Leider muss ich am Donnerstag arbeiten. Kann ich den Termin auf Freitagvormittag um neun Uhr verschieben? Vielen Dank!",
@@ -224,6 +227,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       title_de: "Deutsch lernen (B1): Ganzer Film auf Deutsch – „Nicos Weg“",
       source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
       course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
     },
     transcript_de:
       "Achtung am Gleis vier! Der ICE 572 nach Hamburg hat heute wegen Bauarbeiten etwa zwanzig Minuten Verspätung. Außerdem fährt der Zug heute ausnahmsweise nicht von Gleis vier, sondern von Gleis sieben ab. Fahrgäste nach Bremen müssen in Hannover umsteigen.",
@@ -292,6 +296,14 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "4. Ish suhbati: Masofaviy ish va jamoa",
     subtitle_uz: "Yuqori o‘rta daraja · Professional muloqot",
     duration_label: "0:55",
+    video: {
+      youtubeId: "QdpAJcuYX18",
+      title_de: "Arbeit | Easy German 116",
+      source_label_uz:
+        "Manba: Easy German — rasmiy YouTube kanali (haqiqiy, sinxron tarjimasiz suhbat)",
+      course_url: "https://www.easygerman.org",
+      link_label_uz: "Kanal haqida (Easy German) →",
+    },
     transcript_de:
       "In unserem Unternehmen legen wir großen Wert auf Eigenverantwortung. Sie könnten zweimal pro Woche im Homeoffice arbeiten, sofern alle Projektfristen eingehalten werden. Allerdings erwarten wir an den übrigen Tagen Ihre persönliche Anwesenheit im Büro, weil uns der direkte Austausch im Team besonders wichtig ist.",
     transcript_uz:

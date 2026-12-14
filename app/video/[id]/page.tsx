@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { HOEREN_TRACKS } from "@/lib/hoeren/tracks";
 import { VideoLessonClient } from "@/components/video-lessons/video-lesson-client";
+import { serializeJsonLd } from "@/lib/security/request";
 
 export const dynamic = "force-dynamic";
 
@@ -14,5 +15,29 @@ export default async function VideoLessonPage({
   if (!track || !track.lines || track.lines.length === 0) {
     notFound();
   }
-  return <VideoLessonClient track={track} />;
+
+  const video = track.video;
+  const jsonLd = video
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: video.title_de,
+        description: track.subtitle_uz,
+        thumbnailUrl: `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+      }
+    : null;
+
+  return (
+    <>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
+      ) : null}
+      <VideoLessonClient track={track} />
+    </>
+  );
 }
