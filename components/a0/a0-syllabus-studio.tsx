@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import {
+  A0_ARTICLE_SORT_NOUNS,
+  A0_FEHLERANALYSE_ITEMS,
+  A0_KURSRAUM_TPR_COMMANDS,
   A0_SYLLABUS_MODULES,
   A1_MODULE_OVERVIEW,
   A2_MODULE_OVERVIEW,
@@ -107,7 +110,17 @@ export function A0SyllabusStudio({
 
   // Interactive Practice Widgets state
   const [spellName, setSpellName] = useState("JASUR");
+  const [duzenMode, setDuzenMode] = useState<"du" | "Sie">("du");
   const [practiceNum, setPracticeNum] = useState("25");
+  const [activeTprIdx, setActiveTprIdx] = useState(0);
+  const [articleSortIdx, setArticleSortIdx] = useState(0);
+  const [articlePicked, setArticlePicked] = useState<
+    "der" | "die" | "das" | null
+  >(null);
+  const [articleSolvedCount, setArticleSolvedCount] = useState(0);
+  const [introName, setIntroName] = useState("Madina");
+  const [introCity, setIntroCity] = useState("Samarkand");
+  const [introMode, setIntroMode] = useState<"ich" | "du" | "Sie">("ich");
   const [bagItems, setBagItems] = useState<string[]>([
     "das Handy (schwarz)",
     "das Buch (rot)",
@@ -118,6 +131,7 @@ export function A0SyllabusStudio({
   const [cardAge, setCardAge] = useState("22");
   const [cardLangs, setCardLangs] = useState("Usbekisch und Deutsch");
   const [cardPhone, setCardPhone] = useState("0176 42 85");
+  const [fehlerOpen, setFehlerOpen] = useState(false);
 
   useEffect(() => {
     queueMicrotask(() => setCanDoStore(loadCanDoStore()));
@@ -425,6 +439,98 @@ export function A0SyllabusStudio({
             </div>
           )}
 
+          {mod.amaliyMode === "duzen_siezen" && (
+            <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setDuzenMode("du")}
+                  className={`min-h-[44px] rounded-xl border px-3 text-xs font-extrabold cursor-pointer ${
+                    duzenMode === "du"
+                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
+                  }`}
+                >
+                  Duzen: Do‘st bilan (du)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDuzenMode("Sie")}
+                  className={`min-h-[44px] rounded-xl border px-3 text-xs font-extrabold cursor-pointer ${
+                    duzenMode === "Sie"
+                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
+                  }`}
+                >
+                  Siezen: Ustoz / Ishda (Sie)
+                </button>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {(duzenMode === "du"
+                  ? [
+                      {
+                        de: "Hallo! Wie geht’s dir?",
+                        uz: "Salom! Ishlaring qalay?",
+                      },
+                      {
+                        de: "Danke, gut! Und dir?",
+                        uz: "Rahmat, yaxshi! O‘zing-chi?",
+                      },
+                      {
+                        de: "Tschüss, bis bald!",
+                        uz: "Xayr, tez orada ko‘rishguncha!",
+                      },
+                      {
+                        de: "Mach’s gut!",
+                        uz: "Omon bo‘l!",
+                      },
+                    ]
+                  : [
+                      {
+                        de: "Guten Tag! Wie geht es Ihnen?",
+                        uz: "Xayrli kun! Ishlaringiz qalay?",
+                      },
+                      {
+                        de: "Danke, sehr gut. Und Ihnen?",
+                        uz: "Rahmat, juda yaxshi. O‘zingiz-chi?",
+                      },
+                      {
+                        de: "Auf Wiedersehen, Herr Weber!",
+                        uz: "Ko‘rishguncha, Veber janoblari!",
+                      },
+                      {
+                        de: "Schönes Wochenende!",
+                        uz: "Dam olish kunlaringiz yaxshi o‘tsin!",
+                      },
+                    ]
+                ).map((line) => (
+                  <button
+                    key={line.de}
+                    type="button"
+                    onClick={() => playGermanAudio(line.de, "normal")}
+                    className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-3 py-2 text-left hover:border-[var(--lm-primary)] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p
+                        style={LATIN_EXT_FONT}
+                        className="text-xs font-extrabold text-[var(--lm-ink)]"
+                      >
+                        {line.de}
+                      </p>
+                      <p className="text-[11px] text-[var(--lm-ink-secondary)]">
+                        {line.uz}
+                      </p>
+                    </div>
+                    <LummeoIcon
+                      name="volume"
+                      className="size-4 shrink-0 text-[var(--lm-primary)]"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {mod.amaliyMode === "numbers_phone" && (
             <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -448,6 +554,218 @@ export function A0SyllabusStudio({
               </div>
             </div>
           )}
+
+          {mod.amaliyMode === "kursraum_tpr" && (
+            <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
+              <p className="text-xs font-bold text-[var(--lm-ink)]">
+                TPR Sinfxona Pulti — ko‘rsatmani bosing va harakatni bajaring:
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {A0_KURSRAUM_TPR_COMMANDS.map((cmd, idx) => {
+                  const active = activeTprIdx === idx;
+                  return (
+                    <button
+                      key={cmd.de}
+                      type="button"
+                      onClick={() => {
+                        setActiveTprIdx(idx);
+                        playGermanAudio(cmd.de, "slow");
+                      }}
+                      className={`flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer ${
+                        active
+                          ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]"
+                          : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] hover:border-[var(--lm-primary)]"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p
+                          style={LATIN_EXT_FONT}
+                          className="text-xs font-extrabold text-[var(--lm-ink)]"
+                        >
+                          {cmd.de}
+                        </p>
+                        <p className="text-[11px] font-bold text-[var(--lm-primary)]">
+                          {cmd.uz}
+                        </p>
+                        <p className="text-[10px] text-[var(--lm-ink-muted)]">
+                          {cmd.actionHintUz}
+                        </p>
+                      </div>
+                      <LummeoIcon
+                        name="volume"
+                        className="size-4 shrink-0 text-[var(--lm-primary)]"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {mod.amaliyMode === "article_colors" && (() => {
+            const target =
+              A0_ARTICLE_SORT_NOUNS[articleSortIdx] ??
+              A0_ARTICLE_SORT_NOUNS[0];
+            const isCorrect = articlePicked === target.article;
+            return (
+              <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge tone="indigo">
+                    Rangli kartochka {articleSortIdx + 1}/
+                    {A0_ARTICLE_SORT_NOUNS.length}
+                  </Badge>
+                  <span className="text-xs font-bold text-[var(--lm-success)]">
+                    To‘g‘ri: {articleSolvedCount}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3">
+                  <div>
+                    <p
+                      style={LATIN_EXT_FONT}
+                      className="text-xl font-extrabold text-[var(--lm-ink)]"
+                    >
+                      {articlePicked ? `${target.article} ` : "___ "}
+                      {target.noun}
+                    </p>
+                    <p className="text-xs text-[var(--lm-ink-secondary)]">
+                      {target.uz}
+                    </p>
+                  </div>
+                  <LummeoButton
+                    size="sm"
+                    variant="secondary"
+                    onClick={() =>
+                      playGermanAudio(`${target.article} ${target.noun}`, "slow")
+                    }
+                  >
+                    <LummeoIcon name="volume" className="size-4" />
+                    Eshitish
+                  </LummeoButton>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      {
+                        art: "der" as const,
+                        label: "der ■ (ko‘k)",
+                        cls: "border-[var(--lm-der)]/50 bg-[var(--lm-der-bg)] text-[var(--lm-der-text)]",
+                      },
+                      {
+                        art: "die" as const,
+                        label: "die ▲ (qizil)",
+                        cls: "border-[var(--lm-die)]/50 bg-[var(--lm-die-bg)] text-[var(--lm-die-text)]",
+                      },
+                      {
+                        art: "das" as const,
+                        label: "das ● (yashil)",
+                        cls: "border-[var(--lm-das)]/50 bg-[var(--lm-das-bg)] text-[var(--lm-das-text)]",
+                      },
+                    ] as const
+                  ).map((btn) => (
+                    <button
+                      key={btn.art}
+                      type="button"
+                      onClick={() => {
+                        if (articlePicked !== target.article && btn.art === target.article) {
+                          setArticleSolvedCount((c) => c + 1);
+                        }
+                        setArticlePicked(btn.art);
+                        playGermanAudio(`${target.article} ${target.noun}`, "normal");
+                      }}
+                      className={`min-h-[44px] rounded-xl border-2 px-2 text-xs font-extrabold cursor-pointer ${btn.cls} ${
+                        articlePicked === btn.art ? "ring-2 ring-[var(--lm-primary)]" : ""
+                      }`}
+                    >
+                      {btn.label}
+                    </button>
+                  ))}
+                </div>
+                {articlePicked && (
+                  <div className="space-y-2">
+                    <Toast
+                      tone={isCorrect ? "success" : "warning"}
+                      title={
+                        isCorrect
+                          ? `To‘g‘ri! ${target.article} ${target.noun} → ${target.indefinite} ${target.noun}`
+                          : `To‘g‘ri artikl: ${target.article} ${target.noun}`
+                      }
+                    />
+                    <LummeoButton
+                      size="sm"
+                      fullWidth
+                      onClick={() => {
+                        setArticlePicked(null);
+                        setArticleSortIdx(
+                          (i) => (i + 1) % A0_ARTICLE_SORT_NOUNS.length,
+                        );
+                      }}
+                    >
+                      Keyingi ot →
+                    </LummeoButton>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
+          {mod.amaliyMode === "wer_bin_ich" && (() => {
+            const sampleIntro =
+              introMode === "ich"
+                ? `Hallo! Ich heiße ${introName || "Madina"}. Ich komme aus Usbekistan, aus ${introCity || "Samarkand"}. Ich spreche Usbekisch und Deutsch.`
+                : introMode === "du"
+                  ? `Wie heißt du? — Ich heiße ${introName || "Madina"}. Woher kommst du? — Ich komme aus ${introCity || "Samarkand"}.`
+                  : `Wie heißen Sie? — Ich heiße ${introName || "Madina"}. Woher kommen Sie? — Ich komme aus ${introCity || "Samarkand"}.`;
+            return (
+              <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
+                <p className="text-xs font-bold text-[var(--lm-ink)]">
+                  Namensschild — o‘z ismingiz bilan ich / du / Sie ni sinang:
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <Input
+                    label="Ismingiz"
+                    value={introName}
+                    onChange={(e) => setIntroName(e.target.value)}
+                  />
+                  <Input
+                    label="Shahringiz"
+                    value={introCity}
+                    onChange={(e) => setIntroCity(e.target.value)}
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {(["ich", "du", "Sie"] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setIntroMode(m)}
+                      className={`min-h-[40px] rounded-xl border text-xs font-extrabold cursor-pointer ${
+                        introMode === m
+                          ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                          : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-secondary)]"
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--lm-primary)]/30 bg-[var(--lm-primary-soft)]/50 p-3">
+                  <p
+                    style={LATIN_EXT_FONT}
+                    className="text-xs font-bold text-[var(--lm-ink)]"
+                  >
+                    {sampleIntro}
+                  </p>
+                  <LummeoButton
+                    size="sm"
+                    onClick={() => playGermanAudio(sampleIntro, "slow")}
+                  >
+                    <LummeoIcon name="volume" className="size-4" />
+                    Eshitish
+                  </LummeoButton>
+                </div>
+              </div>
+            );
+          })()}
 
           {mod.amaliyMode === "bag_items" && (
             <div className="space-y-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
@@ -703,6 +1021,62 @@ export function A0SyllabusStudio({
             )}
           </div>
         </div>
+      </LummeoCard>
+
+      {/* FEHLERANALYSE — PDF PAGE 2: HAR 3 MODULDAN KEYIN XATOLAR TAHLILI */}
+      <LummeoCard padding="none" className="overflow-hidden">
+        <button
+          type="button"
+          aria-expanded={fehlerOpen}
+          onClick={() => setFehlerOpen((o) => !o)}
+          className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[var(--lm-surface-muted)]/60 transition-colors cursor-pointer touch-manipulation"
+        >
+          <div className="min-w-0">
+            <Badge tone="amber">Fehleranalyse · Xatolar tahlili</Badge>
+            <p className="mt-1 font-display text-sm font-bold text-[var(--lm-ink)]">
+              O‘zbek o‘quvchilari eng ko‘p qiladigan 8 ta A0 xatosi va yechimi
+            </p>
+          </div>
+          <LummeoIcon
+            name={fehlerOpen ? "chevronUp" : "chevronDown"}
+            className="size-5 shrink-0 text-[var(--lm-ink-muted)]"
+          />
+        </button>
+
+        {fehlerOpen && (
+          <div className="grid gap-2.5 border-t border-[var(--lm-border)] p-4 sm:grid-cols-2">
+            {A0_FEHLERANALYSE_ITEMS.map((item) => (
+              <div
+                key={item.id}
+                className="space-y-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3.5 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Badge tone="neutral">{item.afterModule} dan keyin</Badge>
+                  <button
+                    type="button"
+                    aria-label={`${item.correctDe} talaffuzi`}
+                    onClick={() => playGermanAudio(item.correctDe, "slow")}
+                    className="grid size-8 place-items-center rounded-lg border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer"
+                  >
+                    <LummeoIcon name="volume" className="size-3.5" />
+                  </button>
+                </div>
+                <p className="font-bold text-[var(--lm-danger)]">
+                  Xato: {item.wrongDe}
+                </p>
+                <p
+                  style={LATIN_EXT_FONT}
+                  className="font-extrabold text-[var(--lm-success)]"
+                >
+                  To‘g‘ri: {item.correctDe}
+                </p>
+                <p className="leading-relaxed text-[var(--lm-ink-secondary)]">
+                  {item.reasonUz}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
       </LummeoCard>
 
       {/* PDF BLUEPRINT + A0->A2 FULL GRAMMAR & MODULE OVERVIEW */}

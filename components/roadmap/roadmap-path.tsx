@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import {
   ALL_ROADMAP_LESSONS,
@@ -252,6 +253,25 @@ export function RoadmapPath() {
             title={syncNotice}
             onDismiss={() => setSyncNotice(null)}
           />
+        )}
+
+        {level === "A0" && (
+          <div className="flex flex-col gap-3 rounded-[20px] border border-[var(--lm-primary)]/30 bg-[var(--lm-primary-soft)]/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                Deutsch von Null bis A2 · A0.1–A0.8
+              </p>
+              <p className="mt-0.5 text-sm font-bold text-[var(--lm-ink)]">
+                Alifbo, Im Kursraum, Buchstabieren, Salomlashuv va Fehleranalyse akademiyasi
+              </p>
+            </div>
+            <Link
+              href="/a0"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-4 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[var(--lm-primary-hover)]"
+            >
+              0 dan boshlash (/a0) →
+            </Link>
+          </div>
         )}
 
         {/* Units & Winding Hexagon Path */}

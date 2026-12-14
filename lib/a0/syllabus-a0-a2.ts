@@ -1187,3 +1187,100 @@ export const GRAMMAR_MAP_A0_TO_A2: GrammarProgressionRow[] = [
     a2Uz: "Tuslanish; Komparativ/Superlativ; deshalb, trotzdem, obwohl",
   },
 ];
+
+export interface A0FehlerItem {
+  id: string;
+  afterModule: "A0.3" | "A0.6" | "A0.8";
+  wrongDe: string;
+  correctDe: string;
+  reasonUz: string;
+}
+
+export const A0_FEHLERANALYSE_ITEMS: A0FehlerItem[] = [
+  {
+    id: "feh-1",
+    afterModule: "A0.3",
+    wrongDe: "«Vorname» → «vorname» deb v bilan o‘qish",
+    correctDe: "Vorname → «for-na-me» (V = f!)",
+    reasonUz: "Tub nemis so‘zlarida (Vater, Vorname, vier, viel) «V» har doim «f» tovushini beradi.",
+  },
+  {
+    id: "feh-2",
+    afterModule: "A0.3",
+    wrongDe: "Soat 19:00 da uchrashganda: «Gute Nacht!»",
+    correctDe: "Guten Abend! (uyqudan oldingina: Gute Nacht!)",
+    reasonUz: "«Guten Abend» — kechki salomlashish; «Gute Nacht» — faqat uxlashdan oldin xayrlashish.",
+  },
+  {
+    id: "feh-3",
+    afterModule: "A0.3",
+    wrongDe: "25 sonini «zwanzigfünf» yoki 17 ni «siebenzehn» deyish",
+    correctDe: "fünfundzwanzig (25) · siebzehn (17)",
+    reasonUz: "Nemischada 21–99 sonlar teskari (birlik + und + o‘nlik) o‘qiladi; 16/17 da esa «sechzehn / siebzehn» qisqaradi.",
+  },
+  {
+    id: "feh-4",
+    afterModule: "A0.6",
+    wrongDe: "«Ich Jasur.» (fe’lsiz) yoki «Das ist ein Lampe.»",
+    correctDe: "Ich bin Jasur. · Das ist eine Lampe.",
+    reasonUz: "O‘zbek tilida «man/san» qo‘shimchasi tushsa-da, nemischada «sein» (bin/bist/ist) shart. «die Lampe» ayol jinsida «eine» oladi!",
+  },
+  {
+    id: "feh-5",
+    afterModule: "A0.6",
+    wrongDe: "«Ich wohne aus Taschkent.»",
+    correctDe: "Ich komme aus Taschkent. · Ich wohne in Taschkent.",
+    reasonUz: "Kelib chiqish = «kommen + aus»; hozir yashash joyi = «wohnen + in».",
+  },
+  {
+    id: "feh-6",
+    afterModule: "A0.6",
+    wrongDe: "«Wie heißt Sie?» yoki «Sie sind» ni kichik ‘sie sind’ (ular) bilan aralashtirish",
+    correctDe: "Wie heißen Sie? (Siz) · Wie heißt du? (sen)",
+    reasonUz: "Rasmiy «Sie» har doim KATTA S bilan yoziladi va fe’lga «-en» oladi.",
+  },
+  {
+    id: "feh-7",
+    afterModule: "A0.8",
+    wrongDe: "«Ich habe 22 Jahre.»",
+    correctDe: "Ich bin zweiundzwanzig Jahre alt.",
+    reasonUz: "Yoshni aytishda nemischada «haben» emas, «sein» (bin/bist/ist) + «Jahre alt» ishlatiladi!",
+  },
+  {
+    id: "feh-8",
+    afterModule: "A0.8",
+    wrongDe: "«Das ist ein Buch?» (ohangi emas, so‘z tartibi darak)",
+    correctDe: "Ist das ein Buch? — Nein, das ist kein Buch.",
+    reasonUz: "Ha/Yo‘q savolida fe’l 1-o‘ringa chiqadi («Ist das...?»). Ot inkorida «nicht» emas «kein/keine» ishlatiladi.",
+  },
+];
+
+export const A0_KURSRAUM_TPR_COMMANDS: Array<{
+  de: string;
+  uz: string;
+  actionHintUz: string;
+}> = [
+  { de: "Lesen Sie bitte!", uz: "Iltimos, o‘qing!", actionHintUz: "Kitob/matnga qarab ovoz chiqarib o‘qing" },
+  { de: "Hören Sie zu!", uz: "Diqqat bilan eshiting!", actionHintUz: "Audio yoki o‘qituvchi nutqiga quloq soling" },
+  { de: "Schreiben Sie ins Heft!", uz: "Daftarga yozing!", actionHintUz: "Yangi so‘z va misollarni qayd eting" },
+  { de: "Wiederholen Sie bitte!", uz: "Iltimos, yana bir marta qaytaring!", actionHintUz: "Tushunmay qolganda o‘qituvchidan so‘rang" },
+  { de: "Öffnen Sie das Buch!", uz: "Kitobni oching!", actionHintUz: "Kerakli sahifani ochish harakati" },
+  { de: "Was bedeutet das auf Usbekisch?", uz: "Bu o‘zbekchada nimani anglatadi?", actionHintUz: "Notanish so‘zning ma’nosini so‘rang" },
+];
+
+export const A0_ARTICLE_SORT_NOUNS: Array<{
+  noun: string;
+  article: "der" | "die" | "das";
+  indefinite: "ein" | "eine";
+  uz: string;
+}> = [
+  { noun: "Tisch", article: "der", indefinite: "ein", uz: "stol" },
+  { noun: "Lampe", article: "die", indefinite: "eine", uz: "lampa / chiroq" },
+  { noun: "Buch", article: "das", indefinite: "ein", uz: "kitob" },
+  { noun: "Stift", article: "der", indefinite: "ein", uz: "ruchka / qalam" },
+  { noun: "Tafel", article: "die", indefinite: "eine", uz: "doska" },
+  { noun: "Fenster", article: "das", indefinite: "ein", uz: "deraza" },
+  { noun: "Schlüssel", article: "der", indefinite: "ein", uz: "kalit" },
+  { noun: "Tasche", article: "die", indefinite: "eine", uz: "sumka" },
+  { noun: "Handy", article: "das", indefinite: "ein", uz: "telefon" },
+];

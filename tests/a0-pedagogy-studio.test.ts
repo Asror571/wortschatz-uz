@@ -12,6 +12,9 @@ import {
   A0_SOUND_QUIZ_ITEMS,
 } from "@/lib/a0/pedagogy-studio-data";
 import {
+  A0_ARTICLE_SORT_NOUNS,
+  A0_FEHLERANALYSE_ITEMS,
+  A0_KURSRAUM_TPR_COMMANDS,
   A0_SYLLABUS_MODULES,
   A1_MODULE_OVERVIEW,
   A2_MODULE_OVERVIEW,
@@ -147,5 +150,8 @@ describe("A0 Pedagogy Studio & Expanded Curriculum", () => {
     expect(A1_MODULE_OVERVIEW.length).toBe(13);
     expect(A2_MODULE_OVERVIEW.length).toBe(13);
     expect(GRAMMAR_MAP_A0_TO_A2.length).toBe(7);
+    expect(A0_FEHLERANALYSE_ITEMS.length).toBe(8);
+    expect(A0_KURSRAUM_TPR_COMMANDS.length).toBe(6);
+    expect(A0_ARTICLE_SORT_NOUNS.length).toBe(9);
   });
 });
