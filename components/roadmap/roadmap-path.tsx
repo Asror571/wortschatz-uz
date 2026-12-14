@@ -31,6 +31,7 @@ import {
   Toast,
 } from "@/components/lummeo";
 import { LessonStartSheet } from "./lesson-start-sheet";
+import { RoadmapSyllabusDrawer } from "./roadmap-syllabus-drawer";
 
 const LEVELS: CefrLevelCode[] = ["A0", "A1", "A2", "B1", "B2", "C1"];
 
@@ -272,6 +273,21 @@ export function RoadmapPath() {
               0 dan boshlash (/a0) →
             </Link>
           </div>
+        )}
+
+        {(level === "A1" || level === "A2") && (
+          <RoadmapSyllabusDrawer
+            level={level}
+            onSelectLessonId={(lessonId) => {
+              const target = ALL_ROADMAP_LESSONS.find((l) => l.id === lessonId);
+              if (target) {
+                setSelectedLesson({
+                  lesson: target,
+                  status: lessonStatuses[target.id] ?? "available",
+                });
+              }
+            }}
+          />
         )}
 
         {/* Units & Winding Hexagon Path */}
