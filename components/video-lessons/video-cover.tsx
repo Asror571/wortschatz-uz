@@ -111,7 +111,12 @@ function TopicCoverVector({ trackId }: { trackId: string }) {
       </svg>
     );
   }
-  if (trackId.includes("ausbildung") || trackId.includes("interview")) {
+  if (
+    trackId.includes("ausbildung") ||
+    trackId.includes("interview") ||
+    trackId.includes("bewerbung") ||
+    trackId.includes("arbeitskultur")
+  ) {
     return (
       <svg
         viewBox="0 0 120 80"
@@ -125,6 +130,74 @@ function TopicCoverVector({ trackId }: { trackId: string }) {
       >
         <rect x="26" y="24" width="68" height="42" rx="8" />
         <path d="M46 24v-6a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v6M26 42h68" />
+      </svg>
+    );
+  }
+  if (trackId.includes("supermarkt") || trackId.includes("kleidung")) {
+    return (
+      <svg
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+        className="size-24 opacity-25 text-[#FFE29A]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M30 28h60l-6 36H36L30 28Z" />
+        <path d="M46 28V20a14 14 0 0 1 28 0v8" />
+      </svg>
+    );
+  }
+  if (trackId.includes("reisen")) {
+    return (
+      <svg
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+        className="size-24 opacity-25 text-[#FFE29A]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="60" cy="40" r="22" />
+        <path d="M38 40h44M60 18a32 32 0 0 1 0 44M60 18a32 32 0 0 0 0 44" />
+      </svg>
+    );
+  }
+  if (trackId.includes("umwelt")) {
+    return (
+      <svg
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+        className="size-24 opacity-25 text-[#FFE29A]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M60 62V36M60 44c0-14 14-24 28-24-2 16-12 24-28 24ZM60 48c0-12-12-20-24-20 2 14 10 20 24 20Z" />
+      </svg>
+    );
+  }
+  if (trackId.includes("familie")) {
+    return (
+      <svg
+        viewBox="0 0 120 80"
+        aria-hidden="true"
+        className="size-24 opacity-25 text-[#FFE29A]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="44" cy="30" r="9" />
+        <circle cx="76" cy="30" r="9" />
+        <path d="M28 60c2-11 30-11 32 0M60 60c2-11 30-11 32 0" />
       </svg>
     );
   }

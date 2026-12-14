@@ -51,6 +51,22 @@ export function VideoLibraryClient() {
     [allVideoTracks, progress],
   );
 
+  const curriculumTotals = useMemo(() => {
+    const levelCounts: Record<string, number> = {
+      Barchasi: allVideoTracks.length,
+    };
+    let youtubeVideos = 0;
+    let vocabCount = 0;
+    let questionCount = 0;
+    for (const t of allVideoTracks) {
+      levelCounts[t.level] = (levelCounts[t.level] ?? 0) + 1;
+      youtubeVideos += t.videos?.length ?? 0;
+      vocabCount += t.vocab.length;
+      questionCount += t.questions.length;
+    }
+    return { levelCounts, youtubeVideos, vocabCount, questionCount };
+  }, [allVideoTracks]);
+
   const nextTrack = useMemo(() => {
     return (
       allVideoTracks.find(
@@ -102,6 +118,11 @@ export function VideoLibraryClient() {
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold text-[#FFE29A]">
                   <LummeoIcon name="play" className="size-3.5" />
                   VIDEO DARSLAR · {allVideoTracks.length} TA REAL SUHBAT
+                </span>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/85">
+                  {curriculumTotals.youtubeVideos} video ·{" "}
+                  {curriculumTotals.vocabCount} so‘z ·{" "}
+                  {curriculumTotals.questionCount} test
                 </span>
                 <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/85">
                   DW & Easy German
@@ -223,7 +244,7 @@ export function VideoLibraryClient() {
                 onClick={() => setLevel(lvl)}
                 className="px-3.5 text-xs font-extrabold"
               >
-                {lvl}
+                {lvl} ({curriculumTotals.levelCounts[lvl] ?? 0})
               </Chip>
             ))}
           </div>

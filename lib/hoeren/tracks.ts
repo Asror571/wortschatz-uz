@@ -99,6 +99,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "halb zehn", uz: "soat 09:30 (o‘nga yarim)" },
       { de: "jeden Tag", uz: "har kuni" },
       { de: "danach", uz: "shundan keyin" },
+      { de: "die Freundin", uz: "dugona / yaqin do‘st (ayol)" },
+      { de: "sich treffen", uz: "uchrashmoq" },
+      { de: "der Kaffee", uz: "qahva" },
     ],
     pronunciationTipUz:
       "«heiße» va «Taschkent» so‘zlarida ei = «ay» kabi, sch = «sh» kabi o‘qiladi; «Kaffee»da urg‘u birinchi bo‘g‘inga (Káf-fee) tushadi.",
@@ -114,6 +117,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Nemischa soat mantiqi",
         explanationUz:
           "«halb zehn» o‘zbekchada «o‘ndan yarim» emas, balki «o‘nga yarim (ya’ni 09:30)» degani. Har doim bir soat orqaga hisoblang.",
+      },
+      {
+        patternDe: "ich komme aus ... / ich wohne in ...",
+        titleUz: "Kelib chiqish va yashash joyi predloglari",
+        explanationUz:
+          "Tug‘ilgan shahar/mamlakatdan kelishda «aus», hozir yashayotgan joyda «in», bekat/maydon oldida esa «am» (am Alexanderplatz) ishlatiladi.",
       },
     ],
     lines: [
@@ -165,6 +174,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«Danach trinken wir zusammen einen Kaffee» — «Shundan keyin birga kofe ichamiz».",
       },
+      {
+        id: "a1-q4",
+        prompt_uz: "Dilshod qanchalik tez-tez nemis tilini o‘rganadi?",
+        options: [
+          "Faqat dam olish kunlari",
+          "Haftada bir marta",
+          "Har kuni",
+          "Oyiga ikki marta",
+        ],
+        correct_answer: "Har kuni",
+        explanation_uz:
+          "«lerne jeden Tag Deutsch» — «har kuni nemis tilini o‘rganaman».",
+      },
     ],
   },
   {
@@ -197,6 +219,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "der Termin", uz: "belgilangan uchrashuv / qabul" },
       { de: "verschieben", uz: "boshqa vaqtga ko‘chirmoq" },
       { de: "leider", uz: "afsuski" },
+      { de: "die Praxis", uz: "shifokor klinikasi / qabulxonasi" },
+      { de: "der Vormittag", uz: "tushgacha bo‘lgan vaqt" },
+      { de: "bei Ihnen", uz: "Sizning qabulingizda (rasmiy)" },
     ],
     pronunciationTipUz:
       "«verschieben» so‘zida v = «f» kabi («fer-shi-ben») talaffuz qilinadi; «ihnen»dagi «h» o‘qilmaydi, faqat «i» cho‘ziladi.",
@@ -212,6 +237,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Vaqt predloglari (am, um, auf)",
         explanationUz:
           "Hafta kunlari bilan «am», aniq soat bilan «um», uchrashuvni boshqa kunga ko‘chirishda «auf + Akkusativ» ishlatiladi.",
+      },
+      {
+        patternDe: "Hier spricht ... (Telefonda)",
+        titleUz: "Telefon muloqoti standarti",
+        explanationUz:
+          "Nemis tilida telefonda o‘zini tanishtirganda «Ich bin ...» dan ko‘ra rasmiyroq «Hier spricht ...» (Gapirayotgan ...) shakli keng tarqalgan.",
       },
     ],
     lines: [
@@ -274,6 +305,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«Freitagvormittag um neun Uhr» — «Juma kuni tushgacha (ertalab) soat 09:00 da».",
       },
+      {
+        id: "a2-q4",
+        prompt_uz: "Jasur kimga qo‘ng‘iroq qilmoqda?",
+        options: [
+          "Tish do‘koniga",
+          "Doktor Veber klinikasiga",
+          "Sug‘urta bo‘limiga",
+          "Dorixonaga",
+        ],
+        correct_answer: "Doktor Veber klinikasiga",
+        explanation_uz:
+          "Qo‘ng‘iroq «Guten Tag, Praxis Doktor Weber» salomi bilan boshlangan.",
+      },
     ],
   },
   {
@@ -306,6 +350,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "die Verspätung", uz: "kechikish" },
       { de: "ausnahmsweise", uz: "istisno tariqasida" },
       { de: "umsteigen", uz: "boshqa transportga o‘tmoq" },
+      { de: "das Gleis", uz: "temiryo‘l yo‘lagi / platforma" },
+      { de: "die Bauarbeiten", uz: "qurilish / ta’mirlash ishlari" },
+      { de: "der Fahrgast", uz: "yo‘lovchi" },
     ],
     pronunciationTipUz:
       "«sp» va «st» bo‘g‘in boshida «shp / sht» kabi o‘qiladi: «Verspätung» -> «fer-shpé-tung», «umsteigen» -> «um-shtay-gen».",
@@ -321,6 +368,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Juft bog‘lovchi: nicht ..., sondern ...",
         explanationUz:
           "Biror narsani inkor etib, uning o‘rniga to‘g‘ri variantni qo‘yishda «nicht ..., sondern ...» («... emas, balki ...») ishlatiladi.",
+      },
+      {
+        patternDe: "fährt ... ab (abfahren)",
+        titleUz: "Ajraladigan old qo‘shimcha (Trennbares Verb)",
+        explanationUz:
+          "«abfahren» (jo‘namoq) fe’li gapda tuslanganda «fährt» 2-o‘rinda qoladi, «ab» esa gap oxiriga tushadi: «Der Zug fährt von Gleis 7 ab.»",
       },
     ],
     lines: [
@@ -373,6 +426,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«Fahrgäste nach Bremen müssen in Hannover umsteigen» — Gannoverda o‘tishlari (umsteigen) lozim.",
       },
+      {
+        id: "b1-q4",
+        prompt_uz: "ICE 572 poyezdi qaysi yo‘nalishga bormoqda va taxminan necha daqiqa kechikadi?",
+        options: [
+          "Berlinga, 10 daqiqa",
+          "Gamburgga, taxminan 20 daqiqa",
+          "Bremenga, 30 daqiqa",
+          "Myunxenga, 15 daqiqa",
+        ],
+        correct_answer: "Gamburgga, taxminan 20 daqiqa",
+        explanation_uz:
+          "«Der ICE 572 nach Hamburg hat heute wegen Bauarbeiten etwa zwanzig Minuten Verspätung.»",
+      },
     ],
   },
   {
@@ -399,6 +465,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "Wert legen auf + Akk.", uz: "biror narsaga ahamiyat bermoq" },
       { de: "sofern", uz: "agar / sharti bilan" },
       { de: "allerdings", uz: "biroq / ammo" },
+      { de: "die Eigenverantwortung", uz: "mustaqil mas’uliyat" },
+      { de: "die Anwesenheit", uz: "shaxsan hozir bo‘lish / ishtirok" },
+      { de: "die Frist", uz: "belgilangan muddat (dedlayn)" },
     ],
     pronunciationTipUz:
       "«Eigenverantwortung» — uzun qo‘shma ot. Uni «Eigen + ver + ant + wor + tung» deb qismlarga bo‘lib, osoyishta o‘qing.",
@@ -414,6 +483,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Konjunktiv II — rasmiy muloyim taklif",
         explanationUz:
           "Ish suhbatida «könnten» shart mayli «siz shunday qila olardingiz» kabi yumshoq va hurmatli taklifni ifodalaydi.",
+      },
+      {
+        patternDe: "Wert legen auf + Akkusativ",
+        titleUz: "Barqaror birikma (Feste Verbindung)",
+        explanationUz:
+          "«auf» predlogidan keyin keladigan ot tushum kelishigida (Akkusativ) turadi: «auf den direkten Austausch», «auf Eigenverantwortung».",
       },
     ],
     lines: [
@@ -465,6 +540,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«zweimal pro Woche im Homeoffice» — haftasiga ikki marta.",
       },
+      {
+        id: "b2-q4",
+        prompt_uz: "Kompaniyada xodimdan qaysi sifat ayniqsa qadrlanadi?",
+        options: [
+          "Faqat yakka holda ishlash",
+          "Mustaqil mas’uliyat (Eigenverantwortung)",
+          "Dam olish kunlari ham ishlash",
+          "Yozma hisobotlardan qochish",
+        ],
+        correct_answer: "Mustaqil mas’uliyat (Eigenverantwortung)",
+        explanation_uz:
+          "«legen wir großen Wert auf Eigenverantwortung» — mustaqil mas’uliyatga katta ahamiyat beriladi.",
+      },
     ],
   },
   {
@@ -492,6 +580,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "zu kurz greifen", uz: "masalaga yuzaki/tor yondashmoq" },
       { de: "in Betracht ziehen", uz: "e’tiborga olmoq (Funktionsverbgefüge)" },
       { de: "vielmehr", uz: "aksincha / balki" },
+      { de: "die Urteilskraft", uz: "tanqidiy baholash va mulohaza qobiliyati" },
+      { de: "die Weiterbildung", uz: "malaka oshirish / uzluksiz ta’lim" },
+      { de: "zunehmend", uz: "tobora ortib borayotgan" },
     ],
     pronunciationTipUz:
       "«Urteilskraft» va «Beschäftigten» so‘zlarida unli va undoshlar birikmasini («ä = e», «sch = sh») aniq ajratib talaffuz qiling.",
@@ -507,6 +598,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Qiyosiy «während» bog‘lovchisi",
         explanationUz:
           "Bu yerda «während» vaqt emas, ikki holatni qarama-qarshi qo‘yish («bir tomondan..., boshqa tomondan esa...») vazifasini bajaradi.",
+      },
+      {
+        patternDe: "Es greift zu kurz, ... zu betrachten",
+        titleUz: "Infinitivsatz (zu + Infinitiv)",
+        explanationUz:
+          "«Es» formal egasidan keyin asosiy fikr gap oxirida «zu + Infinitiv» tuzilmasi bilan ochib beriladi.",
       },
     ],
     lines: [
@@ -564,6 +661,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«Entscheidend ist daher eine kontinuierliche Weiterbildung der Beschäftigten».",
       },
+      {
+        id: "c1-q4",
+        prompt_uz: "Avtomatlashtirish ko‘proq qaysi turdagi ishlarga ta’sir qiladi?",
+        options: [
+          "Empatiya talab qiladigan suhbatlarga",
+          "Oddiy takrorlanuvchi vazifalarga (Routineaufgaben)",
+          "Strategik baholashga",
+          "Ilmiy munozaralarga",
+        ],
+        correct_answer: "Oddiy takrorlanuvchi vazifalarga (Routineaufgaben)",
+        explanation_uz:
+          "«dass Routineaufgaben zunehmend automatisiert werden» — takroriy kundalik vazifalar avtomatlashtiriladi.",
+      },
     ],
   },
   {
@@ -599,6 +709,9 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         de: "vermögen (vermöge)",
         uz: "qodir bo‘lmoq (gehoben / Konjunktiv I)",
       },
+      { de: "durchdringen", uz: "tubiga yetmoq / chuqur anglamoq" },
+      { de: "die Feinzeichnung", uz: "nozik badiiy va madaniy chizgilar" },
+      { de: "restlos", uz: "to‘liq / biror qoldiqsiz" },
     ],
     pronunciationTipUz:
       "«Bewusstsein», «Modalpartikeln» va «vermöge» so‘zlarida ö umlautni lablarni oldinga cho‘zib («o-e» oralig‘ida) aniq talaffuz qiling.",
@@ -614,6 +727,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Ohang va nozik ma’no yuklamalari",
         explanationUz:
           "Nemis tilida modal yuklamalar tarjima qilinishi qiyin bo‘lgan hissiy urg‘u va madaniy noziklikni beradi.",
+      },
+      {
+        patternDe: "Man möge nicht verkennen",
+        titleUz: "Rasmiy murojaat mayli (Konjunktiv I)",
+        explanationUz:
+          "Ilmiy esse va badiiy nutqda «möge» shaxssiz umumiy maslahat yoki ehtiyotkor da’vat sifatida ishlatiladi.",
       },
     ],
     lines: [
@@ -674,6 +793,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«weit mehr sei als ein bloßes Werkzeug» va «zweites Bewusstsein» iboralari tilning chuqur tafakkuriy rolini ko‘rsatadi.",
       },
+      {
+        id: "c2-q4",
+        prompt_uz: "«gewissermaßen» so‘zi gapga qanday ma’no qo‘shadi?",
+        options: [
+          "Qat’iy inkor",
+          "«Ma’lum ma’noda / go‘yo» degan yumshoq qiyos",
+          "Vaqt cheklovini",
+          "Buyruq ohangini",
+        ],
+        correct_answer: "«Ma’lum ma’noda / go‘yo» degan yumshoq qiyos",
+        explanation_uz:
+          "C2 stilistikasida «gewissermaßen» metaforik fikrni ilmiy ehtiyotkorlik bilan yumshatish uchun qo‘llanadi.",
+      },
     ],
   },
   {
@@ -708,6 +840,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "mitnehmen", uz: "o‘zi bilan olib ketmoq" },
       { de: "getrennt oder zusammen", uz: "alohida yoki birga to‘lash" },
       { de: "die Rechnung", uz: "hisob varaqasi" },
+      { de: "der Apfelkuchen", uz: "olma pirogi" },
+      { de: "zahlen", uz: "to‘lamoq (hisobni)" },
     ],
     pronunciationTipUz:
       "«hätte» va «Stück» so‘zlaridagi «ä» (e) va «ü» tovushlarini yumshoq, «Cappuccino»ni esa italyancha kelib chiqishiga mos «ka-pu-chi-no» deb ayting.",
@@ -723,6 +857,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Akkusativda artikl o‘zgarishi",
         explanationUz:
           "«der Cappuccino» fe’ldan keyin tushum kelishigida «einen»ga aylanadi; «das Stück» esa «ein» holida o‘zgarishsiz qoladi.",
+      },
+      {
+        patternDe: "hier essen oder mitnehmen",
+        titleUz: "Ikki fe’lning «oder» bilan bog‘lanishi",
+        explanationUz:
+          "«Möchten» modal fe’li sababli «essen» va «mitnehmen» fe’llarining ikkalasi ham tuslanmay oxirida keladi.",
       },
     ],
     lines: [
@@ -786,6 +926,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«sieben Euro fünfzig» — 7 yevro 50 sent (7,50 €).",
       },
+      {
+        id: "a1-cafe-q4",
+        prompt_uz: "Mijoz to‘lovni qanday qilmoqchi?",
+        options: [
+          "Alohida (getrennt)",
+          "Birga (zusammen)",
+          "Keyinroq",
+          "Faqat karta orqali bo‘lib-bo‘lib",
+        ],
+        correct_answer: "Birga (zusammen)",
+        explanation_uz:
+          "«Zusammen oder getrennt? Zusammen, bitte.» — birga to‘layman dedi.",
+      },
     ],
   },
   {
@@ -819,6 +972,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "die Nebenkosten", uz: "kommunal va qo‘shimcha to‘lovlar" },
       { de: "die Kaution", uz: "ijara depoziti (garov puli)" },
       { de: "einziehen", uz: "yangi uyga ko‘chib kirmoq" },
+      { de: "der Balkon", uz: "balkon / ayvon" },
+      { de: "die Heizung", uz: "isitish tizimi" },
     ],
     pronunciationTipUz:
       "«Wohnungsbesichtigung» so‘zida oxirgi «-ig» qo‘shimchasi shimoliy va standart nemischada «-ix» («be-zix-ti-gung») kabi talaffuz qilinadi.",
@@ -834,6 +989,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Tartib sonlar sanalarda",
         explanationUz:
           "«dem» predlogidan keyin oy kuni «-en» qo‘shimchasi bilan aytiladi: «am / ab dem ersten Mai» (1-maydan).",
+      },
+      {
+        patternDe: "Dazu kommen ... Euro",
+        titleUz: "Inversiya (Dazu + fe’l + ega)",
+        explanationUz:
+          "«Dazu» (bunga qo‘shimcha) gap boshida kelgani uchun «kommen» fe’li 2-o‘rinda, miqdor esa undan keyin turadi.",
       },
     ],
     lines: [
@@ -892,6 +1053,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«Ab dem ersten Mai können Sie einziehen» — 1-maydan.",
       },
+      {
+        id: "a2-wohnung-q4",
+        prompt_uz: "Kvartira nechta xonali va maydoni qancha?",
+        options: [
+          "1 xonali, 35 m²",
+          "2 xonali, 50 m², kichik balkoni bor",
+          "3 xonali, 75 m²",
+          "2 xonali, balkonsiz",
+        ],
+        correct_answer: "2 xonali, 50 m², kichik balkoni bor",
+        explanation_uz:
+          "«Die Zweizimmerwohnung ist fünfzig Quadratmeter groß und hat einen kleinen Balkon.»",
+      },
     ],
   },
   {
@@ -925,6 +1099,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "zuverlässig", uz: "ishonchli / mas’uliyatli" },
       { de: "die Geduld", uz: "sabr-toqat" },
       { de: "das Praktikum", uz: "ishlab chiqarish amaliyoti" },
+      { de: "die Pflegefachkraft", uz: "malakali hamshira / tibbiy parvarish mutaxassisi" },
+      { de: "der Patient", uz: "bemor" },
     ],
     pronunciationTipUz:
       "«zuverlässig» so‘zida z = «ts» («tsu-fer-les-six»), «Geduld»da esa «u» qisqa va qat’iy talaffuz qilinadi.",
@@ -940,6 +1116,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Maqsad ergash gapi: damit",
         explanationUz:
           "«damit» (...uchun) ishlatilganda fe’llar («verstehen kann») gap oxiriga tushadi va bu suhbatda B1 darajangizni ko‘rsatadi.",
+      },
+      {
+        patternDe: "Während meines Praktikums (+ Genitiv)",
+        titleUz: "Vaqt predlogi: während",
+        explanationUz:
+          "«während» (...davomida) Genitiv kelishigini boshqaradi: «während meines Praktikums».",
       },
     ],
     lines: [
@@ -1000,6 +1182,19 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         explanation_uz:
           "«damit ich Patienten noch besser verstehen kann» — bemorlarni yanada yaxshiroq tushunish maqsadida.",
       },
+      {
+        id: "b1-ausb-q4",
+        prompt_uz: "Nomzod o‘zining ish uslubini qanday tasvirlaydi?",
+        options: [
+          "Faqat yolg‘iz ishlashni yoqtiradi",
+          "Jamoada mas’uliyat (zuverlässig) bilan ishlaydi",
+          "Tajribasiz boshlamoqchi",
+          "Ish vaqtini qisqartirmoqchi",
+        ],
+        correct_answer: "Jamoada mas’uliyat (zuverlässig) bilan ishlaydi",
+        explanation_uz:
+          "«Ich helfe Menschen sehr gern und arbeite zuverlässig im Team.»",
+      },
     ],
   },
   {
@@ -1034,6 +1229,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "die Krankenkasse", uz: "tibbiy sug‘urta tashkiloti" },
       { de: "die Krankmeldung", uz: "kasallik haqida xabarnoma" },
       { de: "übermitteln", uz: "uzatmoq / rasman yubormoq" },
+      { de: "der Arbeitgeber", uz: "ish beruvchi" },
+      { de: "der Arztbesuch", uz: "shifokor ko‘rigiga borish" },
     ],
     pronunciationTipUz:
       "«Arbeitsunfähigkeitsbescheinigung» so‘zini «Arbeits + unfähigkeits + bescheinigung» tarzida bo‘lib o‘qing — o‘pka nafasini birinchi bo‘g‘inda ushlab turing.",
@@ -1049,6 +1246,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         titleUz: "Nominal uslub (B2 rasmiy til)",
         explanationUz:
           "«Seitdem man eingeführt hat» o‘rniga B2 darajada «Seit der Einführung der ...» kabi otlashgan uslub ko‘p uchraydi.",
+      },
+      {
+        patternDe: "mitbringen (zu jedem Arztbesuch)",
+        titleUz: "Ajraladigan fe’l va harakat predlogi",
+        explanationUz:
+          "«mitbringen» (o‘zi bilan olib kelmoq) buyruq shaklida «bringen Sie ... mit» deb ajraladi; «zu + dem = zum» / «zu jedem».",
       },
     ],
     lines: [
@@ -1104,6 +1307,1304 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         correct_answer: "Sug‘urta tashkiloti (Krankenkasse) elektron tarzda",
         explanation_uz:
           "«übermittelt Ihre Krankenkasse die Krankmeldung direkt an das Unternehmen» — sug‘urta kompaniyasi to‘g‘ridan-to‘g‘ri uzatadi.",
+      },
+      {
+        id: "b2-kk-q4",
+        prompt_uz: "eAU tizimining asosiy afzalligi nimada?",
+        options: [
+          "Shifokorga borish bekor qilindi",
+          "Sug‘urta kasallik ma’lumotnomasini to‘g‘ridan-to‘g‘ri ishxonaga yuboradi",
+          "Faqat xususiy klinikalar ishlaydi",
+          "Kasallik varaqasi 1 oy kech chiqadi",
+        ],
+        correct_answer: "Sug‘urta kasallik ma’lumotnomasini to‘g‘ridan-to‘g‘ri ishxonaga yuboradi",
+        explanation_uz:
+          "«übermittelt Ihre Krankenkasse die Krankmeldung direkt an das Unternehmen» — qog‘oz varaqani pochta bilan yuborish shart emas.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a1-supermarkt",
+    level: "A1",
+    title_uz: "11. Supermarketda xarid qilish va narxlar",
+    subtitle_uz: "A1 kundalik xarid · Sabzavot, meva va to‘lov",
+    duration_label: "0:42",
+    videos: [
+      {
+        youtubeId: "SRAk_KZlrwY",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 51: Sonst noch etwas?",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "3tq7bRB9iu0",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 45: Lebensmittel",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Guten Tag! Was darf es sein? Ich hätte gern ein Kilo Tomaten und vier rote Äpfel. Sonst noch etwas? Ja, ich brauche noch eine Flasche Milch und ein frisches Brot. Wie viel kostet alles zusammen? Das macht sechs Euro zwanzig. Zahlen Sie bar oder mit Karte? Mit Karte, bitte!",
+    transcript_uz:
+      "Assalomu alaykum! Nima buyurasiz? Menga bir kilo pomidor va to‘rtta qizil olma bering. Yana biror narsa kerakmi? Ha, menga yana bir shisha sut va yangi non kerak. Hammasi qancha bo‘ladi? Jami olti yevro yigirma sent bo‘ladi. Naqd to‘laysizmi yoki karta bilanmi? Karta bilan, iltimos!",
+    vocab: [
+      { de: "das Kilo", uz: "kilogramm" },
+      { de: "die Flasche", uz: "shisha / butilka" },
+      { de: "frisch", uz: "yangi / barra" },
+      { de: "bar zahlen", uz: "naqd pul bilan to‘lamoq" },
+      { de: "mit Karte", uz: "bank kartasi bilan" },
+      { de: "die Tomate", uz: "pomidor" },
+    ],
+    pronunciationTipUz:
+      "«Äpfel» so‘zida «ä» qisqa «e» kabi («ep-fel»), «zwanzig»da esa oxirgi «-ig» «-ix» kabi («tsvantsix») talaffuz qilinadi.",
+    grammarNotes: [
+      {
+        patternDe: "Was darf es sein? / Sonst noch etwas?",
+        titleUz: "Sotuvchining standart iboralari",
+        explanationUz:
+          "Germaniya bozor va do‘konlarida sotuvchi «Nima xohlaysiz?» o‘rniga «Was darf es sein?» va «Yana-chi?» o‘rniga «Sonst noch etwas?» deydi.",
+      },
+      {
+        patternDe: "ein Kilo Tomaten (birlik o‘lchov)",
+        titleUz: "Og‘irlik va miqdor birliklari",
+        explanationUz:
+          "«das Kilo», «das Gramm», «der Liter» kabi o‘lchov so‘zlari sonlardan keyin ko‘plik qo‘shimchasi olmaydi: «zwei Kilo Äpfel».",
+      },
+      {
+        patternDe: "bar oder mit Karte",
+        titleUz: "Kassada to‘lov usullari",
+        explanationUz:
+          "«bar» predlogsiz («naqd»), «mit Karte» esa «mit» predlogi bilan aytiladi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Guten Tag! Was darf es sein?",
+        uz: "Assalomu alaykum! Nima xohlaysiz?",
+      },
+      {
+        de: "Ich hätte gern ein Kilo Tomaten und vier rote Äpfel.",
+        uz: "Menga bir kilo pomidor va to‘rtta qizil olma bering.",
+      },
+      {
+        de: "Sonst noch etwas?",
+        uz: "Yana biror narsa kerakmi?",
+      },
+      {
+        de: "Ja, ich brauche noch eine Flasche Milch und ein frisches Brot.",
+        uz: "Ha, menga yana bir shisha sut va yangi non kerak.",
+      },
+      {
+        de: "Wie viel kostet alles zusammen? Das macht sechs Euro zwanzig.",
+        uz: "Hammasi qancha bo‘ladi? Jami olti yevro yigirma sent bo‘ladi.",
+      },
+      {
+        de: "Zahlen Sie bar oder mit Karte? Mit Karte, bitte!",
+        uz: "Naqd to‘laysizmi yoki karta bilanmi? Karta bilan, iltimos!",
+      },
+    ],
+    questions: [
+      {
+        id: "a1-sup-q1",
+        prompt_uz: "Xaridor necha kilo pomidor va nechta olma so‘radi?",
+        options: [
+          "2 kilo pomidor va 3 ta olma",
+          "1 kilo pomidor va 4 ta qizil olma",
+          "Yarim kilo pomidor va 5 ta olma",
+          "Faqat 4 ta olma",
+        ],
+        correct_answer: "1 kilo pomidor va 4 ta qizil olma",
+        explanation_uz:
+          "«ein Kilo Tomaten und vier rote Äpfel» — bir kilo pomidor va to‘rtta qizil olma.",
+      },
+      {
+        id: "a1-sup-q2",
+        prompt_uz: "«Sonst noch etwas?» savoli nimani anglatadi?",
+        options: [
+          "Qayerda yashaysiz?",
+          "Yana biror narsa kerakmi?",
+          "Qaysi karta bilan to‘laysiz?",
+          "Kassaga o‘ting",
+        ],
+        correct_answer: "Yana biror narsa kerakmi?",
+        explanation_uz:
+          "Sotuvchi buyurtmadan keyin mijozga qo‘shimcha narsa kerakligini shu ibora bilan so‘raydi.",
+      },
+      {
+        id: "a1-sup-q3",
+        prompt_uz: "Xaridor jami necha pul to‘lashi kerak?",
+        options: ["4,20 yevro", "6,20 yevro", "6,50 yevro", "7,20 yevro"],
+        correct_answer: "6,20 yevro",
+        explanation_uz:
+          "«sechs Euro zwanzig» — olti yevro yigirma sent (6,20 €).",
+      },
+      {
+        id: "a1-sup-q4",
+        prompt_uz: "Xaridor to‘lovni qaysi usulda amalga oshiradi?",
+        options: [
+          "Naqd pul bilan",
+          "Bank kartasi bilan",
+          "Keyinroq o‘tkazma bilan",
+          "Chek bilan",
+        ],
+        correct_answer: "Bank kartasi bilan",
+        explanation_uz:
+          "Oxirida xaridor «Mit Karte, bitte!» (Karta bilan, iltimos!) deb javob berdi.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a1-familie",
+    level: "A1",
+    title_uz: "12. Oila va xonadon haqida suhbat",
+    subtitle_uz: "A1 asos · Qarindoshlar, uy va egalik olmoshlari",
+    duration_label: "0:44",
+    videos: [
+      {
+        youtubeId: "6CQ32OWDyq4",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 61: Meine Familie",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "YRWehEtSPQY",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folg 26: Meine Wohnung",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Das ist ein Foto von meiner Familie. Meine Eltern wohnen in Samarkand und mein älterer Bruder arbeitet als Ingenieur. Ich habe auch eine jüngere Schwester; sie studiert Medizin. Am Sonntag kochen wir oft zusammen in der großen Küche. Danach trinken meine Großeltern gern grünen Tee im Wohnzimmer.",
+    transcript_uz:
+      "Bu mening oilamning surati. Ota-onam Samarqandda yashashadi va katta akam muhandis bo‘lib ishlaydi. Mening kichik singlim ham bor; u tibbiyotni o‘qiydi. Yakshanba kunlari biz ko‘pincha katta oshxonada birga ovqat pishiramiz. Shundan keyin buvim va bobom mehmonxonada ko‘k choy ichishni yaxshi ko‘rishadi.",
+    vocab: [
+      { de: "die Eltern", uz: "ota-ona (faqat ko‘plik)" },
+      { de: "der Bruder", uz: "aka / uka" },
+      { de: "die Schwester", uz: "opa / singil" },
+      { de: "die Großeltern", uz: "bobo va buvi (ko‘plik)" },
+      { de: "die Küche", uz: "oshxona" },
+      { de: "das Wohnzimmer", uz: "mehmonxona / zal" },
+    ],
+    pronunciationTipUz:
+      "«Großeltern»da «ß» jarangsiz «ss», «Küche»da esa «ü» ingichka va «ch» yumshoq «ih» («kyu-he») kabi aytiladi.",
+    grammarNotes: [
+      {
+        patternDe: "mein Bruder / meine Schwester / meine Eltern",
+        titleUz: "Egalik olmoshlari (mein vs meine)",
+        explanationUz:
+          "Erkak (der) va o‘rta (das) jinsdagi birlik otlarda «mein», ayol (die) jinsi va barcha ko‘plik otlarida esa «meine» ishlatiladi.",
+      },
+      {
+        patternDe: "arbeitet als Ingenieur",
+        titleUz: "Kasb aytishda artiklsiz «als»",
+        explanationUz:
+          "Kasbni bildirganda «als» dan keyin odatda artikl qo‘yilmaydi: «Er arbeitet als Ingenieur».",
+      },
+      {
+        patternDe: "die Eltern (ko‘plik)",
+        titleUz: "Jinsiga emas, ko‘plikka qarab fe’l tuslash",
+        explanationUz:
+          "«die Eltern» va «die Großeltern» har doim ko‘plik bo‘lgani uchun fe’l «wohnen / trinken» shaklida keladi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Das ist ein Foto von meiner Familie.",
+        uz: "Bu mening oilamning surati.",
+      },
+      {
+        de: "Meine Eltern wohnen in Samarkand und mein älterer Bruder arbeitet als Ingenieur.",
+        uz: "Ota-onam Samarqandda yashashadi va katta akam muhandis bo‘lib ishlaydi.",
+      },
+      {
+        de: "Ich habe auch eine jüngere Schwester; sie studiert Medizin.",
+        uz: "Mening kichik singlim ham bor; u tibbiyotni o‘qiydi.",
+      },
+      {
+        de: "Am Sonntag kochen wir oft zusammen in der großen Küche.",
+        uz: "Yakshanba kunlari biz ko‘pincha katta oshxonada birga ovqat pishiramiz.",
+      },
+      {
+        de: "Danach trinken meine Großeltern gern grünen Tee im Wohnzimmer.",
+        uz: "Shundan keyin buvim va bobom mehmonxonada ko‘k choy ichishni yaxshi ko‘rishadi.",
+      },
+    ],
+    questions: [
+      {
+        id: "a1-fam-q1",
+        prompt_uz: "Katta aka qaysi kasbda ishlaydi?",
+        options: ["Shifokor", "Muhandis (Ingenieur)", "O‘qituvchi", "Dasturchi"],
+        correct_answer: "Muhandis (Ingenieur)",
+        explanation_uz:
+          "«mein älterer Bruder arbeitet als Ingenieur» — akasi muhandis bo‘lib ishlaydi.",
+      },
+      {
+        id: "a1-fam-q2",
+        prompt_uz: "Singlisi qaysi yo‘nalishda tahsil olmoqda?",
+        options: ["Iqtisodiyot", "Tibbiyot (Medizin)", "Arxitektura", "Huquq"],
+        correct_answer: "Tibbiyot (Medizin)",
+        explanation_uz:
+          "«sie studiert Medizin» — u tibbiyot fakultetida o‘qiydi.",
+      },
+      {
+        id: "a1-fam-q3",
+        prompt_uz: "Oila yakshanba kunlari ko‘pincha qayerda ovqat pishiradi?",
+        options: [
+          "Restoranda",
+          "Katta oshxonada",
+          "Hovlida",
+          "Mehmonxonada",
+        ],
+        correct_answer: "Katta oshxonada",
+        explanation_uz:
+          "«Am Sonntag kochen wir oft zusammen in der großen Küche.»",
+      },
+      {
+        id: "a1-fam-q4",
+        prompt_uz: "Buvim va bobom mehmonxonada nima ichishni yaxshi ko‘rishadi?",
+        options: ["Qora qahva", "Ko‘k choy", "Sharbat", "Gazlangan suv"],
+        correct_answer: "Ko‘k choy",
+        explanation_uz:
+          "«trinken meine Großeltern gern grünen Tee im Wohnzimmer.»",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a2-reisen",
+    level: "A2",
+    title_uz: "13. Sayohat va mehmonxonada xona band qilish",
+    subtitle_uz: "A2 sayohat · Mehmonxona, poyezd chiptasi va sanalar",
+    duration_label: "0:48",
+    videos: [
+      {
+        youtubeId: "0ijgOLUE3NQ",
+        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 18: Im Hotel",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "iU7swr8-hk0",
+        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 19: Bahnreisen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Guten Abend! Ich habe ein Einzelzimmer auf den Namen Karimov reserviert. Herzlich willkommen! Ihr Zimmer liegt im dritten Stock und hat WLAN sowie Frühstück inklusive. Ab wann gibt es morgen Frühstück? Von halb sieben bis zehn Uhr im Erdgeschoss. Hier ist Ihre Schlüsselkarte, und der Aufzug ist gleich links.",
+    transcript_uz:
+      "Xayrli kech! Men Karimov nomiga bir kishilik xona band qilgan edim. Xush kelibsiz! Xonangiz uchinchi qavatda joylashgan bo‘lib, Wi-Fi va nonushta narx ichiga kiritilgan. Ertaga nonushta soat nechadan boshlab beriladi? Birinchi qavatda soat 06:30 dan 10:00 gacha. Mana kalit-kartangiz, lift esa shundoq chap tomonda.",
+    vocab: [
+      { de: "das Einzelzimmer", uz: "bir kishilik xona" },
+      { de: "reservieren", uz: "oldindan band qilmoq" },
+      { de: "das Frühstück", uz: "nonushta" },
+      { de: "inklusive", uz: "narx ichiga kiritilgan" },
+      { de: "das Erdgeschoss", uz: "birinchi (yer) qavat" },
+      { de: "der Aufzug", uz: "lift" },
+    ],
+    pronunciationTipUz:
+      "«Aufzug» so‘zida z = «ts» («auf-tsug» — oxirida «k»), «Erdgeschoss»da esa «sch» = «sh» deb o‘qiladi.",
+    grammarNotes: [
+      {
+        patternDe: "im dritten Stock / im Erdgeschoss",
+        titleUz: "Qavatlarni aytish (Dativ)",
+        explanationUz:
+          "Germaniyada 0-qavat «Erdgeschoss» (EG), yuqoridagisi «erster Stock» deb sanaladi; «im (= in dem)» Dativda «dritten» bilan keladi.",
+      },
+      {
+        patternDe: "von halb sieben bis zehn Uhr",
+        titleUz: "Vaqt oralig‘i (von ... bis ...)",
+        explanationUz:
+          "Boshlanish va tugash vaqtini ko‘rsatish uchun «von ... bis ...» juftligi ishlatiladi. «halb sieben» = 06:30!",
+      },
+      {
+        patternDe: "auf den Namen ... reserviert",
+        titleUz: "Perfekt bilan qabulxona muloqoti",
+        explanationUz:
+          "Mehmonxonada «Ich habe auf den Namen ... reserviert» iborasi band qilingan xonani tekshirishda asosiy kalit gapdir.",
+      },
+    ],
+    lines: [
+      {
+        de: "Guten Abend! Ich habe ein Einzelzimmer auf den Namen Karimov reserviert.",
+        uz: "Xayrli kech! Men Karimov nomiga bir kishilik xona band qilgan edim.",
+      },
+      {
+        de: "Herzlich willkommen! Ihr Zimmer liegt im dritten Stock und hat WLAN sowie Frühstück inklusive.",
+        uz: "Xush kelibsiz! Xonangiz uchinchi qavatda joylashgan bo‘lib, Wi-Fi va nonushta narx ichiga kiritilgan.",
+      },
+      {
+        de: "Ab wann gibt es morgen Frühstück?",
+        uz: "Ertaga nonushta soat nechadan boshlab beriladi?",
+      },
+      {
+        de: "Von halb sieben bis zehn Uhr im Erdgeschoss.",
+        uz: "Birinchi qavatda soat 06:30 dan 10:00 gacha.",
+      },
+      {
+        de: "Hier ist Ihre Schlüsselkarte, und der Aufzug ist gleich links.",
+        uz: "Mana kalit-kartangiz, lift esa shundoq chap tomonda.",
+      },
+    ],
+    questions: [
+      {
+        id: "a2-reis-q1",
+        prompt_uz: "Mehmon qanday turdagi xonani band qilgan?",
+        options: [
+          "Ikki kishilik xona",
+          "Bir kishilik xona (Einzelzimmer)",
+          "Oilaviy lyuks",
+          "Xona band qilmagan",
+        ],
+        correct_answer: "Bir kishilik xona (Einzelzimmer)",
+        explanation_uz:
+          "«Ich habe ein Einzelzimmer auf den Namen Karimov reserviert.»",
+      },
+      {
+        id: "a2-reis-q2",
+        prompt_uz: "Xona nechanchi qavatda joylashgan?",
+        options: ["1-qavatda", "2-qavatda", "3-qavatda (im dritten Stock)", "4-qavatda"],
+        correct_answer: "3-qavatda (im dritten Stock)",
+        explanation_uz:
+          "«Ihr Zimmer liegt im dritten Stock» — uchinchi qavatda.",
+      },
+      {
+        id: "a2-reis-q3",
+        prompt_uz: "Nonushta soat nechadan nechagacha beriladi?",
+        options: [
+          "07:30 dan 10:00 gacha",
+          "06:30 dan 10:00 gacha",
+          "07:00 dan 11:00 gacha",
+          "06:00 dan 09:00 gacha",
+        ],
+        correct_answer: "06:30 dan 10:00 gacha",
+        explanation_uz:
+          "«Von halb sieben bis zehn Uhr» — «halb sieben» 06:30 ni bildiradi.",
+      },
+      {
+        id: "a2-reis-q4",
+        prompt_uz: "Nonushta qaysi qavatda beriladi va lift qayerda?",
+        options: [
+          "3-qavatda, lift o‘ngda",
+          "Yer/birinchi qavatda (Erdgeschoss), lift chapda",
+          "2-qavatda, lift to‘g‘rida",
+          "Tashqarida",
+        ],
+        correct_answer: "Yer/birinchi qavatda (Erdgeschoss), lift chapda",
+        explanation_uz:
+          "«im Erdgeschoss» va «der Aufzug ist gleich links».",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a2-kleidung",
+    level: "A2",
+    title_uz: "14. Kiyim do‘konida o‘lcham va rang tanlash",
+    subtitle_uz: "A2 xarid · Kiyimlar, o‘lchamlar va sifat darajalari",
+    duration_label: "0:46",
+    videos: [
+      {
+        youtubeId: "DiNQle2s1lQ",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 57: Das ist jetzt modern",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "9iJnx2PESSk",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 58: Mein Lieblingspulli",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Entschuldigung, kann ich Ihnen helfen? Ja, ich suche eine warme Winterjacke in Dunkelblau. Welche Größe tragen Sie? Normalerweise Größe M. Hier ist ein Modell zum Anprobieren — die Umkleidekabine ist dort hinten. Hm, die Ärmel sind etwas zu kurz. Haben Sie diese Jacke auch eine Nummer größer?",
+    transcript_uz:
+      "Kechirasiz, sizga yordam bera olamanmi? Ha, men to‘q ko‘k rangdagi issiq qishki kurtka qidiryapman. Qaysi o‘lchamda kiyasiz? Odatda M o‘lchamni. Mana kiyib ko‘rish uchun bitta model — kiyinish xonasi anavi orqada. Hm, yenglari biroz kaltaroq ekan. Shu kurtkaning bir o‘lcham kattarog‘i ham bormi?",
+    vocab: [
+      { de: "die Größe", uz: "kiyim o‘lchami (razmer)" },
+      { de: "anprobieren", uz: "kiyib ko‘rmoq" },
+      { de: "die Umkleidekabine", uz: "kiyinish kabinasi" },
+      { de: "der Ärmel", uz: "kiyim yengi" },
+      { de: "die Winterjacke", uz: "qishki kurtka" },
+      { de: "eine Nummer größer", uz: "bir razmer kattaroq" },
+    ],
+    pronunciationTipUz:
+      "«Größe»da «ö» va «ß» («gro‘-se»), «Umkleidekabine»da esa «ei» = «ay» («um-klay-de-ka-bi-ne») tovushlariga diqqat qiling.",
+    grammarNotes: [
+      {
+        patternDe: "eine Nummer größer / etwas zu kurz",
+        titleUz: "Sifat qiyosiy darajasi (Komparativ)",
+        explanationUz:
+          "«groß -> größer» (kattaroq) — ko‘p qisqa sifatlarda a/o/u umlaut oladi (groß -> größer, kurz -> kürzer, warm -> wärmer).",
+      },
+      {
+        patternDe: "eine warme Winterjacke (Akkusativ)",
+        titleUz: "Noaniq artikldan keyingi sifat qo‘shimchasi",
+        explanationUz:
+          "«die Jacke» ayol jinsida bo‘lgani uchun «eine warm-e Jacke» tarzida sifat oxiriga «-e» qo‘shiladi.",
+      },
+      {
+        patternDe: "zum Anprobieren (= zu dem Anprobieren)",
+        titleUz: "Maqsadni bildiruvchi otlashgan fe’l",
+        explanationUz:
+          "«zum + katta harfli Infinitiv» — «... qilish uchun» degan tabiiy do‘kon iborasi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Entschuldigung, kann ich Ihnen helfen?",
+        uz: "Kechirasiz, sizga yordam bera olamanmi?",
+      },
+      {
+        de: "Ja, ich suche eine warme Winterjacke in Dunkelblau.",
+        uz: "Ha, men to‘q ko‘k rangdagi issiq qishki kurtka qidiryapman.",
+      },
+      {
+        de: "Welche Größe tragen Sie? Normalerweise Größe M.",
+        uz: "Qaysi o‘lchamda kiyasiz? Odatda M o‘lchamni.",
+      },
+      {
+        de: "Hier ist ein Modell zum Anprobieren — die Umkleidekabine ist dort hinten.",
+        uz: "Mana kiyib ko‘rish uchun bitta model — kiyinish xonasi anavi orqada.",
+      },
+      {
+        de: "Hm, die Ärmel sind etwas zu kurz. Haben Sie diese Jacke auch eine Nummer größer?",
+        uz: "Hm, yenglari biroz kaltaroq ekan. Shu kurtkaning bir o‘lcham kattarog‘i ham bormi?",
+      },
+    ],
+    questions: [
+      {
+        id: "a2-kleid-q1",
+        prompt_uz: "Mijoz qanday rangdagi kurtka qidirmoqda?",
+        options: [
+          "Qora",
+          "To‘q ko‘k (Dunkelblau)",
+          "Yashil",
+          "Och kulrang",
+        ],
+        correct_answer: "To‘q ko‘k (Dunkelblau)",
+        explanation_uz:
+          "«eine warme Winterjacke in Dunkelblau» — to‘q ko‘k rangli qishki kurtka.",
+      },
+      {
+        id: "a2-kleid-q2",
+        prompt_uz: "Mijoz odatda qaysi o‘lchamda kiyinadi?",
+        options: ["S", "M", "L", "XL"],
+        correct_answer: "M",
+        explanation_uz:
+          "«Normalerweise Größe M» — odatda M razmer.",
+      },
+      {
+        id: "a2-kleid-q3",
+        prompt_uz: "Kurtkani kiyib ko‘rganda qanday kamchilik sezildi?",
+        options: [
+          "Rangi yoqmadi",
+          "Yenglari biroz kalta edi",
+          "Tugmasi yo‘q edi",
+          "Juda keng edi",
+        ],
+        correct_answer: "Yenglari biroz kalta edi",
+        explanation_uz:
+          "«die Ärmel sind etwas zu kurz» — yenglari biroz kalta ekan.",
+      },
+      {
+        id: "a2-kleid-q4",
+        prompt_uz: "Mijoz sotuvchidan nima so‘radi?",
+        options: [
+          "Chegirma berishini",
+          "Bir razmer kattaroq variantini",
+          "Boshqa rangini",
+          "Qaytarib olishini",
+        ],
+        correct_answer: "Bir razmer kattaroq variantini",
+        explanation_uz:
+          "«Haben Sie diese Jacke auch eine Nummer größer?» — bir razmer kattarog‘ini so‘radi.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-b1-bewerbung",
+    level: "B1",
+    title_uz: "15. Ishga hujjat topshirish va rezyume suhbati",
+    subtitle_uz: "B1 karyera · E’lonlar, rezyume va suhbatga tayyorgarlik",
+    duration_label: "0:54",
+    videos: [
+      {
+        youtubeId: "K04r60Qn8Xg",
+        title_de: "Deutsch lernen (B1) | Nicos Weg | Folge 19: Bewerbungen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "D3QhN29ElDM",
+        title_de: "Deutsch lernen (B1) | Nicos Weg | Folge 18: Stellenanzeigen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "FL0n-FMuxhA",
+        title_de: "Deutsch lernen (B1) | Nicos Weg | Folge 14: Geldprobleme",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Gestern habe ich eine interessante Stellenanzeige im Internet entdeckt. Für eine vollständige Bewerbung braucht man einen tabellarischen Lebenslauf sowie ein überzeugendes Anschreiben. Besonders wichtig ist es, die eigenen Berufserfahrungen konkret mit Beispielen zu belegen. Wenn die Unterlagen vollständig sind, wird man meistens zu einem Vorstellungsgespräch eingeladen.",
+    transcript_uz:
+      "Kecha internetda qiziqarli bo‘sh ish o‘rni e’lonini ko‘rib qoldim. To‘liq ariza (Bewerbung) uchun jadval ko‘rinishidagi rezyume hamda ishonarli motivatsion xat (Anschreiben) kerak bo‘ladi. Ayniqsa, o‘z ish tajribangizni aniq misollar bilan asoslab berish juda muhim. Agar hujjatlar to‘liq bo‘lsa, odatda ish suhbatiga taklif qilishadi.",
+    vocab: [
+      { de: "die Stellenanzeige", uz: "bo‘sh ish o‘rni e’loni" },
+      { de: "der Lebenslauf", uz: "rezyume / tarjimayi hol" },
+      { de: "das Anschreiben", uz: "motivatsion / kuzatuv xati" },
+      { de: "belegen", uz: "dalil va misol bilan asoslamoq" },
+      { de: "die Unterlagen", uz: "zarur hujjatlar to‘plami" },
+      { de: "das Vorstellungsgespräch", uz: "ishga qabul suhbati" },
+    ],
+    pronunciationTipUz:
+      "«Vorstellungsgespräch» so‘zida v = «f» («for-shtel-lungs-ge-shpreh»), «ä» esa cho‘ziq «e» kabi talaffuz qilinadi.",
+    grammarNotes: [
+      {
+        patternDe: "wird man ... eingeladen",
+        titleUz: "Präsens Passiv (Majhul nisbat)",
+        explanationUz:
+          "«werden + Partizip II» (taklif qilinadi) ish va rasmiy jarayonlarni tasvirlashda B1 imtihonida juda muhim.",
+      },
+      {
+        patternDe: "Besonders wichtig ist es, ... zu belegen",
+        titleUz: "«es ..., zu + Infinitiv» baholash tuzilmasi",
+        explanationUz:
+          "Biror harakatning muhimligini ta’kidlash uchun «Es ist wichtig, ... zu + Infinitiv» konstruksiyasidan foydalaning.",
+      },
+      {
+        patternDe: "sowohl ... als auch / sowie",
+        titleUz: "Sanab o‘tishda «sowie» bog‘lovchisi",
+        explanationUz:
+          "«und» o‘rniga rasmiy matnlarda «hamda» ma’nosida «sowie» ishlatish uslubni boyitadi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Gestern habe ich eine interessante Stellenanzeige im Internet entdeckt.",
+        uz: "Kecha internetda qiziqarli bo‘sh ish o‘rni e’lonini ko‘rib qoldim.",
+      },
+      {
+        de: "Für eine vollständige Bewerbung braucht man einen tabellarischen Lebenslauf sowie ein überzeugendes Anschreiben.",
+        uz: "To‘liq ariza uchun jadval ko‘rinishidagi rezyume hamda ishonarli motivatsion xat kerak bo‘ladi.",
+      },
+      {
+        de: "Besonders wichtig ist es, die eigenen Berufserfahrungen konkret mit Beispielen zu belegen.",
+        uz: "Ayniqsa, o‘z ish tajribangizni aniq misollar bilan asoslab berish juda muhim.",
+      },
+      {
+        de: "Wenn die Unterlagen vollständig sind, wird man meistens zu einem Vorstellungsgespräch eingeladen.",
+        uz: "Agar hujjatlar to‘liq bo‘lsa, odatda ish suhbatiga taklif qilishadi.",
+      },
+    ],
+    questions: [
+      {
+        id: "b1-bew-q1",
+        prompt_uz: "To‘liq ariza (Bewerbung) uchun qanday asosiy ikki hujjat talab qilinadi?",
+        options: [
+          "Faqat diplom va tibbiy varaq",
+          "Jadval ko‘rinishidagi rezyume (Lebenslauf) va motivatsion xat (Anschreiben)",
+          "Pasport va haydovchilik guvohnomasi",
+          "Bank hisoboti va ijara shartnomasi",
+        ],
+        correct_answer: "Jadval ko‘rinishidagi rezyume (Lebenslauf) va motivatsion xat (Anschreiben)",
+        explanation_uz:
+          "«braucht man einen tabellarischen Lebenslauf sowie ein überzeugendes Anschreiben».",
+      },
+      {
+        id: "b1-bew-q2",
+        prompt_uz: "Ish tajribasini qanday tasvirlash tavsiya etiladi?",
+        options: [
+          "Qisqa umumiy so‘zlar bilan",
+          "Aniq misollar bilan asoslab (mit Beispielen belegen)",
+          "Faqat sanalarni yozib",
+          "Yozmasdan suhbatda aytish",
+        ],
+        correct_answer: "Aniq misollar bilan asoslab (mit Beispielen belegen)",
+        explanation_uz:
+          "«die eigenen Berufserfahrungen konkret mit Beispielen zu belegen».",
+      },
+      {
+        id: "b1-bew-q3",
+        prompt_uz: "Hujjatlar to‘liq bo‘lsa, keyingi bosqich nima bo‘ladi?",
+        options: [
+          "Darhol shartnoma imzolanadi",
+          "Ko‘pincha ish suhbatiga (Vorstellungsgespräch) taklif qilinadi",
+          "Qayta e’lon beriladi",
+          "Imtihonga yuboriladi",
+        ],
+        correct_answer: "Ko‘pincha ish suhbatiga (Vorstellungsgespräch) taklif qilinadi",
+        explanation_uz:
+          "«wird man meistens zu einem Vorstellungsgespräch eingeladen».",
+      },
+      {
+        id: "b1-bew-q4",
+        prompt_uz: "Muallif e’lonni qachon va qayerda topgan?",
+        options: [
+          "Bugun gazetada",
+          "Kecha internetda",
+          "O‘tgan hafta idorada",
+          "Do‘stidan eshitgan",
+        ],
+        correct_answer: "Kecha internetda",
+        explanation_uz:
+          "«Gestern habe ich eine interessante Stellenanzeige im Internet entdeckt.»",
+      },
+    ],
+  },
+  {
+    id: "hoeren-b1-umwelt",
+    level: "B1",
+    title_uz: "16. Ekologiya, chiqindi saralash va barqaror hayot",
+    subtitle_uz: "B1 jamiyat · Umweltschutz, Mülltrennung va odatlar",
+    duration_label: "0:52",
+    videos: [
+      {
+        youtubeId: "RvkSvNngJ7U",
+        title_de: "Deutsch lernen (B1) | Nicos Weg | Folge 47: Umweltschutz",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "Nt6mmntjFWU",
+        title_de: "Learn German | B2-C1 | Podcast - Nachhaltigkeit | Sustainability",
+        source_label_uz: "Manba: Learn German — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=Nt6mmntjFWU",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "In Deutschland gehört die Mülltrennung zum Alltag, weil viele Rohstoffe wiederverwertet werden können. Papier, Glas und Kunststoff landen in getrennten Tonnen. Außerdem nehmen viele Menschen eine Stofftasche mit zum Einkaufen, um Plastikmüll zu vermeiden. Kleine Schritte im Alltag leisten bereits einen spürbaren Beitrag zum Umweltschutz.",
+    transcript_uz:
+      "Germaniyada chiqindilarni saralash kundalik hayotning bir qismidir, chunki ko‘plab xomashyolarni qayta ishlash mumkin. Qog‘oz, shisha va plastik alohida qutilarga tashlanadi. Bundan tashqari, ko‘pchilik plastik chiqindini kamaytirish uchun xaridga mato sumka olib chiqadi. Kundalik hayotdagi kichik qadamlar ham atrof-muhitni muhofaza qilishga sezilarli hissa qo‘shadi.",
+    vocab: [
+      { de: "die Mülltrennung", uz: "chiqindilarni saralash" },
+      { de: "wiederverwerten", uz: "qayta ishlab foydalanmoq" },
+      { de: "der Kunststoff", uz: "plastik / sintetik material" },
+      { de: "vermeiden", uz: "oldini olmoq / chetlab o‘tmoq" },
+      { de: "der Umweltschutz", uz: "atrof-muhitni muhofaza qilish" },
+      { de: "einen Beitrag leisten", uz: "hissa qo‘shmoq" },
+    ],
+    pronunciationTipUz:
+      "«Mülltrennung»da «ü» qisqa va «ll» ikkilangan, «Stofftasche»da esa «st» boshida «sht» kabi talaffuz qilinadi.",
+    grammarNotes: [
+      {
+        patternDe: "um Plastikmüll zu vermeiden",
+        titleUz: "Maqsad tuzilmasi: um ... zu + Infinitiv",
+        explanationUz:
+          "Ega ikkala qismda ham bir xil bo‘lsa, «damit» o‘rniga ixchamroq «um ... zu + Infinitiv» (...uchun) ishlatiladi.",
+      },
+      {
+        patternDe: "weil viele Rohstoffe wiederverwertet werden können",
+        titleUz: "Sabab ergash gapi + Modal Passiv",
+        explanationUz:
+          "«weil» sababli tuslangan modal fe’l («können») guruhning eng oxiriga ketadi.",
+      },
+      {
+        patternDe: "einen Beitrag leisten zu + Dativ",
+        titleUz: "B1/B2 muhim ibora",
+        explanationUz:
+          "«hissa qo‘shmoq» ma’nosida «machen» emas, doimo «einen Beitrag leisten (zum Umweltschutz)» birikmasi ishlatiladi.",
+      },
+    ],
+    lines: [
+      {
+        de: "In Deutschland gehört die Mülltrennung zum Alltag, weil viele Rohstoffe wiederverwertet werden können.",
+        uz: "Germaniyada chiqindilarni saralash kundalik hayotning bir qismidir, chunki ko‘plab xomashyolarni qayta ishlash mumkin.",
+      },
+      {
+        de: "Papier, Glas und Kunststoff landen in getrennten Tonnen.",
+        uz: "Qog‘oz, shisha va plastik alohida qutilarga tashlanadi.",
+      },
+      {
+        de: "Außerdem nehmen viele Menschen eine Stofftasche mit zum Einkaufen, um Plastikmüll zu vermeiden.",
+        uz: "Bundan tashqari, ko‘pchilik plastik chiqindini kamaytirish uchun xaridga mato sumka olib chiqadi.",
+      },
+      {
+        de: "Kleine Schritte im Alltag leisten bereits einen spürbaren Beitrag zum Umweltschutz.",
+        uz: "Kundalik hayotdagi kichik qadamlar ham atrof-muhitni muhofaza qilishga sezilarli hissa qo‘shadi.",
+      },
+    ],
+    questions: [
+      {
+        id: "b1-umw-q1",
+        prompt_uz: "Germaniyada nima uchun chiqindilar saralanadi?",
+        options: [
+          "Faqat jarima to‘lamaslik uchun",
+          "Ko‘plab xomashyolarni qayta ishlash (wiederverwerten) mumkinligi uchun",
+          "Chiqindi qutilari kamligi uchun",
+          "Faqat maktablarda talab qilingani uchun",
+        ],
+        correct_answer: "Ko‘plab xomashyolarni qayta ishlash (wiederverwerten) mumkinligi uchun",
+        explanation_uz:
+          "«weil viele Rohstoffe wiederverwertet werden können» — xomashyo qayta ishlanishi sababli.",
+      },
+      {
+        id: "b1-umw-q2",
+        prompt_uz: "Plastik chiqindini kamaytirish uchun odamlar do‘konga nima olib borishadi?",
+        options: [
+          "Shisha bankalar",
+          "Mato sumka (eine Stofftasche)",
+          "Katta qog‘oz quti",
+          "Hech narsa",
+        ],
+        correct_answer: "Mato sumka (eine Stofftasche)",
+        explanation_uz:
+          "«nehmen viele Menschen eine Stofftasche mit zum Einkaufen, um Plastikmüll zu vermeiden».",
+      },
+      {
+        id: "b1-umw-q3",
+        prompt_uz: "Matnda qaysi materiallar alohida qutilarga tashlanishi aytilgan?",
+        options: [
+          "Faqat shisha va metall",
+          "Qog‘oz, shisha va plastik",
+          "Faqat oziq-ovqat qoldiqlari",
+          "Faqat eski kiyimlar",
+        ],
+        correct_answer: "Qog‘oz, shisha va plastik",
+        explanation_uz:
+          "«Papier, Glas und Kunststoff landen in getrennten Tonnen.»",
+      },
+      {
+        id: "b1-umw-q4",
+        prompt_uz: "Matnning asosiy xulosasi qanday?",
+        options: [
+          "Ekologiya faqat davlatlar zimmasida",
+          "Kundalik kichik odatlar ham sezilarli hissa qo‘shadi",
+          "Saralash juda qiyin jarayon",
+          "Plastikdan voz kechib bo‘lmaydi",
+        ],
+        correct_answer: "Kundalik kichik odatlar ham sezilarli hissa qo‘shadi",
+        explanation_uz:
+          "«Kleine Schritte im Alltag leisten bereits einen spürbaren Beitrag zum Umweltschutz.»",
+      },
+    ],
+  },
+  {
+    id: "hoeren-b2-digital",
+    level: "B2",
+    title_uz: "17. Raqamli texnologiyalar va media savodxonligi",
+    subtitle_uz: "B2 tahlil · Digitalisierung, algoritmlar va ma’lumot xavfsizligi",
+    duration_label: "0:58",
+    videos: [
+      {
+        youtubeId: "_UNWkf4x3kU",
+        title_de: "So spricht man über digitale Technologien und ihre Folgen | Deutsch B2 | Ep. 1",
+        source_label_uz: "Manba: Deutsch Doppel — rasmiy YouTube kanali",
+        course_url: "https://www.youtube.com/watch?v=_UNWkf4x3kU",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+      {
+        youtubeId: "whxPsewe7Fo",
+        title_de: "Über Digitalisierung im Alltag sprechen | Deutsch Podcast B1–B2",
+        source_label_uz: "Manba: Learn German Through Listening — rasmiy YouTube",
+        course_url: "https://www.youtube.com/watch?v=whxPsewe7Fo",
+        link_label_uz: "YouTube’da ko‘rish →",
+      },
+      {
+        youtubeId: "N547AZpkVk8",
+        title_de: "Technologies of the future (2) | Easy German 33",
+        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Die fortschreitende Digitalisierung erleichtert zwar unseren Arbeitsalltag, stellt jedoch hohe Anforderungen an den Datenschutz. Da soziale Netzwerke Inhalte mithilfe von Algorithmen filtern, entsteht leicht eine sogenannte Filterblase. Umso wichtiger wird es, Nachrichtenquellen kritisch zu überprüfen, anstatt jede Schlagzeile ungeprüft zu teilen.",
+    transcript_uz:
+      "Tobora rivojlanayotgan raqamlashtirish kundalik ishimizni yengillashtirsa-da, ma’lumotlarni himoya qilish borasida yuqori talablar qo‘ymoqda. Ijtimoiy tarmoqlar kontentni algoritmlar yordamida saralagani uchun «axborot pufagi» (Filterblase) yuzaga kelishi oson. Shu sababli har bir sarlavhani tekshirmasdan ulashish o‘rniga, yangilik manbalarini tanqidiy tekshirish yanada muhimroq bo‘lib bormoqda.",
+    vocab: [
+      { de: "die Digitalisierung", uz: "raqamlashtirish" },
+      { de: "der Datenschutz", uz: "shaxsiy ma’lumotlar himoyasi" },
+      { de: "die Filterblase", uz: "bir yoqlama axborot doirasi (pufak)" },
+      { de: "kritisch überprüfen", uz: "tanqidiy tekshirib chiqmoq" },
+      { de: "die Schlagzeile", uz: "gazeta / yangilik sarlavhasi" },
+      { de: "zwar ..., jedoch ...", uz: "... bo‘lsa-da, biroq ..." },
+    ],
+    pronunciationTipUz:
+      "«Digitalisierung» va «Algorithmen» kabi o‘zlashma so‘zlarda urg‘u oxirgi -ie-/-ith- bo‘g‘inlariga («Di-gi-ta-li-ZIE-rung») tushadi.",
+    grammarNotes: [
+      {
+        patternDe: "erleichtert zwar ..., stellt jedoch ...",
+        titleUz: "Muvozanatli qarama-qarshilik: zwar ..., jedoch ...",
+        explanationUz:
+          "B2 munozara va insholarda ikki tomonni taqqoslash uchun «... to‘g‘ri/yengil bo‘lsa-da, ammo ...» tuzilmasi juda yuqori ball beradi.",
+      },
+      {
+        patternDe: "anstatt ... zu teilen",
+        titleUz: "O‘rinbosar harakat: anstatt ... zu + Infinitiv",
+        explanationUz:
+          "«... qilish o‘rniga» ma’nosini berib, B2 darajadagi argumentatsiyani kuchaytiradi.",
+      },
+      {
+        patternDe: "mithilfe von (+ Dativ)",
+        titleUz: "Vosita predlogi",
+        explanationUz:
+          "«mithilfe» (... yordamida) texnik va ilmiy matnlarda «durch»ga nisbatan aniqroq uslub beradi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Die fortschreitende Digitalisierung erleichtert zwar unseren Arbeitsalltag, stellt jedoch hohe Anforderungen an den Datenschutz.",
+        uz: "Tobora rivojlanayotgan raqamlashtirish kundalik ishimizni yengillashtirsa-da, ma’lumotlarni himoya qilish borasida yuqori talablar qo‘ymoqda.",
+      },
+      {
+        de: "Da soziale Netzwerke Inhalte mithilfe von Algorithmen filtern, entsteht leicht eine sogenannte Filterblase.",
+        uz: "Ijtimoiy tarmoqlar kontentni algoritmlar yordamida saralagani uchun «axborot pufagi» yuzaga kelishi oson.",
+      },
+      {
+        de: "Umso wichtiger wird es, Nachrichtenquellen kritisch zu überprüfen, anstatt jede Schlagzeile ungeprüft zu teilen.",
+        uz: "Shu sababli har bir sarlavhani tekshirmasdan ulashish o‘rniga, yangilik manbalarini tanqidiy tekshirish yanada muhimroq bo‘lib bormoqda.",
+      },
+    ],
+    questions: [
+      {
+        id: "b2-dig-q1",
+        prompt_uz: "Raqamlashtirish bilan birga qaysi sohada yuqori talablar paydo bo‘lmoqda?",
+        options: [
+          "Qog‘oz arxivlashda",
+          "Ma’lumotlarni himoya qilishda (Datenschutz)",
+          "Transport jadvalida",
+          "Bino ijarasida",
+        ],
+        correct_answer: "Ma’lumotlarni himoya qilishda (Datenschutz)",
+        explanation_uz:
+          "«stellt jedoch hohe Anforderungen an den Datenschutz» — shaxsiy ma’lumotlar himoyasiga yuqori talablar qo‘yiladi.",
+      },
+      {
+        id: "b2-dig-q2",
+        prompt_uz: "«Filterblase» (axborot pufagi) nimaning natijasida paydo bo‘ladi?",
+        options: [
+          "Internet tezligi pasayishidan",
+          "Ijtimoiy tarmoqlar kontentni algoritmlar orqali filtrlashidan",
+          "Televideniye ko‘rishdan",
+          "Kitob kam o‘qishdan",
+        ],
+        correct_answer: "Ijtimoiy tarmoqlar kontentni algoritmlar orqali filtrlashidan",
+        explanation_uz:
+          "«Da soziale Netzwerke Inhalte mithilfe von Algorithmen filtern, entsteht leicht eine sogenannte Filterblase.»",
+      },
+      {
+        id: "b2-dig-q3",
+        prompt_uz: "Matnda foydalanuvchilarga qanday tavsiya berilgan?",
+        options: [
+          "Barcha sarlavhalarni darhol ulashish",
+          "Yangilik manbalarini tanqidiy tekshirish (kritisch überprüfen)",
+          "Internetdan butunlay voz kechish",
+          "Faqat bitta blogga ishonish",
+        ],
+        correct_answer: "Yangilik manbalarini tanqidiy tekshirish (kritisch überprüfen)",
+        explanation_uz:
+          "«Nachrichtenquellen kritisch zu überprüfen, anstatt jede Schlagzeile ungeprüft zu teilen».",
+      },
+      {
+        id: "b2-dig-q4",
+        prompt_uz: "«ungeprüft» sifati nimani anglatadi?",
+        options: [
+          "Sifatli va ishonchli",
+          "Tekshirilmagan holda",
+          "Rasmiy tasdiqlangan",
+          "Qisqa shaklda",
+        ],
+        correct_answer: "Tekshirilmagan holda",
+        explanation_uz:
+          "«un-» inkor old qo‘shimchasi + «geprüft» (tekshirilgan) = «tekshirilmagan».",
+      },
+    ],
+  },
+  {
+    id: "hoeren-b2-arbeitskultur",
+    level: "B2",
+    title_uz: "18. Germaniyada ish madaniyati va jamoa yig‘ilishi",
+    subtitle_uz: "B2 kasbiy hayot · Work-Life-Balance, punktiallik va fikr bildirish",
+    duration_label: "0:56",
+    videos: [
+      {
+        youtubeId: "g_h1DtGIAfQ",
+        title_de: "Do Germans Like to Work? | Easy German 636",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+      {
+        youtubeId: "o_XXYrHjDVg",
+        title_de: "DW Deutsch lernen | Deutsch im Job | B1 | Dienstbesprechung",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
+        course_url: "https://learngerman.dw.com",
+        link_label_uz: "DW kasbiy nemis tili →",
+      },
+      {
+        youtubeId: "UlvqYsdfu7Q",
+        title_de: "Berufliche Perspektiven | Deutsch im Job | B1 | DW Deutsch lernen",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
+        course_url: "https://learngerman.dw.com",
+        link_label_uz: "DW kasbiy nemis tili →",
+      },
+    ],
+    transcript_de:
+      "In vielen deutschen Betrieben gilt Pünktlichkeit nicht bloß als Höflichkeit, sondern als Ausdruck von Verlässlichkeit. Gleichzeitig achten die Beschäftigten stark auf eine klare Trennung zwischen Beruf und Freizeit. Nach Feierabend werden dienstliche Nachrichten selten beantwortet, es sei denn, es liegt ein dringender Notfall vor.",
+    transcript_uz:
+      "Ko‘plab nemis korxonalarida vaqtida kelish shunchaki odob belgisi emas, balki ishonchlilik ifodasi hisoblanadi. Shu bilan birga, xodimlar ish va bo‘sh vaqtni qat’iy ajratishga katta e’tibor berishadi. Ish vaqti tugagandan (Feierabend) so‘ng xizmat xabarlariga kamdan-kam javob beriladi, agar o‘ta shoshilinch favqulodda holat bo‘lmasa.",
+    vocab: [
+      { de: "die Pünktlichkeit", uz: "vaqtga rioya qilish / aniqlik" },
+      { de: "die Verlässlichkeit", uz: "ishonchlilik / so‘zida turish" },
+      { de: "der Feierabend", uz: "ish kunining tugashi / ishdan keyingi bo‘sh vaqt" },
+      { de: "dienstlich", uz: "xizmatga oid / rasmiy" },
+      { de: "es sei denn", uz: "agar ... bo‘lmasa (istisno)" },
+      { de: "der Notfall", uz: "favqulodda holat" },
+    ],
+    pronunciationTipUz:
+      "«Pünktlichkeit»da «ü» qisqa va «ch» yumshoq («pyunkt-lih-kayt»), «Feierabend»da esa «ei» = «ay» deb talaffuz qilinadi.",
+    grammarNotes: [
+      {
+        patternDe: "gilt ... als Ausdruck (+ Nom.)",
+        titleUz: "Baholash fe’li: gelten als",
+        explanationUz:
+          "«gelten als» (... sifatida tan olinmoq / hisoblanmoq) B2 yozma va og‘zaki nutqida fikrni rasmiy ifodalash uchun keng qo‘llanadi.",
+      },
+      {
+        patternDe: "es sei denn, es liegt ein Notfall vor",
+        titleUz: "Istisno bog‘lovchisi: es sei denn",
+        explanationUz:
+          "«... bo‘lmasa / agar istisno tariqasida ...» ma’nosida kelib, verguldan keyin oddiy darak gap tartibi (V2) saqlanishi mumkin.",
+      },
+      {
+        patternDe: "eine klare Trennung zwischen ... und ...",
+        titleUz: "Nominal ifoda uslubi",
+        explanationUz:
+          "«trennen» (ajratmoq) fe’li o‘rniga «auf eine klare Trennung achten» kabi otli birikma yuqori registr beradi.",
+      },
+    ],
+    lines: [
+      {
+        de: "In vielen deutschen Betrieben gilt Pünktlichkeit nicht bloß als Höflichkeit, sondern als Ausdruck von Verlässlichkeit.",
+        uz: "Ko‘plab nemis korxonalarida vaqtida kelish shunchaki odob belgisi emas, balki ishonchlilik ifodasi hisoblanadi.",
+      },
+      {
+        de: "Gleichzeitig achten die Beschäftigten stark auf eine klare Trennung zwischen Beruf und Freizeit.",
+        uz: "Shu bilan birga, xodimlar ish va bo‘sh vaqtni qat’iy ajratishga katta e’tibor berishadi.",
+      },
+      {
+        de: "Nach Feierabend werden dienstliche Nachrichten selten beantwortet, es sei denn, es liegt ein dringender Notfall vor.",
+        uz: "Ish vaqti tugagandan so‘ng xizmat xabarlariga kamdan-kam javob beriladi, agar o‘ta shoshilinch favqulodda holat bo‘lmasa.",
+      },
+    ],
+    questions: [
+      {
+        id: "b2-arb-q1",
+        prompt_uz: "Nemis korxonalarida aniqlik (Pünktlichkeit) qanday baholanadi?",
+        options: [
+          "Faqat kichik odat sifatida",
+          "Ishonchlilikning (Verlässlichkeit) ko‘rinishi sifatida",
+          "Ixtiyoriy qoida sifatida",
+          "Faqat rahbarlar uchun shart",
+        ],
+        correct_answer: "Ishonchlilikning (Verlässlichkeit) ko‘rinishi sifatida",
+        explanation_uz:
+          "«gilt Pünktlichkeit nicht bloß als Höflichkeit, sondern als Ausdruck von Verlässlichkeit».",
+      },
+      {
+        id: "b2-arb-q2",
+        prompt_uz: "«Feierabend» tushunchasi nimani bildiradi?",
+        options: [
+          "Bayram kechasi",
+          "Ish kunining tugashi va dam olish vaqti",
+          "Ish suhbati",
+          "Tushlik tanaffusi",
+        ],
+        correct_answer: "Ish kunining tugashi va dam olish vaqti",
+        explanation_uz:
+          "«Feierabend» — ish tugagandan keyingi shaxsiy bo‘sh vaqt.",
+      },
+      {
+        id: "b2-arb-q3",
+        prompt_uz: "Qachon ish vaqtidan keyin xizmat xabarlariga javob berilishi mumkin?",
+        options: [
+          "Har oqshom soat 22:00 da",
+          "Faqat shoshilinch favqulodda holat (Notfall) bo‘lganda",
+          "Faqat dushanba kunlari",
+          "Hech qachon javob berilmaydi",
+        ],
+        correct_answer: "Faqat shoshilinch favqulodda holat (Notfall) bo‘lganda",
+        explanation_uz:
+          "«es sei denn, es liegt ein dringender Notfall vor» — faqat favqulodda vaziyatda.",
+      },
+      {
+        id: "b2-arb-q4",
+        prompt_uz: "Xodimlar ish va bo‘sh vaqt o‘rtasida qanday chegara qo‘yishadi?",
+        options: [
+          "Ikkalasini aralashtirib yuborishadi",
+          "Aniq va qat’iy ajratishga (klare Trennung) e’tibor berishadi",
+          "Bo‘sh vaqtda faqat o‘qishadi",
+          "Ish joyida uxlashadi",
+        ],
+        correct_answer: "Aniq va qat’iy ajratishga (klare Trennung) e’tibor berishadi",
+        explanation_uz:
+          "«achten die Beschäftigten stark auf eine klare Trennung zwischen Beruf und Freizeit».",
+      },
+    ],
+  },
+  {
+    id: "hoeren-c1-philosophie",
+    level: "C1",
+    title_uz: "19. Falsafa va etika: Abadiy yashash savoli",
+    subtitle_uz: "C1 akademik munozara · Qadriyatlar, vaqt va axloqiy dilemmalar",
+    duration_label: "1:04",
+    videos: [
+      {
+        youtubeId: "E-EvyNaCMcQ",
+        title_de: "Your favorite Philosopher | Easy German 193",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+      {
+        youtubeId: "NM2wPjGN6Io",
+        title_de: "Do You Want to Live Forever? | Easy German 476",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Die Frage nach einem potenziell endlosen Leben berührt grundlegende ethische Prinzipien der Philosophie. Während einige Denker in der Verlängerung der Lebensspanne einen wissenschaftlichen Triumph sehen, geben andere zu bedenken, dass erst die Begrenztheit unserer Zeit menschlichen Entscheidungen Gewicht verleiht. Letztlich misst sich ein erfülltes Dasein nicht an der bloßen Dauer, sondern an der Tiefe der gemachten Erfahrungen.",
+    transcript_uz:
+      "Potensial cheksiz umr haqidagi savol falsafaning fundamental axloqiy tamoyillariga borib taqaladi. Ba’zi mutafakkirlar umr davomiyligini uzaytirishda ilmiy zafar ko‘rsalar-da, boshqalar aynan vaqtimizning cheklanganligi insoniy qarorlarga qadr-qimmat bag‘ishlashini ta’kidlashadi. Oxir-oqibat mazmunli hayot shunchaki davomiylik bilan emas, balki orttirilgan tajribalarning teranligi bilan o‘lchanadi.",
+    vocab: [
+      { de: "zu bedenken geben", uz: "mulohaza uchun ta’kidlamoq" },
+      { de: "die Begrenztheit", uz: "cheklanganlik" },
+      { de: "Gewicht verleihen + Dat.", uz: "vazn / qadr-qimmat bag‘ishlamoq" },
+      { de: "das Dasein", uz: "mavjudlik / hayot kechirish" },
+      { de: "sich messen an + Dat.", uz: "... bilan o‘lchanmoq" },
+      { de: "letztlich", uz: "oxir-oqibat / pirovardida" },
+    ],
+    pronunciationTipUz:
+      "«Philosophie» so‘zida «ph» = «f» («fi-lo-zo-fi»), «Begrenztheit»da esa «z» = «ts» va «h» soqovligiga («be-grentst-hayt») e’tibor bering.",
+    grammarNotes: [
+      {
+        patternDe: "zu bedenken geben, dass ...",
+        titleUz: "Ilmiy munozara iborasi (C1)",
+        explanationUz:
+          "«e’tiroz bildirish yoki muhim jihatni eslatish» uchun «sagen» o‘rniga «zu bedenken geben» ishlatish C1 darajaning muhim belgisidir.",
+      },
+      {
+        patternDe: "nicht an ..., sondern an + Dativ",
+        titleUz: "Abstrakt tahlilda «sich messen an»",
+        explanationUz:
+          "«an» predlogi bu yerda mezonni bildiradi va Dativ kelishigi bilan keladi: «an der Dauer», «an der Tiefe».",
+      },
+      {
+        patternDe: "der gemachten Erfahrungen (Partizipialattribut)",
+        titleUz: "Kengaytirilgan aniqlovchi",
+        explanationUz:
+          "Otlardan oldin sifatdosh qo‘yish («orttirilgan tajribalarning teranligi») akademik C1 matnlarini ixchamlashtiradi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Die Frage nach einem potenziell endlosen Leben berührt grundlegende ethische Prinzipien der Philosophie.",
+        uz: "Potensial cheksiz umr haqidagi savol falsafaning fundamental axloqiy tamoyillariga borib taqaladi.",
+      },
+      {
+        de: "Während einige Denker in der Verlängerung der Lebensspanne einen wissenschaftlichen Triumph sehen, geben andere zu bedenken, dass erst die Begrenztheit unserer Zeit menschlichen Entscheidungen Gewicht verleiht.",
+        uz: "Ba’zi mutafakkirlar umr davomiyligini uzaytirishda ilmiy zafar ko‘rsalar-da, boshqalar aynan vaqtimizning cheklanganligi insoniy qarorlarga qadr-qimmat bag‘ishlashini ta’kidlashadi.",
+      },
+      {
+        de: "Letztlich misst sich ein erfülltes Dasein nicht an der bloßen Dauer, sondern an der Tiefe der gemachten Erfahrungen.",
+        uz: "Oxir-oqibat mazmunli hayot shunchaki davomiylik bilan emas, balki orttirilgan tajribalarning teranligi bilan o‘lchanadi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c1-phil-q1",
+        prompt_uz: "Ba’zi mutafakkirlar nima uchun vaqtning cheklanganligini ijobiy omil deb bilishadi?",
+        options: [
+          "U odamlarni charchatmagani uchun",
+          "Aynan cheklanganlik qarorlarga qadr-qimmat bag‘ishlagani uchun",
+          "Ilm-fan rivojlanishini sekinlashtirgani uchun",
+          "Falsafani soddalashtirgani uchun",
+        ],
+        correct_answer: "Aynan cheklanganlik qarorlarga qadr-qimmat bag‘ishlagani uchun",
+        explanation_uz:
+          "«dass erst die Begrenztheit unserer Zeit menschlichen Entscheidungen Gewicht verleiht».",
+      },
+      {
+        id: "c1-phil-q2",
+        prompt_uz: "Matnga ko‘ra mazmunli hayot (erfülltes Dasein) nima bilan o‘lchanadi?",
+        options: [
+          "Faqat yashalgan yillar soni bilan",
+          "Orttirilgan tajribalarning teranligi bilan",
+          "Moddiy boylik hajmi bilan",
+          "Texnologik yutuqlar soni bilan",
+        ],
+        correct_answer: "Orttirilgan tajribalarning teranligi bilan",
+        explanation_uz:
+          "«misst sich ... nicht an der bloßen Dauer, sondern an der Tiefe der gemachten Erfahrungen».",
+      },
+      {
+        id: "c1-phil-q3",
+        prompt_uz: "«zu bedenken geben» iborasi kontekstda qanday vazifani bajaradi?",
+        options: [
+          "Qat’iy buyruq berish",
+          "Boshqa muhim jihatni mulohaza uchun eslatish",
+          "Raqamlarni sanash",
+          "Mavzuni yakunlash",
+        ],
+        correct_answer: "Boshqa muhim jihatni mulohaza uchun eslatish",
+        explanation_uz:
+          "Akademik munozarada muqobil nuqtayi nazarni muloyim, ammo asosli tarzda kiritish uchun ishlatiladi.",
+      },
+      {
+        id: "c1-phil-q4",
+        prompt_uz: "Boshqa guruh olimlari umrni uzaytirishga qanday qarashadi?",
+        options: [
+          "Ilmiy zafar (wissenschaftlichen Triumph) sifatida",
+          "Mutlaqo imkonsiz narsa sifatida",
+          "Axloqiy jinoyat sifatida",
+          "E’tiborsiz mavzu sifatida",
+        ],
+        correct_answer: "Ilmiy zafar (wissenschaftlichen Triumph) sifatida",
+        explanation_uz:
+          "«Während einige Denker in der Verlängerung der Lebensspanne einen wissenschaftlichen Triumph sehen...»",
+      },
+    ],
+  },
+  {
+    id: "hoeren-c2-gesellschaft",
+    level: "C2",
+    title_uz: "20. Shaxsiyat, jamiyat va madaniy identifikatsiya",
+    subtitle_uz: "C2 jonli nutq · Idiomatika, o‘zlik va ijtimoiy qarashlar",
+    duration_label: "1:08",
+    videos: [
+      {
+        youtubeId: "I9kmYRRG6sM",
+        title_de: "Germans Answer 7 Personal Questions | Easy German 547",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+      {
+        youtubeId: "cOYJ4BniZnY",
+        title_de: "Typical German Idioms | Easy German 94",
+        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Kulturelle Identität lässt sich kaum auf einen einzigen Nenner bringen, zumal sich persönliche Wertvorstellungen im Laufe eines Lebens fortlaufend wandeln. Wer zwischen mehreren Sprachräumen aufwächst, schlägt häufig Brücken zwischen scheinbar unvereinbaren Perspektiven. Gerade diese Mehrschichtigkeit eröffnet jenen Spielraum, in dem echtes gegenseitiges Verständnis überhaupt erst gedeihen kann.",
+    transcript_uz:
+      "Madaniy identifikatsiyani bitta umumiy qolipga solib bo‘lmaydi, boz ustiga insonning shaxsiy qadriyatlari hayot davomida uzluksiz o‘zgarib boradi. Bir nechta til muhitlari o‘rtasida ulg‘aygan inson esa ko‘pincha bir qarashda birlashmaydigandek tuyulgan nuqtayi nazarlar o‘rtasida ko‘prik quradi. Aynan shu ko‘p qatlamlilik chinakam o‘zaro tushunish unib-o‘sadigan maydonni ochib beradi.",
+    vocab: [
+      { de: "auf einen Nenner bringen", uz: "umumiy maxrajga / yagona qolipga keltirmoq" },
+      { de: "zumal", uz: "boz ustiga / ayniqsa shu sababli" },
+      { de: "die Wertvorstellung", uz: "axloqiy va madaniy qadriyatlar tizimi" },
+      { de: "Brücken schlagen", uz: "ko‘prik qurmoq / bog‘lamoq (majoziy)" },
+      { de: "die Mehrschichtigkeit", uz: "ko‘p qatlamlilik / murakkab boylik" },
+      { de: "gedeihen", uz: "unib-o‘smoq / rivoj topmoq" },
+    ],
+    pronunciationTipUz:
+      "«Mehrschichtigkeit» so‘zida «eh» cho‘ziq «e:a», ikkita «ch» esa yumshoq «ih» («me:a-shih-tix-kayt») shaklida talaffuz qilinadi.",
+    grammarNotes: [
+      {
+        patternDe: "lässt sich kaum ... bringen",
+        titleUz: "Passiv muqobili: sich lassen + Infinitiv",
+        explanationUz:
+          "C2 nutqda «kann kaum gebracht werden» o‘rniga nafisroq «lässt sich kaum bringen» (keltirib bo‘lmaydi) ishlatiladi.",
+      },
+      {
+        patternDe: "zumal (+ Nebensatz)",
+        titleUz: "Kuchaytirilgan sabab bog‘lovchisi: zumal",
+        explanationUz:
+          "«zumal» («boz ustiga, buning ustiga») avvalgi dalilni yanada mustahkamlaydigan qo‘shimcha sababni kiritadi.",
+      },
+      {
+        patternDe: "jener Spielraum, in dem ... gedeihen kann",
+        titleUz: "Ko‘rsatish olmoshi «jener» + Relativsatz",
+        explanationUz:
+          "«jener/jene/jenes» ko‘rsatish olmoshi yuqori stilistik registrda keyingi nisbiy ergash gapga alohida urg‘u beradi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Kulturelle Identität lässt sich kaum auf einen einzigen Nenner bringen, zumal sich persönliche Wertvorstellungen im Laufe eines Lebens fortlaufend wandeln.",
+        uz: "Madaniy identifikatsiyani bitta umumiy qolipga solib bo‘lmaydi, boz ustiga insonning shaxsiy qadriyatlari hayot davomida uzluksiz o‘zgarib boradi.",
+      },
+      {
+        de: "Wer zwischen mehreren Sprachräumen aufwächst, schlägt häufig Brücken zwischen scheinbar unvereinbaren Perspektiven.",
+        uz: "Bir nechta til muhitlari o‘rtasida ulg‘aygan inson esa ko‘pincha bir qarashda birlashmaydigandek tuyulgan nuqtayi nazarlar o‘rtasida ko‘prik quradi.",
+      },
+      {
+        de: "Gerade diese Mehrschichtigkeit eröffnet jenen Spielraum, in dem echtes gegenseitiges Verständnis überhaupt erst gedeihen kann.",
+        uz: "Aynan shu ko‘p qatlamlilik chinakam o‘zaro tushunish unib-o‘sadigan maydonni ochib beradi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c2-ges-q1",
+        prompt_uz: "«auf einen einzigen Nenner bringen» idiomasining ma’nosi nima?",
+        options: [
+          "Matematik hisob-kitob qilish",
+          "Yagona umumiy ta’rif yoki qolipga keltirish",
+          "Bahoni pasaytirish",
+          "Hammasini inkor etish",
+        ],
+        correct_answer: "Yagona umumiy ta’rif yoki qolipga keltirish",
+        explanation_uz:
+          "«auf einen Nenner bringen» — murakkab narsani bitta soddalashtirilgan umumiy qolipga keltirish degani.",
+      },
+      {
+        id: "c2-ges-q2",
+        prompt_uz: "Ko‘p tilli muhitda ulg‘aygan inson qanday rol o‘ynaydi?",
+        options: [
+          "Tillarni aralashtirib yuboradi",
+          "Turli qarashlar o‘rtasida ko‘prik (Brücken schlagen) quradi",
+          "Faqat bitta madaniyatni tanlaydi",
+          "Muloqotdan qochadi",
+        ],
+        correct_answer: "Turli qarashlar o‘rtasida ko‘prik (Brücken schlagen) quradi",
+        explanation_uz:
+          "«schlägt häufig Brücken zwischen scheinbar unvereinbaren Perspektiven».",
+      },
+      {
+        id: "c2-ges-q3",
+        prompt_uz: "Chinakam o‘zaro tushunish uchun nima imkoniyat yaratadi?",
+        options: [
+          "Qat’iy bir xillik",
+          "Madaniy ko‘p qatlamlilik (Mehrschichtigkeit)",
+          "Tarixni unutish",
+          "Faqat yozma qoidalar",
+        ],
+        correct_answer: "Madaniy ko‘p qatlamlilik (Mehrschichtigkeit)",
+        explanation_uz:
+          "«Gerade diese Mehrschichtigkeit eröffnet jenen Spielraum, in dem echtes gegenseitiges Verständnis überhaupt erst gedeihen kann.»",
+      },
+      {
+        id: "c2-ges-q4",
+        prompt_uz: "Insonning shaxsiy qadriyatlari haqida nima deyilgan?",
+        options: [
+          "Ular tug‘ilgandan o‘zgarmaydi",
+          "Hayot davomida uzluksiz o‘zgarib boradi (fortlaufend wandeln)",
+          "Faqat yoshlikda shakllanadi",
+          "Tashqi muhitga bog‘liq emas",
+        ],
+        correct_answer: "Hayot davomida uzluksiz o‘zgarib boradi (fortlaufend wandeln)",
+        explanation_uz:
+          "«zumal sich persönliche Wertvorstellungen im Laufe eines Lebens fortlaufend wandeln».",
       },
     ],
   },

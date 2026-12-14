@@ -101,15 +101,25 @@ describe("Video darslar (/video & /video/[id])", () => {
 
   it("ensures every video lesson has valid lines, vocab, grammar notes, questions, and safe YouTube embeds", () => {
     const videoTracks = HOEREN_TRACKS.filter((t) => t.lines && t.lines.length > 0);
-    expect(videoTracks.length).toBeGreaterThanOrEqual(10);
+    expect(videoTracks.length).toBeGreaterThanOrEqual(20);
+
+    const trackIds = new Set<string>();
+    const questionIds = new Set<string>();
 
     for (const track of videoTracks) {
+      expect(trackIds.has(track.id)).toBe(false);
+      trackIds.add(track.id);
       expect(track.lines?.length ?? 0).toBeGreaterThanOrEqual(3);
-      expect(track.vocab.length).toBeGreaterThanOrEqual(2);
-      expect(track.questions.length).toBeGreaterThanOrEqual(3);
-      expect(track.grammarNotes?.length ?? 0).toBeGreaterThanOrEqual(2);
+      expect(track.vocab.length).toBeGreaterThanOrEqual(5);
+      expect(track.questions.length).toBeGreaterThanOrEqual(4);
+      expect(track.grammarNotes?.length ?? 0).toBeGreaterThanOrEqual(3);
       expect((track.pronunciationTipUz ?? "").length).toBeGreaterThan(15);
       expect(track.videos?.length ?? 0).toBeGreaterThanOrEqual(1);
+      for (const q of track.questions) {
+        expect(questionIds.has(q.id)).toBe(false);
+        questionIds.add(q.id);
+        expect(q.options).toContain(q.correct_answer);
+      }
       for (const v of track.videos ?? []) {
         expect(v.youtubeId).toMatch(/^[A-Za-z0-9_-]{6,20}$/);
         expect(v.course_url.startsWith("https://")).toBe(true);
