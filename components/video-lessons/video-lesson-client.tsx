@@ -56,23 +56,8 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
           </p>
         </div>
 
-        {track.video ? (
-          <div className="space-y-2">
-            <VideoEmbed video={track.video} />
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <p className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
-                {track.video.source_label_uz}
-              </p>
-              <a
-                href={track.video.course_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] font-extrabold text-[var(--lm-primary)] hover:underline"
-              >
-                {track.video.link_label_uz}
-              </a>
-            </div>
-          </div>
+        {track.videos && track.videos.length > 0 ? (
+          <VideoSection videos={track.videos} />
         ) : (
           <LummeoCard
             padding="sm"
@@ -136,6 +121,48 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
  * first and only mounts the actual iframe once the learner taps play, so
  * YouTube's player JS/cookies aren't fetched on every page view.
  */
+function VideoSection({ videos }: { videos: HoerenVideo[] }) {
+  const [index, setIndex] = useState(0);
+  const active = videos[index];
+
+  return (
+    <div className="space-y-2">
+      {videos.length > 1 && (
+        <div className="flex flex-wrap gap-1.5">
+          {videos.map((v, i) => (
+            <button
+              key={v.youtubeId}
+              type="button"
+              onClick={() => setIndex(i)}
+              className={`min-h-8 rounded-lg border px-2.5 text-[11px] font-extrabold transition ${
+                i === index
+                  ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                  : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]"
+              }`}
+            >
+              {i === 0 ? "Qisqa qism" : "To‘liq video"}
+            </button>
+          ))}
+        </div>
+      )}
+      <VideoEmbed video={active} />
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
+          {active.source_label_uz}
+        </p>
+        <a
+          href={active.course_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-extrabold text-[var(--lm-primary)] hover:underline"
+        >
+          {active.link_label_uz}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function VideoEmbed({ video }: { video: HoerenVideo }) {
   const [playing, setPlaying] = useState(false);
 

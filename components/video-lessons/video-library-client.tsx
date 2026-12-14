@@ -69,7 +69,7 @@ export function VideoLibraryClient() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <Badge tone="indigo">{track.level}</Badge>
-                    {track.video ? (
+                    {track.videos && track.videos.length > 0 ? (
                       <Badge tone="success">
                         <LummeoIcon name="play" className="size-3" />
                         VIDEO

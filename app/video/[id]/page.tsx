@@ -16,27 +16,26 @@ export default async function VideoLessonPage({
     notFound();
   }
 
-  const video = track.video;
-  const jsonLd = video
-    ? {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        name: video.title_de,
-        description: track.subtitle_uz,
-        thumbnailUrl: `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`,
-        embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
-        contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
-      }
-    : null;
+  const videos = track.videos ?? [];
+  const jsonLdList = videos.map((video) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title_de,
+    description: track.subtitle_uz,
+    thumbnailUrl: `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+  }));
 
   return (
     <>
-      {jsonLd ? (
+      {jsonLdList.map((jsonLd, i) => (
         <script
+          key={i}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
-      ) : null}
+      ))}
       <VideoLessonClient track={track} />
     </>
   );

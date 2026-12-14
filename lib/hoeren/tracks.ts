@@ -45,8 +45,8 @@ export type HoerenTrack = {
   questions: HoerenQuestion[];
   /** Sentence-by-sentence breakdown of transcript_de/transcript_uz, for the Video darslar line player. */
   lines?: HoerenLine[];
-  /** Real official video for this level, if one has been verified. */
-  video?: HoerenVideo;
+  /** Real official video(s) for this level, if one or more have been verified. */
+  videos?: HoerenVideo[];
 };
 
 export const HOEREN_LEVELS: readonly HoerenLevel[] = [
@@ -65,13 +65,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "1. Tanishuv va soat nechada uchrashish",
     subtitle_uz: "0 dan boshlovchilar uchun · Kundalik muloqot",
     duration_label: "0:35",
-    video: {
-      youtubeId: "4-eDoThe6qo",
-      title_de: "Deutsch lernen (A1): Ganzer Film auf Deutsch – „Nicos Weg“",
-      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
-      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
-      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
-    },
+    videos: [
+      {
+        youtubeId: "dC6ZGLzdaTs",
+        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 1: Hallo!",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "4-eDoThe6qo",
+        title_de: "Deutsch lernen (A1): Ganzer Film auf Deutsch – „Nicos Weg“",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
     transcript_de:
       "Hallo! Ich heiße Dilshod und komme aus Taschkent. Ich wohne jetzt in Berlin und lerne jeden Tag Deutsch. Morgen treffe ich meine Freundin Anna um halb zehn am Alexanderplatz. Danach trinken wir zusammen einen Kaffee.",
     transcript_uz:
@@ -138,13 +147,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "2. Shifokor qabulini ko‘chirish",
     subtitle_uz: "Boshlang‘ich muloqot · Sana va vaqt",
     duration_label: "0:45",
-    video: {
-      youtubeId: "Lg5P2w_Ro1c",
-      title_de: "Deutsch lernen (A2): Ganzer Film auf Deutsch – „Nicos Weg“",
-      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
-      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
-      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
-    },
+    videos: [
+      {
+        youtubeId: "ZPQepR4B8eo",
+        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 1: Lebenslinien",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "Lg5P2w_Ro1c",
+        title_de: "Deutsch lernen (A2): Ganzer Film auf Deutsch – „Nicos Weg“",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
     transcript_de:
       "Guten Tag, Praxis Doktor Weber. Hier spricht Jasur Karimov. Ich habe am Donnerstag um elf Uhr einen Termin bei Ihnen. Leider muss ich am Donnerstag arbeiten. Kann ich den Termin auf Freitagvormittag um neun Uhr verschieben? Vielen Dank!",
     transcript_uz:
@@ -222,13 +240,22 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "3. Vokzaldagi e’lon: Poyezd kechikishi",
     subtitle_uz: "O‘rta daraja · Rasmiy e’lonlarni tushunish",
     duration_label: "0:50",
-    video: {
-      youtubeId: "LkufozluseI",
-      title_de: "Deutsch lernen (B1): Ganzer Film auf Deutsch – „Nicos Weg“",
-      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
-      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
-      link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
-    },
+    videos: [
+      {
+        youtubeId: "o1zJ-BNQrU0",
+        title_de: "Deutsch lernen (B1) | Nicos Weg | Folge 1: Berufsberatung",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        youtubeId: "LkufozluseI",
+        title_de: "Deutsch lernen (B1): Ganzer Film auf Deutsch – „Nicos Weg“",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
     transcript_de:
       "Achtung am Gleis vier! Der ICE 572 nach Hamburg hat heute wegen Bauarbeiten etwa zwanzig Minuten Verspätung. Außerdem fährt der Zug heute ausnahmsweise nicht von Gleis vier, sondern von Gleis sieben ab. Fahrgäste nach Bremen müssen in Hannover umsteigen.",
     transcript_uz:
@@ -296,14 +323,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "4. Ish suhbati: Masofaviy ish va jamoa",
     subtitle_uz: "Yuqori o‘rta daraja · Professional muloqot",
     duration_label: "0:55",
-    video: {
-      youtubeId: "QdpAJcuYX18",
-      title_de: "Arbeit | Easy German 116",
-      source_label_uz:
-        "Manba: Easy German — rasmiy YouTube kanali (haqiqiy, sinxron tarjimasiz suhbat)",
-      course_url: "https://www.easygerman.org",
-      link_label_uz: "Kanal haqida (Easy German) →",
-    },
+    videos: [
+      {
+        youtubeId: "QdpAJcuYX18",
+        title_de: "Arbeit | Easy German 116",
+        source_label_uz:
+          "Manba: Easy German — rasmiy YouTube kanali (haqiqiy, sinxron tarjimasiz suhbat)",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Kanal haqida (Easy German) →",
+      },
+    ],
     transcript_de:
       "In unserem Unternehmen legen wir großen Wert auf Eigenverantwortung. Sie könnten zweimal pro Woche im Homeoffice arbeiten, sofern alle Projektfristen eingehalten werden. Allerdings erwarten wir an den übrigen Tagen Ihre persönliche Anwesenheit im Büro, weil uns der direkte Austausch im Team besonders wichtig ist.",
     transcript_uz:
