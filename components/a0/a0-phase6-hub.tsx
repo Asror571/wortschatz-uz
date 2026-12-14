@@ -32,6 +32,7 @@ import { playGermanAudio } from "@/components/search/word-detail-sheet";
 import { A0AlphabetStudio } from "@/components/a0/a0-alphabet-studio";
 import { A0GreetingsStudio } from "@/components/a0/a0-greetings-studio";
 import { A0GrammarStudio } from "@/components/a0/a0-grammar-studio";
+import { A0SyllabusStudio } from "@/components/a0/a0-syllabus-studio";
 
 interface A0Word {
   id: string;
@@ -201,12 +202,12 @@ const ARTICLE_META: Record<
   },
 };
 
-type HubTab = "lessons" | "alphabet" | "greetings" | "grammar";
+type HubTab = "syllabus" | "lessons" | "alphabet" | "greetings" | "grammar";
 type LessonStage = "cards" | "rule" | "quiz" | "match" | "typing" | "done";
 type TypingInputMode = "tiles" | "keyboard";
 
 export function A0Phase6Hub() {
-  const [hubTab, setHubTab] = useState<HubTab>("lessons");
+  const [hubTab, setHubTab] = useState<HubTab>("syllabus");
   const [deepUnitsOpen, setDeepUnitsOpen] = useState(false);
 
   const [progress, setProgress] = useState<A0ProgressStore>(() => ({
@@ -1449,13 +1450,13 @@ export function A0Phase6Hub() {
       <div className="mx-auto max-w-3xl space-y-5 pb-28">
         {/* Compact Header */}
         <div className="space-y-1.5">
-          <Badge tone="amber">A0 · 0 dan boshlash akademiyasi</Badge>
+          <Badge tone="amber">NEMIS TILI · CEFR A0 → A2</Badge>
           <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
-            Nemis tilini noldan boshlaymiz
+            Deutsch von Null bis A2 — 0 dan boshlash
           </h1>
           <p className="text-sm text-[var(--lm-ink-secondary)]">
-            {A0_SECTIONS.length} bo‘lim · {TOTAL_LESSONS} ta micro-dars ·
-            alifbo, salomlashuv, dialog va grammatika mashqlari
+            A0.1–A0.8 (8 asosiy modul · ~26 soat) hamda {TOTAL_LESSONS} ta
+            interaktiv micro-dars · oson va tizimli o‘rganish
           </p>
         </div>
 
@@ -1560,18 +1561,24 @@ export function A0Phase6Hub() {
           </div>
         </LummeoCard>
 
-        {/* 4-TAB PEDAGOGICAL STUDIO NAVIGATION */}
+        {/* 5-TAB PEDAGOGICAL STUDIO NAVIGATION */}
         <div
           role="tablist"
           aria-label="A0 bo‘limlari"
-          className="grid grid-cols-2 gap-2 rounded-[18px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 sm:grid-cols-4"
+          className="grid grid-cols-2 gap-2 rounded-[18px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 sm:grid-cols-5"
         >
           {(
             [
               {
+                id: "syllabus",
+                label: "Dastur A0.1–A0.8",
+                sub: "8 modul · 26 soat",
+                icon: "graduation" as LummeoIconName,
+              },
+              {
                 id: "lessons",
-                label: "Darsliklar",
-                sub: `${TOTAL_LESSONS} dars`,
+                label: "Kunlik darslar",
+                sub: `${TOTAL_LESSONS} micro-dars`,
                 icon: "map" as LummeoIconName,
               },
               {
@@ -1602,7 +1609,7 @@ export function A0Phase6Hub() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setHubTab(tab.id)}
-                className={`flex min-h-[50px] items-center gap-2 rounded-xl px-3 py-2 text-left transition-all cursor-pointer touch-manipulation ${
+                className={`flex min-h-[50px] items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-all cursor-pointer touch-manipulation ${
                   active
                     ? "bg-[var(--lm-primary)] text-white shadow-xs"
                     : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-surface-muted)] hover:text-[var(--lm-ink)]"
@@ -1627,6 +1634,24 @@ export function A0Phase6Hub() {
         </div>
 
         {/* TAB CONTENT */}
+        {hubTab === "syllabus" && (
+          <A0SyllabusStudio
+            onLaunchSection={(sectionId) => {
+              const targetSec = A0_SECTIONS.find((s) => s.id === sectionId);
+              if (targetSec) {
+                const nextInSec =
+                  targetSec.lessons.find((l) => !completedSet.has(l.id)) ??
+                  targetSec.lessons[0];
+                if (nextInSec) {
+                  openLesson(targetSec, nextInSec);
+                  return;
+                }
+              }
+              setExpandedSectionId(sectionId);
+              setHubTab("lessons");
+            }}
+          />
+        )}
         {hubTab === "alphabet" && <A0AlphabetStudio />}
         {hubTab === "greetings" && <A0GreetingsStudio />}
         {hubTab === "grammar" && <A0GrammarStudio />}

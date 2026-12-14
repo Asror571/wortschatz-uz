@@ -11,6 +11,13 @@ import {
   A0_SECTION_GRAMMAR_GUIDE,
   A0_SOUND_QUIZ_ITEMS,
 } from "@/lib/a0/pedagogy-studio-data";
+import {
+  A0_SYLLABUS_MODULES,
+  A1_MODULE_OVERVIEW,
+  A2_MODULE_OVERVIEW,
+  GRAMMAR_MAP_A0_TO_A2,
+  LESSON_FIVE_STAGE_BLUEPRINT,
+} from "@/lib/a0/syllabus-a0-a2";
 
 describe("A0 Pedagogy Studio & Expanded Curriculum", () => {
   it("keeps /ao redirect route mapped cleanly to /a0", async () => {
@@ -103,5 +110,42 @@ describe("A0 Pedagogy Studio & Expanded Curriculum", () => {
         expect(d.orderedTokens?.join(" ")).toBe(d.correctAnswer);
       }
     }
+  });
+
+  it("aligns A0.1–A0.8 syllabus modules, Im Kursraum, A1/A2 overview, and A0->A2 grammar map with PDF", () => {
+    expect(A0_SYLLABUS_MODULES.length).toBe(8);
+    expect(A0_SYLLABUS_MODULES.map((m) => m.code)).toEqual([
+      "A0.1",
+      "A0.2",
+      "A0.3",
+      "A0.4",
+      "A0.5",
+      "A0.6",
+      "A0.7",
+      "A0.8",
+    ]);
+
+    const sectionIds = new Set(a0Curriculum.sections.map((s) => s.id));
+    for (const mod of A0_SYLLABUS_MODULES) {
+      expect(mod.leksika.length).toBeGreaterThanOrEqual(4);
+      expect(mod.grammarRows.length).toBeGreaterThanOrEqual(2);
+      expect(mod.amaliyQuiz.length).toBeGreaterThanOrEqual(3);
+      expect(mod.canDoChecksUz.length).toBeGreaterThanOrEqual(3);
+      for (const sid of mod.linkedSectionIds) {
+        expect(sectionIds.has(sid), `Invalid linked section ${sid}`).toBe(true);
+      }
+      for (const q of mod.amaliyQuiz) {
+        expect(q.options).toContain(q.correctAnswer);
+      }
+    }
+
+    const kursraum = A0_SYLLABUS_MODULES.find((m) => m.code === "A0.4");
+    expect(kursraum?.leksika.some((w) => w.de.includes("Tafel"))).toBe(true);
+    expect(kursraum?.leksika.some((w) => w.de.includes("Wiederholen Sie"))).toBe(true);
+
+    expect(LESSON_FIVE_STAGE_BLUEPRINT.length).toBe(5);
+    expect(A1_MODULE_OVERVIEW.length).toBe(13);
+    expect(A2_MODULE_OVERVIEW.length).toBe(13);
+    expect(GRAMMAR_MAP_A0_TO_A2.length).toBe(7);
   });
 });
