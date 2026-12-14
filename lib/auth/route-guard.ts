@@ -28,10 +28,6 @@ const PUBLIC_PREFIX_ROUTES = [
   "/dev/",
   "/tests/verify/",
   "/_next/",
-  // Lets a visitor try the first guest lesson straight from the landing CTA,
-  // without a login wall. The learner client's own guest limit (lektion 1 only,
-  // see lib/learning/guest.ts) still applies past this point.
-  "/study",
 ];
 
 const STATIC_ASSET_RE =

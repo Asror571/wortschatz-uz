@@ -30,7 +30,7 @@
     "account": "Hisobim",
     "navigation": "Asosiy navigatsiya",
     "footer": "Oz-ozdan, muntazam o‘rganamiz.",
-    "guestNotice": "Mehmon sifatida birinchi darsni sinab ko‘ring. Progress shu qurilmada saqlanadi va kirganingizda hisobingizga birlashtiriladi.",
+    "guestNotice": "Darslarni davom ettirish va progressni saqlash uchun hisobingizga kiring.",
     "categoryViews": "Kategoriya ko‘rinishlari",
     "byLesson": "Darslar bo‘yicha",
     "byTopic": "Mavzu bo‘yicha",
@@ -45,9 +45,9 @@
     "emptyTitle": "Darslar hali ochilmagan",
     "emptyDetail": "Tekshirilgan so‘zlar tayyor bo‘lgach, shu yerda ko‘rinadi.",
     "unavailableTitle": "Hozir ulana olmadik",
-    "unavailableDetail": "Birozdan so‘ng yana urinib ko‘ring. Saqlangan mehmon progressingiz qurilmangizda qoladi.",
+    "unavailableDetail": "Birozdan so‘ng yana urinib ko‘ring. Saqlangan progressingiz qurilmangizda qoladi.",
     "retry": "Qayta urinish",
-    "mergePending": "Mehmon rejimidan qolgan {count} ta javobni hisobga birlashtirish",
+    "mergePending": "Saqlangan {count} ta javobni hisobga birlashtirish",
     "streak": "Muntazam o‘rganish: {count} kun",
     "skipContent": "Asosiy mazmunga o‘tish",
     "articles": "Artikllar",
@@ -112,21 +112,21 @@
     "speakNav": "Gaplash",
     "mockNav": "Mock imtihonlar",
     "emptyAccountDetail": "Hozir hisobingiz uchun o‘rganishga ochilgan so‘zlar yo‘q. Ichki sinov lug‘atlari alohida ruxsat talab qiladi. Kirgan bo‘lsangiz ham bu xabar chiqsa, administrator bilan bog‘laning. Ruxsat berilgach, qayta tekshiring.",
-    "emptyGuestDetail": "Mehmonlar uchun ochilgan lug‘at hozircha yo‘q. Hisobingizga kiring; ichki sinov lug‘atlari uchun alohida ruxsat kerak. Kirishning o‘zi barcha darslarni ochmaydi."
+    "emptyGuestDetail": "Darslar va lug‘atni ochish uchun hisobingizga kiring yoki ro‘yxatdan o‘ting."
   },
   "Auth": {
     "title": "O‘rganishni davom ettiring",
     "description": "Web va ilovada bir xil hisob bilan o‘rganing. O‘zingizga qulay usulda kiring.",
     "google": "Google orqali kirish",
     "telegram": "Telegram orqali kirish",
-    "guest": "Mehmon sifatida boshlash",
-    "guestDetail": "Mehmon rejimida ochiq to‘plamlar bilan mashq qiling. Progress shu qurilmada saqlanadi.",
-    "providersUnavailable": "Google va Telegram kirishi hali sozlanmoqda. Hozircha mehmon sifatida davom etishingiz mumkin.",
+    "guest": "Hisobga kirish",
+    "guestDetail": "Darslar va progressni saqlash uchun hisobingizga kiring.",
+    "providersUnavailable": "Google va Telegram kirishi hozircha vaqtincha cheklangan. Quyida email orqali kirishingiz mumkin.",
     "error": "Kirish yoki progressni birlashtirish amalga oshmadi. Yana urinib ko‘ring.",
     "accountTitle": "Hisobim",
     "signedIn": "Hisobingizga kirgansiz. O‘rganishni davom ettirishingiz mumkin.",
     "logout": "Hisobdan chiqish",
-    "merge": "Mehmon progressini birlashtirish",
+    "merge": "Saqlangan progressni birlashtirish",
     "completeTitle": "Xush kelibsiz!",
     "merging": "Saqlangan progressingizni tekshiryapmiz…",
     "mergeDone": "Progressingiz hisobingizga birlashtirildi. Davom etishga tayyorsiz.",
@@ -1306,7 +1306,7 @@
     "needWords": "Bu mashq uchun yetarli so‘z yo‘q.",
     "start": "Boshlash",
     "profileTitle": "Mening o‘rganishim",
-    "guest": "Mehmon",
+    "guest": "O‘quvchi",
     "seen": "O‘rganilgan",
     "mastered": "Puxta yodlangan",
     "streak": "{count} kunlik marom",
@@ -1403,7 +1403,7 @@
   "Profile": {
     "eyebrow": "Sizning bilimga to‘la sayohatingiz",
     "title": "Harakatlaringiz izsiz qolmaydi.",
-    "guestName": "Mehmon o‘quvchi",
+    "guestName": "O‘quvchi",
     "levelLabel": "{level} · Sayohatchi",
     "joined": "Qo‘shilgan: {date}",
     "statsLearned": "O‘rganilgan so‘z",
@@ -1476,6 +1476,6 @@
     "retry": "Qayta urinish",
     "loadError": "Profil ma’lumotlarini yuklab bo‘lmadi.",
     "cloudConnected": "Hisobingiz ulangan. Barcha natijalar bulutda saqlanadi.",
-    "guestNotice": "Mehmon rejimi. Natijalarni saqlash uchun hisobga kiring."
+    "guestNotice": "Natijalarni saqlash uchun hisobingizga kiring."
   }
 }

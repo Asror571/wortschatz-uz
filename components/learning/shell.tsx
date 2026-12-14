@@ -328,7 +328,7 @@ export function Shell({
   const isHydratingSession = status === "loading" && !catalog?.user;
   const userName =
     catalog?.user?.display_name ||
-    (isHydratingSession ? "Yuklanmoqda..." : "Mehmon");
+    (isHydratingSession ? "Yuklanmoqda..." : "O‘quvchi");
 
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
@@ -503,7 +503,7 @@ export function Shell({
                   <span className="max-w-[76px] truncate text-xs font-semibold">
                     {isHydratingSession
                       ? "..."
-                      : userName === "Mehmon"
+                      : userName === "O‘quvchi"
                         ? "Profil"
                         : userName.split(" ")[0]}
                   </span>

@@ -468,7 +468,7 @@ export function LandingPage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/study/session?start=1"
+                  href="/register"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#6A5CFF] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
                 >
                   Birinchi darsni hoziroq boshlash

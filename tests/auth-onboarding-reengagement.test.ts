@@ -258,4 +258,47 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
     );
     expect(vercelJson).toContain("/api/cron/telegram-reengagement");
   });
+
+  it("blocks all guest learning routes (/study, /tg) and removes SMS OTP from Login", () => {
+    expect(isPublicLearnerRoute("/study")).toBe(false);
+    expect(isPublicLearnerRoute("/study/session")).toBe(false);
+    expect(
+      resolveGuardedRedirect({
+        pathname: "/study/session",
+        isAuthenticated: false,
+        onboardingCompleted: false,
+      }),
+    ).toBe("/login?next=%2Fstudy%2Fsession");
+
+    const authSrc = readFileSync(
+      new URL("../components/learning/auth.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(authSrc).not.toContain("PhoneOtpAuth");
+
+    const landingSrc = readFileSync(
+      new URL("../components/landing/landing-page.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(landingSrc).not.toContain("/study/session");
+
+    const tgPageSrc = readFileSync(
+      new URL("../app/tg/page.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(tgPageSrc).toContain("client.auth.getUser()");
+    expect(tgPageSrc).toContain("TgAuthGate");
+
+    const shellSrc = readFileSync(
+      new URL("../components/learning/shell.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(shellSrc).not.toContain('"Mehmon"');
+
+    const profileHubSrc = readFileSync(
+      new URL("../components/engagement/profile-hub.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(profileHubSrc).not.toContain("Mehmon");
+  });
 });

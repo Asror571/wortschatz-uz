@@ -81,7 +81,6 @@ export function TelegramMiniAppProvider() {
     if (!isInsideTelegram) return;
 
     try {
-      markPanelEntered();
       tg.ready?.();
       tg.expand?.();
       tg.disableVerticalSwipes?.();
@@ -243,6 +242,7 @@ export function TelegramMiniAppProvider() {
         const targetAfterAuth = pendingStartRouteRef.current;
         pendingStartRouteRef.current = null;
         if (res.ok) {
+          markPanelEntered();
           const json = (await res.json().catch(() => ({}))) as {
             user?: { onboardingCompleted?: boolean };
           };
@@ -256,10 +256,11 @@ export function TelegramMiniAppProvider() {
           }
         } else {
           trackAnalyticsFailure("auth", "webapp_auth_failed");
+          window.dispatchEvent(new Event("lummeo:tma-auth-failed"));
         }
       } catch {
         trackAnalyticsFailure("auth", "webapp_auth_error");
-        // Silently allow guest browsing if auto-auth fails
+        window.dispatchEvent(new Event("lummeo:tma-auth-failed"));
       }
     })();
   }, [status, catalog?.user, refresh, router, pathname]);

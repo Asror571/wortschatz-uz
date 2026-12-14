@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { QuickMock } from "@/components/tests/quick-mock";
-import { buildObjectiveStationSets } from "@/lib/tests/mock-station-store";
+import { redirect } from "next/navigation";
 import { LandingPage } from "@/components/landing/landing-page";
 import { serializeJsonLd } from "@/lib/security/request";
 
@@ -30,11 +29,8 @@ export default async function WelcomeLandingPage({
 }: {
   searchParams: Promise<{ practice?: string }>;
 }) {
-  if ((await searchParams).practice === "lesen") {
-    const sets = buildObjectiveStationSets("lesen").filter(
-      (set) => set.id === "a1-lesen-core" || set.id === "b1-lesen-core",
-    );
-    return <QuickMock sets={sets} />;
+  if ((await searchParams).practice) {
+    redirect("/register?next=%2Fmock");
   }
 
   const jsonLd = {

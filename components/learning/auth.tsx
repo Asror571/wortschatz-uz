@@ -10,7 +10,6 @@ import { useOnboarding } from "@/lib/onboarding/store";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { Shell } from "./shell";
 import { EmailAuth } from "./email-auth";
-import { PhoneOtpAuth } from "./phone-otp-auth";
 import { AuthFrame, GoogleMark, TelegramMark } from "./auth-frame";
 import { Icon } from "@/components/design/icon";
 import { LummeoIcon } from "@/components/lummeo";
@@ -341,8 +340,6 @@ export function Login({
               <span className="h-px flex-1 bg-[#E7E5DF] dark:bg-white/10" />
             </div>
 
-            <PhoneOtpAuth />
-
             {email ? (
               <EmailAuth
                 defaultIntent={mode}
@@ -522,32 +519,33 @@ export function AuthComplete() {
         ) : null}
         {status === "ready" && !catalog?.user ? (
           <Link
-            className="mt-5 inline-flex items-center font-bold text-[#4338CA] underline"
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:bg-[#3730A3] transition-colors"
             href="/login"
           >
             {t("title")}
           </Link>
-        ) : null}
-        <Link
-          href={nextTarget}
-          onClick={() => {
-            try {
-              window.sessionStorage.removeItem(AUTH_NEXT_STORAGE_KEY);
-            } catch {
-              // ignore
-            }
-          }}
-          className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:bg-[#3730A3] transition-colors"
-        >
-          <span>
-            {nextTarget === "/onboarding"
-              ? "Boshlang‘ich sozlashga o‘tish"
-              : nextTarget !== "/"
-                ? "Tanlagan darsingizga qaytish"
-                : "Asosiy panelga o‘tish"}
-          </span>
-          <LummeoIcon name="arrowRight" className="size-4" />
-        </Link>
+        ) : (
+          <Link
+            href={nextTarget}
+            onClick={() => {
+              try {
+                window.sessionStorage.removeItem(AUTH_NEXT_STORAGE_KEY);
+              } catch {
+                // ignore
+              }
+            }}
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:bg-[#3730A3] transition-colors"
+          >
+            <span>
+              {nextTarget === "/onboarding"
+                ? "Boshlang‘ich sozlashga o‘tish"
+                : nextTarget !== "/"
+                  ? "Tanlagan darsingizga qaytish"
+                  : "Asosiy panelga o‘tish"}
+            </span>
+            <LummeoIcon name="arrowRight" className="size-4" />
+          </Link>
+        )}
         {events.length + articlePending > 0 && state === "deferred" ? (
           <p className="mt-3 text-sm text-[var(--muted)]">
             {t("remaining", { count: events.length + articlePending })}

@@ -30,7 +30,7 @@
     "account": "My account",
     "navigation": "Main navigation",
     "footer": "We learn little by little, regularly.",
-    "guestNotice": "Try the first lesson as a guest. Progress is saved on that device and linked to your account when you sign in.",
+    "guestNotice": "Sign in to continue lessons and save your progress.",
     "categoryViews": "Category Views",
     "byLesson": "By lessons",
     "byTopic": "By topic",
@@ -45,9 +45,9 @@
     "emptyTitle": "Lessons not yet open",
     "emptyDetail": "Checked words will appear here when ready.",
     "unavailableTitle": "Unable to connect now",
-    "unavailableDetail": "Please try again later. Your saved guest progress will remain on your device.",
+    "unavailableDetail": "Please try again later. Your saved progress will remain on your device.",
     "retry": "Retry",
-    "mergePending": "Merge remaining {count} responses from guest mode",
+    "mergePending": "Merge remaining {count} saved responses into your account",
     "streak": "Regular study: {count} day",
     "skipContent": "Skip to main content",
     "articles": "Articles",
@@ -112,21 +112,21 @@
     "speakNav": "Speak",
     "mockNav": "Mock Exams",
     "emptyAccountDetail": "No vocabulary is available to your account yet. Internal trial vocabulary needs separate access. Contact the administrator, then check again after access is granted.",
-    "emptyGuestDetail": "No guest vocabulary is available yet. Sign in to your account; internal trial vocabulary needs separate access. Signing in alone does not unlock every lesson."
+    "emptyGuestDetail": "Sign in or register to open lessons and vocabulary."
   },
   "Auth": {
     "title": "Continue learning",
     "description": "Learn with the same account on the web and the app. Sign in at your convenience.",
     "google": "Google",
     "telegram": "Telegram",
-    "guest": "Start as guest",
-    "guestDetail": "Practise with available public collections as a guest. Progress stays on this device.",
-    "providersUnavailable": "Google and Telegram are still being configured. You can continue as a guest for now.",
+    "guest": "Sign in",
+    "guestDetail": "Sign in to open lessons and save your progress.",
+    "providersUnavailable": "Google and Telegram sign-in are currently unavailable. Please use email sign-in below.",
     "error": "Failed to merge login or progress. Please try again.",
     "accountTitle": "My account",
     "signedIn": "You are logged in to your account. You can continue learning.",
     "logout": "Sign out",
-    "merge": "Merge guest progress",
+    "merge": "Sync saved progress",
     "completeTitle": "Welcome!",
     "merging": "Checking your saved progress…",
     "mergeDone": "Your progress has been merged into your account. You are ready to continue.",
@@ -1306,7 +1306,7 @@
     "needWords": "There are not enough words for this exercise.",
     "start": "Start",
     "profileTitle": "My study",
-    "guest": "Guest",
+    "guest": "Learner",
     "seen": "Learned",
     "mastered": "Mastered",
     "streak": "{count} daily rhythm",
@@ -1403,7 +1403,7 @@
   "Profile": {
     "eyebrow": "Your journey of knowledge",
     "title": "Your efforts leave a lasting mark.",
-    "guestName": "Guest learner",
+    "guestName": "Learner",
     "levelLabel": "{level} · Explorer",
     "joined": "Joined: {date}",
     "statsLearned": "Words learned",
@@ -1476,6 +1476,6 @@
     "retry": "Retry",
     "loadError": "Could not load profile.",
     "cloudConnected": "Account connected. Progress syncs to the cloud.",
-    "guestNotice": "Guest mode. Sign in to save your progress."
+    "guestNotice": "Sign in to save your progress."
   }
 }

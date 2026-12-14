@@ -38,7 +38,7 @@ export function ProfileHub() {
   );
   const [editNameInput, setEditNameInput] = useState("");
   const displayName =
-    customDisplayName ?? catalog?.user?.display_name ?? "Mehmon";
+    customDisplayName ?? catalog?.user?.display_name ?? "O‘quvchi";
   const [savingProfile, setSavingProfile] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [league, setLeague] = useState<LeagueTier>("Bronza");
@@ -133,7 +133,7 @@ export function ProfileHub() {
           />
         )}
 
-        {/* Guest prompt banner */}
+        {/* Account sign-in banner if session is not active */}
         {isGuest && (
           <LummeoCard
             padding="md"
@@ -144,16 +144,19 @@ export function ProfileHub() {
               <LumiMascot pose="wave" size={64} />
               <div>
                 <p className="font-display text-base font-bold text-[var(--lm-ink)]">
-                  Mehmon rejimidasiz
+                  Hisobingizga kiring
                 </p>
                 <p className="text-xs text-[var(--lm-ink-secondary)]">
-                  XP, seriya va saqlangan so‘zlaringizni barcha qurilmalarda
-                  saqlash uchun bepul hisob yarating.
+                  XP, seriya va saqlangan so‘zlaringizni saqlash uchun tizimga
+                  kiring yoki ro‘yxatdan o‘ting.
                 </p>
               </div>
             </div>
-            <Link href="/login">
-              <LummeoButton size="sm">Hisob yaratish</LummeoButton>
+            <Link
+              href="/login?next=%2Fprofile"
+              className="inline-flex min-h-11 items-center justify-center rounded-[14px] bg-[var(--lm-primary)] px-4 text-sm font-bold text-[var(--lm-on-primary)] shadow-[var(--lm-glow-primary)] hover:bg-[var(--lm-primary-hover)]"
+            >
+              Hisobga kirish
             </Link>
           </LummeoCard>
         )}
