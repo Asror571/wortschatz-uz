@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
+import { LumiMascot } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/a0/exercises";
 import {
   getDueReviewCards,
@@ -129,87 +130,87 @@ export function A0ReviewSession() {
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[600px] space-y-5 pb-12">
+      <div className="mx-auto max-w-[600px] space-y-5 pb-24">
         <div className="flex items-center justify-between">
           <Link
             href="/a0"
             aria-label="A0 xaritasiga qaytish"
-            className="flex size-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            className="flex size-11 items-center justify-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink)]"
           >
             <Icon name="close" className="size-5" />
           </Link>
-          <span className="text-sm font-extrabold text-[var(--text)]">
+          <span className="text-sm font-extrabold text-[var(--lm-ink)]">
             Kunlik Takrorlash (FSRS)
           </span>
-          <span className="text-xs font-bold text-[var(--muted)]">
+          <span className="text-xs font-bold text-[var(--lm-ink-muted)]">
             {cards.length > 0
               ? `${Math.min(idx + 1, cards.length)}/${cards.length}`
               : "0/0"}
           </span>
         </div>
 
-        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+        <section className="rounded-3xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-6 shadow-sm">
           {!hydrated ? (
-            <div className="h-48 animate-pulse rounded-2xl bg-[var(--soft)]" />
+            <div className="h-48 animate-pulse rounded-2xl bg-[var(--lm-surface-muted)]" />
           ) : cards.length === 0 ? (
-            <div className="space-y-4 py-6 text-center">
-              <div className="mx-auto flex size-16 items-center justify-center rounded-3xl bg-[#F3F2FF] text-3xl">
-                ✨
-              </div>
-              <h1 className="text-xl font-black text-[var(--text)]">
+            <div className="flex flex-col items-center space-y-4 py-6 text-center">
+              <LumiMascot pose="wave" size={96} />
+              <h1 className="text-xl font-black text-[var(--lm-ink)]">
                 Bugungi takrorlash tayyor!
               </h1>
-              <p className="text-sm text-[var(--muted)]">
-                Hozircha navbatda so‘z yo‘q. Yangi darsni tugatsangiz, o‘rgangan
+              <p className="text-sm text-[var(--lm-ink-secondary)]">
+                Hozircha navbatda so‘z yo‘q. Chuqurlashtirilgan A0 darsini tugatsangiz, o‘rgangan
                 so‘zlaringiz avtomatik shu yerga tushadi.
               </p>
               <Link
                 href="/a0"
-                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-6 text-sm font-extrabold text-white hover:bg-[var(--lm-primary-hover)]"
               >
                 A0 darslariga o‘tish →
               </Link>
             </div>
           ) : completed ? (
-            <div className="space-y-4 py-6 text-center">
-              <div className="mx-auto flex size-16 items-center justify-center rounded-3xl bg-emerald-100 text-3xl">
-                🎉
-              </div>
-              <h1 className="text-2xl font-black text-[var(--text)]">
+            <div className="flex flex-col items-center space-y-4 py-6 text-center">
+              <LumiMascot pose="trophy" size={104} />
+              <h1 className="text-2xl font-black text-[var(--lm-ink)]">
                 Takrorlash yakunlandi!
               </h1>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-[var(--lm-ink-secondary)]">
                 {cards.length} ta so‘z ko‘rib chiqildi · +15 XP qo‘shildi.
               </p>
               <Link
                 href="/a0"
-                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-sm font-extrabold text-white"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-6 text-sm font-extrabold text-white hover:bg-[var(--lm-primary-hover)]"
               >
                 Davom etish →
               </Link>
             </div>
           ) : (
             <div className="space-y-6 text-center">
-              <div className="flex justify-center">
+              <div className="flex justify-center gap-2">
                 <button
                   type="button"
-                  onClick={() => playGermanAudio(cards[idx].german)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[#F3F2FF] px-5 text-sm font-extrabold text-[#4338CA]"
+                  onClick={() => playGermanAudio(cards[idx].german, "normal")}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--lm-primary-soft)] px-5 text-sm font-extrabold text-[var(--lm-primary)] cursor-pointer"
                 >
                   <Icon name="sound" className="size-5" />
-                  Tinglash
+                  Tinglash (1x)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => playGermanAudio(cards[idx].german, "slow")}
+                  className="inline-flex min-h-12 items-center rounded-2xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] px-4 text-xs font-extrabold text-[var(--lm-ink)] cursor-pointer"
+                >
+                  0.75x
                 </button>
               </div>
 
               <div className="py-4">
-                {cards[idx].emoji && (
-                  <p className="mb-2 text-5xl">{cards[idx].emoji}</p>
-                )}
-                <p className="text-3xl font-black text-[var(--text)]">
+                <p className="text-3xl font-black text-[var(--lm-ink)]">
                   {cards[idx].german}
                 </p>
                 {revealed && (
-                  <p className="mt-3 text-xl font-bold text-[#4338CA]">
+                  <p className="mt-3 text-xl font-bold text-[var(--lm-primary)]">
                     {cards[idx].uzbek}
                   </p>
                 )}

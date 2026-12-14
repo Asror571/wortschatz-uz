@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
+import { LumiMascot } from "@/components/lummeo";
 import {
   A0ExerciseCard,
   playGermanAudio,
@@ -206,29 +207,29 @@ export function A0LessonPlayer({
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[680px] space-y-5 pb-12">
+      <div className="mx-auto max-w-[680px] space-y-5 pb-24">
         {/* Top bar */}
         <div className="flex items-center gap-3">
           <Link
             href="/a0"
             aria-label="A0 xaritasiga qaytish"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink)]"
           >
             <Icon name="close" className="size-5" />
           </Link>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--soft)]">
+          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--lm-surface-muted)]">
             <div
-              className="h-full rounded-full bg-[#4338CA] transition-all duration-200"
+              className="h-full rounded-full bg-[var(--lm-primary)] transition-all duration-200"
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <span className="text-xs font-extrabold text-[var(--muted)]">
+          <span className="text-xs font-extrabold text-[var(--lm-ink-muted)]">
             {progressPct}%
           </span>
         </div>
 
         {/* Main Card */}
-        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-7">
+        <section className="rounded-3xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-sm sm:p-7">
           {stage === "intro" && (
             <div className="space-y-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F2FF] px-3 py-1 text-xs font-extrabold text-[#4338CA]">
@@ -346,19 +347,19 @@ export function A0LessonPlayer({
 
           {stage === "explain" && (
             <div className="space-y-5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#4338CA]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
                 2-qadam · Qisqa qoida
               </p>
-              <h2 className="text-xl font-black text-[var(--text)]">
+              <h2 className="text-xl font-black text-[var(--lm-ink)]">
                 Eng muhim tushuntirish
               </h2>
-              <div className="rounded-2xl border border-[#4338CA]/20 bg-[#F3F2FF] p-5 text-base leading-relaxed text-[#17153B]">
+              <div className="rounded-2xl border border-[var(--lm-primary)]/25 bg-[var(--lm-primary-soft)] p-5 text-base leading-relaxed text-[var(--lm-ink)]">
                 {lesson.explanationUz}
               </div>
               <button
                 type="button"
                 onClick={startExercises}
-                className="min-h-[54px] w-full rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white shadow-sm hover:bg-[#2A2490]"
+                className="min-h-[54px] w-full rounded-2xl bg-[var(--lm-primary)] px-6 text-base font-extrabold text-white shadow-sm hover:bg-[var(--lm-primary-hover)] cursor-pointer"
               >
                 Mashqlarni boshlash ({totalExercises} ta) →
               </button>
@@ -367,7 +368,7 @@ export function A0LessonPlayer({
 
           {stage === "exercises" && lesson.exercises[exIndex] && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs font-extrabold text-[var(--muted)]">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[var(--lm-ink-muted)]">
                 <span>
                   Mashq {exIndex + 1} / {totalExercises}
                 </span>
@@ -383,56 +384,56 @@ export function A0LessonPlayer({
           )}
 
           {stage === "summary" && (
-            <div className="space-y-5 text-center">
-              <div className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-emerald-100 text-4xl">
-                🎉
-              </div>
-              <h2 className="text-2xl font-black text-[var(--text)]">
+            <div className="flex flex-col items-center space-y-5 text-center">
+              <LumiMascot pose="trophy" size={104} />
+              <h2 className="text-2xl font-black text-[var(--lm-ink)]">
                 Dars yakunlandi!
               </h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-[var(--lm-ink-secondary)]">
                 Yangi so‘zlar avtomatik ravishda kunlik{" "}
                 <strong>Takrorlash</strong> navbatiga qo‘shildi.
               </p>
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-2xl bg-[var(--soft)] p-3">
-                  <p className="text-xl font-black text-[#4338CA]">
+              <div className="grid w-full grid-cols-3 gap-3">
+                <div className="rounded-2xl bg-[var(--lm-surface-muted)] p-3">
+                  <p className="text-xl font-black text-[var(--lm-primary)]">
                     +{lesson.xpReward} XP
                   </p>
-                  <p className="text-xs text-[var(--muted)]">Tajriba</p>
+                  <p className="text-xs text-[var(--lm-ink-muted)]">Tajriba</p>
                 </div>
-                <div className="rounded-2xl bg-[var(--soft)] p-3">
-                  <p className="text-xl font-black text-emerald-700">
+                <div className="rounded-2xl bg-[var(--lm-surface-muted)] p-3">
+                  <p className="text-xl font-black text-[var(--lm-success)]">
                     {Math.round(
                       (correctCount / Math.max(1, totalExercises)) * 100,
                     )}
                     %
                   </p>
-                  <p className="text-xs text-[var(--muted)]">Aniqlik</p>
+                  <p className="text-xs text-[var(--lm-ink-muted)]">Aniqlik</p>
                 </div>
-                <div className="rounded-2xl bg-[var(--soft)] p-3">
-                  <p className="text-xl font-black text-[var(--text)]">
+                <div className="rounded-2xl bg-[var(--lm-surface-muted)] p-3">
+                  <p className="text-xl font-black text-[var(--lm-ink)]">
                     {lesson.items.length} ta
                   </p>
-                  <p className="text-xs text-[var(--muted)]">Takrorlashga</p>
+                  <p className="text-xs text-[var(--lm-ink-muted)]">
+                    Takrorlashga
+                  </p>
                 </div>
               </div>
               {unknownCount > 0 && (
-                <p className="text-xs text-[var(--muted)]">
+                <p className="text-xs text-[var(--lm-ink-muted)]">
                   {unknownCount} ta savolda &ldquo;Bilmayman&rdquo; bosildi — bu
                   so‘zlar tez orada qayta ko‘rsatiladi.
                 </p>
               )}
-              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
+              <div className="flex w-full flex-col gap-2.5 pt-2 sm:flex-row">
                 <Link
                   href="/a0"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--text)] sm:w-44"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-5 text-sm font-bold text-[var(--lm-ink)] sm:w-44"
                 >
                   A0 xaritasi
                 </Link>
                 <Link
                   href={nextHref}
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-6 text-base font-extrabold text-white hover:bg-[var(--lm-primary-hover)]"
                 >
                   {nextTitle}
                 </Link>

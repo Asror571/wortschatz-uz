@@ -22,7 +22,8 @@
               "translationUz": "olmalar",
               "pronunciationUz": "‘ep-fel’ — ‘ä’ yumshoq ‘e’ kabi",
               "exampleDe": "Die Äpfel sind süß.",
-              "exampleUz": "Olmalar shirin."
+              "exampleUz": "Olmalar shirin.",
+              "isPlural": true
             },
             {
               "id": "a0-s01-alifbo-l1-w2",
@@ -243,7 +244,8 @@
               "translationUz": "uylar",
               "pronunciationUz": "‘hoy-zer’ — ‘äu’ ham ‘oy’",
               "exampleDe": "Die Häuser sind hoch.",
-              "exampleUz": "Uylar baland."
+              "exampleUz": "Uylar baland.",
+              "isPlural": true
             },
             {
               "id": "a0-s01-alifbo-l5-w3",
@@ -357,7 +359,7 @@
               "lemma": "Auf Wiedersehen",
               "article": null,
               "translationUz": "ko‘rishguncha (rasmiy)",
-              "pronunciationUz": "‘auf vi-der-ze-en’",
+              "pronunciationUz": "‘auf vi-der-ze-en’ — ‘ie’ = cho‘ziq ‘i:’; ‘w’ = aniq ‘v’",
               "exampleDe": "Auf Wiedersehen, Herr Müller!",
               "exampleUz": "Ko‘rishguncha, Myuller janoblari!"
             },
@@ -366,7 +368,7 @@
               "lemma": "Bis bald",
               "article": null,
               "translationUz": "tez orada ko‘rishguncha",
-              "pronunciationUz": "‘bis bald’",
+              "pronunciationUz": "‘bis bald’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Bis bald, mein Freund!",
               "exampleUz": "Tez orada ko‘rishguncha, do‘stim!"
             },
@@ -428,7 +430,7 @@
               "lemma": "Entschuldigung",
               "article": "die",
               "translationUz": "kechirasiz",
-              "pronunciationUz": "‘ent-shul-di-gung’",
+              "pronunciationUz": "‘ent-shul-di-gung’ — ‘sch’ = ‘sh’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Entschuldigung, wo ist das Zentrum?",
               "exampleUz": "Kechirasiz, markaz qayerda?"
             },
@@ -454,7 +456,7 @@
               "lemma": "Wie geht es dir?",
               "article": null,
               "translationUz": "ishlaring qalay?",
-              "pronunciationUz": "‘vi get es dir’",
+              "pronunciationUz": "‘vi get es dir’ — ‘ie’ = cho‘ziq ‘i:’; ‘w’ = aniq ‘v’",
               "exampleDe": "Hallo! Wie geht es dir?",
               "exampleUz": "Salom! Ishlaring qalay?"
             },
@@ -472,7 +474,7 @@
               "lemma": "Sehr gut",
               "article": null,
               "translationUz": "juda yaxshi",
-              "pronunciationUz": "‘zer gut’",
+              "pronunciationUz": "‘zer gut’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Es geht mir sehr gut!",
               "exampleUz": "Men juda yaxshiman!"
             },
@@ -481,7 +483,7 @@
               "lemma": "Es geht",
               "article": null,
               "translationUz": "yomon emas, bo‘ladi",
-              "pronunciationUz": "‘es get’",
+              "pronunciationUz": "‘es get’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Danke, es geht.",
               "exampleUz": "Rahmat, yomon emas."
             },
@@ -490,7 +492,7 @@
               "lemma": "Und dir?",
               "article": null,
               "translationUz": "o‘zing-chi?",
-              "pronunciationUz": "‘und dir’",
+              "pronunciationUz": "‘und dir’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Mir geht es gut. Und dir?",
               "exampleUz": "Men yaxshiman. O‘zing-chi?"
             }
@@ -516,7 +518,7 @@
               "lemma": "Nein",
               "article": null,
               "translationUz": "yo‘q",
-              "pronunciationUz": "‘nayn’",
+              "pronunciationUz": "‘nayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Nein, danke.",
               "exampleUz": "Yo‘q, rahmat."
             },
@@ -525,7 +527,7 @@
               "lemma": "Vielleicht",
               "article": null,
               "translationUz": "balki",
-              "pronunciationUz": "‘fi-layxt’",
+              "pronunciationUz": "‘fi-layxt’ — ‘ei’ = ‘ay’; ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Vielleicht komme ich morgen.",
               "exampleUz": "Balki ertaga kelarman."
             },
@@ -543,7 +545,7 @@
               "lemma": "Willkommen",
               "article": null,
               "translationUz": "xush kelibsiz",
-              "pronunciationUz": "‘vil-ko-men’",
+              "pronunciationUz": "‘vil-ko-men’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Herzlich willkommen!",
               "exampleUz": "Xush kelibsiz!"
             }
@@ -579,7 +581,7 @@
               "lemma": "Vorname",
               "article": "der",
               "translationUz": "ism (shaxsiy)",
-              "pronunciationUz": "‘for-na-me’",
+              "pronunciationUz": "‘for-na-me’ — ‘v’ = ‘f’",
               "exampleDe": "Wie ist Ihr Vorname?",
               "exampleUz": "Ismingiz nima?"
             },
@@ -588,7 +590,7 @@
               "lemma": "Nachname",
               "article": "der",
               "translationUz": "familiya",
-              "pronunciationUz": "‘nax-na-me’",
+              "pronunciationUz": "‘nax-na-me’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Mein Nachname ist Karimov.",
               "exampleUz": "Familiyam Karimov."
             },
@@ -597,7 +599,7 @@
               "lemma": "heißen",
               "article": null,
               "translationUz": "ismi bo‘lmoq",
-              "pronunciationUz": "‘hay-sen’",
+              "pronunciationUz": "‘hay-sen’ — ‘ei’ = ‘ay’; ‘ß’ = jarangsiz ‘ss’",
               "exampleDe": "Ich heiße Malika.",
               "exampleUz": "Mening ismim Malika."
             },
@@ -606,7 +608,7 @@
               "lemma": "sein",
               "article": null,
               "translationUz": "bo‘lmoq",
-              "pronunciationUz": "‘zayn’",
+              "pronunciationUz": "‘zayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich bin Student.",
               "exampleUz": "Men talabaman."
             }
@@ -623,7 +625,7 @@
               "lemma": "Land",
               "article": "das",
               "translationUz": "mamlakat",
-              "pronunciationUz": "‘land’",
+              "pronunciationUz": "‘land’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Usbekistan ist mein Land.",
               "exampleUz": "O‘zbekiston mening vatanim."
             },
@@ -641,7 +643,7 @@
               "lemma": "Deutschland",
               "article": null,
               "translationUz": "Germaniya",
-              "pronunciationUz": "‘doych-land’",
+              "pronunciationUz": "‘doych-land’ — ‘eu/äu’ = ‘oy’; ‘sch’ = ‘sh’",
               "exampleDe": "Ich möchte nach Deutschland reisen.",
               "exampleUz": "Germaniyaga sayohat qilmoqchiman."
             },
@@ -659,7 +661,7 @@
               "lemma": "wohnen",
               "article": null,
               "translationUz": "yashamoq",
-              "pronunciationUz": "‘vo-nen’",
+              "pronunciationUz": "‘vo-nen’ — ‘w’ = aniq ‘v’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Ich wohne in Taschkent.",
               "exampleUz": "Men Toshkentda yashayman."
             }
@@ -676,7 +678,7 @@
               "lemma": "Sprache",
               "article": "die",
               "translationUz": "til",
-              "pronunciationUz": "‘shpra-xe’",
+              "pronunciationUz": "‘shpra-xe’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Welche Sprache sprichst du?",
               "exampleUz": "Qaysi tilda gapirasan?"
             },
@@ -685,7 +687,7 @@
               "lemma": "sprechen",
               "article": null,
               "translationUz": "gapirmoq",
-              "pronunciationUz": "‘shpre-xen’",
+              "pronunciationUz": "‘shpre-xen’ — yumshoq ‘ch’ (ih); boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Ich spreche Usbekisch und Deutsch.",
               "exampleUz": "Men o‘zbek va nemis tillarida gapiraman."
             },
@@ -703,7 +705,7 @@
               "lemma": "verstehen",
               "article": null,
               "translationUz": "tushunmoq",
-              "pronunciationUz": "‘fer-shte-en’",
+              "pronunciationUz": "‘fer-shte-en’ — ‘v’ = ‘f’",
               "exampleDe": "Ich verstehe das gut.",
               "exampleUz": "Men buni yaxshi tushunaman."
             },
@@ -738,7 +740,7 @@
               "lemma": "Jahr",
               "article": "das",
               "translationUz": "yil",
-              "pronunciationUz": "‘yar’",
+              "pronunciationUz": "‘yar’ — ‘j’ = ‘y’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Ich bin zwanzig Jahre alt.",
               "exampleUz": "Men yigirma yoshdaman."
             },
@@ -782,7 +784,7 @@
               "lemma": "Student",
               "article": "der",
               "translationUz": "talaba",
-              "pronunciationUz": "‘shtu-dent’",
+              "pronunciationUz": "‘shtu-dent’ — boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Er ist Student.",
               "exampleUz": "U talaba."
             },
@@ -791,7 +793,7 @@
               "lemma": "Lehrer",
               "article": "der",
               "translationUz": "o‘qituvchi",
-              "pronunciationUz": "‘le-rer’",
+              "pronunciationUz": "‘le-rer’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Unser Lehrer hilft uns.",
               "exampleUz": "O‘qituvchimiz bizga yordam beradi."
             },
@@ -800,7 +802,7 @@
               "lemma": "Arbeit",
               "article": "die",
               "translationUz": "ish",
-              "pronunciationUz": "‘ar-bayt’",
+              "pronunciationUz": "‘ar-bayt’ — ‘ei’ = ‘ay’",
               "exampleDe": "Die Arbeit ist interessant.",
               "exampleUz": "Ish qiziqarli."
             },
@@ -809,7 +811,7 @@
               "lemma": "arbeiten",
               "article": null,
               "translationUz": "ishlamoq",
-              "pronunciationUz": "‘ar-bay-ten’",
+              "pronunciationUz": "‘ar-bay-ten’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich arbeite als Programmierer.",
               "exampleUz": "Men dasturchi bo‘lib ishlayman."
             },
@@ -854,7 +856,7 @@
               "lemma": "eins",
               "article": null,
               "translationUz": "bir (1)",
-              "pronunciationUz": "‘ayns’",
+              "pronunciationUz": "‘ayns’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich habe eins.",
               "exampleUz": "Menda bitta bor."
             },
@@ -863,7 +865,7 @@
               "lemma": "zwei",
               "article": null,
               "translationUz": "ikki (2)",
-              "pronunciationUz": "‘tsvay’",
+              "pronunciationUz": "‘tsvay’ — ‘ei’ = ‘ay’; ‘z’ = ‘ts’",
               "exampleDe": "Zwei Tassen Tee, bitte.",
               "exampleUz": "Iltimos, ikki chashka choy."
             },
@@ -872,7 +874,7 @@
               "lemma": "drei",
               "article": null,
               "translationUz": "uch (3)",
-              "pronunciationUz": "‘dray’",
+              "pronunciationUz": "‘dray’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich lerne drei Wörter.",
               "exampleUz": "Men uchta so‘z o‘rganyapman."
             },
@@ -881,7 +883,7 @@
               "lemma": "vier",
               "article": null,
               "translationUz": "to‘rt (4)",
-              "pronunciationUz": "‘fir’",
+              "pronunciationUz": "‘fir’ — ‘ie’ = cho‘ziq ‘i:’; ‘v’ = ‘f’",
               "exampleDe": "Vier Personen am Tisch.",
               "exampleUz": "Stolda to‘rt kishi."
             }
@@ -898,7 +900,7 @@
               "lemma": "fünf",
               "article": null,
               "translationUz": "besh (5)",
-              "pronunciationUz": "‘fyunf’",
+              "pronunciationUz": "‘fyunf’ — ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Fünf Minuten Pause.",
               "exampleUz": "Besh daqiqa tanaffus."
             },
@@ -907,7 +909,7 @@
               "lemma": "sechs",
               "article": null,
               "translationUz": "olti (6)",
-              "pronunciationUz": "‘zeks’",
+              "pronunciationUz": "‘zeks’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Um sechs Uhr morgens.",
               "exampleUz": "Ertalab soat oltida."
             },
@@ -916,7 +918,7 @@
               "lemma": "sieben",
               "article": null,
               "translationUz": "yetti (7)",
-              "pronunciationUz": "‘zi-ben’",
+              "pronunciationUz": "‘zi-ben’ — ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Sieben Tage in der Woche.",
               "exampleUz": "Haftada yetti kun."
             },
@@ -925,7 +927,7 @@
               "lemma": "acht",
               "article": null,
               "translationUz": "sakkiz (8)",
-              "pronunciationUz": "‘axt’",
+              "pronunciationUz": "‘axt’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Der Kurs beginnt um acht.",
               "exampleUz": "Kurs sakkizda boshlanadi."
             },
@@ -934,7 +936,7 @@
               "lemma": "neun",
               "article": null,
               "translationUz": "to‘qqiz (9)",
-              "pronunciationUz": "‘noyn’",
+              "pronunciationUz": "‘noyn’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Ich habe neun Bücher.",
               "exampleUz": "Menda to‘qqizta kitob bor."
             }
@@ -951,7 +953,7 @@
               "lemma": "zehn",
               "article": null,
               "translationUz": "o‘n (10)",
-              "pronunciationUz": "‘tsen’",
+              "pronunciationUz": "‘tsen’ — ‘z’ = ‘ts’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Zehn Minuten pro Tag.",
               "exampleUz": "Kuniga o‘n daqiqa."
             },
@@ -969,7 +971,7 @@
               "lemma": "zwölf",
               "article": null,
               "translationUz": "o‘n ikki (12)",
-              "pronunciationUz": "‘tsvo‘lf’",
+              "pronunciationUz": "‘tsvo‘lf’ — ‘z’ = ‘ts’; ‘w’ = aniq ‘v’",
               "exampleDe": "Zwölf Monate im Jahr.",
               "exampleUz": "Yilda o‘n ikki oy."
             },
@@ -978,7 +980,7 @@
               "lemma": "dreizehn",
               "article": null,
               "translationUz": "o‘n uch (13)",
-              "pronunciationUz": "‘dray-tsen’",
+              "pronunciationUz": "‘dray-tsen’ — ‘ei’ = ‘ay’; ‘z’ = ‘ts’",
               "exampleDe": "Nummer dreizehn.",
               "exampleUz": "O‘n uchinchi raqam."
             },
@@ -987,7 +989,7 @@
               "lemma": "vierzehn",
               "article": null,
               "translationUz": "o‘n to‘rt (14)",
-              "pronunciationUz": "‘fir-tsen’",
+              "pronunciationUz": "‘fir-tsen’ — ‘ie’ = cho‘ziq ‘i:’; ‘z’ = ‘ts’",
               "exampleDe": "Vierzehn Tage Urlaub.",
               "exampleUz": "O‘n to‘rt kun ta’til."
             }
@@ -1004,7 +1006,7 @@
               "lemma": "fünfzehn",
               "article": null,
               "translationUz": "o‘n besh (15)",
-              "pronunciationUz": "‘fyunf-tsen’",
+              "pronunciationUz": "‘fyunf-tsen’ — ‘z’ = ‘ts’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Fünfzehn Euro, bitte.",
               "exampleUz": "O‘n besh yevro, iltimos."
             },
@@ -1013,7 +1015,7 @@
               "lemma": "sechzehn",
               "article": null,
               "translationUz": "o‘n olti (16)",
-              "pronunciationUz": "‘zex-tsen’ (‘s’ tushadi)",
+              "pronunciationUz": "‘zex-tsen’ (‘s’ tushadi) — yumshoq ‘ch’ (ih); ‘z’ = ‘ts’",
               "exampleDe": "Er ist sechzehn Jahre alt.",
               "exampleUz": "U o‘n olti yoshda."
             },
@@ -1022,7 +1024,7 @@
               "lemma": "siebzehn",
               "article": null,
               "translationUz": "o‘n yetti (17)",
-              "pronunciationUz": "‘zib-tsen’ (‘en’ tushadi)",
+              "pronunciationUz": "‘zib-tsen’ (‘en’ tushadi) — ‘ie’ = cho‘ziq ‘i:’; ‘z’ = ‘ts’",
               "exampleDe": "Siebzehn Seiten lesen.",
               "exampleUz": "O‘n yetti bet o‘qish."
             },
@@ -1031,7 +1033,7 @@
               "lemma": "achtzehn",
               "article": null,
               "translationUz": "o‘n sakkiz (18)",
-              "pronunciationUz": "‘axt-tsen’",
+              "pronunciationUz": "‘axt-tsen’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; ‘z’ = ‘ts’",
               "exampleDe": "Ab achtzehn Jahren.",
               "exampleUz": "O‘n sakkiz yoshdan."
             },
@@ -1040,7 +1042,7 @@
               "lemma": "neunzehn",
               "article": null,
               "translationUz": "o‘n to‘qqiz (19)",
-              "pronunciationUz": "‘noyn-tsen’",
+              "pronunciationUz": "‘noyn-tsen’ — ‘eu/äu’ = ‘oy’; ‘z’ = ‘ts’",
               "exampleDe": "Neunzehn Punkte.",
               "exampleUz": "O‘n to‘qqiz ball."
             }
@@ -1057,7 +1059,7 @@
               "lemma": "zwanzig",
               "article": null,
               "translationUz": "yigirma (20)",
-              "pronunciationUz": "‘tsvan-tsig’",
+              "pronunciationUz": "‘tsvan-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘z’ = ‘ts’",
               "exampleDe": "Zwanzig neue Wörter.",
               "exampleUz": "Yigirmata yangi so‘z."
             },
@@ -1066,7 +1068,7 @@
               "lemma": "Zahl",
               "article": "die",
               "translationUz": "son, raqam",
-              "pronunciationUz": "‘tsal’",
+              "pronunciationUz": "‘tsal’ — ‘z’ = ‘ts’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Welche Zahl ist das?",
               "exampleUz": "Bu qaysi raqam?"
             },
@@ -1084,7 +1086,7 @@
               "lemma": "zählen",
               "article": null,
               "translationUz": "sanamoq",
-              "pronunciationUz": "‘tse-len’",
+              "pronunciationUz": "‘tse-len’ — ‘z’ = ‘ts’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Ich kann bis zwanzig zählen.",
               "exampleUz": "Men yigirmagacha sanay olaman."
             },
@@ -1093,7 +1095,7 @@
               "lemma": "viel",
               "article": null,
               "translationUz": "ko‘p",
-              "pronunciationUz": "‘fil’",
+              "pronunciationUz": "‘fil’ — ‘ie’ = cho‘ziq ‘i:’; ‘v’ = ‘f’",
               "exampleDe": "Ich habe viel Zeit.",
               "exampleUz": "Menda ko‘p vaqt bor."
             }
@@ -1129,7 +1131,7 @@
               "lemma": "vierzig",
               "article": null,
               "translationUz": "qirq (40)",
-              "pronunciationUz": "‘fir-tsig’",
+              "pronunciationUz": "‘fir-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Vierzig Minuten Fahrt.",
               "exampleUz": "Qirq daqiqalik yo‘l."
             },
@@ -1138,7 +1140,7 @@
               "lemma": "fünfzig",
               "article": null,
               "translationUz": "ellik (50)",
-              "pronunciationUz": "‘fyunf-tsig’",
+              "pronunciationUz": "‘fyunf-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘z’ = ‘ts’",
               "exampleDe": "Fünfzig Prozent Rabatt.",
               "exampleUz": "Ellik foiz chegirma."
             },
@@ -1147,7 +1149,7 @@
               "lemma": "sechzig",
               "article": null,
               "translationUz": "oltmish (60)",
-              "pronunciationUz": "‘zex-tsig’",
+              "pronunciationUz": "‘zex-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; yumshoq ‘ch’ (ih)",
               "exampleDe": "Eine Stunde hat sechzig Minuten.",
               "exampleUz": "Bir soatda oltmish daqiqa bor."
             },
@@ -1156,7 +1158,7 @@
               "lemma": "siebzig",
               "article": null,
               "translationUz": "yetmish (70)",
-              "pronunciationUz": "‘zib-tsig’",
+              "pronunciationUz": "‘zib-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Mein Opa ist siebzig.",
               "exampleUz": "Bobom yetmish yoshda."
             }
@@ -1173,7 +1175,7 @@
               "lemma": "achtzig",
               "article": null,
               "translationUz": "sakson (80)",
-              "pronunciationUz": "‘axt-tsig’",
+              "pronunciationUz": "‘axt-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Achtzig Kilometer pro Stunde.",
               "exampleUz": "Soatiga sakson kilometr."
             },
@@ -1182,7 +1184,7 @@
               "lemma": "neunzig",
               "article": null,
               "translationUz": "to‘qson (90)",
-              "pronunciationUz": "‘noyn-tsig’",
+              "pronunciationUz": "‘noyn-tsix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘eu/äu’ = ‘oy’",
               "exampleDe": "Neunzig Prozent richtig!",
               "exampleUz": "To‘qson foiz to‘g‘ri!"
             },
@@ -1200,7 +1202,7 @@
               "lemma": "tausend",
               "article": null,
               "translationUz": "ming (1000)",
-              "pronunciationUz": "‘tau-zend’",
+              "pronunciationUz": "‘tau-zend’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Tausend Dank!",
               "exampleUz": "Ming bor rahmat!"
             },
@@ -1209,7 +1211,7 @@
               "lemma": "Prozent",
               "article": "das",
               "translationUz": "foiz (%)",
-              "pronunciationUz": "‘pro-tsent’",
+              "pronunciationUz": "‘pro-tsent’ — ‘z’ = ‘ts’",
               "exampleDe": "Hundert Prozent kostenlos.",
               "exampleUz": "Yuz foiz bepul."
             }
@@ -1226,7 +1228,7 @@
               "lemma": "einundzwanzig",
               "article": null,
               "translationUz": "yigirma bir (21)",
-              "pronunciationUz": "bir + va + yigirma",
+              "pronunciationUz": "bir + va + yigirma — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘ei’ = ‘ay’",
               "exampleDe": "Ich bin einundzwanzig.",
               "exampleUz": "Men yigirma bir yoshdaman."
             },
@@ -1235,7 +1237,7 @@
               "lemma": "fünfundzwanzig",
               "article": null,
               "translationUz": "yigirma besh (25)",
-              "pronunciationUz": "besh + va + yigirma",
+              "pronunciationUz": "besh + va + yigirma — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘z’ = ‘ts’",
               "exampleDe": "Das kostet fünfundzwanzig Euro.",
               "exampleUz": "Bu yigirma besh yevro turadi."
             },
@@ -1244,7 +1246,7 @@
               "lemma": "dreiunddreißig",
               "article": null,
               "translationUz": "o‘ttiz uch (33)",
-              "pronunciationUz": "uch + va + o‘ttiz",
+              "pronunciationUz": "uch + va + o‘ttiz — ‘ei’ = ‘ay’; ‘ß’ = jarangsiz ‘ss’",
               "exampleDe": "Seite dreiunddreißig.",
               "exampleUz": "O‘ttiz uchinchi sahifa."
             },
@@ -1253,7 +1255,7 @@
               "lemma": "fünfundvierzig",
               "article": null,
               "translationUz": "qirq besh (45)",
-              "pronunciationUz": "besh + va + qirq",
+              "pronunciationUz": "besh + va + qirq — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Die Stunde dauert fünfundvierzig Minuten.",
               "exampleUz": "Dars qirq besh daqiqa davom etadi."
             },
@@ -1262,7 +1264,7 @@
               "lemma": "neunundneunzig",
               "article": null,
               "translationUz": "to‘qson to‘qqiz (99)",
-              "pronunciationUz": "to‘qqiz + va + to‘qson",
+              "pronunciationUz": "to‘qqiz + va + to‘qson — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘eu/äu’ = ‘oy’",
               "exampleDe": "Neunundneunzig Cent.",
               "exampleUz": "To‘qson to‘qqiz sent."
             }
@@ -1279,7 +1281,7 @@
               "lemma": "Euro",
               "article": "der",
               "translationUz": "yevro",
-              "pronunciationUz": "‘oy-ro’",
+              "pronunciationUz": "‘oy-ro’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Das Buch kostet zehn Euro.",
               "exampleUz": "Kitob o‘n yevro turadi."
             },
@@ -1297,7 +1299,7 @@
               "lemma": "Preis",
               "article": "der",
               "translationUz": "narx",
-              "pronunciationUz": "‘prays’",
+              "pronunciationUz": "‘prays’ — ‘ei’ = ‘ay’",
               "exampleDe": "Der Preis ist gut.",
               "exampleUz": "Narxi yaxshi."
             },
@@ -1315,7 +1317,7 @@
               "lemma": "billig",
               "article": null,
               "translationUz": "arzon",
-              "pronunciationUz": "‘bi-lig’",
+              "pronunciationUz": "‘bi-lix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi",
               "exampleDe": "Das Ticket ist billig.",
               "exampleUz": "Chipta arzon."
             }
@@ -1341,7 +1343,7 @@
               "lemma": "zweite",
               "article": null,
               "translationUz": "ikkinchi",
-              "pronunciationUz": "‘tsvay-te’",
+              "pronunciationUz": "‘tsvay-te’ — ‘ei’ = ‘ay’; ‘z’ = ‘ts’",
               "exampleDe": "Das ist die zweite Lektion.",
               "exampleUz": "Bu ikkinchi dars."
             },
@@ -1359,7 +1361,7 @@
               "lemma": "teuer",
               "article": null,
               "translationUz": "qimmat",
-              "pronunciationUz": "‘toy-er’",
+              "pronunciationUz": "‘toy-er’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Das Handy ist teuer.",
               "exampleUz": "Telefon qimmat."
             },
@@ -1368,7 +1370,7 @@
               "lemma": "wenig",
               "article": null,
               "translationUz": "kam, oz",
-              "pronunciationUz": "‘ve-nig’",
+              "pronunciationUz": "‘ve-nix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; ‘w’ = aniq ‘v’",
               "exampleDe": "Ich habe wenig Geld dabei.",
               "exampleUz": "Yonimdagi pul oz."
             }
@@ -1404,7 +1406,7 @@
               "lemma": "Tag",
               "article": "der",
               "translationUz": "kun",
-              "pronunciationUz": "‘der tak’",
+              "pronunciationUz": "‘der tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Der Tag ist sonnig.",
               "exampleUz": "Kun quyoshli."
             },
@@ -1422,7 +1424,7 @@
               "lemma": "Stuhl",
               "article": "der",
               "translationUz": "stul",
-              "pronunciationUz": "‘der shtul’",
+              "pronunciationUz": "‘der shtul’ — boshida ‘sp/st’ = ‘shp/sht’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Der Stuhl ist bequem.",
               "exampleUz": "Stul qulay."
             },
@@ -1431,7 +1433,7 @@
               "lemma": "Hund",
               "article": "der",
               "translationUz": "it",
-              "pronunciationUz": "‘der hund’",
+              "pronunciationUz": "‘der hund’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Der Hund ist freundlich.",
               "exampleUz": "It do‘stona."
             }
@@ -1484,7 +1486,7 @@
               "lemma": "Katze",
               "article": "die",
               "translationUz": "mushuk",
-              "pronunciationUz": "‘di kat-se’",
+              "pronunciationUz": "‘di kat-se’ — ‘z’ = ‘ts’",
               "exampleDe": "Die Katze schläft.",
               "exampleUz": "Mushuk uxlayapti."
             }
@@ -1501,7 +1503,7 @@
               "lemma": "Kind",
               "article": "das",
               "translationUz": "bola",
-              "pronunciationUz": "‘das kind’",
+              "pronunciationUz": "‘das kind’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Das Kind lacht.",
               "exampleUz": "Bola kulyapti."
             },
@@ -1554,7 +1556,7 @@
               "lemma": "ein",
               "article": null,
               "translationUz": "bir (der / das uchun)",
-              "pronunciationUz": "‘ayn’",
+              "pronunciationUz": "‘ayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das ist ein Buch.",
               "exampleUz": "Bu bitta kitob."
             },
@@ -1563,7 +1565,7 @@
               "lemma": "eine",
               "article": null,
               "translationUz": "bir (die uchun)",
-              "pronunciationUz": "‘ay-ne’",
+              "pronunciationUz": "‘ay-ne’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das ist eine Tasche.",
               "exampleUz": "Bu bitta sumka."
             },
@@ -1572,7 +1574,7 @@
               "lemma": "kein",
               "article": null,
               "translationUz": "yo‘q, emas (der / das)",
-              "pronunciationUz": "‘kayn’",
+              "pronunciationUz": "‘kayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich habe kein Auto.",
               "exampleUz": "Mening mashinam yo‘q."
             },
@@ -1581,7 +1583,7 @@
               "lemma": "keine",
               "article": null,
               "translationUz": "yo‘q, emas (die / ko‘plik)",
-              "pronunciationUz": "‘kay-ne’",
+              "pronunciationUz": "‘kay-ne’ — ‘ei’ = ‘ay’",
               "exampleDe": "Ich habe keine Zeit.",
               "exampleUz": "Mening vaqtim yo‘q."
             },
@@ -1590,7 +1592,7 @@
               "lemma": "Tasche",
               "article": "die",
               "translationUz": "sumka",
-              "pronunciationUz": "‘di ta-she’",
+              "pronunciationUz": "‘di ta-she’ — ‘sch’ = ‘sh’",
               "exampleDe": "Eine kleine Tasche.",
               "exampleUz": "Kichkina sumka."
             }
@@ -1607,9 +1609,10 @@
               "lemma": "Bücher",
               "article": "die",
               "translationUz": "kitoblar",
-              "pronunciationUz": "‘di byu-xer’",
+              "pronunciationUz": "‘di byu-xer’ — yumshoq ‘ch’ (ih); ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Die Bücher sind interessant.",
-              "exampleUz": "Kitoblar qiziqarli."
+              "exampleUz": "Kitoblar qiziqarli.",
+              "isPlural": true
             },
             {
               "id": "a0-s06-artikllar-l5-w2",
@@ -1618,7 +1621,8 @@
               "translationUz": "bolalar",
               "pronunciationUz": "‘di kin-der’",
               "exampleDe": "Die Kinder spielen draußen.",
-              "exampleUz": "Bolalar tashqarida o‘ynayapti."
+              "exampleUz": "Bolalar tashqarida o‘ynayapti.",
+              "isPlural": true
             },
             {
               "id": "a0-s06-artikllar-l5-w3",
@@ -1627,25 +1631,28 @@
               "translationUz": "kunlar",
               "pronunciationUz": "‘di ta-ge’",
               "exampleDe": "Die Tage werden länger.",
-              "exampleUz": "Kunlar uzaymoqda."
+              "exampleUz": "Kunlar uzaymoqda.",
+              "isPlural": true
             },
             {
               "id": "a0-s06-artikllar-l5-w4",
               "lemma": "Freunde",
               "article": "die",
               "translationUz": "do‘stlar",
-              "pronunciationUz": "‘di froyn-de’",
+              "pronunciationUz": "‘di froyn-de’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Meine Freunde kommen heute.",
-              "exampleUz": "Bugun do‘stlarim keladi."
+              "exampleUz": "Bugun do‘stlarim keladi.",
+              "isPlural": true
             },
             {
               "id": "a0-s06-artikllar-l5-w5",
               "lemma": "Wörter",
               "article": "die",
               "translationUz": "so‘zlar",
-              "pronunciationUz": "‘di vo‘r-ter’",
+              "pronunciationUz": "‘di vo‘r-ter’ — ‘w’ = aniq ‘v’; ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich lerne neue Wörter.",
-              "exampleUz": "Men yangi so‘zlar o‘rganyapman."
+              "exampleUz": "Men yangi so‘zlar o‘rganyapman.",
+              "isPlural": true
             }
           ]
         }
@@ -1670,7 +1677,7 @@
               "lemma": "Familie",
               "article": "die",
               "translationUz": "oila",
-              "pronunciationUz": "‘fa-mi-li-ye’",
+              "pronunciationUz": "‘fa-mi-li-ye’ — ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Meine Familie ist groß.",
               "exampleUz": "Mening oilam katta."
             },
@@ -1688,7 +1695,7 @@
               "lemma": "Vater",
               "article": "der",
               "translationUz": "ota",
-              "pronunciationUz": "‘fa-ter’ (‘v’ = ‘f’)",
+              "pronunciationUz": "‘fa-ter’ (‘v’ = ‘f’) — ‘v’ = ‘f’",
               "exampleDe": "Mein Vater arbeitet im Büro.",
               "exampleUz": "Otam ofisda ishlaydi."
             },
@@ -1699,14 +1706,15 @@
               "translationUz": "ota-ona (ko‘plik)",
               "pronunciationUz": "‘el-tern’",
               "exampleDe": "Meine Eltern wohnen in Buchara.",
-              "exampleUz": "Ota-onam Buxoroda yashaydi."
+              "exampleUz": "Ota-onam Buxoroda yashaydi.",
+              "isPlural": true
             },
             {
               "id": "a0-s07-oila-l1-w5",
               "lemma": "Sohn",
               "article": "der",
               "translationUz": "o‘g‘il farzand",
-              "pronunciationUz": "‘zon’",
+              "pronunciationUz": "‘zon’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Ihr Sohn geht in die Schule.",
               "exampleUz": "Ularning o‘g‘li maktabga boradi."
             }
@@ -1723,7 +1731,7 @@
               "lemma": "Tochter",
               "article": "die",
               "translationUz": "qiz farzand",
-              "pronunciationUz": "‘tox-ter’",
+              "pronunciationUz": "‘tox-ter’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Unsere Tochter lernt Klavier.",
               "exampleUz": "Qizimiz pianino o‘rganyapti."
             },
@@ -1741,7 +1749,7 @@
               "lemma": "Schwester",
               "article": "die",
               "translationUz": "opa / singil",
-              "pronunciationUz": "‘shves-ter’",
+              "pronunciationUz": "‘shves-ter’ — ‘sch’ = ‘sh’; ‘w’ = aniq ‘v’",
               "exampleDe": "Ich habe eine Schwester.",
               "exampleUz": "Mening bitta opam bor."
             },
@@ -1750,9 +1758,10 @@
               "lemma": "Geschwister",
               "article": "die",
               "translationUz": "aka-uka va opa-singillar",
-              "pronunciationUz": "‘ge-shvis-ter’",
+              "pronunciationUz": "‘ge-shvis-ter’ — ‘sch’ = ‘sh’; ‘w’ = aniq ‘v’",
               "exampleDe": "Hast du Geschwister?",
-              "exampleUz": "Aka-uka yoki opa-singillaring bormi?"
+              "exampleUz": "Aka-uka yoki opa-singillaring bormi?",
+              "isPlural": true
             },
             {
               "id": "a0-s07-oila-l2-w5",
@@ -1794,9 +1803,10 @@
               "lemma": "Großeltern",
               "article": "die",
               "translationUz": "bobo va buvi",
-              "pronunciationUz": "‘gros-el-tern’",
+              "pronunciationUz": "‘gros-el-tern’ — ‘ß’ = jarangsiz ‘ss’",
               "exampleDe": "Wir besuchen die Großeltern.",
-              "exampleUz": "Biz bobo-buvimiznikiga boramiz."
+              "exampleUz": "Biz bobo-buvimiznikiga boramiz.",
+              "isPlural": true
             },
             {
               "id": "a0-s07-oila-l3-w4",
@@ -1847,7 +1857,7 @@
               "lemma": "Freundin",
               "article": "die",
               "translationUz": "dugona",
-              "pronunciationUz": "‘froyn-din’",
+              "pronunciationUz": "‘froyn-din’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Sie ist meine beste Freundin.",
               "exampleUz": "U mening eng yaqin dugonam."
             },
@@ -1856,7 +1866,7 @@
               "lemma": "Nachbar",
               "article": "der",
               "translationUz": "qo‘shni",
-              "pronunciationUz": "‘nax-bar’",
+              "pronunciationUz": "‘nax-bar’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Unser Nachbar ist sehr nett.",
               "exampleUz": "Qo‘shnimiz juda yaxshi odam."
             },
@@ -1882,7 +1892,7 @@
               "lemma": "jung",
               "article": null,
               "translationUz": "yosh",
-              "pronunciationUz": "‘yung’",
+              "pronunciationUz": "‘yung’ — ‘j’ = ‘y’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Meine Schwester ist noch jung.",
               "exampleUz": "Singlim hali yosh."
             },
@@ -1909,7 +1919,7 @@
               "lemma": "glücklich",
               "article": null,
               "translationUz": "baxtli",
-              "pronunciationUz": "‘glyuk-lix’",
+              "pronunciationUz": "‘glyuk-lix’ — yumshoq ‘ch’ (ih); ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Wir sind zusammen glücklich.",
               "exampleUz": "Biz birga baxtlimiz."
             },
@@ -1918,7 +1928,7 @@
               "lemma": "zusammen",
               "article": null,
               "translationUz": "birgalikda",
-              "pronunciationUz": "‘tsu-za-men’",
+              "pronunciationUz": "‘tsu-za-men’ — ‘z’ = ‘ts’",
               "exampleDe": "Wir essen zusammen.",
               "exampleUz": "Biz birga ovqatlanamiz."
             }
@@ -1963,7 +1973,7 @@
               "lemma": "grün",
               "article": null,
               "translationUz": "yashil",
-              "pronunciationUz": "‘gryun’",
+              "pronunciationUz": "‘gryun’ — ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Das Gras ist grün.",
               "exampleUz": "O‘t yashil."
             },
@@ -1972,7 +1982,7 @@
               "lemma": "gelb",
               "article": null,
               "translationUz": "sariq",
-              "pronunciationUz": "‘gelb’",
+              "pronunciationUz": "‘gelb’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Die Banane ist gelb.",
               "exampleUz": "Banan sariq."
             },
@@ -1981,7 +1991,7 @@
               "lemma": "weiß",
               "article": null,
               "translationUz": "oq",
-              "pronunciationUz": "‘vays’",
+              "pronunciationUz": "‘vays’ — ‘ei’ = ‘ay’; ‘ß’ = jarangsiz ‘ss’",
               "exampleDe": "Der Schnee ist weiß.",
               "exampleUz": "Qor oq."
             }
@@ -1998,7 +2008,7 @@
               "lemma": "schwarz",
               "article": null,
               "translationUz": "qora",
-              "pronunciationUz": "‘shvarts’",
+              "pronunciationUz": "‘shvarts’ — ‘sch’ = ‘sh’; ‘z’ = ‘ts’",
               "exampleDe": "Ich trinke schwarzen Kaffee.",
               "exampleUz": "Men qora qahva ichaman."
             },
@@ -2104,7 +2114,7 @@
               "lemma": "Hemd",
               "article": "das",
               "translationUz": "ko‘ylak",
-              "pronunciationUz": "‘hemd’",
+              "pronunciationUz": "‘hemd’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Das Hemd ist weiß.",
               "exampleUz": "Ko‘ylak oq."
             },
@@ -2122,7 +2132,7 @@
               "lemma": "Jacke",
               "article": "die",
               "translationUz": "kurtka",
-              "pronunciationUz": "‘ya-ke’",
+              "pronunciationUz": "‘ya-ke’ — ‘j’ = ‘y’",
               "exampleDe": "Meine Jacke ist blau.",
               "exampleUz": "Kurtkam ko‘k."
             },
@@ -2131,7 +2141,7 @@
               "lemma": "Schuh",
               "article": "der",
               "translationUz": "poyabzal, tufli",
-              "pronunciationUz": "‘shu’",
+              "pronunciationUz": "‘shu’ — ‘sch’ = ‘sh’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Die Schuhe sind braun.",
               "exampleUz": "Poyabzallar jigarrang."
             },
@@ -2140,7 +2150,7 @@
               "lemma": "Kleid",
               "article": "das",
               "translationUz": "ko‘ylak (ayollar)",
-              "pronunciationUz": "‘klayd’",
+              "pronunciationUz": "‘klayd’ — ‘ei’ = ‘ay’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Das Kleid ist rot.",
               "exampleUz": "Ko‘ylak qizil."
             }
@@ -2184,7 +2194,7 @@
               "lemma": "Gold",
               "article": "das",
               "translationUz": "oltin",
-              "pronunciationUz": "‘gold’",
+              "pronunciationUz": "‘gold’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Die Medaille ist aus Gold.",
               "exampleUz": "Medal oltindan."
             },
@@ -2220,7 +2230,7 @@
               "lemma": "Wohnung",
               "article": "die",
               "translationUz": "kvartira",
-              "pronunciationUz": "‘vo-nung’",
+              "pronunciationUz": "‘vo-nung’ — ‘w’ = aniq ‘v’; ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Die Wohnung ist gemütlich.",
               "exampleUz": "Kvartira shinam."
             },
@@ -2229,7 +2239,7 @@
               "lemma": "Küche",
               "article": "die",
               "translationUz": "oshxona",
-              "pronunciationUz": "‘kyu-xe’",
+              "pronunciationUz": "‘kyu-xe’ — yumshoq ‘ch’ (ih); ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Wir kochen in der Küche.",
               "exampleUz": "Biz oshxonada ovqat pishiramiz."
             },
@@ -2247,7 +2257,7 @@
               "lemma": "Tür",
               "article": "die",
               "translationUz": "eshik",
-              "pronunciationUz": "‘tyur’",
+              "pronunciationUz": "‘tyur’ — ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Bitte mach die Tür zu.",
               "exampleUz": "Iltimos, eshikni yop."
             },
@@ -2256,7 +2266,7 @@
               "lemma": "Schlüssel",
               "article": "der",
               "translationUz": "kalit",
-              "pronunciationUz": "‘shlyu-sel’",
+              "pronunciationUz": "‘shlyu-sel’ — ‘sch’ = ‘sh’; ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Wo ist mein Schlüssel?",
               "exampleUz": "Kalitim qayerda?"
             }
@@ -2273,7 +2283,7 @@
               "lemma": "Stift",
               "article": "der",
               "translationUz": "ruchka / qalam",
-              "pronunciationUz": "‘shtift’",
+              "pronunciationUz": "‘shtift’ — boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Hast du einen Stift?",
               "exampleUz": "Senda ruchka bormi?"
             },
@@ -2291,7 +2301,7 @@
               "lemma": "Papier",
               "article": "das",
               "translationUz": "qog‘oz",
-              "pronunciationUz": "‘pa-pir’",
+              "pronunciationUz": "‘pa-pir’ — ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Ein Blatt Papier, bitte.",
               "exampleUz": "Iltimos, bir varaq qog‘oz."
             },
@@ -2344,7 +2354,7 @@
               "lemma": "Uhr",
               "article": "die",
               "translationUz": "soat",
-              "pronunciationUz": "‘ur’",
+              "pronunciationUz": "‘ur’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Die Uhr hängt an der Wand.",
               "exampleUz": "Soat devorda osilib turibdi."
             },
@@ -2362,7 +2372,7 @@
               "lemma": "Geld",
               "article": "das",
               "translationUz": "pul",
-              "pronunciationUz": "‘geld’",
+              "pronunciationUz": "‘geld’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Geld allein macht nicht glücklich.",
               "exampleUz": "Faqat pul baxt bermaydi."
             }
@@ -2406,7 +2416,7 @@
               "lemma": "Löffel",
               "article": "der",
               "translationUz": "qoshiq",
-              "pronunciationUz": "‘lo‘-fel’",
+              "pronunciationUz": "‘lo‘-fel’ — ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich brauche einen Löffel.",
               "exampleUz": "Menga qoshiq kerak."
             },
@@ -2432,7 +2442,7 @@
               "lemma": "neu",
               "article": null,
               "translationUz": "yangi",
-              "pronunciationUz": "‘noy’",
+              "pronunciationUz": "‘noy’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Das Buch ist ganz neu.",
               "exampleUz": "Kitob yap-yangi."
             },
@@ -2441,7 +2451,7 @@
               "lemma": "klein",
               "article": null,
               "translationUz": "kichik",
-              "pronunciationUz": "‘klayn’",
+              "pronunciationUz": "‘klayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das Zimmer ist klein, aber schön.",
               "exampleUz": "Xona kichik, lekin chiroyli."
             },
@@ -2459,7 +2469,7 @@
               "lemma": "wichtig",
               "article": null,
               "translationUz": "muhim",
-              "pronunciationUz": "‘vix-tig’",
+              "pronunciationUz": "‘vix-tix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; yumshoq ‘ch’ (ih)",
               "exampleDe": "Dieses Wort ist wichtig.",
               "exampleUz": "Bu so‘z muhim."
             },
@@ -2468,7 +2478,7 @@
               "lemma": "einfach",
               "article": null,
               "translationUz": "oson, oddiy",
-              "pronunciationUz": "‘ayn-fax’",
+              "pronunciationUz": "‘ayn-fax’ — ‘ei’ = ‘ay’; ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Die Übung ist einfach.",
               "exampleUz": "Mashq oson."
             }
@@ -2513,7 +2523,7 @@
               "lemma": "Käse",
               "article": "der",
               "translationUz": "pishloq",
-              "pronunciationUz": "‘ke-ze’",
+              "pronunciationUz": "‘ke-ze’ — ‘ä’ = yumshoq ‘e’",
               "exampleDe": "Ich esse gern Käse.",
               "exampleUz": "Pishloq yeyishni yaxshi ko‘raman."
             },
@@ -2522,7 +2532,7 @@
               "lemma": "Ei",
               "article": "das",
               "translationUz": "tuxum",
-              "pronunciationUz": "‘ay’",
+              "pronunciationUz": "‘ay’ — ‘ei’ = ‘ay’",
               "exampleDe": "Zum Frühstück esse ich ein Ei.",
               "exampleUz": "Nonushtaga bitta tuxum yeyman."
             },
@@ -2531,7 +2541,7 @@
               "lemma": "Honig",
               "article": "der",
               "translationUz": "asal",
-              "pronunciationUz": "‘ho-nig’",
+              "pronunciationUz": "‘ho-nix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi",
               "exampleDe": "Der Honig ist aus den Bergen.",
               "exampleUz": "Asal tog‘dan."
             }
@@ -2548,7 +2558,7 @@
               "lemma": "Wasser",
               "article": "das",
               "translationUz": "suv",
-              "pronunciationUz": "‘va-ser’",
+              "pronunciationUz": "‘va-ser’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Stilles Wasser, bitte.",
               "exampleUz": "Iltimos, gazsiz suv."
             },
@@ -2663,7 +2673,7 @@
               "lemma": "Reis",
               "article": "der",
               "translationUz": "guruch",
-              "pronunciationUz": "‘rays’",
+              "pronunciationUz": "‘rays’ — ‘ei’ = ‘ay’",
               "exampleDe": "Plov wird mit Reis gekocht.",
               "exampleUz": "Osh guruch bilan pishiriladi."
             },
@@ -2672,7 +2682,7 @@
               "lemma": "Fleisch",
               "article": "das",
               "translationUz": "go‘sht",
-              "pronunciationUz": "‘flaysh’",
+              "pronunciationUz": "‘flaysh’ — ‘ei’ = ‘ay’; ‘sch’ = ‘sh’",
               "exampleDe": "Das Fleisch ist zart.",
               "exampleUz": "Go‘sht yumshoq."
             },
@@ -2681,7 +2691,7 @@
               "lemma": "Fisch",
               "article": "der",
               "translationUz": "baliq",
-              "pronunciationUz": "‘fish’",
+              "pronunciationUz": "‘fish’ — ‘sch’ = ‘sh’",
               "exampleDe": "Am Freitag essen wir Fisch.",
               "exampleUz": "Juma kuni baliq yeymiz."
             },
@@ -2716,7 +2726,7 @@
               "lemma": "Speisekarte",
               "article": "die",
               "translationUz": "menyu (taomnoma)",
-              "pronunciationUz": "‘shpay-ze-kar-te’",
+              "pronunciationUz": "‘shpay-ze-kar-te’ — ‘ei’ = ‘ay’; boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Die Speisekarte, bitte!",
               "exampleUz": "Iltimos, menyuni bering!"
             },
@@ -2725,7 +2735,7 @@
               "lemma": "Rechnung",
               "article": "die",
               "translationUz": "hisob (chek)",
-              "pronunciationUz": "‘rex-nung’",
+              "pronunciationUz": "‘rex-nung’ — yumshoq ‘ch’ (ih); oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Zahlen, bitte! Die Rechnung.",
               "exampleUz": "Hisobni keltiring, iltimos."
             },
@@ -2770,7 +2780,7 @@
               "lemma": "Montag",
               "article": "der",
               "translationUz": "dushanba",
-              "pronunciationUz": "‘mon-tak’",
+              "pronunciationUz": "‘mon-tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Montag beginnt die Woche.",
               "exampleUz": "Dushanbada hafta boshlanadi."
             },
@@ -2779,7 +2789,7 @@
               "lemma": "Dienstag",
               "article": "der",
               "translationUz": "seshanba",
-              "pronunciationUz": "‘dins-tak’",
+              "pronunciationUz": "‘dins-tak’ — ‘ie’ = cho‘ziq ‘i:’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Dienstag habe ich Deutschkurs.",
               "exampleUz": "Seshanbada nemis tili kursim bor."
             },
@@ -2788,7 +2798,7 @@
               "lemma": "Mittwoch",
               "article": "der",
               "translationUz": "chorshanba",
-              "pronunciationUz": "‘mit-vox’",
+              "pronunciationUz": "‘mit-vox’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; ‘w’ = aniq ‘v’",
               "exampleDe": "Mittwoch ist die Mitte der Woche.",
               "exampleUz": "Chorshanba haftaning o‘rtasi."
             },
@@ -2797,7 +2807,7 @@
               "lemma": "Donnerstag",
               "article": "der",
               "translationUz": "payshanba",
-              "pronunciationUz": "‘do-ners-tak’",
+              "pronunciationUz": "‘do-ners-tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Donnerstag treffe ich Freunde.",
               "exampleUz": "Payshanbada do‘stlarim bilan uchrashaman."
             },
@@ -2806,7 +2816,7 @@
               "lemma": "Freitag",
               "article": "der",
               "translationUz": "juma",
-              "pronunciationUz": "‘fray-tak’",
+              "pronunciationUz": "‘fray-tak’ — ‘ei’ = ‘ay’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Endlich ist Freitag!",
               "exampleUz": "Nihoyat juma!"
             }
@@ -2823,7 +2833,7 @@
               "lemma": "Samstag",
               "article": "der",
               "translationUz": "shanba",
-              "pronunciationUz": "‘zams-tak’",
+              "pronunciationUz": "‘zams-tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Samstag gehe ich auf den Markt.",
               "exampleUz": "Shanbada bozorga boraman."
             },
@@ -2832,7 +2842,7 @@
               "lemma": "Sonntag",
               "article": "der",
               "translationUz": "yakshanba",
-              "pronunciationUz": "‘zon-tak’",
+              "pronunciationUz": "‘zon-tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Sonntag ruhen wir uns aus.",
               "exampleUz": "Yakshanbada dam olamiz."
             },
@@ -2841,7 +2851,7 @@
               "lemma": "Woche",
               "article": "die",
               "translationUz": "hafta",
-              "pronunciationUz": "‘vo-xe’",
+              "pronunciationUz": "‘vo-xe’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; ‘w’ = aniq ‘v’",
               "exampleDe": "Eine Woche hat sieben Tage.",
               "exampleUz": "Bir haftada yetti kun bor."
             },
@@ -2850,7 +2860,7 @@
               "lemma": "Wochenende",
               "article": "das",
               "translationUz": "dam olish kunlari",
-              "pronunciationUz": "‘vo-xen-en-de’",
+              "pronunciationUz": "‘vo-xen-en-de’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; ‘w’ = aniq ‘v’",
               "exampleDe": "Schönes Wochenende!",
               "exampleUz": "Dam olish kunlaringiz xayrli o‘tsin!"
             },
@@ -2859,7 +2869,7 @@
               "lemma": "heute",
               "article": null,
               "translationUz": "bugun",
-              "pronunciationUz": "‘hoy-te’",
+              "pronunciationUz": "‘hoy-te’ — ‘eu/äu’ = ‘oy’",
               "exampleDe": "Heute ist ein guter Tag.",
               "exampleUz": "Bugun yaxshi kun."
             }
@@ -2876,7 +2886,7 @@
               "lemma": "Frühling",
               "article": "der",
               "translationUz": "bahor",
-              "pronunciationUz": "‘fryu-ling’",
+              "pronunciationUz": "‘fryu-ling’ — ‘h’ o‘qilmaydi, unlini cho‘zadi; ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Im Frühling blühen die Bäume.",
               "exampleUz": "Bahorda daraxtlar gullaydi."
             },
@@ -2903,7 +2913,7 @@
               "lemma": "Winter",
               "article": "der",
               "translationUz": "qish",
-              "pronunciationUz": "‘vin-ter’",
+              "pronunciationUz": "‘vin-ter’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Im Winter schneit es.",
               "exampleUz": "Qishda qor yog‘adi."
             },
@@ -2912,7 +2922,7 @@
               "lemma": "Wetter",
               "article": "das",
               "translationUz": "ob-havo",
-              "pronunciationUz": "‘ve-ter’",
+              "pronunciationUz": "‘ve-ter’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wie ist das Wetter heute?",
               "exampleUz": "Bugun ob-havo qanday?"
             }
@@ -2929,7 +2939,7 @@
               "lemma": "Januar",
               "article": "der",
               "translationUz": "yanvar",
-              "pronunciationUz": "‘ya-nu-ar’",
+              "pronunciationUz": "‘ya-nu-ar’ — ‘j’ = ‘y’",
               "exampleDe": "Im Januar ist es kalt.",
               "exampleUz": "Yanvarda sovuq bo‘ladi."
             },
@@ -2947,7 +2957,7 @@
               "lemma": "März",
               "article": "der",
               "translationUz": "mart",
-              "pronunciationUz": "‘merts’",
+              "pronunciationUz": "‘merts’ — ‘z’ = ‘ts’; ‘ä’ = yumshoq ‘e’",
               "exampleDe": "Im März feiern wir Nawruz.",
               "exampleUz": "Martda Navro‘zni nishonlaymiz."
             },
@@ -2965,7 +2975,7 @@
               "lemma": "Mai",
               "article": "der",
               "translationUz": "may",
-              "pronunciationUz": "‘may’",
+              "pronunciationUz": "‘may’ — ‘ei’ = ‘ay’",
               "exampleDe": "Der Mai ist warm und grün.",
               "exampleUz": "May iliq va yashil."
             }
@@ -3018,7 +3028,7 @@
               "lemma": "Dezember",
               "article": "der",
               "translationUz": "dekabr",
-              "pronunciationUz": "‘de-tsem-ber’",
+              "pronunciationUz": "‘de-tsem-ber’ — ‘z’ = ‘ts’",
               "exampleDe": "Im Dezember beginnt der Winter.",
               "exampleUz": "Dekabrda qish boshlanadi."
             }
@@ -3054,7 +3064,7 @@
               "lemma": "Mittag",
               "article": "der",
               "translationUz": "tush payti",
-              "pronunciationUz": "‘mi-tak’",
+              "pronunciationUz": "‘mi-tak’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Um zwölf Uhr ist Mittag.",
               "exampleUz": "Soat o‘n ikkida tush payti."
             },
@@ -3063,7 +3073,7 @@
               "lemma": "Nachmittag",
               "article": "der",
               "translationUz": "tushdan keyin",
-              "pronunciationUz": "‘nax-mi-tak’",
+              "pronunciationUz": "‘nax-mi-tak’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Nachmittag mache ich Hausaufgaben.",
               "exampleUz": "Tushdan keyin uy vazifasini qilaman."
             },
@@ -3072,7 +3082,7 @@
               "lemma": "Abend",
               "article": "der",
               "translationUz": "kechqurun",
-              "pronunciationUz": "‘a-bend’",
+              "pronunciationUz": "‘a-bend’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Am Abend lese ich ein Buch.",
               "exampleUz": "Kechqurun kitob o‘qiyman."
             },
@@ -3081,7 +3091,7 @@
               "lemma": "Nacht",
               "article": "die",
               "translationUz": "tun",
-              "pronunciationUz": "‘naxt’",
+              "pronunciationUz": "‘naxt’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "In der Nacht ist es ruhig.",
               "exampleUz": "Tunda hamma yoq tinch."
             }
@@ -3098,7 +3108,7 @@
               "lemma": "Stunde",
               "article": "die",
               "translationUz": "soat (davomiylik)",
-              "pronunciationUz": "‘shtun-de’",
+              "pronunciationUz": "‘shtun-de’ — boshida ‘sp/st’ = ‘shp/sht’",
               "exampleDe": "Ich lerne eine Stunde.",
               "exampleUz": "Men bir soat o‘qiyman."
             },
@@ -3125,7 +3135,7 @@
               "lemma": "Uhr",
               "article": "die",
               "translationUz": "soat (vaqt aytishda)",
-              "pronunciationUz": "‘ur’",
+              "pronunciationUz": "‘ur’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Es ist zehn Uhr.",
               "exampleUz": "Soat o‘n."
             },
@@ -3134,7 +3144,7 @@
               "lemma": "spät",
               "article": null,
               "translationUz": "kech",
-              "pronunciationUz": "‘shpet’",
+              "pronunciationUz": "‘shpet’ — boshida ‘sp/st’ = ‘shp/sht’; ‘ä’ = yumshoq ‘e’",
               "exampleDe": "Wie spät ist es?",
               "exampleUz": "Soat nechchi bo‘ldi?"
             }
@@ -3151,7 +3161,7 @@
               "lemma": "halb",
               "article": null,
               "translationUz": "yarim",
-              "pronunciationUz": "‘halb’",
+              "pronunciationUz": "‘halb’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Es ist halb acht (7:30).",
               "exampleUz": "Soat yetti yarim."
             },
@@ -3160,7 +3170,7 @@
               "lemma": "Viertel",
               "article": "das",
               "translationUz": "chorak (15 daq)",
-              "pronunciationUz": "‘fir-tel’",
+              "pronunciationUz": "‘fir-tel’ — ‘ie’ = cho‘ziq ‘i:’; ‘v’ = ‘f’",
               "exampleDe": "Es ist Viertel nach neun.",
               "exampleUz": "Soat to‘qqizdan o‘n besh daqiqa o‘tdi."
             },
@@ -3169,7 +3179,7 @@
               "lemma": "vor",
               "article": null,
               "translationUz": "kam / oldin",
-              "pronunciationUz": "‘for’",
+              "pronunciationUz": "‘for’ — ‘v’ = ‘f’",
               "exampleDe": "Fünf vor zwölf.",
               "exampleUz": "O‘n ikkiga besh daqiqa kam."
             },
@@ -3178,7 +3188,7 @@
               "lemma": "nach",
               "article": null,
               "translationUz": "o‘tganda / keyin",
-              "pronunciationUz": "‘nax’",
+              "pronunciationUz": "‘nax’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Zehn nach acht.",
               "exampleUz": "Sakkizdan o‘n daqiqa o‘tdi."
             },
@@ -3222,7 +3232,7 @@
               "lemma": "manchmal",
               "article": null,
               "translationUz": "ba’zan",
-              "pronunciationUz": "‘manx-mal’",
+              "pronunciationUz": "‘manx-mal’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Manchmal schaue ich Filme.",
               "exampleUz": "Ba’zan filmlar ko‘raman."
             },
@@ -3240,7 +3250,7 @@
               "lemma": "nie",
               "article": null,
               "translationUz": "hech qachon",
-              "pronunciationUz": "‘ni’",
+              "pronunciationUz": "‘ni’ — ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Gib nie auf!",
               "exampleUz": "Hech qachon taslim bo‘lma!"
             }
@@ -3275,7 +3285,7 @@
               "lemma": "schlafen",
               "article": null,
               "translationUz": "uxlamoq",
-              "pronunciationUz": "‘shla-fen’",
+              "pronunciationUz": "‘shla-fen’ — ‘sch’ = ‘sh’",
               "exampleDe": "Ich schlafe acht Stunden.",
               "exampleUz": "Men sakkiz soat uxlayman."
             },
@@ -3284,7 +3294,7 @@
               "lemma": "früh",
               "article": null,
               "translationUz": "erta",
-              "pronunciationUz": "‘fryu’",
+              "pronunciationUz": "‘fryu’ — ‘h’ o‘qilmaydi, unlini cho‘zadi; ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Ich stehe früh auf.",
               "exampleUz": "Men erta turaman."
             },
@@ -3293,7 +3303,7 @@
               "lemma": "jetzt",
               "article": null,
               "translationUz": "hozir",
-              "pronunciationUz": "‘yetst’",
+              "pronunciationUz": "‘yetst’ — ‘z’ = ‘ts’; ‘j’ = ‘y’",
               "exampleDe": "Jetzt beginne ich die Lektion.",
               "exampleUz": "Hozir darsni boshlayman."
             }
@@ -3320,7 +3330,7 @@
               "lemma": "ich bin",
               "article": null,
               "translationUz": "men (...man)",
-              "pronunciationUz": "‘ix bin’",
+              "pronunciationUz": "‘ix bin’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Ich bin bereit.",
               "exampleUz": "Men tayyorman."
             },
@@ -3347,7 +3357,7 @@
               "lemma": "wir sind",
               "article": null,
               "translationUz": "biz (...miz)",
-              "pronunciationUz": "‘vir zind’",
+              "pronunciationUz": "‘vir zind’ — ‘w’ = aniq ‘v’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Wir sind in Taschkent.",
               "exampleUz": "Biz Toshkentdamiz."
             },
@@ -3356,7 +3366,7 @@
               "lemma": "Sie sind",
               "article": null,
               "translationUz": "Siz (...siz — rasmiy)",
-              "pronunciationUz": "‘zi zind’",
+              "pronunciationUz": "‘zi zind’ — ‘ie’ = cho‘ziq ‘i:’; oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Sie sind sehr freundlich.",
               "exampleUz": "Siz juda xushmuomalasiz."
             }
@@ -3382,7 +3392,7 @@
               "lemma": "ich habe",
               "article": null,
               "translationUz": "menda bor",
-              "pronunciationUz": "‘ix ha-be’",
+              "pronunciationUz": "‘ix ha-be’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Ich habe ein Buch.",
               "exampleUz": "Menda kitob bor."
             },
@@ -3409,7 +3419,7 @@
               "lemma": "wir haben",
               "article": null,
               "translationUz": "bizda bor",
-              "pronunciationUz": "‘vir ha-ben’",
+              "pronunciationUz": "‘vir ha-ben’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wir haben heute Deutsch.",
               "exampleUz": "Bugun nemis tili darsimiz bor."
             }
@@ -3426,7 +3436,7 @@
               "lemma": "mögen",
               "article": null,
               "translationUz": "yoqtirmoq",
-              "pronunciationUz": "‘mo‘-gen’",
+              "pronunciationUz": "‘mo‘-gen’ — ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich mag grünen Tee.",
               "exampleUz": "Men ko‘k choyni yoqtiraman."
             },
@@ -3435,7 +3445,7 @@
               "lemma": "ich mag",
               "article": null,
               "translationUz": "menga yoqadi",
-              "pronunciationUz": "‘ix mak’",
+              "pronunciationUz": "‘ix mak’ — yumshoq ‘ch’ (ih); oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Ich mag diese Sprache.",
               "exampleUz": "Menga bu til yoqadi."
             },
@@ -3444,7 +3454,7 @@
               "lemma": "möchten",
               "article": null,
               "translationUz": "xohlamoq (muloyim)",
-              "pronunciationUz": "‘mo‘x-ten’",
+              "pronunciationUz": "‘mo‘x-ten’ — yumshoq ‘ch’ (ih); ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich möchte Deutsch lernen.",
               "exampleUz": "Men nemis tilini o‘rganmoqchiman."
             },
@@ -3453,7 +3463,7 @@
               "lemma": "wollen",
               "article": null,
               "translationUz": "xohlamoq (qat’iy)",
-              "pronunciationUz": "‘vo-len’",
+              "pronunciationUz": "‘vo-len’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wir wollen gut sprechen.",
               "exampleUz": "Biz yaxshi gapirishni xohlaymiz."
             },
@@ -3462,7 +3472,7 @@
               "lemma": "können",
               "article": null,
               "translationUz": "qila olmoq",
-              "pronunciationUz": "‘ko‘-nen’",
+              "pronunciationUz": "‘ko‘-nen’ — ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich kann schon lesen.",
               "exampleUz": "Men allaqachon o‘qiy olaman."
             }
@@ -3488,7 +3498,7 @@
               "lemma": "fahren",
               "article": null,
               "translationUz": "transportda bormoq",
-              "pronunciationUz": "‘fa-ren’",
+              "pronunciationUz": "‘fa-ren’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Wir fahren mit dem Zug.",
               "exampleUz": "Biz poyezdda boramiz."
             },
@@ -3497,7 +3507,7 @@
               "lemma": "machen",
               "article": null,
               "translationUz": "qilmoq, bajarmoq",
-              "pronunciationUz": "‘ma-xen’",
+              "pronunciationUz": "‘ma-xen’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Was machst du heute?",
               "exampleUz": "Bugun nima qilyapsan?"
             },
@@ -3515,7 +3525,7 @@
               "lemma": "hören",
               "article": null,
               "translationUz": "eshitmoq, tinglamoq",
-              "pronunciationUz": "‘ho‘-ren’",
+              "pronunciationUz": "‘ho‘-ren’ — ‘ö’ = yumshoq ‘o‘’",
               "exampleDe": "Ich höre ein Audio.",
               "exampleUz": "Men audio tinglayapman."
             }
@@ -3541,7 +3551,7 @@
               "lemma": "schreiben",
               "article": null,
               "translationUz": "yozmoq",
-              "pronunciationUz": "‘shray-ben’",
+              "pronunciationUz": "‘shray-ben’ — ‘ei’ = ‘ay’; ‘sch’ = ‘sh’",
               "exampleDe": "Ich schreibe einen Satz.",
               "exampleUz": "Men bir gap yozyapman."
             },
@@ -3559,7 +3569,7 @@
               "lemma": "antworten",
               "article": null,
               "translationUz": "javob bermoq",
-              "pronunciationUz": "‘ant-vor-ten’",
+              "pronunciationUz": "‘ant-vor-ten’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Bitte antworte kurz.",
               "exampleUz": "Iltimos, qisqa javob ber."
             },
@@ -3568,7 +3578,7 @@
               "lemma": "üben",
               "article": null,
               "translationUz": "mashq qilmoq",
-              "pronunciationUz": "‘yu-ben’",
+              "pronunciationUz": "‘yu-ben’ — ‘ü’ = ingichka ‘u‘’",
               "exampleDe": "Ich übe jeden Tag.",
               "exampleUz": "Men har kuni mashq qilaman."
             }
@@ -3595,7 +3605,7 @@
               "lemma": "Satz",
               "article": "der",
               "translationUz": "gap",
-              "pronunciationUz": "‘zats’",
+              "pronunciationUz": "‘zats’ — ‘z’ = ‘ts’",
               "exampleDe": "Das ist ein kurzer Satz.",
               "exampleUz": "Bu qisqa gap."
             },
@@ -3604,7 +3614,7 @@
               "lemma": "und",
               "article": null,
               "translationUz": "va",
-              "pronunciationUz": "‘und’",
+              "pronunciationUz": "‘und’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Ich lese und schreibe.",
               "exampleUz": "Men o‘qiyman va yozaman."
             },
@@ -3631,7 +3641,7 @@
               "lemma": "auch",
               "article": null,
               "translationUz": "ham, shuningdek",
-              "pronunciationUz": "‘aux’",
+              "pronunciationUz": "‘aux’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Ich lerne auch Englisch.",
               "exampleUz": "Men ingliz tilini ham o‘rganyapman."
             }
@@ -3648,7 +3658,7 @@
               "lemma": "nicht",
               "article": null,
               "translationUz": "emas (fe’l/sifat inkori)",
-              "pronunciationUz": "‘nixt’",
+              "pronunciationUz": "‘nixt’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Das ist nicht schwer.",
               "exampleUz": "Bu qiyin emas."
             },
@@ -3657,7 +3667,7 @@
               "lemma": "kein",
               "article": null,
               "translationUz": "yo‘q (ot inkori)",
-              "pronunciationUz": "‘kayn’",
+              "pronunciationUz": "‘kayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das ist kein Problem.",
               "exampleUz": "Bu muammo emas."
             },
@@ -3675,7 +3685,7 @@
               "lemma": "richtig",
               "article": null,
               "translationUz": "to‘g‘ri",
-              "pronunciationUz": "‘rix-tig’",
+              "pronunciationUz": "‘rix-tix’ — oxirgi ‘-ig’ yumshoq ‘-ix’ o‘qiladi; yumshoq ‘ch’ (ih)",
               "exampleDe": "Deine Antwort ist richtig.",
               "exampleUz": "Javobing to‘g‘ri."
             },
@@ -3684,7 +3694,7 @@
               "lemma": "falsch",
               "article": null,
               "translationUz": "noto‘g‘ri",
-              "pronunciationUz": "‘falsh’",
+              "pronunciationUz": "‘falsh’ — ‘sch’ = ‘sh’",
               "exampleDe": "Das ist nicht falsch.",
               "exampleUz": "Bu noto‘g‘ri emas."
             }
@@ -3737,7 +3747,7 @@
               "lemma": "nach",
               "article": null,
               "translationUz": "-ga (shahar/uyga)",
-              "pronunciationUz": "‘nax’",
+              "pronunciationUz": "‘nax’ — ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Ich gehe nach Hause.",
               "exampleUz": "Men uyga ketyapman."
             }
@@ -3754,7 +3764,7 @@
               "lemma": "mein",
               "article": null,
               "translationUz": "mening",
-              "pronunciationUz": "‘mayn’",
+              "pronunciationUz": "‘mayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das ist mein Handy.",
               "exampleUz": "Bu mening telefonim."
             },
@@ -3763,7 +3773,7 @@
               "lemma": "dein",
               "article": null,
               "translationUz": "sening",
-              "pronunciationUz": "‘dayn’",
+              "pronunciationUz": "‘dayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Wo ist dein Buch?",
               "exampleUz": "Kitobing qayerda?"
             },
@@ -3772,7 +3782,7 @@
               "lemma": "sein",
               "article": null,
               "translationUz": "uning (erkak)",
-              "pronunciationUz": "‘zayn’",
+              "pronunciationUz": "‘zayn’ — ‘ei’ = ‘ay’",
               "exampleDe": "Das ist sein Fahrrad.",
               "exampleUz": "Bu uning velosipedi."
             },
@@ -3781,7 +3791,7 @@
               "lemma": "ihr",
               "article": null,
               "translationUz": "uning (ayol) / ularning",
-              "pronunciationUz": "‘ir’",
+              "pronunciationUz": "‘ir’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Das ist ihr Zimmer.",
               "exampleUz": "Bu uning xonasi."
             },
@@ -3807,7 +3817,7 @@
               "lemma": "Ich bin bereit",
               "article": null,
               "translationUz": "Men tayyorman",
-              "pronunciationUz": "‘ix bin be-rayt’",
+              "pronunciationUz": "‘ix bin be-rayt’ — ‘ei’ = ‘ay’; yumshoq ‘ch’ (ih)",
               "exampleDe": "Ich bin bereit für den Test.",
               "exampleUz": "Men testga tayyorman."
             },
@@ -3816,7 +3826,7 @@
               "lemma": "Ich habe Zeit",
               "article": null,
               "translationUz": "Mening vaqtim bor",
-              "pronunciationUz": "‘ix ha-be tsayt’",
+              "pronunciationUz": "‘ix ha-be tsayt’ — ‘ei’ = ‘ay’; yumshoq ‘ch’ (ih)",
               "exampleDe": "Heute habe ich Zeit.",
               "exampleUz": "Bugun vaqtim bor."
             },
@@ -3825,7 +3835,7 @@
               "lemma": "Ich verstehe",
               "article": null,
               "translationUz": "Men tushunaman",
-              "pronunciationUz": "‘ix fer-shte-e’",
+              "pronunciationUz": "‘ix fer-shte-e’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Ja, jetzt verstehe ich!",
               "exampleUz": "Ha, endi tushundim!"
             },
@@ -3834,7 +3844,7 @@
               "lemma": "Noch einmal",
               "article": null,
               "translationUz": "Yana bir marta",
-              "pronunciationUz": "‘nox ayn-mal’",
+              "pronunciationUz": "‘nox ayn-mal’ — ‘ei’ = ‘ay’; ‘a/o/u’ dan keyin ‘ch’ = ‘x’",
               "exampleDe": "Bitte noch einmal langsam.",
               "exampleUz": "Iltimos, yana bir marta sekin."
             },
@@ -3870,7 +3880,7 @@
               "lemma": "Wer?",
               "article": null,
               "translationUz": "Kim?",
-              "pronunciationUz": "‘ver’",
+              "pronunciationUz": "‘ver’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wer ist das?",
               "exampleUz": "Bu kim?"
             },
@@ -3879,7 +3889,7 @@
               "lemma": "Was?",
               "article": null,
               "translationUz": "Nima?",
-              "pronunciationUz": "‘vas’",
+              "pronunciationUz": "‘vas’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Was machst du gern?",
               "exampleUz": "Nima qilishni yaxshi ko‘rasan?"
             },
@@ -3897,7 +3907,7 @@
               "lemma": "Antwort",
               "article": "die",
               "translationUz": "javob",
-              "pronunciationUz": "‘ant-vort’",
+              "pronunciationUz": "‘ant-vort’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Das ist eine gute Antwort.",
               "exampleUz": "Bu yaxshi javob."
             },
@@ -3906,7 +3916,7 @@
               "lemma": "Beispiel",
               "article": "das",
               "translationUz": "misol",
-              "pronunciationUz": "‘bay-shpil’",
+              "pronunciationUz": "‘bay-shpil’ — ‘ei’ = ‘ay’; ‘ie’ = cho‘ziq ‘i:’",
               "exampleDe": "Zum Beispiel: der Apfel.",
               "exampleUz": "Masalan: olma."
             }
@@ -3923,7 +3933,7 @@
               "lemma": "Wo?",
               "article": null,
               "translationUz": "Qayerda?",
-              "pronunciationUz": "‘vo’",
+              "pronunciationUz": "‘vo’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wo wohnst du?",
               "exampleUz": "Qayerda yashaysan?"
             },
@@ -3932,7 +3942,7 @@
               "lemma": "Woher?",
               "article": null,
               "translationUz": "Qayerdan?",
-              "pronunciationUz": "‘vo-her’",
+              "pronunciationUz": "‘vo-her’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Woher kommen Sie?",
               "exampleUz": "Qayerdansiz?"
             },
@@ -3941,7 +3951,7 @@
               "lemma": "Wohin?",
               "article": null,
               "translationUz": "Qayerga?",
-              "pronunciationUz": "‘vo-hin’",
+              "pronunciationUz": "‘vo-hin’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wohin gehst du jetzt?",
               "exampleUz": "Hozir qayerga ketyapsan?"
             },
@@ -3976,7 +3986,7 @@
               "lemma": "Wie?",
               "article": null,
               "translationUz": "Qanday? Qanaqa?",
-              "pronunciationUz": "‘vi’",
+              "pronunciationUz": "‘vi’ — ‘ie’ = cho‘ziq ‘i:’; ‘w’ = aniq ‘v’",
               "exampleDe": "Wie heißt das auf Deutsch?",
               "exampleUz": "Bu nemischada nima deyiladi?"
             },
@@ -3985,7 +3995,7 @@
               "lemma": "Wie viel?",
               "article": null,
               "translationUz": "Qancha?",
-              "pronunciationUz": "‘vi fil’",
+              "pronunciationUz": "‘vi fil’ — ‘ie’ = cho‘ziq ‘i:’; ‘v’ = ‘f’",
               "exampleDe": "Wie viel kostet das Brot?",
               "exampleUz": "Non qancha turadi?"
             },
@@ -3994,7 +4004,7 @@
               "lemma": "Wie lange?",
               "article": null,
               "translationUz": "Qancha vaqt?",
-              "pronunciationUz": "‘vi lan-ge’",
+              "pronunciationUz": "‘vi lan-ge’ — ‘ie’ = cho‘ziq ‘i:’; ‘w’ = aniq ‘v’",
               "exampleDe": "Wie lange lernst du schon?",
               "exampleUz": "Qanchadan beri o‘rganyapsan?"
             },
@@ -4003,7 +4013,7 @@
               "lemma": "rechts",
               "article": null,
               "translationUz": "o‘ngda",
-              "pronunciationUz": "‘rexts’",
+              "pronunciationUz": "‘rexts’ — yumshoq ‘ch’ (ih)",
               "exampleDe": "Das Café ist rechts.",
               "exampleUz": "Kafe o‘ngda."
             },
@@ -4012,7 +4022,7 @@
               "lemma": "nah",
               "article": null,
               "translationUz": "yaqin",
-              "pronunciationUz": "‘na’",
+              "pronunciationUz": "‘na’ — ‘h’ o‘qilmaydi, unlini cho‘zadi",
               "exampleDe": "Die Haltestelle ist sehr nah.",
               "exampleUz": "Bekat juda yaqin."
             }
@@ -4029,7 +4039,7 @@
               "lemma": "Wann?",
               "article": null,
               "translationUz": "Qachon?",
-              "pronunciationUz": "‘van’",
+              "pronunciationUz": "‘van’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Wann beginnt der Film?",
               "exampleUz": "Film qachon boshlanadi?"
             },
@@ -4038,7 +4048,7 @@
               "lemma": "Warum?",
               "article": null,
               "translationUz": "Nima uchun? Nega?",
-              "pronunciationUz": "‘va-rum’",
+              "pronunciationUz": "‘va-rum’ — ‘w’ = aniq ‘v’",
               "exampleDe": "Warum lernst du Deutsch?",
               "exampleUz": "Nima uchun nemis tilini o‘rganyapsan?"
             },
@@ -4047,7 +4057,7 @@
               "lemma": "weil",
               "article": null,
               "translationUz": "chunki",
-              "pronunciationUz": "‘vayl’",
+              "pronunciationUz": "‘vayl’ — ‘ei’ = ‘ay’; ‘w’ = aniq ‘v’",
               "exampleDe": "Weil ich in Deutschland studieren möchte.",
               "exampleUz": "Chunki Germaniyada o‘qimoqchiman."
             },
@@ -4056,7 +4066,7 @@
               "lemma": "Ziel",
               "article": "das",
               "translationUz": "maqsad",
-              "pronunciationUz": "‘tsil’",
+              "pronunciationUz": "‘tsil’ — ‘ie’ = cho‘ziq ‘i:’; ‘z’ = ‘ts’",
               "exampleDe": "Mein Ziel ist das B1-Zertifikat.",
               "exampleUz": "Maqsadim B1 sertifikati."
             },
@@ -4065,7 +4075,7 @@
               "lemma": "Zukunft",
               "article": "die",
               "translationUz": "kelajak",
-              "pronunciationUz": "‘tsu-kunft’",
+              "pronunciationUz": "‘tsu-kunft’ — ‘z’ = ‘ts’",
               "exampleDe": "Ich plane meine Zukunft.",
               "exampleUz": "Kelajagimni rejalashtiryapman."
             }
@@ -4082,7 +4092,7 @@
               "lemma": "geschafft",
               "article": null,
               "translationUz": "uddaladim!",
-              "pronunciationUz": "‘ge-shaft’",
+              "pronunciationUz": "‘ge-shaft’ — ‘sch’ = ‘sh’",
               "exampleDe": "Super, du hast A0 geschafft!",
               "exampleUz": "Zo‘r, sen A0 ni uddalading!"
             },
@@ -4091,7 +4101,7 @@
               "lemma": "weiter",
               "article": null,
               "translationUz": "oldinga, davom etib",
-              "pronunciationUz": "‘vay-ter’",
+              "pronunciationUz": "‘vay-ter’ — ‘ei’ = ‘ay’; ‘w’ = aniq ‘v’",
               "exampleDe": "Jetzt geht es mit A1 weiter.",
               "exampleUz": "Endi A1 bilan davom etamiz."
             },
@@ -4100,7 +4110,7 @@
               "lemma": "Erfolg",
               "article": "der",
               "translationUz": "muvaffaqiyat",
-              "pronunciationUz": "‘er-folk’",
+              "pronunciationUz": "‘er-folk’ — oxirida jarangsizlashadi (-t/-p/-k)",
               "exampleDe": "Viel Erfolg beim Lernen!",
               "exampleUz": "O‘qishda katta omad!"
             },
@@ -4109,7 +4119,7 @@
               "lemma": "Schritt",
               "article": "der",
               "translationUz": "qadam",
-              "pronunciationUz": "‘shrit’",
+              "pronunciationUz": "‘shrit’ — ‘sch’ = ‘sh’",
               "exampleDe": "Schritt für Schritt zum Ziel.",
               "exampleUz": "Qadamma-qadam maqsad sari."
             },
@@ -4118,7 +4128,7 @@
               "lemma": "stolz",
               "article": null,
               "translationUz": "faxrlanadigan",
-              "pronunciationUz": "‘shtolts’",
+              "pronunciationUz": "‘shtolts’ — boshida ‘sp/st’ = ‘shp/sht’; ‘z’ = ‘ts’",
               "exampleDe": "Du kannst stolz auf dich sein!",
               "exampleUz": "O‘zing bilan faxrlansang arziydi!"
             }

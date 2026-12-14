@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { Icon } from "@/components/design/icon";
+import { LumiMascot } from "@/components/lummeo";
 import { A0ExerciseCard, type ExerciseResult } from "@/components/a0/exercises";
 import {
   A0_FINAL_CHECK_QUESTIONS,
@@ -133,30 +134,30 @@ export function A0FinalCheck() {
 
   return (
     <Shell immersive>
-      <div className="mx-auto max-w-[680px] space-y-5 pb-12">
+      <div className="mx-auto max-w-[680px] space-y-5 pb-24">
         <div className="flex items-center gap-3">
           <Link
             href="/a0"
             aria-label="A0 xaritasiga qaytish"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink)]"
           >
             <Icon name="close" className="size-5" />
           </Link>
-          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--soft)]">
+          <div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--lm-surface-muted)]">
             <div
-              className="h-full rounded-full bg-[#4338CA] transition-all duration-200"
+              className="h-full rounded-full bg-[var(--lm-primary)] transition-all duration-200"
               style={{ width: `${pct}%` }}
             />
           </div>
-          <span className="text-xs font-extrabold text-[var(--muted)]">
+          <span className="text-xs font-extrabold text-[var(--lm-ink-muted)]">
             {done ? `${total}/${total}` : `${index + 1}/${total}`}
           </span>
         </div>
 
-        <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-7">
+        <section className="rounded-3xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-sm sm:p-7">
           {!done && currentQ ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs font-extrabold text-[#4338CA]">
+              <div className="flex items-center justify-between text-xs font-extrabold text-[var(--lm-primary)]">
                 <span>
                   {A0_UNITS.length + 1}-bo‘lim · A0 Yakuniy tekshiruv (vaqt
                   chegarasiz)
@@ -171,26 +172,20 @@ export function A0FinalCheck() {
               />
             </div>
           ) : (
-            <div className="space-y-5 text-center">
-              <div
-                className={`mx-auto flex size-20 items-center justify-center rounded-3xl text-4xl ${
-                  passed ? "bg-emerald-100" : "bg-amber-100"
-                }`}
-              >
-                {passed ? "🏆" : "🧭"}
-              </div>
-              <h1 className="text-2xl font-black text-[var(--text)]">
+            <div className="flex flex-col items-center space-y-5 text-center">
+              <LumiMascot pose={passed ? "trophy" : "think"} size={104} />
+              <h1 className="text-2xl font-black text-[var(--lm-ink)]">
                 {passed
                   ? "Tabriklaymiz! A1 yo‘li ochildi!"
                   : "Hali tayyor emas, mana reja"}
               </h1>
-              <p className="text-base font-bold text-[#4338CA]">
+              <p className="text-base font-bold text-[var(--lm-primary)]">
                 Natija: {correct} / {total} ({pct}%)
               </p>
 
               {!passed && missedUnits.length > 0 && (
-                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left">
-                  <p className="text-sm font-extrabold text-amber-950">
+                <div className="w-full rounded-2xl border border-[#F59E0B]/40 bg-[var(--lm-amber-soft)] p-4 text-left">
+                  <p className="text-sm font-extrabold text-[var(--lm-ink)]">
                     Qayta ko‘rib chiqish tavsiya etiladigan bo‘limlar:
                   </p>
                   <ul className="mt-2 space-y-2">
@@ -201,12 +196,12 @@ export function A0FinalCheck() {
                         <li key={uSlug}>
                           <Link
                             href={`/a0/${u.slug}/${u.lessons[0].slug}`}
-                            className="flex min-h-11 items-center justify-between rounded-xl bg-white px-3 py-2 text-sm font-bold text-[var(--text)] hover:text-[#4338CA]"
+                            className="flex min-h-11 items-center justify-between rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 py-2 text-sm font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
                           >
                             <span>
-                              {u.iconEmoji} {u.unitNumber}-bo‘lim: {u.titleUz}
+                              {u.unitNumber}-bo‘lim: {u.titleUz}
                             </span>
-                            <span className="text-xs text-[#4338CA]">
+                            <span className="text-xs text-[var(--lm-primary)]">
                               Takrorlash →
                             </span>
                           </Link>
@@ -217,17 +212,17 @@ export function A0FinalCheck() {
                 </div>
               )}
 
-              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
+              <div className="flex w-full flex-col gap-2.5 pt-2 sm:flex-row">
                 <button
                   type="button"
                   onClick={retry}
-                  className="min-h-[52px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--text)] sm:w-44"
+                  className="min-h-[52px] rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-5 text-sm font-bold text-[var(--lm-ink)] sm:w-44 cursor-pointer"
                 >
                   Qayta urinish
                 </button>
                 <Link
                   href={passed ? "/roadmap" : "/a0"}
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[#4338CA] px-6 text-base font-extrabold text-white hover:bg-[#2A2490]"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-6 text-base font-extrabold text-white hover:bg-[var(--lm-primary-hover)]"
                 >
                   {passed ? "A1 darajasiga o‘tish →" : "A0 xaritasiga qaytish"}
                 </Link>

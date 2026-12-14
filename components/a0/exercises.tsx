@@ -6,7 +6,10 @@ import type { A0Exercise } from "@/lib/a0/curriculum";
 
 let activeExerciseAudio: HTMLAudioElement | null = null;
 
-export function playGermanAudio(text: string): void {
+export function playGermanAudio(
+  text: string,
+  speed: "normal" | "slow" = "normal",
+): void {
   if (typeof window === "undefined") return;
   const trimmed = text.trim();
   if (!trimmed) return;
@@ -22,7 +25,7 @@ export function playGermanAudio(text: string): void {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(trimmed);
         u.lang = "de-DE";
-        u.rate = 0.88;
+        u.rate = speed === "slow" ? 0.68 : 0.92;
         window.speechSynthesis.speak(u);
       }
     } catch {
@@ -32,6 +35,7 @@ export function playGermanAudio(text: string): void {
 
   const url = `/api/tts?text=${encodeURIComponent(trimmed)}`;
   const audio = new Audio(url);
+  audio.playbackRate = speed === "slow" ? 0.75 : 1;
   activeExerciseAudio = audio;
   audio.onerror = speakFallback;
   audio.play().catch(speakFallback);
@@ -296,18 +300,26 @@ export function A0ExerciseCard({
 
       {/* Audio button when relevant */}
       {exercise.audioText && (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => playGermanAudio(exercise.audioText!)}
+            onClick={() => playGermanAudio(exercise.audioText!, "normal")}
             aria-label="Nemischa talaffuzni tinglash"
-            className="inline-flex min-h-12 items-center gap-2.5 rounded-2xl bg-[var(--indigo-soft)] px-5 py-3 text-sm font-extrabold text-[var(--indigo)] transition hover:bg-[#4338CA] hover:text-white"
+            className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--lm-primary-soft)] px-4 py-2.5 text-sm font-extrabold text-[var(--lm-primary)] transition hover:bg-[var(--lm-primary)] hover:text-white cursor-pointer"
           >
             <Icon name="sound" className="size-5" />
-            <span>Audioni tinglash</span>
+            <span>Tinglash (1x)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => playGermanAudio(exercise.audioText!, "slow")}
+            aria-label="Sekin talaffuzni tinglash"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] px-3.5 py-2.5 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] cursor-pointer"
+          >
+            <span>0.75x Sekin</span>
           </button>
           {exercise.germanDisplay && exercise.type !== "flashcard_review" && (
-            <span className="text-xl font-black text-[var(--text)]">
+            <span className="text-xl font-black text-[var(--lm-ink)]">
               {exercise.germanDisplay}
             </span>
           )}

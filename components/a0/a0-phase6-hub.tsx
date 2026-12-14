@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import a0CurriculumRaw from "@/data/a0_curriculum.json";
-import { A0_ALPHABET, type A0AlphabetLetter } from "@/lib/a0/phase6-curriculum";
+import { A0_UNITS } from "@/lib/a0/curriculum";
+import { A0_SECTION_GRAMMAR_GUIDE } from "@/lib/a0/pedagogy-studio-data";
 import { saveLessonCompletionLocal } from "@/lib/roadmap/progress-store";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
 import {
@@ -22,16 +23,21 @@ import {
   LummeoButton,
   LummeoCard,
   LummeoIcon,
+  ProgressRing,
   Toast,
   type LummeoIconName,
 } from "@/components/lummeo";
 import { GermanKeyboardBar } from "@/components/search/german-keyboard-bar";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
+import { A0AlphabetStudio } from "@/components/a0/a0-alphabet-studio";
+import { A0GreetingsStudio } from "@/components/a0/a0-greetings-studio";
+import { A0GrammarStudio } from "@/components/a0/a0-grammar-studio";
 
 interface A0Word {
   id: string;
   lemma: string;
   article: "der" | "die" | "das" | null;
+  isPlural?: boolean;
   translationUz: string;
   pronunciationUz: string;
   exampleDe: string;
@@ -114,13 +120,12 @@ function saveA0Progress(store: A0ProgressStore): boolean {
 
 function shuffleDeterministic<T>(items: T[], seed: string): T[] {
   const arr = [...items];
-  let hash = 2166136261;
+  let hash = 0;
   for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 16777619) >>> 0;
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
   for (let i = arr.length - 1; i > 0; i--) {
-    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
+    hash = (hash * 1664525 + 1013904223) >>> 0;
     const j = hash % (i + 1);
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
@@ -138,10 +143,7 @@ function findNextLesson(completedSet: Set<string>): {
       }
     }
   }
-  return {
-    section: A0_SECTIONS[0],
-    lesson: A0_SECTIONS[0].lessons[0],
-  };
+  return { section: A0_SECTIONS[0], lesson: A0_SECTIONS[0].lessons[0] };
 }
 
 function findLessonAfter(
@@ -167,18 +169,12 @@ const LATIN_EXT_FONT: React.CSSProperties = {
     '-apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif',
 };
 
-const SOUND_QUIZ_ITEMS = [
-  { audioWord: "Straße", answer: "\u00DF", tip: "Uzun unlidan keyin jarangsiz 'ss' eshitiladi", options: ["\u00DF", "ä", "ö", "ü"] },
-  { audioWord: "Äpfel", answer: "ä", tip: "Yumshoq 'e' tovushi eshitiladi", options: ["ö", "ä", "ü", "\u00DF"] },
-  { audioWord: "Öl", answer: "ö", tip: "Lablarni yumaloqlab 'o‘' aytiladi", options: ["ü", "ä", "ö", "\u00DF"] },
-  { audioWord: "über", answer: "ü", tip: "Ingichka yumshoq 'yu/u‘' tovushi", options: ["\u00DF", "ö", "ä", "ü"] },
-];
-
 const LESSON_STEPS: { id: LessonStage; num: number; label: string }[] = [
   { id: "cards", num: 1, label: "So‘zlar" },
-  { id: "quiz", num: 2, label: "Tanlash" },
-  { id: "match", num: 3, label: "Juftlash" },
-  { id: "typing", num: 4, label: "Yozish" },
+  { id: "rule", num: 2, label: "Qoida" },
+  { id: "quiz", num: 3, label: "Tanlash" },
+  { id: "match", num: 4, label: "Juftlash" },
+  { id: "typing", num: 5, label: "Yozish" },
 ];
 
 const ARTICLE_META: Record<
@@ -189,54 +185,42 @@ const ARTICLE_META: Record<
     badge: "der ■",
     idleCls:
       "border-[var(--lm-der)]/45 bg-[var(--lm-der-bg)] text-[var(--lm-der-text)]",
-    activeCls:
-      "border-[var(--lm-der-edge)] bg-[var(--lm-der)] text-white",
+    activeCls: "border-[var(--lm-der-edge)] bg-[var(--lm-der)] text-white",
   },
   die: {
     badge: "die ▲",
     idleCls:
       "border-[var(--lm-die)]/45 bg-[var(--lm-die-bg)] text-[var(--lm-die-text)]",
-    activeCls:
-      "border-[var(--lm-die-edge)] bg-[var(--lm-die)] text-white",
+    activeCls: "border-[var(--lm-die-edge)] bg-[var(--lm-die)] text-white",
   },
   das: {
     badge: "das ●",
     idleCls:
       "border-[var(--lm-das)]/45 bg-[var(--lm-das-bg)] text-[var(--lm-das-text)]",
-    activeCls:
-      "border-[var(--lm-das-edge)] bg-[var(--lm-das)] text-white",
+    activeCls: "border-[var(--lm-das-edge)] bg-[var(--lm-das)] text-white",
   },
 };
 
-type LessonStage = "cards" | "quiz" | "match" | "typing" | "done";
+type HubTab = "lessons" | "alphabet" | "greetings" | "grammar";
+type LessonStage = "cards" | "rule" | "quiz" | "match" | "typing" | "done";
 type TypingInputMode = "tiles" | "keyboard";
 
 export function A0Phase6Hub() {
+  const [hubTab, setHubTab] = useState<HubTab>("lessons");
+  const [deepUnitsOpen, setDeepUnitsOpen] = useState(false);
+
   const [progress, setProgress] = useState<A0ProgressStore>(() => ({
     completedLessonIds: [],
-    todayDate: "",
+    todayDate: getTodayKey(),
     todayLessons: 0,
     xp: 0,
   }));
 
-  // Alphabet accordion + sound quiz state
-  const [alphabetOpen, setAlphabetOpen] = useState(false);
-  const [alphabetFilter, setAlphabetFilter] = useState<"all" | "special">("all");
-  const [selectedLetter, setSelectedLetter] = useState<A0AlphabetLetter>(
-    A0_ALPHABET[1],
-  );
-  const [soundQuizIdx, setSoundQuizIdx] = useState(0);
-  const [soundQuizPicked, setSoundQuizPicked] = useState<string | null>(null);
-  const [soundQuizStatus, setSoundQuizStatus] = useState<
-    "idle" | "correct" | "wrong"
-  >("idle");
-
-  // Expanded section in vertical path
   const [expandedSectionId, setExpandedSectionId] = useState<string>(
     A0_SECTIONS[0]?.id ?? "",
   );
 
-  // Active lesson runner state
+  // Active Lesson Runner State
   const [activeLesson, setActiveLesson] = useState<{
     section: A0Section;
     lesson: A0Lesson;
@@ -244,12 +228,15 @@ export function A0Phase6Hub() {
   const [stage, setStage] = useState<LessonStage>("cards");
   const [wordIdx, setWordIdx] = useState(0);
 
-  // Stage 2 (Quiz) state
+  // Stage 2: Grammar Rule quick-check
+  const [rulePickedIdx, setRulePickedIdx] = useState<number | null>(null);
+
+  // Stage 3: Multiple Choice Quiz State
   const [quizCorrectId, setQuizCorrectId] = useState<string | null>(null);
   const [quizWrongIds, setQuizWrongIds] = useState<string[]>([]);
   const [quizShowHint, setQuizShowHint] = useState(false);
 
-  // Stage 3 (Match) state — bidirectional (tap either DE or UZ first)
+  // Stage 4: Matching State
   const [selectedDeId, setSelectedDeId] = useState<string | null>(null);
   const [selectedUzId, setSelectedUzId] = useState<string | null>(null);
   const [mismatchPair, setMismatchPair] = useState<{
@@ -259,7 +246,7 @@ export function A0Phase6Hub() {
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const mismatchTimerRef = useRef<number | null>(null);
 
-  // Stage 4 (Typing) state — beginner-friendly letter tiles + keyboard toggle
+  // Stage 5: Typing State
   const [typingMode, setTypingMode] = useState<TypingInputMode>("tiles");
   const [pickedTileIndices, setPickedTileIndices] = useState<number[]>([]);
   const [selectedArticle, setSelectedArticle] = useState<
@@ -306,15 +293,8 @@ export function A0Phase6Hub() {
     [completedSet],
   );
 
-  const filteredAlphabet = useMemo(
-    () =>
-      alphabetFilter === "special"
-        ? A0_ALPHABET.filter((l) => l.special)
-        : A0_ALPHABET,
-    [alphabetFilter],
-  );
-
   function resetExerciseStates() {
+    setRulePickedIdx(null);
     setQuizCorrectId(null);
     setQuizWrongIds([]);
     setQuizShowHint(false);
@@ -375,7 +355,6 @@ export function A0Phase6Hub() {
     const a0Saved = saveA0Progress(updated);
     const retention = recordLearningActivity({ xpEarned: earned });
 
-    // Sync with Roadmap A0 milestones only on first unlock transitions
     let roadmapSavedOk = true;
     if (progress.completedLessonIds.length === 0 && nextCompleted.length >= 1) {
       roadmapSavedOk = saveLessonCompletionLocal("a0-u1-l1", 100, 3, 25).savedOk;
@@ -437,21 +416,19 @@ export function A0Phase6Hub() {
     });
   }
 
-  // Deterministic shuffled Uzbek side for matching stage (avoids same-row match)
   const shuffledUzWords = useMemo(() => {
     if (!activeLesson) return [];
     const words = activeLesson.lesson.words;
-    let shuffled = shuffleDeterministic(words, `${activeLesson.lesson.id}-match`);
-    if (
-      words.length > 1 &&
-      shuffled.every((w, i) => w.id === words[i]?.id)
-    ) {
+    let shuffled = shuffleDeterministic(
+      words,
+      `${activeLesson.lesson.id}-match`,
+    );
+    if (words.length > 1 && shuffled.every((w, i) => w.id === words[i]?.id)) {
       shuffled = [...shuffled.slice(1), shuffled[0]];
     }
     return shuffled;
   }, [activeLesson]);
 
-  // Deterministic 4 options for active quiz question
   const quizOptions = useMemo(() => {
     if (!activeLesson) return [];
     const words = activeLesson.lesson.words;
@@ -467,7 +444,6 @@ export function A0Phase6Hub() {
     );
   }, [activeLesson, wordIdx]);
 
-  // Deterministic shuffled letter tiles for active typing word
   const typingLetters = useMemo(() => {
     if (!activeLesson) return [];
     const target = activeLesson.lesson.words[wordIdx];
@@ -484,35 +460,45 @@ export function A0Phase6Hub() {
   }, [activeLesson, wordIdx]);
 
   // --------------------------------------------------------------------------
-  // ACTIVE LESSON RUNNER VIEW
+  // ACTIVE LESSON RUNNER VIEW (5 PEDAGOGICAL STAGES)
   // --------------------------------------------------------------------------
   if (activeLesson) {
     const { section, lesson } = activeLesson;
     const words = lesson.words;
     const currentWord = words[wordIdx] ?? words[0];
-    const typingTotal = Math.min(3, words.length);
+    const typingTotal = words.length;
     const nextAfterLesson = findLessonAfter(section.id, lesson.id);
+    const sectionRule =
+      A0_SECTION_GRAMMAR_GUIDE[section.id] ??
+      A0_SECTION_GRAMMAR_GUIDE["a0-s01-alifbo"];
 
     const stageStepIndex =
       stage === "cards"
         ? 1
-        : stage === "quiz"
+        : stage === "rule"
           ? 2
-          : stage === "match"
+          : stage === "quiz"
             ? 3
-            : 4;
+            : stage === "match"
+              ? 4
+              : 5;
 
     const lessonProgressPct =
       stage === "done"
         ? 100
-        : stage === "match"
-          ? Math.round(50 + (matchedIds.length / Math.max(1, words.length)) * 25)
-          : stage === "typing"
-            ? Math.round(75 + (wordIdx / Math.max(1, typingTotal)) * 25)
-            : Math.round(
-                (stageStepIndex - 1) * 25 +
-                  ((wordIdx + 1) / Math.max(1, words.length)) * 25,
-              );
+        : stage === "rule"
+          ? 28
+          : stage === "match"
+            ? Math.round(
+                60 + (matchedIds.length / Math.max(1, words.length)) * 20,
+              )
+            : stage === "typing"
+              ? Math.round(80 + (wordIdx / Math.max(1, typingTotal)) * 20)
+              : stage === "cards"
+                ? Math.round(((wordIdx + 1) / Math.max(1, words.length)) * 20)
+                : Math.round(
+                    40 + ((wordIdx + 1) / Math.max(1, words.length)) * 20,
+                  );
 
     function speakWord(w: A0Word, speed: "normal" | "slow" = "normal") {
       playGermanAudio(w.article ? `${w.article} ${w.lemma}` : w.lemma, speed);
@@ -585,22 +571,22 @@ export function A0Phase6Hub() {
                 {lesson.titleUz}
               </p>
               <p className="text-xs font-medium text-[var(--lm-ink-muted)]">
-                {section.order}-bo‘lim · Bosqich {stageStepIndex}/4
+                {section.order}-bo‘lim · Bosqich {stageStepIndex}/5
               </p>
             </div>
           </div>
 
-          {/* Named 4-Step Visual Stepper */}
+          {/* 5-Step Stepper */}
           {stage !== "done" && (
             <div className="space-y-2">
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-5 gap-1">
                 {LESSON_STEPS.map((s) => {
                   const doneStep = stageStepIndex > s.num;
                   const activeStep = stageStepIndex === s.num;
                   return (
                     <div
                       key={s.id}
-                      className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-xs font-bold transition-colors ${
+                      className={`flex items-center justify-center gap-1 rounded-xl border px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
                         doneStep
                           ? "border-[var(--lm-success)]/40 bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
                           : activeStep
@@ -637,7 +623,7 @@ export function A0Phase6Hub() {
                       type="button"
                       aria-label={`${idx + 1}-so‘z: ${w.lemma}`}
                       onClick={() => setWordIdx(idx)}
-                      className={`grid size-8 min-h-[36px] min-w-[36px] place-items-center rounded-lg text-xs font-extrabold transition-colors cursor-pointer touch-manipulation ${
+                      className={`grid size-9 min-h-[36px] min-w-[36px] place-items-center rounded-lg text-xs font-extrabold transition-colors cursor-pointer touch-manipulation ${
                         idx === wordIdx
                           ? "bg-[var(--lm-primary)] text-white"
                           : idx < wordIdx
@@ -651,10 +637,14 @@ export function A0Phase6Hub() {
                 </div>
               </div>
 
-              {/* Tappable Main Word Block */}
               <div className="flex flex-col items-center rounded-[18px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/45 px-4 py-5 text-center">
                 {currentWord.article && (
-                  <ArticleChip article={currentWord.article} size="lg" />
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <ArticleChip article={currentWord.article} size="lg" />
+                    {currentWord.isPlural && (
+                      <Badge tone="neutral">Ko‘plik (Pl.)</Badge>
+                    )}
+                  </div>
                 )}
                 <button
                   type="button"
@@ -679,20 +669,19 @@ export function A0Phase6Hub() {
                     onClick={() => speakWord(currentWord, "normal")}
                   >
                     <LummeoIcon name="volume" className="size-4" />
-                    Oddiy tezlik
+                    Oddiy (1x)
                   </LummeoButton>
                   <LummeoButton
                     size="sm"
-                    variant="secondary"
+                    variant="amber"
                     onClick={() => speakWord(currentWord, "slow")}
                   >
                     <LummeoIcon name="slow" className="size-4" />
-                    Sekin talaffuz
+                    Sekin (0.75x)
                   </LummeoButton>
                 </div>
               </div>
 
-              {/* Pronunciation hint */}
               <div className="rounded-[16px] border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)] p-3.5">
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#875007] dark:text-[#FCD34D]">
                   <LummeoIcon name="lightbulb" className="size-4" />
@@ -703,7 +692,6 @@ export function A0Phase6Hub() {
                 </p>
               </div>
 
-              {/* Example sentence */}
               <div className="flex items-start justify-between gap-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3.5">
                 <div className="min-w-0">
                   <p
@@ -728,7 +716,6 @@ export function A0Phase6Hub() {
                 </button>
               </div>
 
-              {/* Back + Next Navigation */}
               <div className="flex gap-2.5">
                 {wordIdx > 0 && (
                   <LummeoButton
@@ -747,22 +734,121 @@ export function A0Phase6Hub() {
                       setWordIdx((i) => i + 1);
                     } else {
                       setWordIdx(0);
-                      setQuizCorrectId(null);
-                      setQuizWrongIds([]);
-                      setQuizShowHint(false);
-                      setStage("quiz");
+                      setRulePickedIdx(null);
+                      setStage("rule");
                     }
                   }}
                 >
                   {wordIdx + 1 < words.length
                     ? "Keyingi so‘z →"
-                    : "2-bosqich: Tanlash →"}
+                    : "2-bosqich: Bo‘lim qoidasi →"}
                 </LummeoButton>
               </div>
             </LummeoCard>
           )}
 
-          {/* STAGE 2: LISTENING & MULTIPLE CHOICE */}
+          {/* STAGE 2: GRAMMAR & PHONETIC MICRO-RULE + CHECK */}
+          {stage === "rule" && (
+            <LummeoCard padding="lg" className="space-y-4">
+              <div className="space-y-1">
+                <Badge tone="amber">Bo‘lim qoidasi · Grammatika</Badge>
+                <h2 className="font-display text-xl font-bold text-[var(--lm-ink)]">
+                  {sectionRule.titleUz}
+                </h2>
+              </div>
+
+              <p className="rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-4 text-sm leading-relaxed text-[var(--lm-ink)]">
+                {sectionRule.ruleUz}
+              </p>
+
+              <div
+                style={LATIN_EXT_FONT}
+                className="rounded-[14px] border border-[var(--lm-primary)]/30 bg-[var(--lm-primary-soft)] px-4 py-3 text-xs font-extrabold text-[var(--lm-primary)]"
+              >
+                Formula: {sectionRule.formulaUz}
+              </div>
+
+              <div className="rounded-[14px] border border-[#F59E0B]/40 bg-[var(--lm-amber-soft)] px-4 py-3 text-xs font-medium text-[var(--lm-ink)]">
+                <strong className="text-[#875007] dark:text-[#FCD34D]">
+                  Ehtiyot bo‘ling:{" "}
+                </strong>
+                {sectionRule.trapUz}
+              </div>
+
+              <div className="space-y-2.5 border-t border-[var(--lm-border)] pt-3">
+                <p className="text-sm font-bold text-[var(--lm-ink)]">
+                  Tezkor tekshiruv: {sectionRule.checkQuestionUz}
+                </p>
+                <div className="grid gap-2">
+                  {sectionRule.checkOptions.map((opt, idx) => {
+                    const solved = rulePickedIdx !== null;
+                    const isRight = idx === sectionRule.checkCorrectIdx;
+                    const isPicked = rulePickedIdx === idx;
+                    return (
+                      <AnswerOption
+                        key={opt}
+                        title={opt}
+                        indexLabel={String.fromCharCode(65 + idx)}
+                        state={
+                          solved && isRight
+                            ? "correct"
+                            : solved && isPicked && !isRight
+                              ? "wrong"
+                              : isPicked
+                                ? "selected"
+                                : "default"
+                        }
+                        onClick={() => setRulePickedIdx(idx)}
+                      />
+                    );
+                  })}
+                </div>
+                {rulePickedIdx !== null && (
+                  <Toast
+                    tone={
+                      rulePickedIdx === sectionRule.checkCorrectIdx
+                        ? "success"
+                        : "warning"
+                    }
+                    title={
+                      rulePickedIdx === sectionRule.checkCorrectIdx
+                        ? "Ajoyib! Qoidani tushundingiz."
+                        : "Qayta qarab ko‘ring!"
+                    }
+                    description={sectionRule.checkWhyUz}
+                  />
+                )}
+              </div>
+
+              <div className="flex gap-2.5">
+                <LummeoButton
+                  size="lg"
+                  variant="secondary"
+                  onClick={() => {
+                    setWordIdx(0);
+                    setStage("cards");
+                  }}
+                >
+                  So‘zlar
+                </LummeoButton>
+                <LummeoButton
+                  size="lg"
+                  fullWidth
+                  onClick={() => {
+                    setWordIdx(0);
+                    setQuizCorrectId(null);
+                    setQuizWrongIds([]);
+                    setQuizShowHint(false);
+                    setStage("quiz");
+                  }}
+                >
+                  3-bosqich: Tanlash mashqi →
+                </LummeoButton>
+              </div>
+            </LummeoCard>
+          )}
+
+          {/* STAGE 3: LISTENING & MULTIPLE CHOICE */}
           {stage === "quiz" && (
             <LummeoCard padding="lg" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -776,7 +862,10 @@ export function A0Phase6Hub() {
                     aria-expanded={quizShowHint}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)] cursor-pointer touch-manipulation"
                   >
-                    <LummeoIcon name="lightbulb" className="size-4 text-[#F59E0B]" />
+                    <LummeoIcon
+                      name="lightbulb"
+                      className="size-4 text-[#F59E0B]"
+                    />
                     Yordam
                   </button>
                   <LummeoButton
@@ -792,8 +881,11 @@ export function A0Phase6Hub() {
 
               <div className="rounded-[16px] bg-[var(--lm-surface-muted)]/60 py-4 px-3 text-center">
                 {currentWord.article && (
-                  <div className="mb-1.5 flex justify-center">
+                  <div className="mb-1.5 flex items-center justify-center gap-1.5">
                     <ArticleChip article={currentWord.article} size="sm" />
+                    {currentWord.isPlural && (
+                      <Badge tone="neutral">Pl.</Badge>
+                    )}
                   </div>
                 )}
                 <h2
@@ -809,7 +901,7 @@ export function A0Phase6Hub() {
 
               {quizShowHint && (
                 <div className="rounded-[14px] border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--lm-ink)]">
-                  💡 {currentWord.pronunciationUz}
+                  Talaffuz: {currentWord.pronunciationUz}
                 </div>
               )}
 
@@ -876,7 +968,7 @@ export function A0Phase6Hub() {
                   >
                     {wordIdx + 1 < words.length
                       ? "Keyingi savol →"
-                      : "3-bosqich: Juftlash →"}
+                      : "4-bosqich: Juftlash →"}
                   </LummeoButton>
                 </div>
               ) : quizWrongIds.length > 0 ? (
@@ -889,7 +981,7 @@ export function A0Phase6Hub() {
             </LummeoCard>
           )}
 
-          {/* STAGE 3: MATCHING PAIRS (BIDIRECTIONAL) */}
+          {/* STAGE 4: MATCHING PAIRS */}
           {stage === "match" && (
             <LummeoCard padding="lg" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -905,7 +997,6 @@ export function A0Phase6Hub() {
                 Chapdagi nemischa so‘z bilan o‘ngdagi o‘zbekcha ma’noni birin-ketin bosing.
               </p>
 
-              {/* Feedback above grid so never hidden below mobile fold */}
               {mismatchPair && (
                 <Toast
                   tone="error"
@@ -1006,13 +1097,13 @@ export function A0Phase6Hub() {
                     setStage("typing");
                   }}
                 >
-                  4-bosqich: Yozish mashqiga o‘tish →
+                  5-bosqich: Yozish mashqiga o‘tish →
                 </LummeoButton>
               )}
             </LummeoCard>
           )}
 
-          {/* STAGE 4: BEGINNER-FRIENDLY WRITING (TILES DEFAULT + KEYBOARD TOGGLE) */}
+          {/* STAGE 5: WRITING (ALL WORDS IN LESSON) */}
           {stage === "typing" && (
             <LummeoCard padding="lg" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1026,7 +1117,10 @@ export function A0Phase6Hub() {
                     aria-expanded={typingShowHint}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)] cursor-pointer touch-manipulation"
                   >
-                    <LummeoIcon name="lightbulb" className="size-4 text-[#F59E0B]" />
+                    <LummeoIcon
+                      name="lightbulb"
+                      className="size-4 text-[#F59E0B]"
+                    />
                     Yordam
                   </button>
                   <LummeoButton
@@ -1049,7 +1143,10 @@ export function A0Phase6Hub() {
                 </h2>
                 {currentWord.article && (
                   <p className="mt-1 text-xs font-medium text-[var(--lm-ink-secondary)]">
-                    Ot · artiklni ham tanlashingiz mumkin (ixtiyoriy)
+                    Ot ·{" "}
+                    {currentWord.isPlural
+                      ? "ko‘plik shakli (die Pl.)"
+                      : "artiklni ham tanlashingiz mumkin (ixtiyoriy)"}
                   </p>
                 )}
               </div>
@@ -1057,7 +1154,7 @@ export function A0Phase6Hub() {
               {typingShowHint && (
                 <div className="rounded-[14px] border border-[var(--lm-amber)]/35 bg-[var(--lm-amber-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--lm-ink)] space-y-1">
                   <p>
-                    💡 Bosh harfi:{" "}
+                    Bosh harfi:{" "}
                     <strong style={LATIN_EXT_FONT}>
                       {currentWord.article ? `${currentWord.article} ` : ""}
                       {currentWord.lemma.slice(0, 2)}…
@@ -1070,7 +1167,6 @@ export function A0Phase6Hub() {
                 </div>
               )}
 
-              {/* Mode Switcher: Letter Tiles (no mobile keyboard) vs Keyboard */}
               <div
                 role="tablist"
                 aria-label="Yozish usuli"
@@ -1112,7 +1208,6 @@ export function A0Phase6Hub() {
 
               {typingMode === "tiles" ? (
                 <div className="space-y-3.5">
-                  {/* Optional Article Quick Selector */}
                   {currentWord.article && (
                     <div className="grid grid-cols-3 gap-2">
                       {(["der", "die", "das"] as const).map((art) => {
@@ -1133,14 +1228,15 @@ export function A0Phase6Hub() {
                                 : ARTICLE_META[art].idleCls
                             }`}
                           >
-                            {ARTICLE_META[art].badge}
+                            {art === "die" && currentWord.isPlural
+                              ? "die (Pl.)"
+                              : ARTICLE_META[art].badge}
                           </button>
                         );
                       })}
                     </div>
                   )}
 
-                  {/* Built Word Output + Backspace */}
                   <div className="flex items-center gap-2">
                     <output
                       aria-live="polite"
@@ -1170,7 +1266,6 @@ export function A0Phase6Hub() {
                     </button>
                   </div>
 
-                  {/* Tap-to-pick Letter Tiles */}
                   <div className="flex flex-wrap justify-center gap-2">
                     {typingLetters.map((ch, idx) => {
                       const used = pickedTileIndices.includes(idx);
@@ -1300,7 +1395,7 @@ export function A0Phase6Hub() {
             </LummeoCard>
           )}
 
-          {/* STAGE 5: LESSON COMPLETE */}
+          {/* STAGE 6: LESSON COMPLETE */}
           {stage === "done" && (
             <LummeoCard
               padding="lg"
@@ -1312,8 +1407,8 @@ export function A0Phase6Hub() {
                 Barakalla! +{lessonEarnedXp} XP oldingiz
               </h2>
               <p className="max-w-sm text-sm text-[var(--lm-ink-secondary)]">
-                “{lesson.titleUz}” darsidagi {words.length} ta yangi so‘z
-                muvaffaqiyatli mustahkamlandi.
+                “{lesson.titleUz}” darsidagi {words.length} ta yangi so‘z va
+                grammatika qoidasi muvaffaqiyatli mustahkamlandi.
               </p>
               <div className="flex w-full flex-col gap-2.5 sm:flex-row">
                 <LummeoButton
@@ -1346,55 +1441,61 @@ export function A0Phase6Hub() {
     );
   }
 
-  const activeQuizItem = SOUND_QUIZ_ITEMS[soundQuizIdx];
-
   // --------------------------------------------------------------------------
-  // MAIN A0 LEARNING PATH VIEW
+  // MAIN A0 HUB VIEW
   // --------------------------------------------------------------------------
   return (
     <Shell>
       <div className="mx-auto max-w-3xl space-y-5 pb-28">
         {/* Compact Header */}
         <div className="space-y-1.5">
-          <Badge tone="amber">A0 · 0 dan boshlash</Badge>
+          <Badge tone="amber">A0 · 0 dan boshlash akademiyasi</Badge>
           <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
             Nemis tilini noldan boshlaymiz
           </h1>
           <p className="text-sm text-[var(--lm-ink-secondary)]">
-            {A0_SECTIONS.length} bo‘lim · {TOTAL_LESSONS} ta qisqa dars ·
-            taymersiz va o‘zbekcha tushuntirish bilan
+            {A0_SECTIONS.length} bo‘lim · {TOTAL_LESSONS} ta micro-dars ·
+            alifbo, salomlashuv, dialog va grammatika mashqlari
           </p>
         </div>
 
-        {/* HERO / PROGRESS CARD */}
-        <LummeoCard padding="md" className="space-y-4">
-          <div className="flex items-start gap-3.5">
-            <LumiMascot
-              pose={a1Unlocked ? "trophy" : "wave"}
-              size={64}
-              className="shrink-0"
-            />
-            <div className="min-w-0 flex-1 space-y-1">
+        {/* AURORA HERO PROGRESS CARD */}
+        <LummeoCard
+          padding="md"
+          className="space-y-4 border-[var(--lm-primary)]/20 bg-gradient-to-br from-[var(--lm-surface)] via-[var(--lm-surface)] to-[var(--lm-primary-soft)]/35"
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-3">
+              <LumiMascot
+                pose={a1Unlocked ? "trophy" : "wave"}
+                size={64}
+                className="shrink-0"
+              />
+              <ProgressRing value={progressPct} size={64} strokeWidth={6} />
+            </div>
+
+            <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
                   {a1Unlocked
                     ? "A1 yo‘li ochildi! Zo‘r natija"
-                    : "A0 yo‘lingiz"}
+                    : "A0 o‘quv yo‘lingiz"}
                 </h2>
                 <span className="font-mono text-xs font-extrabold text-[var(--lm-primary)]">
-                  {progressPct}%
+                  {completedCount}/{TOTAL_LESSONS} dars
                 </span>
               </div>
               <p className="text-xs font-medium text-[var(--lm-ink-muted)]">
-                {completedCount} / {TOTAL_LESSONS} dars yakunlandi
-                {!a1Unlocked && " · 5 ta darsdan keyin A1 ochiladi"}
+                {!a1Unlocked
+                  ? "5 ta darsni tugatsangiz A1 yo‘l xaritasi darhol ochiladi"
+                  : "Endi har kunlik so‘z takrori va yakuniy test bilan bilimingizni mustahkamlang"}
               </p>
 
-              {/* Daily Goal & XP chips */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-2.5 py-1 text-xs font-bold text-[var(--lm-primary)]">
                   <LummeoIcon name="target" className="size-3.5" />
-                  Bugun: {Math.min(progress.todayLessons, dailyGoal)}/{dailyGoal} dars
+                  Bugun: {Math.min(progress.todayLessons, dailyGoal)}/
+                  {dailyGoal} dars
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[var(--lm-amber-soft)] px-2.5 py-1 text-xs font-bold text-[#875007] dark:text-[#FCD34D]">
                   <LummeoIcon name="bolt" className="size-3.5" />
@@ -1404,22 +1505,12 @@ export function A0Phase6Hub() {
             </div>
           </div>
 
-          {/* Animated Gradient Progress Bar */}
-          <div className="h-3 w-full overflow-hidden rounded-full bg-[var(--lm-surface-muted)]">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#22A06B] transition-all duration-500"
-              style={{
-                width: `${Math.max(progressPct, completedCount > 0 ? 4 : 0)}%`,
-              }}
-            />
-          </div>
-
-          {/* Next Lesson Quick Action (Mobile-Friendly Full-Width CTA) */}
+          {/* Next Lesson Quick Action */}
           <div className="flex flex-col gap-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0 space-y-0.5">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--lm-primary)]">
-                Keyingi dars · {nextLessonTarget.lesson.words.length} so‘z · ~
-                {nextLessonTarget.lesson.estimatedMinutes} daq
+                Keyingi dars · {nextLessonTarget.lesson.words.length} so‘z ·
+                5-bosqich · ~{nextLessonTarget.lesson.estimatedMinutes} daq
               </p>
               <p className="text-sm font-bold leading-snug text-[var(--lm-ink)]">
                 {nextLessonTarget.section.order}.
@@ -1449,450 +1540,400 @@ export function A0Phase6Hub() {
               </LummeoButton>
             </div>
           </div>
+
+          {/* Direct Links to FSRS Review & Final Check */}
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href="/a0/review"
+              className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 py-2 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] hover:text-[var(--lm-primary)] transition-colors"
+            >
+              <LummeoIcon name="refresh" className="size-4 text-[var(--lm-primary)]" />
+              <span>Kunlik takrorlash (FSRS)</span>
+            </Link>
+            <Link
+              href="/a0/final-check"
+              className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 py-2 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] hover:text-[var(--lm-primary)] transition-colors"
+            >
+              <LummeoIcon name="award" className="size-4 text-[#F59E0B]" />
+              <span>A0 Yakuniy tekshiruv</span>
+            </Link>
+          </div>
         </LummeoCard>
 
-        {/* COMPACT COLLAPSIBLE ALPHABET ACCORDION */}
-        <LummeoCard padding="none" className="overflow-hidden">
-          <button
-            type="button"
-            aria-expanded={alphabetOpen}
-            onClick={() => setAlphabetOpen((o) => !o)}
-            className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[var(--lm-surface-muted)]/60 transition-colors cursor-pointer touch-manipulation"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--lm-amber-soft)] text-[#875007] dark:text-[#FCD34D]">
-                <LummeoIcon name="volume" className="size-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-display text-sm font-bold text-[var(--lm-ink)]">
-                  Nemis alifbosi va maxsus harflar
-                </p>
-                <p
-                  style={LATIN_EXT_FONT}
-                  className="text-xs text-[var(--lm-ink-muted)]"
-                >
-                  A–Z hamda ä, ö, ü, {"\u00DF"} · audio va tovush mashqi
-                </p>
-              </div>
-            </div>
-            <LummeoIcon
-              name={alphabetOpen ? "chevronUp" : "chevronDown"}
-              className="size-5 shrink-0 text-[var(--lm-ink-muted)]"
-            />
-          </button>
-
-          {alphabetOpen && (
-            <div className="space-y-4 border-t border-[var(--lm-border)] p-4">
-              {/* Filter Tabs: All 30 vs Special 4 */}
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setAlphabetFilter("all")}
-                  className={`min-h-[44px] rounded-xl border px-3.5 text-xs font-bold transition-colors cursor-pointer touch-manipulation ${
-                    alphabetFilter === "all"
-                      ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
-                      : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                  }`}
-                >
-                  Barchasi ({A0_ALPHABET.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAlphabetFilter("special")}
-                  style={LATIN_EXT_FONT}
-                  className={`min-h-[44px] rounded-xl border px-3.5 text-xs font-bold transition-colors cursor-pointer touch-manipulation ${
-                    alphabetFilter === "special"
-                      ? "border-[#F59E0B] bg-[#F59E0B] text-[#100F26]"
-                      : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                  }`}
-                >
-                  Maxsus harflar (ä, ö, ü, {"\u00DF"})
-                </button>
-              </div>
-
-              {/* Alphabet grid */}
-              <div
-                className={`grid gap-2 ${
-                  alphabetFilter === "special"
-                    ? "grid-cols-4"
-                    : "grid-cols-5 sm:grid-cols-6"
+        {/* 4-TAB PEDAGOGICAL STUDIO NAVIGATION */}
+        <div
+          role="tablist"
+          aria-label="A0 bo‘limlari"
+          className="grid grid-cols-2 gap-2 rounded-[18px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 sm:grid-cols-4"
+        >
+          {(
+            [
+              {
+                id: "lessons",
+                label: "Darsliklar",
+                sub: `${TOTAL_LESSONS} dars`,
+                icon: "map" as LummeoIconName,
+              },
+              {
+                id: "alphabet",
+                label: "Alifbo & Tovush",
+                sub: "30 harf + 14",
+                icon: "volume" as LummeoIconName,
+              },
+              {
+                id: "greetings",
+                label: "Salomlashuv",
+                sub: "6 dialog",
+                icon: "sparkles" as LummeoIconName,
+              },
+              {
+                id: "grammar",
+                label: "Grammatika",
+                sub: "10 mavzu + 25",
+                icon: "book" as LummeoIconName,
+              },
+            ] as const
+          ).map((tab) => {
+            const active = hubTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setHubTab(tab.id)}
+                className={`flex min-h-[50px] items-center gap-2 rounded-xl px-3 py-2 text-left transition-all cursor-pointer touch-manipulation ${
+                  active
+                    ? "bg-[var(--lm-primary)] text-white shadow-xs"
+                    : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-surface-muted)] hover:text-[var(--lm-ink)]"
                 }`}
               >
-                {filteredAlphabet.map((item) => {
-                  const active = selectedLetter.letter === item.letter;
+                <LummeoIcon name={tab.icon} className="size-4 shrink-0" />
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold leading-tight">
+                    {tab.label}
+                  </p>
+                  <p
+                    className={`truncate text-[10px] font-semibold ${
+                      active ? "text-white/80" : "text-[var(--lm-ink-muted)]"
+                    }`}
+                  >
+                    {tab.sub}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* TAB CONTENT */}
+        {hubTab === "alphabet" && <A0AlphabetStudio />}
+        {hubTab === "greetings" && <A0GreetingsStudio />}
+        {hubTab === "grammar" && <A0GrammarStudio />}
+
+        {hubTab === "lessons" && (
+          <div className="space-y-5">
+            {/* VERTICAL LEARNING PATH (15 SECTIONS) */}
+            <section aria-label="A0 darslar yo‘li" className="space-y-3">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
+                  Bosqichma-bosqich yo‘l ({A0_SECTIONS.length} bo‘lim)
+                </h2>
+                <span className="text-xs font-semibold text-[var(--lm-ink-muted)]">
+                  Har bo‘limda 5 dars + qoida
+                </span>
+              </div>
+
+              <div className="relative space-y-3">
+                {A0_SECTIONS.map((sec, idx) => {
+                  const secDoneCount = sec.lessons.filter((l) =>
+                    completedSet.has(l.id),
+                  ).length;
+                  const isCompleted = secDoneCount === sec.lessons.length;
+
+                  const prevSec = idx > 0 ? A0_SECTIONS[idx - 1] : null;
+                  const prevDoneCount = prevSec
+                    ? prevSec.lessons.filter((l) => completedSet.has(l.id))
+                        .length
+                    : 0;
+                  const isUnlocked =
+                    idx <= 1 || prevDoneCount >= 1 || secDoneCount > 0;
+                  const isCurrent =
+                    isUnlocked &&
+                    !isCompleted &&
+                    nextLessonTarget.section.id === sec.id;
+                  const isExpanded = expandedSectionId === sec.id;
+                  const secRule = A0_SECTION_GRAMMAR_GUIDE[sec.id];
+
                   return (
-                    <button
-                      key={item.letter}
-                      type="button"
-                      style={LATIN_EXT_FONT}
-                      onClick={() => {
-                        setSelectedLetter(item);
-                        playGermanAudio(item.exampleDe, "slow");
-                      }}
-                      className={`flex min-h-[46px] items-center justify-center rounded-[12px] border border-b-2 text-sm font-bold transition-transform active:translate-y-[1px] cursor-pointer touch-manipulation ${
-                        active
-                          ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
-                          : item.special
-                            ? "border-[#F59E0B] bg-[#FFFBEB] text-[#875007] dark:bg-[#3F2D16] dark:text-[#FCD34D]"
-                            : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-ink)]"
-                      }`}
-                    >
-                      {item.letter}
-                    </button>
+                    <div key={sec.id} className="relative flex gap-3.5">
+                      <div className="flex flex-col items-center">
+                        <button
+                          type="button"
+                          disabled={!isUnlocked}
+                          aria-disabled={!isUnlocked}
+                          aria-label={`${sec.order}-bo‘lim: ${sec.titleUz}`}
+                          onClick={() =>
+                            isUnlocked &&
+                            setExpandedSectionId(isExpanded ? "" : sec.id)
+                          }
+                          className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-b-4 transition-transform active:scale-95 ${
+                            isCompleted
+                              ? "border-[#15803D] bg-[#22A06B] text-white cursor-pointer"
+                              : isCurrent
+                                ? "border-[#3730A3] bg-[#4F46E5] text-white shadow-[0_0_0_6px_rgba(79,70,229,0.18)] cursor-pointer"
+                                : isUnlocked
+                                  ? "border-[var(--lm-primary-edge)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] cursor-pointer"
+                                  : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)] cursor-not-allowed"
+                          }`}
+                        >
+                          {isCurrent && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 rounded-full border-2 border-[#4F46E5] animate-ping motion-reduce:animate-none opacity-30"
+                            />
+                          )}
+                          <LummeoIcon
+                            name={
+                              isCompleted
+                                ? "check"
+                                : isUnlocked
+                                  ? isCurrent
+                                    ? "play"
+                                    : sec.icon
+                                  : "lock"
+                            }
+                            className="size-5"
+                          />
+                        </button>
+                        {idx < A0_SECTIONS.length - 1 && (
+                          <div
+                            aria-hidden="true"
+                            className={`mt-1 w-0.5 flex-1 rounded-full ${
+                              isCompleted
+                                ? "bg-[#22A06B]"
+                                : "bg-[var(--lm-border-strong)]"
+                            }`}
+                          />
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1 pb-1">
+                        <LummeoCard
+                          padding="none"
+                          className={`overflow-hidden transition-colors ${
+                            isCurrent
+                              ? "border-[var(--lm-primary)]"
+                              : !isUnlocked
+                                ? "opacity-75"
+                                : ""
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            disabled={!isUnlocked}
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              isUnlocked &&
+                              setExpandedSectionId(isExpanded ? "" : sec.id)
+                            }
+                            className={`flex min-h-[68px] w-full items-center justify-between gap-2 px-4 py-3 text-left transition-colors ${
+                              isUnlocked
+                                ? "hover:bg-[var(--lm-surface-muted)]/60 cursor-pointer touch-manipulation"
+                                : "cursor-not-allowed"
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                                  {sec.order}-bo‘lim
+                                </span>
+                                {isCurrent && (
+                                  <Badge tone="indigo">Joriy</Badge>
+                                )}
+                                {!isUnlocked && (
+                                  <Badge tone="neutral">Yopiq</Badge>
+                                )}
+                              </div>
+                              <p className="mt-0.5 font-display text-sm font-bold leading-snug text-[var(--lm-ink)]">
+                                {sec.titleUz}
+                              </p>
+                              <p className="mt-0.5 text-xs text-[var(--lm-ink-muted)]">
+                                {isUnlocked
+                                  ? sec.subtitleUz
+                                  : `Ochilishi uchun ${sec.order - 1}-bo‘limdan kamida 1 ta darsni tugating`}
+                              </p>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-2">
+                              <Badge
+                                tone={
+                                  isCompleted
+                                    ? "success"
+                                    : isCurrent
+                                      ? "indigo"
+                                      : "neutral"
+                                }
+                              >
+                                {secDoneCount}/{sec.lessons.length}
+                              </Badge>
+                              {isUnlocked && (
+                                <LummeoIcon
+                                  name={
+                                    isExpanded ? "chevronUp" : "chevronDown"
+                                  }
+                                  className="size-4 text-[var(--lm-ink-muted)]"
+                                />
+                              )}
+                            </div>
+                          </button>
+
+                          {isUnlocked && isExpanded && (
+                            <div className="space-y-2.5 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/50 p-3">
+                              {secRule && (
+                                <div className="rounded-xl border border-[var(--lm-primary)]/25 bg-[var(--lm-primary-soft)]/50 px-3 py-2.5">
+                                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                                    Bo‘lim qoidasi: {secRule.titleUz}
+                                  </p>
+                                  <p className="mt-0.5 text-xs text-[var(--lm-ink-secondary)]">
+                                    {secRule.formulaUz}
+                                  </p>
+                                </div>
+                              )}
+
+                              {sec.lessons.map((lesson) => {
+                                const done = completedSet.has(lesson.id);
+                                const isNextLesson =
+                                  nextLessonTarget.lesson.id === lesson.id;
+                                return (
+                                  <button
+                                    key={lesson.id}
+                                    type="button"
+                                    onClick={() => openLesson(sec, lesson)}
+                                    className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-[14px] border bg-[var(--lm-surface)] px-3.5 py-2.5 text-left transition-colors cursor-pointer touch-manipulation ${
+                                      isNextLesson
+                                        ? "border-[var(--lm-primary)] ring-2 ring-[var(--lm-primary)]/15"
+                                        : "border-[var(--lm-border)] hover:border-[var(--lm-primary)]"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      <span
+                                        className={`grid size-9 shrink-0 place-items-center rounded-xl text-xs font-extrabold ${
+                                          done
+                                            ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                                            : isNextLesson
+                                              ? "bg-[var(--lm-primary)] text-white"
+                                              : "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                                        }`}
+                                      >
+                                        {done ? (
+                                          <LummeoIcon
+                                            name="check"
+                                            className="size-4"
+                                          />
+                                        ) : (
+                                          lesson.number
+                                        )}
+                                      </span>
+                                      <div className="min-w-0">
+                                        <p className="text-sm font-bold leading-snug text-[var(--lm-ink)]">
+                                          {lesson.titleUz}
+                                        </p>
+                                        <p className="text-xs text-[var(--lm-ink-muted)]">
+                                          {lesson.words.length} so‘z · 5 bosqich
+                                          · ~{lesson.estimatedMinutes} daq
+                                        </p>
+                                      </div>
+                                    </div>
+                                    <span
+                                      className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ${
+                                        isNextLesson
+                                          ? "bg-[var(--lm-primary)] text-white"
+                                          : done
+                                            ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                                            : "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                                      }`}
+                                    >
+                                      {done ? "Qayta" : "Boshlash"}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </LummeoCard>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
+            </section>
 
-              {/* Selected Letter Info Card */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] p-3.5">
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <button
-                    type="button"
-                    aria-label={`${selectedLetter.exampleDe} talaffuzini eshitish`}
-                    onClick={() =>
-                      playGermanAudio(selectedLetter.exampleDe, "slow")
-                    }
-                    style={LATIN_EXT_FONT}
-                    className="grid size-12 min-h-[48px] min-w-[48px] shrink-0 place-items-center rounded-2xl bg-[var(--lm-primary)] text-lg font-extrabold text-white hover:bg-[var(--lm-primary-hover)] cursor-pointer touch-manipulation"
-                  >
-                    {selectedLetter.letter}
-                  </button>
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="text-sm font-bold text-[var(--lm-ink)]">
-                      O‘qilishi:{" "}
-                      <span className="text-[var(--lm-primary)]">
-                        {selectedLetter.uzbekSound}
-                      </span>
-                    </p>
-                    <p className="text-xs text-[var(--lm-ink-secondary)]">
-                      {selectedLetter.mouthTipUz}
-                    </p>
-                    <p className="text-xs font-semibold text-[var(--lm-ink)]">
-                      {selectedLetter.exampleDe} — {selectedLetter.exampleUz}
-                    </p>
-                  </div>
-                </div>
-                <LummeoButton
-                  size="sm"
-                  variant="secondary"
-                  onClick={() =>
-                    playGermanAudio(selectedLetter.exampleDe, "slow")
-                  }
-                >
-                  <LummeoIcon name="volume" className="size-4" />
-                  Eshitish
-                </LummeoButton>
-              </div>
-
-              {/* "Tovushni top" Mini Quiz */}
-              <div className="space-y-3 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--lm-ink)]">
-                    <LummeoIcon
-                      name="headphones"
-                      className="size-4 text-[var(--lm-primary)]"
-                    />
-                    Mini mashq: “Tovushni top” ({soundQuizIdx + 1}/
-                    {SOUND_QUIZ_ITEMS.length})
+            {/* COLLAPSIBLE 8 DEEP PEDAGOGICAL A0 UNITS BRIDGE */}
+            <LummeoCard padding="none" className="overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={deepUnitsOpen}
+                onClick={() => setDeepUnitsOpen((o) => !o)}
+                className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[var(--lm-surface-muted)]/60 transition-colors cursor-pointer touch-manipulation"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                    <LummeoIcon name="graduation" className="size-5" />
                   </span>
-                  <LummeoButton
-                    size="sm"
-                    variant="amber"
-                    onClick={() =>
-                      playGermanAudio(activeQuizItem.audioWord, "slow")
-                    }
-                  >
-                    <LummeoIcon name="volume" className="size-4" />
-                    Eshitish
-                  </LummeoButton>
-                </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {activeQuizItem.options.map((opt) => {
-                    const isPicked = soundQuizPicked === opt;
-                    const isCorrectBtn =
-                      soundQuizStatus === "correct" && isPicked;
-                    const isWrongBtn = soundQuizStatus === "wrong" && isPicked;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        disabled={soundQuizStatus === "correct"}
-                        style={LATIN_EXT_FONT}
-                        onClick={() => {
-                          setSoundQuizPicked(opt);
-                          if (opt === activeQuizItem.answer) {
-                            setSoundQuizStatus("correct");
-                          } else {
-                            setSoundQuizStatus("wrong");
-                          }
-                        }}
-                        className={`min-h-[46px] rounded-xl border border-b-2 text-base font-bold transition-colors cursor-pointer touch-manipulation ${
-                          isCorrectBtn
-                            ? "border-[var(--lm-success)] bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                            : isWrongBtn
-                              ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)]"
-                              : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]"
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-                {soundQuizStatus === "correct" && (
-                  <div className="space-y-2">
-                    <Toast
-                      tone="success"
-                      title={`Barakalla! “${activeQuizItem.audioWord}” so‘zida “${activeQuizItem.answer}” bor.`}
-                    />
-                    <LummeoButton
-                      size="sm"
-                      fullWidth
-                      onClick={() => {
-                        const nextIdx =
-                          (soundQuizIdx + 1) % SOUND_QUIZ_ITEMS.length;
-                        setSoundQuizIdx(nextIdx);
-                        setSoundQuizPicked(null);
-                        setSoundQuizStatus("idle");
-                        playGermanAudio(
-                          SOUND_QUIZ_ITEMS[nextIdx].audioWord,
-                          "slow",
-                        );
-                      }}
-                    >
-                      Keyingi tovush →
-                    </LummeoButton>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-[var(--lm-ink)]">
+                      Chuqurlashtirilgan {A0_UNITS.length} ta A0 Moduli
+                    </p>
+                    <p className="text-xs text-[var(--lm-ink-muted)]">
+                      Audio diktant, gap tuzish, gapirish (mikrofon) va FSRS
+                      kartalariga qo‘shish
+                    </p>
                   </div>
-                )}
-                {soundQuizStatus === "wrong" && (
-                  <Toast
-                    tone="warning"
-                    title="Yana bir bor eshiting"
-                    description={activeQuizItem.tip}
-                  />
-                )}
-              </div>
-            </div>
-          )}
-        </LummeoCard>
+                </div>
+                <LummeoIcon
+                  name={deepUnitsOpen ? "chevronUp" : "chevronDown"}
+                  className="size-5 shrink-0 text-[var(--lm-ink-muted)]"
+                />
+              </button>
 
-        {/* VERTICAL LEARNING PATH (15 SECTIONS) */}
-        <section aria-label="A0 darslar yo‘li" className="space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="font-display text-base font-bold text-[var(--lm-ink)]">
-              Darslar yo‘li ({A0_SECTIONS.length} bo‘lim)
-            </h2>
-            <span className="text-xs font-semibold text-[var(--lm-ink-muted)]">
-              Har bo‘limda 5 dars
-            </span>
-          </div>
-
-          <div className="relative space-y-3">
-            {A0_SECTIONS.map((sec, idx) => {
-              const secDoneCount = sec.lessons.filter((l) =>
-                completedSet.has(l.id),
-              ).length;
-              const isCompleted = secDoneCount === sec.lessons.length;
-
-              const prevSec = idx > 0 ? A0_SECTIONS[idx - 1] : null;
-              const prevDoneCount = prevSec
-                ? prevSec.lessons.filter((l) => completedSet.has(l.id)).length
-                : 0;
-              const isUnlocked =
-                idx <= 1 || prevDoneCount >= 1 || secDoneCount > 0;
-              const isCurrent =
-                isUnlocked &&
-                !isCompleted &&
-                nextLessonTarget.section.id === sec.id;
-              const isExpanded = expandedSectionId === sec.id;
-
-              return (
-                <div key={sec.id} className="relative flex gap-3.5">
-                  {/* Vertical Connector Rail + Status Node */}
-                  <div className="flex flex-col items-center">
-                    <button
-                      type="button"
-                      disabled={!isUnlocked}
-                      aria-disabled={!isUnlocked}
-                      aria-label={`${sec.order}-bo‘lim: ${sec.titleUz}`}
-                      onClick={() =>
-                        isUnlocked &&
-                        setExpandedSectionId(isExpanded ? "" : sec.id)
-                      }
-                      className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-b-4 transition-transform active:scale-95 ${
-                        isCompleted
-                          ? "border-[#15803D] bg-[#22A06B] text-white cursor-pointer"
-                          : isCurrent
-                            ? "border-[#3730A3] bg-[#4F46E5] text-white shadow-[0_0_0_6px_rgba(79,70,229,0.18)] cursor-pointer"
-                            : isUnlocked
-                              ? "border-[var(--lm-primary-edge)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] cursor-pointer"
-                              : "border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)] cursor-not-allowed"
-                      }`}
+              {deepUnitsOpen && (
+                <div className="grid gap-3 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/40 p-4 sm:grid-cols-2">
+                  {A0_UNITS.map((unit) => (
+                    <div
+                      key={unit.slug}
+                      className="space-y-2 rounded-[16px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-3.5"
                     >
-                      {isCurrent && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-2 border-[#4F46E5] animate-ping motion-reduce:animate-none opacity-30"
-                        />
-                      )}
-                      <LummeoIcon
-                        name={
-                          isCompleted
-                            ? "check"
-                            : isUnlocked
-                              ? isCurrent
-                                ? "play"
-                                : sec.icon
-                              : "lock"
-                        }
-                        className="size-5"
-                      />
-                    </button>
-
-                    {idx < A0_SECTIONS.length - 1 && (
-                      <div
-                        aria-hidden="true"
-                        className={`my-1 w-0.5 flex-1 min-h-[18px] rounded-full ${
-                          isCompleted
-                            ? "bg-[#22A06B]"
-                            : "bg-[var(--lm-border-strong)]"
-                        }`}
-                      />
-                    )}
-                  </div>
-
-                  {/* Section Card + Expandable 5 Lessons */}
-                  <div className="min-w-0 flex-1 pb-1">
-                    <LummeoCard
-                      padding="none"
-                      className={`overflow-hidden transition-colors ${
-                        isCurrent
-                          ? "border-[var(--lm-primary)]/60"
-                          : !isUnlocked
-                            ? "opacity-80"
-                            : ""
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        disabled={!isUnlocked}
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setExpandedSectionId(isExpanded ? "" : sec.id)
-                        }
-                        className="flex min-h-[60px] w-full items-center justify-between gap-2 p-3.5 text-left cursor-pointer disabled:cursor-not-allowed touch-manipulation"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono text-xs font-bold text-[var(--lm-primary)]">
-                              {sec.order}-bo‘lim
-                            </span>
-                            <span className="text-xs text-[var(--lm-ink-muted)]">
-                              · {sec.lessons.length} dars · ~
-                              {sec.estimatedMinutes} daq
-                            </span>
-                          </div>
-                          <h3 className="mt-0.5 font-display text-sm font-bold text-[var(--lm-ink)] sm:text-base">
-                            {sec.titleUz}
-                          </h3>
-                          <p className="mt-0.5 text-xs text-[var(--lm-ink-secondary)]">
-                            {isUnlocked
-                              ? sec.subtitleUz
-                              : `Ochilishi uchun ${sec.order - 1}-bo‘limdan kamida 1 ta darsni tugating`}
-                          </p>
-                        </div>
-
-                        <div className="flex shrink-0 items-center gap-2">
-                          <Badge
-                            tone={
-                              isCompleted
-                                ? "success"
-                                : isCurrent
-                                  ? "indigo"
-                                  : "neutral"
-                            }
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge tone="indigo">{unit.unitNumber}-modul</Badge>
+                        <span className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
+                          {unit.lessons.length} dars
+                        </span>
+                      </div>
+                      <h3 className="font-display text-sm font-bold text-[var(--lm-ink)]">
+                        {unit.titleUz}
+                      </h3>
+                      <p className="text-xs text-[var(--lm-ink-secondary)] line-clamp-2">
+                        {unit.descriptionUz}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {unit.lessons.map((ls) => (
+                          <Link
+                            key={ls.slug}
+                            href={`/a0/${unit.slug}/${ls.slug}`}
+                            className="inline-flex min-h-[36px] items-center rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2.5 py-1 text-[11px] font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] hover:text-[var(--lm-primary)] transition-colors"
                           >
-                            {secDoneCount}/{sec.lessons.length}
-                          </Badge>
-                          {isUnlocked && (
-                            <LummeoIcon
-                              name={isExpanded ? "chevronUp" : "chevronDown"}
-                              className="size-4 text-[var(--lm-ink-muted)]"
-                            />
-                          )}
-                        </div>
-                      </button>
-
-                      {/* 5 Lessons List inside expanded section */}
-                      {isUnlocked && isExpanded && (
-                        <div className="space-y-2 border-t border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/50 p-3">
-                          {sec.lessons.map((lesson) => {
-                            const done = completedSet.has(lesson.id);
-                            const isNextLesson =
-                              nextLessonTarget.lesson.id === lesson.id;
-                            return (
-                              <button
-                                key={lesson.id}
-                                type="button"
-                                onClick={() => openLesson(sec, lesson)}
-                                className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-[14px] border bg-[var(--lm-surface)] px-3.5 py-2.5 text-left transition-colors cursor-pointer touch-manipulation ${
-                                  isNextLesson
-                                    ? "border-[var(--lm-primary)] ring-2 ring-[var(--lm-primary)]/15"
-                                    : "border-[var(--lm-border)] hover:border-[var(--lm-primary)]"
-                                }`}
-                              >
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                  <span
-                                    className={`grid size-9 shrink-0 place-items-center rounded-xl text-xs font-extrabold ${
-                                      done
-                                        ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                                        : isNextLesson
-                                          ? "bg-[var(--lm-primary)] text-white"
-                                          : "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                                    }`}
-                                  >
-                                    {done ? (
-                                      <LummeoIcon
-                                        name="check"
-                                        className="size-4"
-                                      />
-                                    ) : (
-                                      lesson.number
-                                    )}
-                                  </span>
-                                  <div className="min-w-0">
-                                    <p className="text-sm font-bold leading-snug text-[var(--lm-ink)]">
-                                      {lesson.titleUz}
-                                    </p>
-                                    <p className="text-xs text-[var(--lm-ink-muted)]">
-                                      {lesson.words.length} so‘z · ~
-                                      {lesson.estimatedMinutes} daq
-                                    </p>
-                                  </div>
-                                </div>
-                                <span
-                                  className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ${
-                                    isNextLesson
-                                      ? "bg-[var(--lm-primary)] text-white"
-                                      : done
-                                        ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                                        : "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                                  }`}
-                                >
-                                  {done ? "Qayta" : "Boshlash"}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </LummeoCard>
-                  </div>
+                            {ls.lessonNumber}. {ls.titleUz}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              );
-            })}
+              )}
+            </LummeoCard>
           </div>
-        </section>
+        )}
       </div>
     </Shell>
   );

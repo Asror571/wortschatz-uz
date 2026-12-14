@@ -2,7 +2,9 @@ export interface A0AlphabetLetter {
   letter: string;
   special?: boolean;
   uzbekSound: string;
+  ipa?: string;
   mouthTipUz: string;
+  pitfallUz?: string;
   exampleDe: string;
   exampleUz: string;
 }
@@ -26,36 +28,36 @@ export interface A0GentleLesson {
 }
 
 export const A0_ALPHABET: A0AlphabetLetter[] = [
-  { letter: "A a", uzbekSound: "a (ochiq)", mouthTipUz: "Og‘izni keng oching: Apfel", exampleDe: "Apfel", exampleUz: "olma" },
-  { letter: "Ä ä", special: true, uzbekSound: "e (cho‘ziq)", mouthTipUz: "Lablar 'e' kabi, jag‘ biroz pastga: Äpfel", exampleDe: "Äpfel", exampleUz: "olmalar" },
-  { letter: "B b", uzbekSound: "b", mouthTipUz: "Ikki labni yopib: Buch", exampleDe: "Buch", exampleUz: "kitob" },
-  { letter: "C c", uzbekSound: "ts / k", mouthTipUz: "Ko‘pincha 'ch' yoki 'ck' birikmasida", exampleDe: "Café", exampleUz: "kafe" },
-  { letter: "D d", uzbekSound: "d", mouthTipUz: "Til uchi yuqori tish orqasida: Danke", exampleDe: "Danke", exampleUz: "rahmat" },
-  { letter: "E e", uzbekSound: "e", mouthTipUz: "O‘zbekcha 'e' ga yaqin: Essen", exampleDe: "Essen", exampleUz: "ovqat" },
-  { letter: "F f", uzbekSound: "f", mouthTipUz: "Yuqori tish pastki labga tegadi: Familie", exampleDe: "Familie", exampleUz: "oila" },
-  { letter: "G g", uzbekSound: "g", mouthTipUz: "Yumshoq 'g': Guten Tag", exampleDe: "Gut", exampleUz: "yaxshi" },
-  { letter: "H h", uzbekSound: "h (yumshoq)", mouthTipUz: "Nafas chiqarib yumshoq 'h': Hallo", exampleDe: "Hallo", exampleUz: "salom" },
-  { letter: "I i", uzbekSound: "i", mouthTipUz: "Lablarni biroz jilmaytiring: Ich", exampleDe: "Ich", exampleUz: "men" },
-  { letter: "J j", uzbekSound: "y", mouthTipUz: "O‘zbekcha 'y' kabi o‘qiladi! Ja = Ya", exampleDe: "Ja", exampleUz: "ha" },
-  { letter: "K k", uzbekSound: "k", mouthTipUz: "Aniq 'k': Kaffee", exampleDe: "Kaffee", exampleUz: "qahva" },
-  { letter: "L l", uzbekSound: "l", mouthTipUz: "Yumshoq 'l': Lernen", exampleDe: "Lernen", exampleUz: "o‘rganmoq" },
-  { letter: "M m", uzbekSound: "m", mouthTipUz: "Ikki lab yopiq: Mutter", exampleDe: "Mutter", exampleUz: "ona" },
-  { letter: "N n", uzbekSound: "n", mouthTipUz: "Oddiy 'n': Name", exampleDe: "Name", exampleUz: "ism" },
-  { letter: "O o", uzbekSound: "o (yumaloq)", mouthTipUz: "Lablarni doira qilib: Obst", exampleDe: "Obst", exampleUz: "meva" },
-  { letter: "Ö ö", special: true, uzbekSound: "o‘ (yumshoq)", mouthTipUz: "Lablarni 'o' qilib, ichidan 'e' ayting: Öl", exampleDe: "Öl", exampleUz: "moy" },
-  { letter: "P p", uzbekSound: "p", mouthTipUz: "Nafas bilan 'p': Park", exampleDe: "Park", exampleUz: "park" },
-  { letter: "Q q", uzbekSound: "kv", mouthTipUz: "Doim 'qu' = 'kv' o‘qiladi: Quelle", exampleDe: "Quelle", exampleUz: "manba" },
-  { letter: "R r", uzbekSound: "r (bo‘g‘izdan)", mouthTipUz: "Tomoqdan yumshoq 'r': Rot", exampleDe: "Rot", exampleUz: "qizil" },
-  { letter: "S s", uzbekSound: "z / s", mouthTipUz: "Unli oldida 'z' (Sonne = Zonne)", exampleDe: "Sonne", exampleUz: "quyosh" },
-  { letter: "ß", special: true, uzbekSound: "ss (jarangsiz)", mouthTipUz: "Cho‘ziq unlidan keyin aniq 'ss': Straße", exampleDe: "Straße", exampleUz: "ko‘cha" },
-  { letter: "T t", uzbekSound: "t", mouthTipUz: "Aniq 't': Tisch", exampleDe: "Tisch", exampleUz: "stol" },
-  { letter: "U u", uzbekSound: "u", mouthTipUz: "Lablarni oldinga cho‘zing: Uhr", exampleDe: "Uhr", exampleUz: "soat" },
-  { letter: "Ü ü", special: true, uzbekSound: "u‘ (ingichka)", mouthTipUz: "Lablarni 'u' qilib, ichidan 'i' ayting: Über", exampleDe: "Über", exampleUz: "ustida" },
-  { letter: "V v", uzbekSound: "f", mouthTipUz: "Ko‘pchilik nemis so‘zlarida 'f' o‘qiladi: Vater = Fater", exampleDe: "Vater", exampleUz: "ota" },
-  { letter: "W w", uzbekSound: "v", mouthTipUz: "O‘zbekcha 'v' kabi: Wasser = Vasser", exampleDe: "Wasser", exampleUz: "suv" },
-  { letter: "X x", uzbekSound: "ks", mouthTipUz: "'ks' tovushi: Taxi", exampleDe: "Taxi", exampleUz: "taksi" },
-  { letter: "Y y", uzbekSound: "y / ü", mouthTipUz: "O‘zlashma so‘zlarda: Yoga", exampleDe: "Yoga", exampleUz: "yoga" },
-  { letter: "Z z", uzbekSound: "ts", mouthTipUz: "Doim 'ts' o‘qiladi! Zug = Tsug", exampleDe: "Zug", exampleUz: "poyezd" },
+  { letter: "A a", ipa: "/aː/, /a/", uzbekSound: "a (ochiq)", mouthTipUz: "Og‘izni keng oching — qisqa (Apfel) va cho‘ziq (Abend) shakli bor.", exampleDe: "Apfel", exampleUz: "olma" },
+  { letter: "Ä ä", special: true, ipa: "/ɛː/, /ɛ/", uzbekSound: "e (yumshoq / ochiq)", mouthTipUz: "Til 'e' holatida, jag‘ biroz pastroq tushadi: Äpfel (qisqa), Käse (cho‘ziq).", pitfallUz: "‘a’ deb o‘qimang! ‘Äpfel’ -> ‘epfel’, ‘Käse’ -> ‘ke:ze’.", exampleDe: "Äpfel", exampleUz: "olmalar" },
+  { letter: "B b", ipa: "/b/, /p/", uzbekSound: "b (oxirida p)", mouthTipUz: "Boshida aniq 'b' (Buch), lekin so‘z oxirida jarangsiz 'p' ga yaqinlashadi (ab = ap).", pitfallUz: "‘halb’ yoki ‘lieb’ oxirida ‘p’ kabi talaffuz qilinadi (Auslautverhärtung).", exampleDe: "Buch", exampleUz: "kitob" },
+  { letter: "C c", ipa: "/ts/, /k/", uzbekSound: "ts / k", mouthTipUz: "Mustaqil kam uchraydi; ko‘pincha 'ch', 'ck' (=kk) va o‘zlashma so‘zlarda keladi.", exampleDe: "Café", exampleUz: "kafe" },
+  { letter: "D d", ipa: "/d/, /t/", uzbekSound: "d (oxirida t)", mouthTipUz: "Til uchi yuqori tish ortiga tegadi: Danke. So‘z oxirida 't' bo‘ladi: Hund = Hunt.", pitfallUz: "‘Abend’ oxirida yumshoq ‘d’ emas, ‘t’ eshitiladi.", exampleDe: "Danke", exampleUz: "rahmat" },
+  { letter: "E e", ipa: "/eː/, /ɛ/, /ə/", uzbekSound: "e (urg‘usizda qisqa)", mouthTipUz: "Urg‘uli bo‘g‘inda toza 'e' (Essen), so‘z oxirida esa yengil kuchsiz 'e' (Name).", exampleDe: "Essen", exampleUz: "ovqat" },
+  { letter: "F f", ipa: "/f/", uzbekSound: "f", mouthTipUz: "Yuqori tishlar pastki labga yengil tegadi: Familie.", exampleDe: "Familie", exampleUz: "oila" },
+  { letter: "G g", ipa: "/ɡ/, /k/", uzbekSound: "g (oxirida k)", mouthTipUz: "Yumshoq 'g' (Gut), so‘z oxirida esa qattiqroq 'k' (Tag = Tak), '-ig' oxiri esa '-ix' (richtig = rixtix).", pitfallUz: "‘Tag’ so‘zida oxirgi harf ‘k’ ga moyil aytiladi; ‘zwanzig’ oxiri esa yumshoq ‘x’ (-ix).", exampleDe: "Gut", exampleUz: "yaxshi" },
+  { letter: "H h", ipa: "/h/ yoki cho‘zuvchi", uzbekSound: "h (yumshoq / soqov)", mouthTipUz: "So‘z boshida yengil nafas 'h' (Hallo), unlidan keyin esa o‘qilmaydi, faqat unlini cho‘zadi (Jahr, gehen).", pitfallUz: "‘Jahr’, ‘Uhr’, ‘Wohnung’ so‘zlarida ‘h’ talaffuz qilinmaydi — faqat oldingi unli cho‘ziladi!", exampleDe: "Hallo", exampleUz: "salom" },
+  { letter: "I i", ipa: "/iː/, /ɪ/", uzbekSound: "i", mouthTipUz: "Lablarni biroz jilmaytiring: Ich (qisqa), Igel (cho‘ziq).", exampleDe: "Ich", exampleUz: "men" },
+  { letter: "J j", ipa: "/j/", uzbekSound: "y", mouthTipUz: "O‘zbekcha 'y' kabi o‘qiladi! Ja = Ya, Jahr = Ya:r, Januar = Yanuar.", pitfallUz: "Ingliz tilidagi ‘dj’ (‘j’) emas! ‘Ja’ hech qachon ‘dja’ bo‘lmaydi.", exampleDe: "Ja", exampleUz: "ha" },
+  { letter: "K k", ipa: "/kʰ/", uzbekSound: "k (nafas bilan)", mouthTipUz: "Havo chiqarib aniq 'k' ayting: Kaffee, Kind.", exampleDe: "Kaffee", exampleUz: "qahva" },
+  { letter: "L l", ipa: "/l/", uzbekSound: "l (yumshoq)", mouthTipUz: "O‘zbekcha ‘l’ dan biroz yumshoqroq, til uchi yuqori milkda: Lernen.", exampleDe: "Lernen", exampleUz: "o‘rganmoq" },
+  { letter: "M m", ipa: "/m/", uzbekSound: "m", mouthTipUz: "Ikki labni yopib oddiy 'm': Mutter, Morgen.", exampleDe: "Mutter", exampleUz: "ona" },
+  { letter: "N n", ipa: "/n/", uzbekSound: "n", mouthTipUz: "Oddiy 'n': Name, Nein.", exampleDe: "Name", exampleUz: "ism" },
+  { letter: "O o", ipa: "/oː/, /ɔ/", uzbekSound: "o (to‘la yumaloq)", mouthTipUz: "Lablarni doira shaklida oldinga chiqaring: Obst, Morgen.", pitfallUz: "O‘zbekcha ‘o‘’ emas, sof ‘o’ (ruscha/yevropacha ‘o’) tovushi.", exampleDe: "Obst", exampleUz: "meva" },
+  { letter: "Ö ö", special: true, ipa: "/øː/, /œ/", uzbekSound: "o‘ (yumshoq, lab yumaloq)", mouthTipUz: "Lablarni 'o' qiling, lekin tilni 'e' aytadigan joyga qo‘ying: Öl, schön.", pitfallUz: "Oddiy ‘o’ bilan adashtirmang: ‘schon’ (allaqachon) va ‘schön’ (chiroyli) butunlay boshqa so‘zlar!", exampleDe: "Öl", exampleUz: "moy" },
+  { letter: "P p", ipa: "/pʰ/", uzbekSound: "p (nafas bilan)", mouthTipUz: "Nafas bilan kuchliroq 'p': Park, Papier.", exampleDe: "Park", exampleUz: "park" },
+  { letter: "Q q", ipa: "/kv/", uzbekSound: "kv", mouthTipUz: "Devarli har doim 'qu' juftligi keladi va 'kv' deb o‘qiladi: Quelle = Kvelle, Quadrat.", pitfallUz: "‘q’ tovushi nemischada yo‘q — doim ‘kv’ o‘qing.", exampleDe: "Quelle", exampleUz: "manba" },
+  { letter: "R r", ipa: "/ʁ/, /ɐ/", uzbekSound: "r (bo‘g‘izdan / oxirida -a)", mouthTipUz: "So‘z boshida tomoqdan yumshoq 'r' (Rot). Bo‘g‘in oxirida esa yumshoq '-a' kabi eshitiladi (Mutter = Mutta, wir = vi:a).", pitfallUz: "‘Vater’, ‘Schwester’, ‘der’, ‘vier’ oxirida qattiq ‘r’ aytmasdan yengillashtiring.", exampleDe: "Rot", exampleUz: "qizil" },
+  { letter: "S s", ipa: "/z/, /s/", uzbekSound: "z / s", mouthTipUz: "Unli oldida 'z' (Sonne = Zonne, sein = zayn); oxirida yoki 'ss' bo‘lsa jarangsiz 's' (Haus, essen).", pitfallUz: "‘Sonne’, ‘Sie’, ‘sehr’ so‘zlarini ‘s’ bilan emas, jarangli ‘z’ bilan ayting!", exampleDe: "Sonne", exampleUz: "quyosh" },
+  { letter: "ß", special: true, ipa: "/s/", uzbekSound: "ss (jarangsiz)", mouthTipUz: "Cho‘ziq unli yoki diftongdan keyin jarangsiz 'ss': Straße, groß, heißen.", pitfallUz: "‘ß’ harfi ‘B’ harfi emas! Bu Eszett (ss). Katta yozuvda SS yoki ẞ bo‘ladi.", exampleDe: "Straße", exampleUz: "ko‘cha" },
+  { letter: "T t", ipa: "/tʰ/", uzbekSound: "t (nafas bilan)", mouthTipUz: "Aniq va nafasli 't': Tisch, Tag.", exampleDe: "Tisch", exampleUz: "stol" },
+  { letter: "U u", ipa: "/uː/, /ʊ/", uzbekSound: "u", mouthTipUz: "Lablarni oldinga cho‘zib aniq 'u': Uhr, Buch.", exampleDe: "Uhr", exampleUz: "soat" },
+  { letter: "Ü ü", special: true, ipa: "/yː/, /ʏ/", uzbekSound: "u‘ (ingichka yumaloq)", mouthTipUz: "Lablarni 'u' holatida ushlab, ichkaridan 'i' tovushini ayting: über, grün, fünf.", pitfallUz: "Oddiy ‘u’ bilan farqlang: ‘Bruder’ (aka/uka) vs ‘Brüder’ (aka-ukalar).", exampleDe: "Über", exampleUz: "ustida" },
+  { letter: "V v", ipa: "/f/, /v/", uzbekSound: "f (o‘zlashmada v)", mouthTipUz: "Tub nemis so‘zlarida 'f' (Vater = Fater, viel = fil, vier = fir); o‘zlashmalarda 'v' (Vase, Verb).", pitfallUz: "‘viel’ va ‘vier’ ni ‘vil/vir’ emas, ‘fil/fir’ deb o‘qing!", exampleDe: "Vater", exampleUz: "ota" },
+  { letter: "W w", ipa: "/v/", uzbekSound: "v", mouthTipUz: "Doimo aniq 'v' kabi o‘qiladi! Wasser = Vasser, wir = vir, wo = vo.", pitfallUz: "Inglizcha lab yumaloqlangan ‘w’ emas — yuqori tish pastki labga tegadigan oddiy ‘v’.", exampleDe: "Wasser", exampleUz: "suv" },
+  { letter: "X x", ipa: "/ks/", uzbekSound: "ks", mouthTipUz: "'ks' tovushi: Taxi, Text.", exampleDe: "Taxi", exampleUz: "taksi" },
+  { letter: "Y y", ipa: "/yː/, /j/", uzbekSound: "ü / y", mouthTipUz: "O‘zlashma so‘zlarda uchraydi: Yoga (‘yo-ga’), System (‘züs-tem’).", exampleDe: "Yoga", exampleUz: "yoga" },
+  { letter: "Z z", ipa: "/ts/", uzbekSound: "ts", mouthTipUz: "Har doim aniq 'ts' o‘qiladi! Zug = Tsug, Zeit = Tsayt, zwanzig = tsvantsix.", pitfallUz: "‘z’ ni o‘zbekcha ‘z’ deb o‘qimang! ‘Zahl’ = ‘Tsa:l’, ‘zwei’ = ‘tsvay’.", exampleDe: "Zug", exampleUz: "poyezd" },
 ];
 
 export const A0_FOUR_PHASES = [
