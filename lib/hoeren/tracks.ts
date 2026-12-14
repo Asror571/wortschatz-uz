@@ -13,6 +13,12 @@ export type HoerenQuestion = {
   explanation_uz: string;
 };
 
+/** One sentence of a track's transcript, paired for line-by-line (subtitle-style) display. */
+export type HoerenLine = {
+  de: string;
+  uz: string;
+};
+
 export type HoerenTrack = {
   id: string;
   level: HoerenLevel;
@@ -23,6 +29,8 @@ export type HoerenTrack = {
   transcript_uz: string;
   vocab: HoerenVocab[];
   questions: HoerenQuestion[];
+  /** Sentence-by-sentence breakdown of transcript_de/transcript_uz, for the Video darslar line player. */
+  lines?: HoerenLine[];
 };
 
 export const HOEREN_LEVELS: readonly HoerenLevel[] = [
@@ -49,6 +57,25 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "halb zehn", uz: "soat 09:30 (o‘nga yarim)" },
       { de: "jeden Tag", uz: "har kuni" },
       { de: "danach", uz: "shundan keyin" },
+    ],
+    lines: [
+      { de: "Hallo!", uz: "Salom!" },
+      {
+        de: "Ich heiße Dilshod und komme aus Taschkent.",
+        uz: "Mening ismim Dilshod va men Toshkentdanman.",
+      },
+      {
+        de: "Ich wohne jetzt in Berlin und lerne jeden Tag Deutsch.",
+        uz: "Hozir Berlinda yashayman va har kuni nemis tilini o‘rganaman.",
+      },
+      {
+        de: "Morgen treffe ich meine Freundin Anna um halb zehn am Alexanderplatz.",
+        uz: "Ertaga dugonam Anna bilan soat 09:30 da Aleksanderplatsda uchrashaman.",
+      },
+      {
+        de: "Danach trinken wir zusammen einen Kaffee.",
+        uz: "Shundan keyin birga kofe ichamiz.",
+      },
     ],
     questions: [
       {
@@ -96,6 +123,26 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "der Termin", uz: "belgilangan uchrashuv / qabul" },
       { de: "verschieben", uz: "boshqa vaqtga ko‘chirmoq" },
       { de: "leider", uz: "afsuski" },
+    ],
+    lines: [
+      {
+        de: "Guten Tag, Praxis Doktor Weber.",
+        uz: "Assalomu alaykum, Doktor Veber klinikasi.",
+      },
+      { de: "Hier spricht Jasur Karimov.", uz: "Bu Jasur Karimov." },
+      {
+        de: "Ich habe am Donnerstag um elf Uhr einen Termin bei Ihnen.",
+        uz: "Payshanba kuni soat 11:00 da sizda qabulim bor edi.",
+      },
+      {
+        de: "Leider muss ich am Donnerstag arbeiten.",
+        uz: "Afsuski, payshanba kuni ishlashim kerak.",
+      },
+      {
+        de: "Kann ich den Termin auf Freitagvormittag um neun Uhr verschieben?",
+        uz: "Qabulni juma kuni ertalab soat 09:00 ga ko‘chira olamanmi?",
+      },
+      { de: "Vielen Dank!", uz: "Katta rahmat!" },
     ],
     questions: [
       {
@@ -154,6 +201,21 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "ausnahmsweise", uz: "istisno tariqasida" },
       { de: "umsteigen", uz: "boshqa transportga o‘tmoq" },
     ],
+    lines: [
+      { de: "Achtung am Gleis vier!", uz: "4-yo‘lakda diqqat!" },
+      {
+        de: "Der ICE 572 nach Hamburg hat heute wegen Bauarbeiten etwa zwanzig Minuten Verspätung.",
+        uz: "Gamburg tomonga ketayotgan ICE 572 poyezdi ta’mirlash ishlari sababli bugun taxminan 20 daqiqa kechikadi.",
+      },
+      {
+        de: "Außerdem fährt der Zug heute ausnahmsweise nicht von Gleis vier, sondern von Gleis sieben ab.",
+        uz: "Bundan tashqari, poyezd bugun istisno tariqasida 4-yo‘lakdan emas, 7-yo‘lakdan jo‘naydi.",
+      },
+      {
+        de: "Fahrgäste nach Bremen müssen in Hannover umsteigen.",
+        uz: "Bremenga boruvchi yo‘lovchilar Gannoverda boshqa poyezdga o‘tishlari kerak.",
+      },
+    ],
     questions: [
       {
         id: "b1-q1",
@@ -206,6 +268,20 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "sofern", uz: "agar / sharti bilan" },
       { de: "allerdings", uz: "biroq / ammo" },
     ],
+    lines: [
+      {
+        de: "In unserem Unternehmen legen wir großen Wert auf Eigenverantwortung.",
+        uz: "Kompaniyamizda mustaqil mas’uliyatga katta ahamiyat beramiz.",
+      },
+      {
+        de: "Sie könnten zweimal pro Woche im Homeoffice arbeiten, sofern alle Projektfristen eingehalten werden.",
+        uz: "Barcha loyiha muddatlariga rioya qilingan taqdirda, haftasiga ikki marta uydan ishlashingiz mumkin.",
+      },
+      {
+        de: "Allerdings erwarten wir an den übrigen Tagen Ihre persönliche Anwesenheit im Büro, weil uns der direkte Austausch im Team besonders wichtig ist.",
+        uz: "Biroq qolgan kunlarda ofisda shaxsan bo‘lishingizni kutamiz, chunki jamoadagi bevosita fikr almashish biz uchun juda muhim.",
+      },
+    ],
     questions: [
       {
         id: "b2-q1",
@@ -257,6 +333,20 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "zu kurz greifen", uz: "masalaga yuzaki/tor yondashmoq" },
       { de: "in Betracht ziehen", uz: "e’tiborga olmoq (Funktionsverbgefüge)" },
       { de: "vielmehr", uz: "aksincha / balki" },
+    ],
+    lines: [
+      {
+        de: "Es greift zu kurz, künstliche Intelligenz lediglich als Bedrohung für Arbeitsplätze zu betrachten.",
+        uz: "Sun’iy intellektni faqat ish o‘rinlariga tahdid sifatida ko‘rish yuzaki yondashuvdir.",
+      },
+      {
+        de: "Vielmehr zieht die Forschung in Betracht, dass Routineaufgaben zunehmend automatisiert werden, während menschliche Urteilskraft und Empathie an Bedeutung gewinnen.",
+        uz: "Aksincha, tadqiqotlar shuni hisobga olmoqdaki, oddiy takrorlanuvchi vazifalar tobora avtomatlashtirilarkan, insonning baholash qobiliyati va empatiyasi yanada qadrli bo‘lib boradi.",
+      },
+      {
+        de: "Entscheidend ist daher eine kontinuierliche Weiterbildung der Beschäftigten.",
+        uz: "Shu bois hal qiluvchi omil — xodimlarning uzluksiz malaka oshirishidir.",
+      },
     ],
     questions: [
       {
@@ -317,6 +407,20 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         de: "vermögen (vermöge)",
         uz: "qodir bo‘lmoq (gehoben / Konjunktiv I)",
+      },
+    ],
+    lines: [
+      {
+        de: "Man möge nicht verkennen, dass eine Fremdsprache weit mehr sei als ein bloßes Werkzeug zur Informationsübermittlung.",
+        uz: "Chet tili shunchaki axborot uzatish vositasidan ko‘ra ancha kengroq hodisa ekanini e’tibordan chetda qoldirmaslik lozim.",
+      },
+      {
+        de: "Eine bekannte Sprachwissenschaftlerin betonte jüngst, wer eine neue Sprache durchdringe, gewinne gewissermaßen ein zweites Bewusstsein hinzu.",
+        uz: "Taniqli tilshunos yaqinda ta’kidlaganidek, kimki yangi tilning tubiga yetsa, go‘yo ikkinchi bir ongga ega bo‘larkan.",
+      },
+      {
+        de: "Gerade in den scheinbar unscheinbaren Modalpartikeln offenbare sich doch jene kulturelle Feinzeichnung, die kein Wörterbuch restlos zu erfassen vermöge.",
+        uz: "Aynan ko‘zga tashlanmaydigandek tuyulgan modal yuklamalarda hech bir lug‘at to‘liq qamrab ololmaydigan madaniy nozikliklar namoyon bo‘ladi.",
       },
     ],
     questions: [

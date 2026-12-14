@@ -619,6 +619,25 @@ export function Dashboard() {
               tushuntirishli testlar.
             </p>
           </Link>
+
+          {/* 5. VIDEO DARSLAR MODULE CARD */}
+          <Link
+            href="/video"
+            className="block rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-5 transition hover:border-[#4338CA] shadow-xs"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-black text-[var(--text)]">
+                Video darslar
+              </h2>
+              <span className="rounded-full bg-[var(--indigo-soft)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--indigo)]">
+                Yangi
+              </span>
+            </div>
+            <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
+              Gap-gap subtitr, kalit so‘zlar va ovoz orqali gapirish mashqi —
+              darhol ball bilan.
+            </p>
+          </Link>
         </aside>
       </div>
     </Shell>

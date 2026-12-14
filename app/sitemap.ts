@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/words",
     "/ai-translate",
     "/hoeren",
+    "/video",
     "/tests",
     "/tests/placement",
     "/tests/cefr",
