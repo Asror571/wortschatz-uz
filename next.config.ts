@@ -29,6 +29,7 @@ const config = createNextIntlPlugin("./i18n/request.ts")({
               "media-src 'self' data: blob: https:",
               "font-src 'self' data: https://fonts.gstatic.com",
               "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://us.i.posthog.com https://*.posthog.com https://*.sentry.io wss://*.livekit.cloud https://*.livekit.cloud",
+              "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
               "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org https://t.me",
               "base-uri 'self'",
               "object-src 'none'",

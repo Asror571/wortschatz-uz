@@ -48,6 +48,7 @@ const desktopExtraNavigation: {
   badgeDot?: boolean;
 }[] = [
   { href: "/a0", label: "0 dan boshlash (A0)", icon: "spark" },
+  { href: "/video", label: "Video darslar", icon: "play" },
   { href: "/mock", label: "MOCK", icon: "target", badgeDot: true },
   { href: "/settings", label: "Sozlamalar", icon: "settings" },
 ];
@@ -78,6 +79,7 @@ function isTabActive(href: string, path: string): boolean {
       path.startsWith("/study")
     );
   if (href === "/a0") return path.startsWith("/a0");
+  if (href === "/video") return path.startsWith("/video");
   if (href === "/games")
     return (
       path === "/games" || path.startsWith("/games/") || path === "/articles"
@@ -261,6 +263,12 @@ export function Shell({
       return {
         title: "0 dan boshlash (A0)",
         subtitle: "Alifbo va eng kerakli 100 so‘z",
+      };
+    }
+    if (path.startsWith("/video")) {
+      return {
+        title: "Video darslar",
+        subtitle: "Rasmiy video, subtitr va gapirish mashqi",
       };
     }
     if (path.startsWith("/words")) {

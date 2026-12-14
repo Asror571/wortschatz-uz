@@ -14,7 +14,7 @@ import {
 import { SpeakButton } from "@/components/audio/speak-button";
 import { VoiceInputButton } from "@/components/search/voice-input";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
-import type { HoerenTrack } from "@/lib/hoeren/tracks";
+import type { HoerenTrack, HoerenVideo } from "@/lib/hoeren/tracks";
 import type { SpeakingCheckResult } from "@/lib/speaking/evaluator";
 
 type Tab = "subtitr" | "sozlar" | "gapirish";
@@ -56,6 +56,24 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
           </p>
         </div>
 
+        {track.videos && track.videos.length > 0 ? (
+          <VideoSection videos={track.videos} />
+        ) : (
+          <LummeoCard
+            padding="sm"
+            className="flex items-center gap-2.5 bg-[var(--lm-surface-muted)]"
+          >
+            <LummeoIcon
+              name="clock"
+              className="size-4 shrink-0 text-[var(--lm-ink-muted)]"
+            />
+            <p className="text-xs text-[var(--lm-ink-secondary)]">
+              Bu daraja uchun rasmiy video hali qo‘shilmagan — quyidagi matn va
+              audio bilan davom eting.
+            </p>
+          </LummeoCard>
+        )}
+
         <LummeoCard
           padding="sm"
           className="flex items-center justify-between gap-3"
@@ -95,6 +113,97 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
         </LummeoCard>
       </div>
     </Shell>
+  );
+}
+
+/**
+ * Click-to-load YouTube embed: shows the real video's own public thumbnail
+ * first and only mounts the actual iframe once the learner taps play, so
+ * YouTube's player JS/cookies aren't fetched on every page view.
+ */
+function VideoSection({ videos }: { videos: HoerenVideo[] }) {
+  const [index, setIndex] = useState(0);
+  const active = videos[index];
+
+  return (
+    <div className="space-y-2">
+      {videos.length > 1 && (
+        <div className="flex flex-wrap gap-1.5">
+          {videos.map((v, i) => (
+            <button
+              key={v.youtubeId}
+              type="button"
+              onClick={() => setIndex(i)}
+              className={`min-h-8 rounded-lg border px-2.5 text-[11px] font-extrabold transition ${
+                i === index
+                  ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white"
+                  : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]"
+              }`}
+            >
+              {i === 0 ? "Qisqa qism" : "To‘liq video"}
+            </button>
+          ))}
+        </div>
+      )}
+      <VideoEmbed video={active} />
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
+          {active.source_label_uz}
+        </p>
+        <a
+          href={active.course_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-extrabold text-[var(--lm-primary)] hover:underline"
+        >
+          {active.link_label_uz}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function VideoEmbed({ video }: { video: HoerenVideo }) {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <div className="overflow-hidden rounded-[18px] border border-[var(--lm-border)] bg-black">
+      <div className="relative aspect-video w-full">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1`}
+            title={video.title_de}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`${video.title_de} — videoni ishga tushirish`}
+            className="group absolute inset-0 h-full w-full"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN, not a local/optimizable asset */}
+            <img
+              src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/35" />
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid size-16 place-items-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-105">
+                <LummeoIcon
+                  name="play"
+                  className="size-7 translate-x-0.5 text-[var(--lm-primary)]"
+                />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
