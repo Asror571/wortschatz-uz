@@ -19,6 +19,19 @@ export type HoerenLine = {
   uz: string;
 };
 
+/**
+ * A real, officially published YouTube video (embedded via the standard
+ * youtube.com/embed iframe — never downloaded or re-hosted) that matches
+ * this track's level. Source: Deutsche Welle's free "Nicos Weg" course,
+ * published on DW's own "Deutsch lernen" YouTube channel.
+ */
+export type HoerenVideo = {
+  youtubeId: string;
+  title_de: string;
+  source_label_uz: string;
+  course_url: string;
+};
+
 export type HoerenTrack = {
   id: string;
   level: HoerenLevel;
@@ -31,6 +44,8 @@ export type HoerenTrack = {
   questions: HoerenQuestion[];
   /** Sentence-by-sentence breakdown of transcript_de/transcript_uz, for the Video darslar line player. */
   lines?: HoerenLine[];
+  /** Real official video for this level, if one has been verified. */
+  video?: HoerenVideo;
 };
 
 export const HOEREN_LEVELS: readonly HoerenLevel[] = [
@@ -49,6 +64,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "1. Tanishuv va soat nechada uchrashish",
     subtitle_uz: "0 dan boshlovchilar uchun · Kundalik muloqot",
     duration_label: "0:35",
+    video: {
+      youtubeId: "4-eDoThe6qo",
+      title_de: "Deutsch lernen (A1): Ganzer Film auf Deutsch – „Nicos Weg“",
+      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+    },
     transcript_de:
       "Hallo! Ich heiße Dilshod und komme aus Taschkent. Ich wohne jetzt in Berlin und lerne jeden Tag Deutsch. Morgen treffe ich meine Freundin Anna um halb zehn am Alexanderplatz. Danach trinken wir zusammen einen Kaffee.",
     transcript_uz:
@@ -115,6 +136,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "2. Shifokor qabulini ko‘chirish",
     subtitle_uz: "Boshlang‘ich muloqot · Sana va vaqt",
     duration_label: "0:45",
+    video: {
+      youtubeId: "Lg5P2w_Ro1c",
+      title_de: "Deutsch lernen (A2): Ganzer Film auf Deutsch – „Nicos Weg“",
+      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+    },
     transcript_de:
       "Guten Tag, Praxis Doktor Weber. Hier spricht Jasur Karimov. Ich habe am Donnerstag um elf Uhr einen Termin bei Ihnen. Leider muss ich am Donnerstag arbeiten. Kann ich den Termin auf Freitagvormittag um neun Uhr verschieben? Vielen Dank!",
     transcript_uz:
@@ -192,6 +219,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     title_uz: "3. Vokzaldagi e’lon: Poyezd kechikishi",
     subtitle_uz: "O‘rta daraja · Rasmiy e’lonlarni tushunish",
     duration_label: "0:50",
+    video: {
+      youtubeId: "LkufozluseI",
+      title_de: "Deutsch lernen (B1): Ganzer Film auf Deutsch – „Nicos Weg“",
+      source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+      course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+    },
     transcript_de:
       "Achtung am Gleis vier! Der ICE 572 nach Hamburg hat heute wegen Bauarbeiten etwa zwanzig Minuten Verspätung. Außerdem fährt der Zug heute ausnahmsweise nicht von Gleis vier, sondern von Gleis sieben ab. Fahrgäste nach Bremen müssen in Hannover umsteigen.",
     transcript_uz:

@@ -56,6 +56,49 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
           </p>
         </div>
 
+        {track.video ? (
+          <div className="space-y-2">
+            <div className="overflow-hidden rounded-[18px] border border-[var(--lm-border)] bg-black">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${track.video.youtubeId}`}
+                  title={track.video.title_de}
+                  className="absolute inset-0 h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <p className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
+                {track.video.source_label_uz}
+              </p>
+              <a
+                href={track.video.course_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-extrabold text-[var(--lm-primary)] hover:underline"
+              >
+                To‘liq kurs va rasmiy matn (DW) →
+              </a>
+            </div>
+          </div>
+        ) : (
+          <LummeoCard
+            padding="sm"
+            className="flex items-center gap-2.5 bg-[var(--lm-surface-muted)]"
+          >
+            <LummeoIcon
+              name="clock"
+              className="size-4 shrink-0 text-[var(--lm-ink-muted)]"
+            />
+            <p className="text-xs text-[var(--lm-ink-secondary)]">
+              Bu daraja uchun rasmiy video hali qo‘shilmagan — quyidagi matn va
+              audio bilan davom eting.
+            </p>
+          </LummeoCard>
+        )}
+
         <LummeoCard
           padding="sm"
           className="flex items-center justify-between gap-3"
