@@ -14,7 +14,7 @@ import {
 import { SpeakButton } from "@/components/audio/speak-button";
 import { VoiceInputButton } from "@/components/search/voice-input";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
-import type { HoerenTrack } from "@/lib/hoeren/tracks";
+import type { HoerenTrack, HoerenVideo } from "@/lib/hoeren/tracks";
 import type { SpeakingCheckResult } from "@/lib/speaking/evaluator";
 
 type Tab = "subtitr" | "sozlar" | "gapirish";
@@ -58,17 +58,7 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
 
         {track.video ? (
           <div className="space-y-2">
-            <div className="overflow-hidden rounded-[18px] border border-[var(--lm-border)] bg-black">
-              <div className="relative aspect-video w-full">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${track.video.youtubeId}`}
-                  title={track.video.title_de}
-                  className="absolute inset-0 h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            </div>
+            <VideoEmbed video={track.video} />
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <p className="text-[11px] font-semibold text-[var(--lm-ink-muted)]">
                 {track.video.source_label_uz}
@@ -138,6 +128,55 @@ export function VideoLessonClient({ track }: { track: HoerenTrack }) {
         </LummeoCard>
       </div>
     </Shell>
+  );
+}
+
+/**
+ * Click-to-load YouTube embed: shows the real video's own public thumbnail
+ * first and only mounts the actual iframe once the learner taps play, so
+ * YouTube's player JS/cookies aren't fetched on every page view.
+ */
+function VideoEmbed({ video }: { video: HoerenVideo }) {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <div className="overflow-hidden rounded-[18px] border border-[var(--lm-border)] bg-black">
+      <div className="relative aspect-video w-full">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1`}
+            title={video.title_de}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`${video.title_de} — videoni ishga tushirish`}
+            className="group absolute inset-0 h-full w-full"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail CDN, not a local/optimizable asset */}
+            <img
+              src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/35" />
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid size-16 place-items-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-105">
+                <LummeoIcon
+                  name="play"
+                  className="size-7 translate-x-0.5 text-[var(--lm-primary)]"
+                />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
