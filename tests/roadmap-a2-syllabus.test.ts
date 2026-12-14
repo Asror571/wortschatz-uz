@@ -13,6 +13,11 @@ import {
   A2_SYLLABUS_DETAILS,
   CEFR_FEHLERANALYSE_ITEMS,
 } from "../lib/roadmap/a1-a2-syllabus-data";
+import {
+  A1_A2_COLOR_NOUNS,
+  A1_A2_MODULE_MINI_DRILLS,
+  CEFR_FEHLERANALYSE_QUIZ,
+} from "../lib/roadmap/a1-a2-practice-drills";
 
 describe("A1 & A2 Roadmap Syllabus Alignment", () => {
   it("keeps A1 at 10 units and expands A2 roadmap to 6 units and 18 lessons covering A2.1–A2.12", () => {
@@ -105,12 +110,54 @@ describe("A1 & A2 Roadmap Syllabus Alignment", () => {
     assert.ok(ALL_ROADMAP_LESSONS.some((l) => l.id === "a2-u6-cp"));
   });
 
-  it("wires RoadmapSyllabusDrawer into RoadmapPath without nested interactive buttons", () => {
+  it("provides interactive mini-drills, color-coded nouns, and Fehleranalyse quiz for all 26 modules", () => {
+    const allModules = [...A1_SYLLABUS_DETAILS, ...A2_SYLLABUS_DETAILS];
+    assert.equal(allModules.length, 26);
+
+    for (const mod of allModules) {
+      const drill = A1_A2_MODULE_MINI_DRILLS[mod.code];
+      assert.ok(drill, `Missing mini-drill for module ${mod.code}`);
+      assert.equal(drill.options.length, 3);
+      assert.ok(drill.correctIndex >= 0 && drill.correctIndex <= 2);
+      assert.ok(drill.explanationUz.length > 10 && drill.audioDe.length > 3);
+
+      const nouns = A1_A2_COLOR_NOUNS[mod.code];
+      assert.ok(nouns && nouns.length === 3, `Module ${mod.code} must have 3 color-coded nouns`);
+      const articles = new Set(nouns.map((n) => n.article));
+      assert.equal(articles.size, 3, `Module ${mod.code} should cover der, die, and das`);
+    }
+
+    assert.equal(CEFR_FEHLERANALYSE_QUIZ.length, 10);
+    assert.equal(CEFR_FEHLERANALYSE_QUIZ.filter((q) => q.level === "A1").length, 5);
+    assert.equal(CEFR_FEHLERANALYSE_QUIZ.filter((q) => q.level === "A2").length, 5);
+    for (const q of CEFR_FEHLERANALYSE_QUIZ) {
+      assert.equal(q.options.length, 3);
+      assert.ok(q.correctIndex >= 0 && q.correctIndex <= 2);
+      assert.ok(q.reasonUz.length > 10);
+    }
+  });
+
+  it("wires RoadmapSyllabusDrawer cleanly without nested interactive buttons", () => {
     const roadmapPathFile = fs.readFileSync(
       path.resolve(process.cwd(), "components/roadmap/roadmap-path.tsx"),
       "utf8",
     );
+    const drawerFile = fs.readFileSync(
+      path.resolve(process.cwd(), "components/roadmap/roadmap-syllabus-drawer.tsx"),
+      "utf8",
+    );
     assert.match(roadmapPathFile, /RoadmapSyllabusDrawer/);
-    assert.doesNotMatch(roadmapPathFile, /<Link[^>]*>[\s\S]*?<button/);
+    assert.match(roadmapPathFile, /pb-24/);
+    assert.doesNotMatch(
+      roadmapPathFile,
+      /<Link\b[^>]*>(?:(?!<\/Link>)[\s\S])*?<button/,
+    );
+    assert.doesNotMatch(
+      drawerFile,
+      /<Link\b[^>]*>(?:(?!<\/Link>)[\s\S])*?<button/,
+    );
+    assert.match(drawerFile, /GRAMMAR_MAP_A0_TO_A2/);
+    assert.match(drawerFile, /LESSON_FIVE_STAGE_BLUEPRINT/);
+    assert.match(drawerFile, /\/mock\?level=\$\{level\}&tab=full_mock/);
   });
 });

@@ -73,6 +73,23 @@ export function UnifiedMockHub() {
   useEffect(() => {
     queueMicrotask(() => {
       refreshStation();
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const qLevel = params.get("level");
+        if (qLevel === "A1" || qLevel === "A2" || qLevel === "B1" || qLevel === "B2") {
+          setLevelFilter(qLevel);
+        }
+        const qTab = params.get("tab");
+        if (
+          qTab === "lesen" ||
+          qTab === "hoeren" ||
+          qTab === "schreiben" ||
+          qTab === "sprechen" ||
+          qTab === "full_mock"
+        ) {
+          setActiveTab(qTab);
+        }
+      }
     });
   }, []);
 

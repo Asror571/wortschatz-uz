@@ -180,7 +180,7 @@ export function RoadmapPath() {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-3xl space-y-6 pb-10">
+      <div className="mx-auto max-w-3xl space-y-6 pb-24 sm:pb-10">
         {/* Top Controls: Touch-friendly Level Pills + % complete + Bugungi dars */}
         <LummeoCard padding="md" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
