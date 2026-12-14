@@ -84,8 +84,14 @@ describe("Video darslar (/video & /video/[id])", () => {
 
       const stats = computeVideoLibraryStats(
         [
-          { id: "hoeren-a1-vorstellung", lines: new Array(5).fill({ de: "x", uz: "y" }) },
-          { id: "hoeren-a2-arzt", lines: new Array(6).fill({ de: "x", uz: "y" }) },
+          {
+            id: "hoeren-a1-vorstellung",
+            lines: new Array(5).fill({ de: "x", uz: "y" }),
+          },
+          {
+            id: "hoeren-a2-arzt",
+            lines: new Array(6).fill({ de: "x", uz: "y" }),
+          },
         ],
         progress,
       );
@@ -100,7 +106,9 @@ describe("Video darslar (/video & /video/[id])", () => {
   });
 
   it("ensures every video lesson has valid lines, vocab, grammar notes, questions, and safe YouTube embeds", () => {
-    const videoTracks = HOEREN_TRACKS.filter((t) => t.lines && t.lines.length > 0);
+    const videoTracks = HOEREN_TRACKS.filter(
+      (t) => t.lines && t.lines.length > 0,
+    );
     expect(videoTracks.length).toBeGreaterThanOrEqual(10);
 
     for (const track of videoTracks) {
@@ -119,11 +127,17 @@ describe("Video darslar (/video & /video/[id])", () => {
 
   it("ships upgraded /video UI without nested button-in-link or raw emojis, and links from Home/Cmd+K", () => {
     const librarySrc = readFileSync(
-      new URL("../components/video-lessons/video-library-client.tsx", import.meta.url),
+      new URL(
+        "../components/video-lessons/video-library-client.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
     const lessonSrc = readFileSync(
-      new URL("../components/video-lessons/video-lesson-client.tsx", import.meta.url),
+      new URL(
+        "../components/video-lessons/video-lesson-client.tsx",
+        import.meta.url,
+      ),
       "utf8",
     );
     const cleanHomeSrc = readFileSync(
@@ -148,6 +162,8 @@ describe("Video darslar (/video & /video/[id])", () => {
 
     expect(librarySrc).toContain("VideoCover");
     expect(lessonSrc).toContain("key={active.youtubeId}");
+    expect(lessonSrc).toContain("levelTracks");
+    expect(lessonSrc).toContain("darajasidagi boshqa video darslar");
     expect(lessonSrc).toContain("toggleSavedSearchWord");
     expect(lessonSrc).toContain("VideoTestModal");
     expect(lessonSrc).toContain("DialogCinemaStage");
