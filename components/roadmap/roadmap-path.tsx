@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import {
   ALL_ROADMAP_LESSONS,
@@ -18,7 +17,10 @@ import {
   toggleDownloadedLesson,
   type LessonProgressRecord,
 } from "@/lib/roadmap/progress-store";
-import { isLessonPassed } from "@/packages/gamification";
+import {
+  LESSON_PASS_THRESHOLD,
+  isLessonPassed,
+} from "@/packages/gamification";
 import {
   Badge,
   HexNode,
@@ -57,9 +59,17 @@ export function RoadmapPath() {
       setDownloadedIds(loadDownloadedLessonIds());
       setOffline(typeof navigator !== "undefined" ? !navigator.onLine : false);
 
-      // Deep-link from Home "Darsni davom ettirish" (?lesson=...)
+      // Deep-link from Home / redirects (?level=... or ?lesson=...)
       if (typeof window !== "undefined") {
-        const paramId = new URLSearchParams(window.location.search).get("lesson");
+        const params = new URLSearchParams(window.location.search);
+        const paramLevel = params.get("level");
+        if (
+          paramLevel &&
+          LEVELS.includes(paramLevel as CefrLevelCode)
+        ) {
+          setLevel(paramLevel as CefrLevelCode);
+        }
+        const paramId = params.get("lesson");
         if (paramId) {
           const targetLesson = ALL_ROADMAP_LESSONS.find((l) => l.id === paramId);
           if (targetLesson) {
@@ -189,7 +199,7 @@ export function RoadmapPath() {
                 Yo‘l xaritasi
               </h1>
               <p className="text-xs font-medium text-[var(--lm-ink-muted)]">
-                Keyingi dars 60%+ natija bilan ochiladi
+                Keyingi dars {LESSON_PASS_THRESHOLD}%+ natija bilan ochiladi
               </p>
             </div>
 
@@ -254,25 +264,6 @@ export function RoadmapPath() {
             title={syncNotice}
             onDismiss={() => setSyncNotice(null)}
           />
-        )}
-
-        {level === "A0" && (
-          <div className="flex flex-col gap-3 rounded-[20px] border border-[var(--lm-primary)]/30 bg-[var(--lm-primary-soft)]/50 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                Deutsch von Null bis A2 · A0.1–A0.8
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-[var(--lm-ink)]">
-                Alifbo, Im Kursraum, Buchstabieren, Salomlashuv va Fehleranalyse akademiyasi
-              </p>
-            </div>
-            <Link
-              href="/a0"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-2xl bg-[var(--lm-primary)] px-4 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[var(--lm-primary-hover)]"
-            >
-              0 dan boshlash (/a0) →
-            </Link>
-          </div>
         )}
 
         {(level === "A1" || level === "A2") && (
@@ -366,7 +357,7 @@ export function RoadmapPath() {
                         st === "completed" && rec
                           ? `Tugallangan · ${"★".repeat(rec.stars)}${"☆".repeat(3 - rec.stars)} · ${rec.bestScore}%`
                           : st === "locked"
-                            ? `Yopiq · 60%+ kerak`
+                            ? `Yopiq · ${LESSON_PASS_THRESHOLD}%+ kerak`
                             : `${lesson.wordCount} so‘z${isDownloaded ? " · Oflayn" : ""}`
                       }
                       status={hexStatus}

@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+
+import {
+  ALL_ROADMAP_LESSONS,
+  ROADMAP_UNITS,
+  findRoadmapLessonById,
+} from "../lib/roadmap/curriculum";
+import { getLessonModuleCards } from "../lib/roadmap/lesson-module-cards";
+import {
+  LESSON_PASS_THRESHOLD,
+  isLessonPassed,
+} from "../packages/gamification";
+
+describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
+  it("enforces >=90% mastery threshold across lessons", () => {
+    expect(LESSON_PASS_THRESHOLD).toBe(90);
+    expect(isLessonPassed(90)).toBe(true);
+    expect(isLessonPassed(89)).toBe(false);
+    expect(isLessonPassed(60)).toBe(false);
+  });
+
+  it("unifies A0 into 3 Roadmap units (9 lessons) covering alphabet, numbers, kursraum, and articles", () => {
+    const a0Units = ROADMAP_UNITS.filter((u) => u.level === "A0");
+    expect(a0Units).toHaveLength(3);
+    expect(a0Units.flatMap((u) => u.lessons)).toHaveLength(9);
+
+    const alphaLesson = findRoadmapLessonById("a0-u1-l1")!;
+    expect(alphaLesson).toBeDefined();
+    const alphaBundle = getLessonModuleCards(alphaLesson);
+    expect(alphaBundle.introMode).toBe("alphabet");
+    expect(alphaBundle.alphabetLetters).toHaveLength(30);
+    expect(alphaBundle.phoneticCombos).toHaveLength(14);
+
+    const numBundle = getLessonModuleCards(findRoadmapLessonById("a0-u2-l1")!);
+    expect(numBundle.introMode).toBe("numbers");
+
+    const kursBundle = getLessonModuleCards(findRoadmapLessonById("a0-u2-l2")!);
+    expect(kursBundle.introMode).toBe("kursraum");
+    expect(kursBundle.tprCommands.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("generates 4-card bundle (intro, vocab, grammar+drill, test) for every CEFR level A0-C1", () => {
+    const sampleIds = ["a0-u3-l1", "a1-u1-l1", "a2-u3-l1", "b1-u1-l1", "b2-u1-l1", "c1-u1-l1"];
+    for (const id of sampleIds) {
+      const lesson = ALL_ROADMAP_LESSONS.find((l) => l.id === id);
+      expect(lesson, `Missing sample lesson ${id}`).toBeDefined();
+      const bundle = getLessonModuleCards(lesson!);
+      expect(bundle.introTitleUz.length).toBeGreaterThan(3);
+      expect(bundle.grammar.ruleUz.length).toBeGreaterThan(15);
+      expect(bundle.grammar.drill.options).toHaveLength(3);
+      expect(bundle.grammar.drill.explanationUz.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("merges /a0 out of standalone navigation and adds Yechimni ko'rish in UI components", () => {
+    const shellSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/learning/shell.tsx"),
+      "utf8",
+    );
+    expect(shellSrc).not.toContain('label: "0 dan boshlash (A0)"');
+
+    const sheetSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/roadmap/lesson-start-sheet.tsx"),
+      "utf8",
+    );
+    expect(sheetSrc).toContain("Lug‘at");
+    expect(sheetSrc).toContain("Grammatika");
+    expect(sheetSrc).toContain("Yechimni ko‘rish");
+    expect(sheetSrc).toContain("LESSON_PASS_THRESHOLD");
+
+    const activitiesSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/lesson-engine/activities.tsx"),
+      "utf8",
+    );
+    expect(activitiesSrc).toContain("Yechimni ko‘rish");
+  });
+});

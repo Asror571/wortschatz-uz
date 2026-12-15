@@ -6,6 +6,7 @@ export const XP_VALUES = {
 } as const;
 
 export const FARMING_DAILY_XP_CAP = 100;
+export const LESSON_PASS_THRESHOLD = 90;
 
 export type XpActivityKind =
   | "lesson"
@@ -15,14 +16,14 @@ export type XpActivityKind =
   | "review";
 
 export function calculateStars(scorePercent: number): 0 | 1 | 2 | 3 {
-  if (scorePercent >= 90) return 3;
-  if (scorePercent >= 75) return 2;
-  if (scorePercent >= 60) return 1;
+  if (scorePercent >= 96) return 3;
+  if (scorePercent >= 92) return 2;
+  if (scorePercent >= LESSON_PASS_THRESHOLD) return 1;
   return 0;
 }
 
 export function isLessonPassed(scorePercent: number): boolean {
-  return scorePercent >= 60;
+  return scorePercent >= LESSON_PASS_THRESHOLD;
 }
 
 export interface LessonXpInput {

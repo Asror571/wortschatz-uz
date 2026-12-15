@@ -16,6 +16,7 @@ import {
   saveLessonCompletionLocal,
 } from "@/lib/roadmap/progress-store";
 import {
+  LESSON_PASS_THRESHOLD,
   calculateLessonXp,
   calculateStars,
   isLessonPassed,
@@ -300,8 +301,8 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
             </h1>
             <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
               {passed
-                ? "Keyingi dars Yo‘l xaritasida ochildi."
-                : "Keyingi darsni ochish uchun kamida 60% natija kerak."}
+                ? "Keyingi bo‘lim (keyingi dars) Yo‘l xaritasida ochildi."
+                : `Keyingi bo‘limga o‘tish uchun kamida ${LESSON_PASS_THRESHOLD}% natija kerak (hozir: ${accuracy}%).`}
             </p>
 
             {/* Stats grid */}
@@ -347,11 +348,28 @@ export function LessonRunner({ lesson }: { lesson: RoadmapLesson }) {
                   🔁 Xatolarni takrorlash ({wrongWords.length})
                 </LummeoButton>
               )}
+              {!passed && (
+                <LummeoButton
+                  variant="secondary"
+                  size="lg"
+                  fullWidth
+                  onClick={() => {
+                    setActivityIdx(0);
+                    setCorrectCount(0);
+                    setTotalAnswered(0);
+                    setWrongWordIds([]);
+                    setStartedAtMs(Date.now());
+                    setFinished(false);
+                  }}
+                >
+                  🔄 Testni qayta topshirish ({LESSON_PASS_THRESHOLD}%+ kerak)
+                </LummeoButton>
+              )}
               <LummeoButton
                 variant="primary"
                 size="lg"
                 fullWidth
-                onClick={() => router.push("/roadmap")}
+                onClick={() => router.push(`/roadmap?level=${lesson.level}`)}
               >
                 Yo‘l xaritasiga qaytish
               </LummeoButton>

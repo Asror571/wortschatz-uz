@@ -51,8 +51,8 @@ const COMMAND_ITEMS: CommandItem[] = [
   {
     id: "a0",
     title: "0 dan boshlash (A0)",
-    subtitle: "Alifbo va ilk so‘zlar",
-    href: "/a0",
+    subtitle: "Alifbo va ilk so‘zlar (Yo‘l xaritasida)",
+    href: "/roadmap?level=A0",
     keywords: "a0 alifbo nol boshlangich",
     icon: "graduation",
   },

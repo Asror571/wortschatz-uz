@@ -47,7 +47,6 @@ const desktopExtraNavigation: {
   icon: IconName;
   badgeDot?: boolean;
 }[] = [
-  { href: "/a0", label: "0 dan boshlash (A0)", icon: "spark" },
   { href: "/video", label: "Video darslar", icon: "play" },
   { href: "/mock", label: "MOCK", icon: "target", badgeDot: true },
   { href: "/settings", label: "Sozlamalar", icon: "settings" },
@@ -76,9 +75,9 @@ function isTabActive(href: string, path: string): boolean {
     return (
       path.startsWith("/roadmap") ||
       path.startsWith("/lesson") ||
-      path.startsWith("/study")
+      path.startsWith("/study") ||
+      path.startsWith("/a0")
     );
-  if (href === "/a0") return path.startsWith("/a0");
   if (href === "/video") return path.startsWith("/video");
   if (href === "/games")
     return (

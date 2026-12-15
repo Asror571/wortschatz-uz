@@ -272,6 +272,56 @@ export function MatchingActivity({
 /* 3. Quiz (DE->UZ, UZ->DE, Listening, Gap-Fill; re-queue wrongs up to 2x)    */
 /* -------------------------------------------------------------------------- */
 
+function SolutionStepCard({ word }: { word: LessonWordItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const articleHint =
+    word.article && word.pos === "noun"
+      ? getArticleRuleHint(word.lemma, word.article)
+      : null;
+
+  return (
+    <div className="rounded-[14px] border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/70 p-3 text-left text-xs">
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          className="font-extrabold text-[var(--lm-primary)] underline cursor-pointer"
+        >
+          {expanded ? "Yechimni yopish" : "📖 Yechimni ko‘rish"}
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            playGermanAudio(
+              word.article ? `${word.article} ${word.lemma}` : word.lemma,
+              "slow",
+            )
+          }
+          className="font-bold text-[var(--lm-ink-secondary)] hover:text-[var(--lm-primary)] cursor-pointer"
+        >
+          🔊 Eshitish
+        </button>
+      </div>
+      {expanded && (
+        <div className="mt-2 space-y-1 border-t border-[var(--lm-border)] pt-2">
+          <p className="font-bold text-[var(--lm-ink)]">
+            1. Ma’nosi: {word.article ? `${word.article} ` : ""}
+            {word.lemma} — {word.translationUz}
+          </p>
+          {articleHint && (
+            <p className="text-[var(--lm-ink-secondary)]">
+              2. Artikl qoidasi: {articleHint}
+            </p>
+          )}
+          <p className="text-[var(--lm-ink-secondary)]">
+            {articleHint ? "3." : "2."} Misol: {word.exampleDe} ({word.exampleUz})
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface QueuedQuestion {
   word: LessonWordItem;
   retryCount: number;
@@ -441,6 +491,9 @@ export function QuizActivity({
                 : undefined
             }
           />
+          {!chosenOption?.isCorrect && (
+            <SolutionStepCard key={`${current.word.id}-${cursor}`} word={current.word} />
+          )}
           <LummeoButton size="lg" fullWidth onClick={advance}>
             Davom etish →
           </LummeoButton>
@@ -590,6 +643,9 @@ export function TypingActivity({
               }
               description={checked.warningsUz.join(" · ") || undefined}
             />
+            {!checked.accepted && (
+              <SolutionStepCard key={`typing-${word.id}-${idx}`} word={word} />
+            )}
             <LummeoButton size="lg" fullWidth onClick={next}>
               Keyingi →
             </LummeoButton>

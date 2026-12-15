@@ -1,3 +1,4 @@
+import a0CurriculumRaw from "@/data/a0_curriculum.json";
 import a1CurriculumRaw from "@/data/a1_curriculum.json";
 import {
   generateVariedLessonActivities,
@@ -437,26 +438,83 @@ const A1_JSON_UNITS: RoadmapUnit[] = (
   };
 });
 
+interface RawA0Word {
+  id: string;
+  lemma: string;
+  article?: "der" | "die" | "das" | null;
+  translationUz: string;
+  pronunciationUz?: string;
+  exampleDe: string;
+  exampleUz: string;
+}
+
+interface RawA0Section {
+  id: string;
+  lessons: Array<{ words: RawA0Word[] }>;
+}
+
+function mapA0SectionWords(
+  sectionId: string,
+  topic: string,
+  limit = 8,
+): LessonWordItem[] {
+  const sections = (a0CurriculumRaw as { sections: RawA0Section[] }).sections ?? [];
+  const sec = sections.find((s) => s.id === sectionId);
+  if (!sec) return [];
+  const rawWords = sec.lessons.flatMap((l) => l.words).slice(0, limit);
+  return rawWords.map((w) => ({
+    id: w.id,
+    lemma: w.lemma,
+    article: w.article ?? null,
+    pos: w.article ? "noun" : "phrase",
+    level: "A0",
+    topic,
+    translationUz: w.translationUz,
+    ipa: w.pronunciationUz,
+    exampleDe: w.exampleDe,
+    exampleUz: w.exampleUz,
+    gapSentenceDe: w.exampleDe.includes(w.lemma)
+      ? w.exampleDe.replace(w.lemma, "___")
+      : `___ (${w.translationUz})`,
+  }));
+}
+
+const A0_ALPHABET_WORDS = [
+  ...mapA0SectionWords("a0-s01-alifbo", "salomlashish", 5),
+  ...A0_GREETINGS_WORDS.slice(0, 4),
+];
+const A0_NUMBERS_WORDS = [
+  ...mapA0SectionWords("a0-s04-sonlar-20", "kundalik", 4),
+  ...mapA0SectionWords("a0-s05-sonlar-100", "kundalik", 4),
+];
+const A0_KURSRAUM_WORDS = mapA0SectionWords("a0-s09-kundalik", "uy", 8);
+const A0_ARTICLE_FOUNDATION_WORDS = mapA0SectionWords("a0-s06-artikllar", "kundalik", 8);
+const A0_COLORS_VERBS_WORDS = [
+  ...mapA0SectionWords("a0-s08-ranglar", "kiyim", 4),
+  ...mapA0SectionWords("a0-s13-fellar", "kundalik", 2),
+  ...mapA0SectionWords("a0-s15-savollar", "tanishuv", 2),
+];
+
 export const ROADMAP_UNITS: RoadmapUnit[] = [
   {
     id: "a0-u1",
     level: "A0",
     order: 1,
-    titleUz: "0 dan boshlash: Alifbo va ilk so‘zlar",
-    titleDe: "Alphabet & Erste Wörter",
-    descriptionUz: "Harflar, umlautlar va eng zarur salomlashish iboralari.",
+    titleUz: "1-bo‘lim: Alifbo, tovushlar va salomlashish",
+    titleDe: "A0.1–A0.2 · Alphabet & Begrüßung",
+    descriptionUz: "Nemis alifbosi (30 harf), IPA tovushlar, salomlashish va ilk tanishuv.",
     lessons: [
       {
         id: "a0-u1-l1",
         number: 1,
         unitId: "a0-u1",
         level: "A0",
-        titleUz: "Salomlashish va tanishuv",
-        titleDe: "Hallo & Begrüßung",
+        titleUz: "1-dars: Alifbo (30 harf) va talaffuz",
+        titleDe: "A0.1 · Das Alphabet und die Laute",
         kind: "lesson",
-        wordCount: A0_GREETINGS_WORDS.length,
-        estimatedMinutes: 5,
-        words: A0_GREETINGS_WORDS,
+        wordCount: A0_ALPHABET_WORDS.length,
+        estimatedMinutes: 6,
+        words: A0_ALPHABET_WORDS,
         activities: makeStandardActivities("a0-u1-l1", true),
       },
       {
@@ -464,8 +522,8 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         number: 2,
         unitId: "a0-u1",
         level: "A0",
-        titleUz: "Oila va uy-joy",
-        titleDe: "Familie & Haus",
+        titleUz: "2-dars: Salomlashish, tanishuv va oila",
+        titleDe: "A0.2 · Begrüßen, Familie & Haus",
         kind: "lesson",
         wordCount: A0_FAMILY_HOME_WORDS.length,
         estimatedMinutes: 6,
@@ -477,16 +535,120 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         number: 3,
         unitId: "a0-u1",
         level: "A0",
-        titleUz: "A0 Bo‘lim nazorati",
-        titleDe: "A0 Checkpoint",
+        titleUz: "A0 Bo‘lim nazorati 1",
+        titleDe: "A0 Checkpoint 1",
         kind: "checkpoint",
         wordCount: 10,
         estimatedMinutes: 8,
         words: [
-          ...A0_GREETINGS_WORDS.slice(0, 5),
+          ...A0_ALPHABET_WORDS.slice(0, 5),
           ...A0_FAMILY_HOME_WORDS.slice(0, 5),
         ],
         activities: makeStandardActivities("a0-u1-cp"),
+      },
+    ],
+  },
+  {
+    id: "a0-u2",
+    level: "A0",
+    order: 2,
+    titleUz: "2-bo‘lim: Sonlar (0–100) va Im Kursraum",
+    titleDe: "A0.3–A0.4 · Zahlen & Im Kursraum",
+    descriptionUz: "0 dan 100 gacha sonlar, telefon raqami va sinfxonada ko‘p ishlatiladigan iboralar.",
+    lessons: [
+      {
+        id: "a0-u2-l1",
+        number: 4,
+        unitId: "a0-u2",
+        level: "A0",
+        titleUz: "4-dars: Sonlar 0–100 va telefon raqami",
+        titleDe: "A0.3 · Zahlen von 0 bis 100",
+        kind: "lesson",
+        wordCount: A0_NUMBERS_WORDS.length,
+        estimatedMinutes: 6,
+        words: A0_NUMBERS_WORDS,
+        activities: makeStandardActivities("a0-u2-l1"),
+      },
+      {
+        id: "a0-u2-l2",
+        number: 5,
+        unitId: "a0-u2",
+        level: "A0",
+        titleUz: "5-dars: Im Kursraum — sinfxona va buyumlar",
+        titleDe: "A0.4 · Im Kursraum (TPR)",
+        kind: "lesson",
+        wordCount: A0_KURSRAUM_WORDS.length,
+        estimatedMinutes: 6,
+        words: A0_KURSRAUM_WORDS,
+        activities: makeStandardActivities("a0-u2-l2"),
+      },
+      {
+        id: "a0-u2-cp",
+        number: 6,
+        unitId: "a0-u2",
+        level: "A0",
+        titleUz: "A0 Bo‘lim nazorati 2",
+        titleDe: "A0 Checkpoint 2",
+        kind: "checkpoint",
+        wordCount: 10,
+        estimatedMinutes: 8,
+        words: [
+          ...A0_NUMBERS_WORDS.slice(0, 5),
+          ...A0_KURSRAUM_WORDS.slice(0, 5),
+        ],
+        activities: makeStandardActivities("a0-u2-cp"),
+      },
+    ],
+  },
+  {
+    id: "a0-u3",
+    level: "A0",
+    order: 3,
+    titleUz: "3-bo‘lim: Artikl (der/die/das), ranglar va ilk suhbat",
+    titleDe: "A0.5–A0.8 · Artikel, Farben & Erstes Gespräch",
+    descriptionUz: "Otlar jinsini rang bilan yodlash, sein/haben fe’llari va W-savollar.",
+    lessons: [
+      {
+        id: "a0-u3-l1",
+        number: 7,
+        unitId: "a0-u3",
+        level: "A0",
+        titleUz: "7-dars: Der, die, das — artikllar asoslari",
+        titleDe: "A0.5 · Artikel und Genus",
+        kind: "lesson",
+        wordCount: A0_ARTICLE_FOUNDATION_WORDS.length,
+        estimatedMinutes: 6,
+        words: A0_ARTICLE_FOUNDATION_WORDS,
+        activities: makeStandardActivities("a0-u3-l1"),
+      },
+      {
+        id: "a0-u3-l2",
+        number: 8,
+        unitId: "a0-u3",
+        level: "A0",
+        titleUz: "8-dars: Ranglar, fe’llar va savol so‘zlari",
+        titleDe: "A0.6–A0.8 · Farben, Verben & W-Fragen",
+        kind: "lesson",
+        wordCount: A0_COLORS_VERBS_WORDS.length,
+        estimatedMinutes: 6,
+        words: A0_COLORS_VERBS_WORDS,
+        activities: makeStandardActivities("a0-u3-l2"),
+      },
+      {
+        id: "a0-u3-cp",
+        number: 9,
+        unitId: "a0-u3",
+        level: "A0",
+        titleUz: "A0 Yakuniy nazorat (A1 ga o‘tish)",
+        titleDe: "A0 Abschlussprüfung",
+        kind: "checkpoint",
+        wordCount: 10,
+        estimatedMinutes: 8,
+        words: [
+          ...A0_ARTICLE_FOUNDATION_WORDS.slice(0, 5),
+          ...A0_COLORS_VERBS_WORDS.slice(0, 5),
+        ],
+        activities: makeStandardActivities("a0-u3-cp"),
       },
     ],
   },

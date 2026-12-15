@@ -186,7 +186,7 @@ export function CleanHome() {
                 <LummeoIcon name="arrowRight" className="size-4" />
               </Link>
               <Link
-                href="/a0"
+                href="/roadmap?level=A0"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--lm-border-strong)] bg-[var(--lm-surface-muted)] px-5 text-sm font-bold text-[var(--lm-ink)] transition hover:border-[var(--lm-primary)]"
               >
                 <LummeoIcon

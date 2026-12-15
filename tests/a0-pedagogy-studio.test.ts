@@ -23,9 +23,11 @@ import {
 } from "@/lib/a0/syllabus-a0-a2";
 
 describe("A0 Pedagogy Studio & Expanded Curriculum", () => {
-  it("keeps /ao redirect route mapped cleanly to /a0", async () => {
-    const src = await readFile("app/ao/page.tsx", "utf8");
-    expect(src).toContain('redirect("/a0")');
+  it("keeps /ao and /a0 redirect routes mapped cleanly into unified /roadmap?level=A0", async () => {
+    const aoSrc = await readFile("app/ao/page.tsx", "utf8");
+    const a0Src = await readFile("app/a0/page.tsx", "utf8");
+    expect(aoSrc).toContain('redirect("/roadmap?level=A0")');
+    expect(a0Src).toContain('redirect("/roadmap?level=A0")');
   });
 
   it("provides a grammar guide + quick comprehension check for all 15 sections", () => {

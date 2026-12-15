@@ -49,16 +49,16 @@ describe("Phase 3 Gamification Core: XP, Stars & Unlock", () => {
     expect(capped.wasCapped).toBe(true);
   });
 
-  it("computes stars (90/75/60) and >=60% unlock rule", () => {
-    expect(calculateStars(95)).toBe(3);
-    expect(calculateStars(90)).toBe(3);
-    expect(calculateStars(89)).toBe(2);
-    expect(calculateStars(75)).toBe(2);
-    expect(calculateStars(60)).toBe(1);
-    expect(calculateStars(59)).toBe(0);
+  it("computes stars (96/92/90) and >=90% unlock rule", () => {
+    expect(calculateStars(98)).toBe(3);
+    expect(calculateStars(96)).toBe(3);
+    expect(calculateStars(94)).toBe(2);
+    expect(calculateStars(92)).toBe(2);
+    expect(calculateStars(90)).toBe(1);
+    expect(calculateStars(89)).toBe(0);
 
-    expect(isLessonPassed(60)).toBe(true);
-    expect(isLessonPassed(59)).toBe(false);
+    expect(isLessonPassed(90)).toBe(true);
+    expect(isLessonPassed(89)).toBe(false);
   });
 });
 

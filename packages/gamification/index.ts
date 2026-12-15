@@ -1,6 +1,7 @@
 export {
   XP_VALUES,
   FARMING_DAILY_XP_CAP,
+  LESSON_PASS_THRESHOLD,
   calculateStars,
   isLessonPassed,
   calculateLessonXp,

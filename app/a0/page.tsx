@@ -1,5 +1,5 @@
-import { A0Phase6Hub } from "@/components/a0/a0-phase6-hub";
+import { redirect } from "next/navigation";
 
 export default function A0Page() {
-  return <A0Phase6Hub />;
+  redirect("/roadmap?level=A0");
 }
