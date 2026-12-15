@@ -430,15 +430,15 @@ export function LandingPage() {
 
       <main>
         {/* 2. HERO SECTION (Ustozation Editorial + Lummeo Logo Identity) */}
-        <section className="relative mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+        <section className="relative mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 lg:pt-14 lg:pb-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
-            <div className="space-y-6 lg:col-span-6">
+            <div className="min-w-0 space-y-6 lg:col-span-6">
               <Link
                 href="/register?next=/roadmap"
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E8E6DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141229] shadow-xs hover:border-[#6A5CFF]/40 transition-colors dark:border-white/15 dark:bg-[#16142E] dark:text-[#F6F5FF]"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#8577FF]/20 dark:text-[#B9AEFF]">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#8577FF]/20 dark:text-[#B9AEFF]">
                   <span className="size-1.5 rounded-full bg-[#FFB648]" />
                   Yangi
                 </span>
@@ -451,13 +451,13 @@ export function LandingPage() {
                 />
               </Link>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#141229] sm:text-5xl lg:text-[54px] dark:text-[#F6F5FF]">
+              <h1 className="font-display text-[34px] font-extrabold leading-[1.1] tracking-tight text-[#141229] sm:text-5xl lg:text-[54px] dark:text-[#F6F5FF]">
                 Nemis tili A0 dan C1 gacha.{" "}
                 <span className="relative inline-block">
                   <span className="relative z-10">Oson va tizimli</span>
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-1 h-3.5 rounded-sm bg-[#FFB648]/60 dark:bg-[#FFB648]/35"
+                    className="absolute inset-x-0 bottom-1 h-3 sm:h-3.5 rounded-sm bg-[#FFB648]/60 dark:bg-[#FFB648]/35"
                   />
                 </span>{" "}
                 <span className="text-[#6A5CFF] dark:text-[#9C90FF]">
@@ -522,7 +522,7 @@ export function LandingPage() {
             </div>
 
             {/* Right Interactive Ustozation-Style Student Progress Card */}
-            <div className="relative lg:col-span-6 lg:pl-4">
+            <div className="min-w-0 relative lg:col-span-6 lg:pl-4 sm:pb-28">
               {/* Faint Architectural Background Letters */}
               <div
                 aria-hidden="true"
@@ -536,7 +536,7 @@ export function LandingPage() {
                 href="https://t.me/lummeo_bot"
                 target="_blank"
                 rel="noreferrer"
-                className="relative z-20 mb-3 ml-auto flex w-fit items-center gap-2.5 rounded-2xl border border-[#E8E6DF] bg-white px-3.5 py-2 shadow-md hover:border-[#6A5CFF]/40 transition-colors sm:absolute sm:-top-5 sm:right-2 sm:mb-0 dark:border-white/10 dark:bg-[#19172F]"
+                className="relative z-20 mb-3 ml-auto flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-[#E8E6DF] bg-white px-3.5 py-2 shadow-md hover:border-[#6A5CFF]/40 transition-colors sm:absolute sm:-top-5 sm:right-2 sm:mb-0 dark:border-white/10 dark:bg-[#19172F]"
               >
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2AABEE] text-white">
                   <svg
@@ -551,35 +551,35 @@ export function LandingPage() {
                     />
                   </svg>
                 </span>
-                <div className="leading-tight">
-                  <p className="text-xs font-extrabold text-[#141229] dark:text-white">
+                <div className="min-w-0 leading-tight">
+                  <p className="truncate text-xs font-extrabold text-[#141229] dark:text-white">
                     @lummeo_bot
                   </p>
-                  <p className="text-[11px] text-[#504B78] dark:text-[#BCB7DE]">
+                  <p className="truncate text-[11px] text-[#504B78] dark:text-[#BCB7DE]">
                     Telegram Mini Ilova · Kundalik dars
                   </p>
                 </div>
               </a>
 
               {/* Main Clean Student Card */}
-              <div className="relative z-10 rounded-[28px] border border-[#E8E6DF] bg-white p-5 shadow-[0_24px_60px_-20px_rgba(20,18,41,0.12)] sm:p-7 dark:border-white/10 dark:bg-[#16142E]">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+              <div className="relative z-10 min-w-0 overflow-hidden rounded-[28px] border border-[#E8E6DF] bg-white p-4 shadow-[0_24px_60px_-20px_rgba(20,18,41,0.12)] sm:p-7 dark:border-white/10 dark:bg-[#16142E]">
+                <div className="flex items-start justify-between gap-2 sm:gap-3">
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-[#504B78] dark:text-[#BCB7DE]">
                       Guten Tag! 👋
                     </p>
-                    <p className="font-display text-lg font-extrabold text-[#141229] dark:text-white">
+                    <p className="truncate font-display text-base sm:text-lg font-extrabold text-[#141229] dark:text-white">
                       Xayrli kun, O‘quvchi
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4E2] px-3 py-1 text-xs font-extrabold text-[#9B6212] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF4E2] px-2.5 sm:px-3 py-1 text-xs font-extrabold text-[#9B6212] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
                     <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
                     12 kun
                   </span>
                 </div>
 
                 {/* Clickable CEFR Level Stepper */}
-                <div className="mt-5 grid grid-cols-6 gap-1.5 sm:gap-2">
+                <div className="mt-5 grid grid-cols-6 gap-1 sm:gap-2">
                   {(["A0", "A1", "A2", "B1", "B2", "C1"] as const).map(
                     (lv, idx) => {
                       const activeIdx = ["A0", "A1", "A2", "B1", "B2", "C1"].indexOf(
@@ -592,10 +592,10 @@ export function LandingPage() {
                           key={lv}
                           type="button"
                           onClick={() => setSelectedLevel(lv)}
-                          className="flex flex-col items-center gap-1 cursor-pointer group"
+                          className="flex min-w-0 flex-col items-center gap-1 cursor-pointer group"
                         >
                           <span
-                            className={`grid size-10 place-items-center rounded-full text-xs font-extrabold transition-all ${
+                            className={`grid size-9 sm:size-10 place-items-center rounded-full text-[11px] sm:text-xs font-extrabold transition-all ${
                               completed
                                 ? "bg-[#6A5CFF] text-white dark:bg-[#8577FF] dark:text-[#0C0B1E]"
                                 : active
@@ -615,13 +615,13 @@ export function LandingPage() {
                 </div>
 
                 {/* Warm Tinted DAVOM ETISH Card */}
-                <div className="mt-5 rounded-2xl border border-[#E5E0FF] bg-[#F7F5FF] p-4 dark:border-[#6A5CFF]/30 dark:bg-[#1E1B40]">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3 min-w-0">
-                      <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-white border border-[#E8E6DF] shadow-xs dark:bg-[#16142E] dark:border-white/10">
-                        <BrandMark className="size-8" />
+                <div className="mt-5 rounded-2xl border border-[#E5E0FF] bg-[#F7F5FF] p-3.5 sm:p-4 dark:border-[#6A5CFF]/30 dark:bg-[#1E1B40]">
+                  <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+                    <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+                      <div className="grid size-10 sm:size-12 shrink-0 place-items-center rounded-xl bg-white border border-[#E8E6DF] shadow-xs dark:bg-[#16142E] dark:border-white/10">
+                        <BrandMark className="size-7 sm:size-8" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#6A5CFF] dark:text-[#B9AEFF]">
                           DAVOM ETISH · {selectedLevel}
                         </p>
@@ -656,7 +656,7 @@ export function LandingPage() {
                 </div>
 
                 {/* 3 Clean Metric Boxes */}
-                <div className="mt-4 grid grid-cols-3 gap-2.5">
+                <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
                   {[
                     { num: "825+", sub: "Asosiy so‘z" },
                     { num: "125+", sub: "Qisqa dars" },
@@ -664,12 +664,12 @@ export function LandingPage() {
                   ].map((m) => (
                     <div
                       key={m.sub}
-                      className="rounded-xl border border-[#E8E6DF]/80 bg-[#FAF9F6] px-3 py-2.5 dark:border-white/10 dark:bg-[#19172F]"
+                      className="min-w-0 rounded-xl border border-[#E8E6DF]/80 bg-[#FAF9F6] px-2.5 sm:px-3 py-2.5 dark:border-white/10 dark:bg-[#19172F]"
                     >
-                      <p className="font-display text-base font-extrabold text-[#141229] dark:text-white sm:text-lg">
+                      <p className="font-display text-sm sm:text-lg font-extrabold text-[#141229] dark:text-white">
                         {m.num}
                       </p>
-                      <p className="text-[11px] font-medium text-[#504B78] dark:text-[#BCB7DE]">
+                      <p className="truncate text-[10px] sm:text-[11px] font-medium text-[#504B78] dark:text-[#BCB7DE]">
                         {m.sub}
                       </p>
                     </div>
@@ -677,8 +677,8 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Floating Bottom-Left Dark AI Correction Card */}
-              <div className="relative z-20 mt-3 w-full max-w-[300px] rounded-2xl border border-white/10 bg-[#141229] p-4 text-white shadow-xl sm:absolute sm:-bottom-8 sm:-left-2 sm:mt-0">
+              {/* Floating Bottom-Left Dark AI Correction Card (sits cleanly below metrics without overlapping numbers) */}
+              <div className="relative z-20 mt-3 w-full max-w-[300px] rounded-2xl border border-white/10 bg-[#141229] p-4 text-white shadow-xl sm:absolute sm:bottom-0 sm:-left-3 sm:mt-0">
                 <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#BCB7DE]">
                   <span className="size-1.5 rounded-full bg-[#FFB648]" />
                   AI REPETITOR
