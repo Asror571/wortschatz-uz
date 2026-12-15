@@ -7,7 +7,10 @@ import {
   ROADMAP_UNITS,
   findRoadmapLessonById,
 } from "../lib/roadmap/curriculum";
-import { getLessonModuleCards } from "../lib/roadmap/lesson-module-cards";
+import {
+  getLessonModuleCards,
+  numberToGermanDe,
+} from "../lib/roadmap/lesson-module-cards";
 import {
   LESSON_PASS_THRESHOLD,
   isLessonPassed,
@@ -69,6 +72,15 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(sheetSrc).toContain("Grammatika");
     expect(sheetSrc).toContain("Yechimni ko‘rish");
     expect(sheetSrc).toContain("LESSON_PASS_THRESHOLD");
+    expect(sheetSrc).toContain("completeCurrentAndMove");
+    expect(sheetSrc).toContain("toggleSavedSearchWord");
+    expect(sheetSrc).toContain("Kartochka");
+
+    expect(numberToGermanDe(0)).toBe("null");
+    expect(numberToGermanDe(17)).toBe("siebzehn");
+    expect(numberToGermanDe(21)).toBe("einundzwanzig");
+    expect(numberToGermanDe(50)).toBe("fünfzig");
+    expect(numberToGermanDe(100)).toBe("hundert");
 
     const activitiesSrc = fs.readFileSync(
       path.resolve(process.cwd(), "components/lesson-engine/activities.tsx"),

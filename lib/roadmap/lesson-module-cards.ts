@@ -257,3 +257,51 @@ export function markLessonCardDone(
   }
   return next;
 }
+
+const DE_ONES = [
+  "null",
+  "eins",
+  "zwei",
+  "drei",
+  "vier",
+  "fünf",
+  "sechs",
+  "sieben",
+  "acht",
+  "neun",
+  "zehn",
+  "elf",
+  "zwölf",
+  "dreizehn",
+  "vierzehn",
+  "fünfzehn",
+  "sechzehn",
+  "siebzehn",
+  "achtzehn",
+  "neunzehn",
+];
+
+const DE_TENS = [
+  "",
+  "",
+  "zwanzig",
+  "dreißig",
+  "vierzig",
+  "fünfzig",
+  "sechzig",
+  "siebzig",
+  "achtzig",
+  "neunzig",
+];
+
+/** Converts 0..100 integer into standard German number word. */
+export function numberToGermanDe(n: number): string {
+  const num = Math.max(0, Math.min(100, Math.round(n)));
+  if (num === 100) return "hundert";
+  if (num < 20) return DE_ONES[num];
+  const ones = num % 10;
+  const tens = Math.floor(num / 10);
+  if (ones === 0) return DE_TENS[tens];
+  const prefix = ones === 1 ? "ein" : DE_ONES[ones];
+  return `${prefix}und${DE_TENS[tens]}`;
+}
