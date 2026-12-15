@@ -100,5 +100,9 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     );
     expect(roadmapSrc).toContain("loadLessonCardCompletionMap");
     expect(roadmapSrc).toContain("/4 karta");
+    expect(roadmapSrc).toContain("Hammasini ochish");
+    expect(roadmapSrc).toContain("Kursga nimalar kiradi");
+    expect(roadmapSrc).toContain("4-QADAM: YAKUNIY TEST");
+    expect(roadmapSrc).toContain("initialCard");
   });
 });

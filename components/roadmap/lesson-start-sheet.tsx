@@ -34,6 +34,7 @@ import {
 export interface LessonStartSheetProps {
   lesson: RoadmapLesson | null;
   status: "locked" | "available" | "current" | "completed";
+  initialCard?: LessonCardKey;
   progress?: LessonProgressRecord;
   downloaded: boolean;
   onToggleDownload: (lessonId: string) => void;
@@ -45,6 +46,7 @@ const NUMBER_PRESETS = [0, 7, 12, 17, 21, 35, 50, 84, 100] as const;
 export function LessonStartSheet({
   lesson,
   status,
+  initialCard = "intro",
   progress,
   downloaded,
   onToggleDownload,
@@ -88,7 +90,7 @@ export function LessonStartSheet({
   useEffect(() => {
     if (!lesson) return;
     queueMicrotask(() => {
-      setActiveCard("intro");
+      setActiveCard(initialCard);
       setSelectedAlphaIdx(0);
       setShowAllCombos(false);
       setActiveNumber(21);
@@ -98,7 +100,7 @@ export function LessonStartSheet({
       setDrillAnswer(null);
       setShowSolution(false);
     });
-  }, [lesson]);
+  }, [lesson, initialCard]);
 
   const cardsBundle = useMemo(
     () => (lesson ? getLessonModuleCards(lesson) : null),
