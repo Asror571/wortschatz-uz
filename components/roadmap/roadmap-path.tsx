@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import {
   ALL_ROADMAP_LESSONS,
@@ -22,6 +23,10 @@ import {
   isLessonPassed,
 } from "@/packages/gamification";
 import {
+  loadLessonCardCompletionMap,
+  type LessonCardCompletionMap,
+} from "@/lib/roadmap/lesson-module-cards";
+import {
   Badge,
   HexNode,
   LumiMascot,
@@ -42,6 +47,8 @@ export function RoadmapPath() {
   const [progressMap, setProgressMap] = useState<
     Record<string, LessonProgressRecord>
   >({});
+  const [cardCompletionMap, setCardCompletionMap] =
+    useState<LessonCardCompletionMap>({});
   const [downloadedIds, setDownloadedIds] = useState<string[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<{
     lesson: RoadmapLesson;
@@ -56,6 +63,7 @@ export function RoadmapPath() {
     const map = loadRoadmapProgress();
     queueMicrotask(() => {
       setProgressMap(map);
+      setCardCompletionMap(loadLessonCardCompletionMap());
       setDownloadedIds(loadDownloadedLessonIds());
       setOffline(typeof navigator !== "undefined" ? !navigator.onLine : false);
 
@@ -133,7 +141,7 @@ export function RoadmapPath() {
     [units],
   );
 
-  // Compute node status with unlock rule: next lesson unlocks when previous score >= 60%
+  // Compute node status with unlock rule: next lesson unlocks when previous score >= 90%
   const lessonStatuses = useMemo(() => {
     const map: Record<string, "locked" | "available" | "current" | "completed"> = {};
     let currentAssigned = false;
@@ -252,6 +260,27 @@ export function RoadmapPath() {
               </span>
             </div>
             <ProgressBar value={percentComplete} tone="primary" />
+            {levelLessons.length > 0 && completedCount === levelLessons.length && (
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)] px-3 py-2 text-xs">
+                <span className="font-bold text-[var(--lm-ink)]">
+                  🎉 {level} darajasi 100% yakunlandi!
+                </span>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/tests"
+                    className="font-extrabold text-[var(--lm-primary)] underline"
+                  >
+                    Sertifikat testi →
+                  </Link>
+                  <Link
+                    href="/games"
+                    className="font-extrabold text-[var(--lm-primary)] underline"
+                  >
+                    O‘yinlar ligasi →
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </LummeoCard>
 
@@ -306,6 +335,13 @@ export function RoadmapPath() {
                 const st = lessonStatuses[lesson.id] ?? "locked";
                 const rec = progressMap[lesson.id];
                 const isDownloaded = downloadedIds.includes(lesson.id);
+                const lessonCards = cardCompletionMap[lesson.id];
+                const cardsDoneCount =
+                  st === "completed"
+                    ? 4
+                    : (["intro", "vocab", "grammar", "test"] as const).filter(
+                        (k) => Boolean(lessonCards?.[k]),
+                      ).length;
 
                 // Gentle winding S-curve offset (mobile-safe)
                 const offsetClass =
@@ -355,10 +391,10 @@ export function RoadmapPath() {
                       title={lesson.titleUz}
                       subtitle={
                         st === "completed" && rec
-                          ? `Tugallangan · ${"★".repeat(rec.stars)}${"☆".repeat(3 - rec.stars)} · ${rec.bestScore}%`
+                          ? `4/4 karta ✓ · ${"★".repeat(rec.stars)}${"☆".repeat(3 - rec.stars)} · ${rec.bestScore}%`
                           : st === "locked"
                             ? `Yopiq · ${LESSON_PASS_THRESHOLD}%+ kerak`
-                            : `${lesson.wordCount} so‘z${isDownloaded ? " · Oflayn" : ""}`
+                            : `${cardsDoneCount}/4 karta · ${lesson.wordCount} so‘z${rec?.bestScore ? ` · ${rec.bestScore}%` : ""}${isDownloaded ? " · Oflayn" : ""}`
                       }
                       status={hexStatus}
                       icon={nodeIcon}
@@ -386,7 +422,10 @@ export function RoadmapPath() {
             : false
         }
         onToggleDownload={(id) => setDownloadedIds(toggleDownloadedLesson(id))}
-        onClose={() => setSelectedLesson(null)}
+        onClose={() => {
+          setSelectedLesson(null);
+          setCardCompletionMap(loadLessonCardCompletionMap());
+        }}
       />
     </Shell>
   );

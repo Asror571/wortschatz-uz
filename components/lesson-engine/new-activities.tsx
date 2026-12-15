@@ -15,7 +15,7 @@ import {
   Toast,
 } from "@/components/lummeo";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
-import type { ActivityOutcome } from "./activities";
+import { SolutionStepCard, type ActivityOutcome } from "./activities";
 
 const LATIN_EXT_FONT: React.CSSProperties = {
   fontFamily:
@@ -182,6 +182,9 @@ export function SentenceBuilderActivity({
                 : `To‘g‘ri gap: ${current.exampleDe}`
             }
           />
+          {checked === "wrong" && (
+            <SolutionStepCard key={`sb-${current.id}-${idx}`} word={current} />
+          )}
           <LummeoButton size="lg" fullWidth onClick={advance}>
             Keyingi
           </LummeoButton>

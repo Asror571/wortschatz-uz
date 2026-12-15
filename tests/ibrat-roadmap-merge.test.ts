@@ -87,5 +87,18 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
       "utf8",
     );
     expect(activitiesSrc).toContain("Yechimni ko‘rish");
+
+    const newActivitiesSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/lesson-engine/new-activities.tsx"),
+      "utf8",
+    );
+    expect(newActivitiesSrc).toContain("SolutionStepCard");
+
+    const roadmapSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "components/roadmap/roadmap-path.tsx"),
+      "utf8",
+    );
+    expect(roadmapSrc).toContain("loadLessonCardCompletionMap");
+    expect(roadmapSrc).toContain("/4 karta");
   });
 });

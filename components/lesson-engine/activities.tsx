@@ -272,7 +272,7 @@ export function MatchingActivity({
 /* 3. Quiz (DE->UZ, UZ->DE, Listening, Gap-Fill; re-queue wrongs up to 2x)    */
 /* -------------------------------------------------------------------------- */
 
-function SolutionStepCard({ word }: { word: LessonWordItem }) {
+export function SolutionStepCard({ word }: { word: LessonWordItem }) {
   const [expanded, setExpanded] = useState(false);
   const articleHint =
     word.article && word.pos === "noun"
