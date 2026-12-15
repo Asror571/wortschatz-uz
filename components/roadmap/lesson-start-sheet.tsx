@@ -112,18 +112,28 @@ export function LessonStartSheet({
           </button>
         </div>
 
-        {/* Vocabulary preview pills */}
+        {/* Vocabulary preview pills (color-coded by der/die/das article) */}
         {lesson.words.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            {lesson.words.slice(0, 6).map((w) => (
-              <span
-                key={w.id}
-                className="rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--lm-ink)]"
-              >
-                {w.article ? `${w.article} ` : ""}
-                {w.lemma}
-              </span>
-            ))}
+            {lesson.words.slice(0, 6).map((w) => {
+              const articleStyle =
+                w.article === "der"
+                  ? "border-[var(--lm-der)]/35 bg-[var(--lm-der-bg)] text-[var(--lm-der-text)]"
+                  : w.article === "die"
+                    ? "border-[var(--lm-die)]/35 bg-[var(--lm-die-bg)] text-[var(--lm-die-text)]"
+                    : w.article === "das"
+                      ? "border-[var(--lm-das)]/35 bg-[var(--lm-das-bg)] text-[var(--lm-das-text)]"
+                      : "border-[var(--lm-border)] bg-[var(--lm-surface-muted)] text-[var(--lm-ink)]";
+              return (
+                <span
+                  key={w.id}
+                  className={`rounded-xl border px-2.5 py-1 text-xs font-semibold ${articleStyle}`}
+                >
+                  {w.article ? `${w.article} ` : ""}
+                  {w.lemma}
+                </span>
+              );
+            })}
             {lesson.words.length > 6 && (
               <span className="rounded-xl bg-[var(--lm-primary-soft)] px-2.5 py-1 text-xs font-bold text-[var(--lm-primary)]">
                 +{lesson.words.length - 6} so‘z

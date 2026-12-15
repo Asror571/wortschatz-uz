@@ -4,6 +4,10 @@ import {
   type MiniDialogBlock,
 } from "@/lib/lesson-engine/exercise-generator";
 import {
+  A1_UNIT_SUITES,
+  A2_LESSON_SUITES,
+} from "@/lib/lesson-engine/topic-packs";
+import {
   A0_FAMILY_HOME_WORDS,
   A0_GREETINGS_WORDS,
   A2_DAILY_HOUSEHOLD_WORDS,
@@ -418,17 +422,20 @@ interface RawA1Unit {
 
 const A1_JSON_UNITS: RoadmapUnit[] = (
   (a1CurriculumRaw as { units: RawA1Unit[] }).units ?? []
-).map((u) => ({
-  ...u,
-  lessons: u.lessons.map((l) => ({
-    ...l,
-    activities: generateVariedLessonActivities(l.id, l.words, {
-      includeFullSuite: l.number === 1,
-      reading: LESSON_1_READING,
-      listening: LESSON_1_LISTENING,
-    }),
-  })),
-}));
+).map((u) => {
+  const unitSuite = A1_UNIT_SUITES[u.id];
+  return {
+    ...u,
+    lessons: u.lessons.map((l) => ({
+      ...l,
+      activities: generateVariedLessonActivities(l.id, l.words, {
+        includeFullSuite: l.number === 1,
+        reading: unitSuite?.reading ?? LESSON_1_READING,
+        listening: unitSuite?.listening ?? LESSON_1_LISTENING,
+      }),
+    })),
+  };
+});
 
 export const ROADMAP_UNITS: RoadmapUnit[] = [
   {
@@ -561,7 +568,12 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_DAILY_HOUSEHOLD_WORDS.length,
         estimatedMinutes: 7,
         words: A2_DAILY_HOUSEHOLD_WORDS,
-        activities: makeStandardActivities("a2-u2-l1"),
+        activities: makeStandardActivities(
+          "a2-u2-l1",
+          true,
+          A2_LESSON_SUITES["a2-u2-l1"].reading,
+          A2_WORK_LISTENING,
+        ),
       },
       {
         id: "a2-u2-l2",
@@ -614,7 +626,12 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_PAST_BIO_WORDS.length,
         estimatedMinutes: 8,
         words: A2_PAST_BIO_WORDS,
-        activities: makeStandardActivities("a2-u3-l1"),
+        activities: makeStandardActivities(
+          "a2-u3-l1",
+          true,
+          A2_LESSON_SUITES["a2-u3-l1"].reading,
+          A2_WORK_LISTENING,
+        ),
       },
       {
         id: "a2-u3-l2",
@@ -801,7 +818,12 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_FUTURE_DREAMS_WORDS.length,
         estimatedMinutes: 8,
         words: A2_FUTURE_DREAMS_WORDS,
-        activities: makeStandardActivities("a2-u6-l2"),
+        activities: makeStandardActivities(
+          "a2-u6-l2",
+          true,
+          A2_LESSON_SUITES["a2-u6-l2"].reading,
+          A2_BEHOERDE_LISTENING,
+        ),
       },
       {
         id: "a2-u6-cp",

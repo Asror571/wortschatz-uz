@@ -18,6 +18,8 @@ import {
   A1_A2_MODULE_MINI_DRILLS,
   CEFR_FEHLERANALYSE_QUIZ,
 } from "../lib/roadmap/a1-a2-practice-drills";
+import { selectMiniDialogForTopic } from "../lib/lesson-engine/exercise-generator";
+import { getTopicEssayPrompt } from "../lib/lesson-engine/topic-packs";
 
 describe("A1 & A2 Roadmap Syllabus Alignment", () => {
   it("keeps A1 at 10 units and expands A2 roadmap to 6 units and 18 lessons covering A2.1–A2.12", () => {
@@ -159,5 +161,53 @@ describe("A1 & A2 Roadmap Syllabus Alignment", () => {
     assert.match(drawerFile, /GRAMMAR_MAP_A0_TO_A2/);
     assert.match(drawerFile, /LESSON_FIVE_STAGE_BLUEPRINT/);
     assert.match(drawerFile, /\/mock\?level=\$\{level\}&tab=full_mock/);
+  });
+
+  it("assigns topic-unique reading, listening, mini-dialogs, and essay prompts across A1 & A2 units", () => {
+    const a1ReadingTitles = new Set<string>();
+    const a1ListeningTranscripts = new Set<string>();
+    for (let u = 1; u <= 10; u++) {
+      const lesson = findRoadmapLessonById(`a1-u${u}-l1`);
+      assert.ok(lesson, `Missing a1-u${u}-l1`);
+      const reading = lesson.activities.find((a) => a.type === "reading")?.config?.reading;
+      const listening = lesson.activities.find((a) => a.type === "listening")?.config?.listening;
+      assert.ok(reading?.titleDe && reading.questions.length >= 1, `Missing reading in a1-u${u}-l1`);
+      assert.ok(listening?.transcriptDe && listening.questions.length >= 1, `Missing listening in a1-u${u}-l1`);
+      a1ReadingTitles.add(reading.titleDe);
+      a1ListeningTranscripts.add(listening.transcriptDe);
+    }
+    assert.equal(a1ReadingTitles.size, 10, "Each A1 unit must have its own unique reading passage");
+    assert.equal(a1ListeningTranscripts.size, 10, "Each A1 unit must have its own unique listening audio");
+
+    for (const a2Id of ["a2-u2-l1", "a2-u3-l1", "a2-u6-l2"]) {
+      const lesson = findRoadmapLessonById(a2Id);
+      assert.ok(lesson);
+      const reading = lesson.activities.find((a) => a.type === "reading")?.config?.reading;
+      assert.ok(reading?.titleDe && reading.questions.length >= 1, `Missing A2 reading in ${a2Id}`);
+    }
+
+    const topics = [
+      "oila",
+      "uy",
+      "hobbi",
+      "kiyim",
+      "otmish",
+      "moda",
+      "ekologiya",
+      "bayram",
+      "media",
+      "talim",
+      "idora",
+      "kelajak",
+      "uy-rozgor",
+      "transport",
+    ];
+    for (const topic of topics) {
+      const dlg = selectMiniDialogForTopic(topic);
+      assert.notEqual(dlg.id, "dlg-intro", `Topic ${topic} should not fall back to generic intro dialog`);
+      assert.ok(dlg.options.length >= 3);
+      const essay = getTopicEssayPrompt(topic);
+      assert.ok(essay.de.length > 15 && essay.uz.length > 15);
+    }
   });
 });
