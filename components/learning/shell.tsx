@@ -330,7 +330,7 @@ export function Shell({
     (isHydratingSession ? "Yuklanmoqda..." : "O‘quvchi");
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] bg-[radial-gradient(ellipse_75%_40%_at_55%_-8%,rgba(96,84,232,0.08),transparent)] dark:bg-[radial-gradient(ellipse_75%_40%_at_55%_-8%,rgba(133,119,255,0.14),transparent)] text-[var(--text)] flex flex-col md:flex-row">
+    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] flex flex-col md:flex-row">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4"
@@ -340,7 +340,7 @@ export function Shell({
 
       {/* TABLET COLLAPSED (w-[76px]) & DESKTOP FULL SIDEBAR (w-[256px]) */}
       {!immersive && (
-        <aside className="hidden md:flex md:w-[76px] lg:w-[256px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] md:px-3 lg:px-5 py-6 lg:py-8 min-h-screen sticky top-0 z-30 select-none transition-[width]">
+        <aside className="hidden md:flex md:w-[76px] lg:w-[256px] shrink-0 flex-col justify-between border-r border-[var(--line)] bg-[var(--card)] md:px-3 lg:px-5 py-5 lg:py-7 min-h-screen sticky top-0 z-30 select-none transition-[width]">
           <div className="flex flex-col">
             {/* Top Brand Logo */}
             <Link
@@ -362,7 +362,7 @@ export function Shell({
             </div>
 
             {/* Primary Navigation Links */}
-            <nav className="mt-6 lg:mt-0 space-y-1.5" aria-label="Asosiy menyu">
+            <nav className="mt-6 lg:mt-0 space-y-1" aria-label="Asosiy menyu">
               {navigation.map(({ href, uzLabel, icon, badgeDot }) => {
                 const active = isTabActive(href, path);
                 const text = uzLabel;
@@ -373,9 +373,9 @@ export function Shell({
                     title={text}
                     aria-label={text}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                    className={`flex items-center justify-center lg:justify-between min-h-[42px] rounded-xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                       active
-                        ? "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] shadow-xs ring-1 ring-[var(--lm-primary)]/15"
+                        ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs"
                         : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
                     }`}
                   >
@@ -385,7 +385,7 @@ export function Shell({
                         {href === "/" && due > 0 ? (
                           <span
                             aria-hidden="true"
-                            className="absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-black text-white"
+                            className="absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[var(--lm-amber)] px-1 text-[9px] font-black text-[var(--lm-on-amber)]"
                           >
                             {due > 99 ? "99+" : due}
                           </span>
@@ -401,7 +401,7 @@ export function Shell({
                 );
               })}
 
-              <div className="hidden lg:block pt-4 pb-1 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+              <div className="hidden lg:block pt-5 pb-1.5 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
                 MASHQLAR VA HISOB
               </div>
 
@@ -415,9 +415,9 @@ export function Shell({
                       title={text}
                       aria-label={text}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-center lg:justify-between min-h-[44px] rounded-2xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
+                      className={`flex items-center justify-center lg:justify-between min-h-[42px] rounded-xl px-2 lg:px-3.5 py-2 text-sm font-bold transition-all duration-150 ${
                         active
-                          ? "bg-[var(--lm-primary-soft)] text-[var(--lm-primary)] shadow-xs ring-1 ring-[var(--lm-primary)]/15"
+                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs"
                           : "text-[var(--muted)] hover:bg-[var(--soft)] hover:text-[var(--text)]"
                       }`}
                     >
@@ -440,16 +440,20 @@ export function Shell({
             <Link
               href="/profile"
               title={userName}
-              className="flex min-h-11 items-center justify-center lg:justify-start gap-2.5 border-t border-[var(--line)] pt-3 hover:opacity-85 transition-opacity"
+              className="flex min-h-11 items-center justify-center lg:justify-start gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--soft)]/70 md:p-1.5 lg:px-3 lg:py-2.5 hover:border-[var(--lm-primary)]/40 transition-colors"
             >
-              <div className="size-10 rounded-full bg-[var(--lm-primary)] text-white flex items-center justify-center text-sm font-black shrink-0">
+              <div className="relative size-9 rounded-full bg-[var(--lm-primary)] text-[var(--lm-on-primary)] flex items-center justify-center text-xs font-black shrink-0">
                 {userName.charAt(0).toUpperCase()}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[var(--lm-amber)] ring-2 ring-[var(--card)]"
+                />
               </div>
               <div className="hidden lg:block min-w-0 flex-1">
                 <p className="truncate text-xs font-bold text-[var(--text)]">
                   {userName}
                 </p>
-                <p className="truncate text-xs text-[var(--muted)]">
+                <p className="truncate text-[11px] text-[var(--muted)]">
                   Profilni ko‘rish
                 </p>
               </div>

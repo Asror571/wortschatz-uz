@@ -302,45 +302,45 @@ export function LandingPage() {
   const roleplay = ROLEPLAY_PREVIEWS[activeRoleplay];
 
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-[#FAF9F6] text-[#141328] transition-colors duration-200 dark:bg-[#0B0A1A] dark:text-[#F5F4FF]">
+    <div className="min-h-dvh overflow-x-hidden bg-[#FAF9F6] text-[#141229] transition-colors duration-200 dark:bg-[#0B0A1A] dark:text-[#F6F5FF]">
       {/* 1. STICKY HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#E7E5DF] bg-[#FAF9F6]/90 backdrop-blur-lg dark:border-white/10 dark:bg-[#0B0A1A]/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#E8E6DF] bg-[#FAF9F6]/90 backdrop-blur-lg dark:border-white/10 dark:bg-[#0B0A1A]/90">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="shrink-0" aria-label="Lummeo bosh sahifa">
             <BrandLogo compact />
           </Link>
 
           <nav
             aria-label="Sahifa bo‘limlari"
-            className="hidden items-center gap-6 text-sm font-semibold text-[#565472] dark:text-[#A5A3C6] md:flex"
+            className="hidden items-center gap-6 text-sm font-semibold text-[#504B78] dark:text-[#BCB7DE] md:flex"
           >
             <a
               href="#darajalar"
-              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
             >
               Darajalar
             </a>
             <a
               href="#imkoniyatlar"
-              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
             >
               Imkoniyatlar
             </a>
             <a
               href="#ai-repetitor"
-              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
             >
               AI Repetitor
             </a>
             <a
               href="#jarayon"
-              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
             >
               Qanday ishlaydi
             </a>
             <a
               href="#savollar"
-              className="hover:text-[#141328] dark:hover:text-white transition-colors"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
             >
               Savollar
             </a>
@@ -354,23 +354,24 @@ export function LandingPage() {
                 isDark ? "Yorug‘ rejimga o‘tish" : "Tungi rejimga o‘tish"
               }
               title={isDark ? "Yorug‘ rejim" : "Tungi rejim"}
-              className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#565472] hover:text-[#141328] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
+              className="grid size-10 place-items-center rounded-full border border-[#E8E6DF] bg-white text-[#504B78] hover:text-[#141229] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#16142E] dark:text-[#BCB7DE] dark:hover:text-white"
             >
               <LummeoIcon name={isDark ? "sun" : "moon"} className="size-4" />
             </button>
 
             <Link
               href="/login"
-              className="hidden sm:inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-bold text-[#141328] hover:bg-[#EFECE6] transition-colors dark:text-[#F5F4FF] dark:hover:bg-white/10"
+              className="hidden sm:inline-flex min-h-[42px] items-center rounded-full px-4 text-sm font-bold text-[#141229] hover:bg-[#F4F3EE] transition-colors dark:text-[#F6F5FF] dark:hover:bg-white/10"
             >
               Kirish
             </Link>
 
             <Link
               href="/register"
-              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#6A5CFF] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
+              className="hidden sm:inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#6A5CFF] px-5 text-sm font-bold text-white shadow-xs hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
             >
-              Ro‘yxatdan o‘tish
+              Bepul boshlash
+              <LummeoIcon name="arrowRight" className="size-4" />
             </Link>
 
             <button
@@ -378,7 +379,7 @@ export function LandingPage() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Menyuni ochish"
               aria-expanded={mobileMenuOpen}
-              className="grid size-11 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#141328] md:hidden cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-white"
+              className="grid size-10 place-items-center rounded-full border border-[#E8E6DF] bg-white text-[#141229] md:hidden cursor-pointer dark:border-white/10 dark:bg-[#16142E] dark:text-white"
             >
               <LummeoIcon
                 name={mobileMenuOpen ? "x" : "grid"}
@@ -390,7 +391,7 @@ export function LandingPage() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#E7E5DF] bg-white px-4 py-4 md:hidden dark:border-white/10 dark:bg-[#14132B]">
+          <div className="border-t border-[#E8E6DF] bg-white px-4 py-4 md:hidden dark:border-white/10 dark:bg-[#16142E]">
             <nav className="grid gap-1.5 text-sm font-semibold">
               {[
                 { href: "#darajalar", label: "Darajalar (A0–C1)" },
@@ -403,23 +404,23 @@ export function LandingPage() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-[#141328] hover:bg-[#F4F3EE] dark:text-[#F5F4FF] dark:hover:bg-white/10"
+                  className="rounded-xl px-3 py-2.5 text-[#141229] hover:bg-[#F4F3EE] dark:text-[#F6F5FF] dark:hover:bg-white/10"
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="mt-2 grid grid-cols-2 gap-2 pt-3 border-t border-[#E7E5DF] dark:border-white/10">
+              <div className="mt-2 grid grid-cols-2 gap-2 pt-3 border-t border-[#E8E6DF] dark:border-white/10">
                 <Link
                   href="/login"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#D8D6CE] bg-[#FAF9F6] text-sm font-bold text-[#141328] dark:border-white/15 dark:bg-[#1C1A3B] dark:text-white"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#D8D5CB] bg-[#FAF9F6] text-sm font-bold text-[#141229] dark:border-white/15 dark:bg-[#19172F] dark:text-white"
                 >
                   Kirish
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#6A5CFF] text-sm font-bold text-white dark:bg-[#9C90FF]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#6A5CFF] text-sm font-bold text-white dark:bg-[#8577FF] dark:text-[#0C0B1E]"
                 >
-                  Ro‘yxatdan o‘tish
+                  Bepul boshlash
                 </Link>
               </div>
             </nav>
@@ -428,193 +429,269 @@ export function LandingPage() {
       </header>
 
       <main>
-        {/* 2. HERO SECTION */}
-        <section className="relative mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 lg:pt-14 lg:pb-20">
+        {/* 2. HERO SECTION (Ustozation Editorial + Lummeo Logo Identity) */}
+        <section className="relative mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="space-y-6 lg:col-span-6">
               <Link
-                href="/register?next=/tutor"
-                className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E7E5DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141328] shadow-xs hover:border-[#6A5CFF]/40 transition-colors dark:border-white/15 dark:bg-[#14132B] dark:text-[#F5F4FF]"
+                href="/register?next=/roadmap"
+                className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E8E6DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141229] shadow-xs hover:border-[#6A5CFF]/40 transition-colors dark:border-white/15 dark:bg-[#16142E] dark:text-[#F6F5FF]"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
-                  <span className="size-1.5 rounded-full bg-[#F2A83D]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#8577FF]/20 dark:text-[#B9AEFF]">
+                  <span className="size-1.5 rounded-full bg-[#FFB648]" />
                   Yangi
                 </span>
                 <span className="truncate">
-                  OpenAI Repetitor ulandi · Barchasi bepul
+                  A0–C1 Yo‘l xaritasi va AI Repetitor ulandi
                 </span>
                 <LummeoIcon
                   name="arrowRight"
-                  className="size-3.5 shrink-0 text-[#6A5CFF] dark:text-[#B9AEFF]"
+                  className="size-3.5 shrink-0 text-[#6A5CFF] dark:text-[#9C90FF]"
                 />
               </Link>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-[#141328] sm:text-5xl lg:text-[52px] dark:text-[#F5F4FF]">
-                Nemis tilini 0 dan boshlab{" "}
-                <span className="underline decoration-[#F2A83D] decoration-[4px] underline-offset-[6px]">
-                  oson gapiring.
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#141229] sm:text-5xl lg:text-[54px] dark:text-[#F6F5FF]">
+                Nemis tili A0 dan C1 gacha.{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10">Oson va tizimli</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-1 h-3.5 rounded-sm bg-[#FFB648]/60 dark:bg-[#FFB648]/35"
+                  />
+                </span>{" "}
+                <span className="text-[#6A5CFF] dark:text-[#9C90FF]">
+                  gapiring.
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-7 text-[#565472] sm:text-lg dark:text-[#A5A3C6]">
-                Grammatika qoidalarini o‘zbek tilida sodda tushuntiramiz:{" "}
+              <p className="max-w-xl text-base leading-7 text-[#504B78] sm:text-lg dark:text-[#BCB7DE]">
+                O‘zbekcha izohlar,{" "}
                 <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
-                <ArticleChip article="das" size="sm" /> rangli artikllar, kuniga
-                5 daqiqalik darslar, jonli AI Repetitor va sinov testlari —
-                hammasi bitta ilovada.
+                <ArticleChip article="das" size="sm" /> rangli artikllar,
+                kuniga 5 daqiqalik qisqa darslar, jonli AI Repetitor va 4
+                ko‘nikmali mock testlar — hammasi bitta ilovada.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/register"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-[#6A5CFF] px-6 text-sm font-extrabold text-white shadow-sm hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#6A5CFF] px-7 text-sm font-extrabold text-white shadow-sm hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
                 >
-                  Birinchi darsni hoziroq boshlash
+                  Bepul boshlash
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl border border-[#D8D6CE] bg-white px-6 text-sm font-extrabold text-[#141328] hover:bg-[#F4F3EE] transition-colors dark:border-white/15 dark:bg-[#14132B] dark:text-[#F5F4FF] dark:hover:bg-[#1C1A3B]"
+                <a
+                  href="#darajalar"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#D8D5CB] bg-white px-6 text-sm font-extrabold text-[#141229] hover:bg-[#F4F3EE] transition-colors dark:border-white/15 dark:bg-[#16142E] dark:text-[#F6F5FF] dark:hover:bg-[#1E1B40]"
                 >
-                  Kirish
-                </Link>
+                  <LummeoIcon
+                    name="play"
+                    className="size-4 text-[#6A5CFF] dark:text-[#9C90FF]"
+                  />
+                  Dasturni ko‘rish
+                </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#565472] dark:text-[#A5A3C6]">
-                <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
-                  />
-                  825+ kerakli so‘z
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
-                  />
-                  125 ta qisqa dars
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <LummeoIcon
-                    name="check"
-                    className="size-4 text-[#1FAE74] dark:text-[#35D399]"
-                  />
-                  Kuniga 5–10 daqiqa kifoya
+              <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-semibold text-[#504B78] dark:text-[#BCB7DE]">
+                <div className="flex -space-x-2">
+                  {[
+                    { code: "MT", cls: "bg-[#FFB648] text-[#2B1B02]" },
+                    { code: "AZ", cls: "bg-[#EFECFF] text-[#6A5CFF]" },
+                    { code: "DL", cls: "bg-[#6A5CFF] text-white" },
+                    { code: "ST", cls: "bg-[#FFF4E2] text-[#9B6212]" },
+                    { code: "NR", cls: "bg-[#E4F7EE] text-[#177F55]" },
+                  ].map((av) => (
+                    <span
+                      key={av.code}
+                      className={`inline-flex size-7 items-center justify-center rounded-full border-2 border-[#FAF9F6] text-[10px] font-extrabold dark:border-[#0C0B1E] ${av.cls}`}
+                    >
+                      {av.code}
+                    </span>
+                  ))}
+                </div>
+                <span>
+                  <strong className="font-extrabold text-[#141229] dark:text-white">
+                    825+ so‘z · 125+ dars
+                  </strong>{" "}
+                  Toshkentdan Nukusgacha{" "}
+                  <span className="text-[#F59E0B]">★★★★★</span> 4.9
                 </span>
               </div>
             </div>
 
-            {/* Right Interactive LARGE SVG Lumi Mascot Stage (User-requested redesign!) */}
-            <div className="relative lg:col-span-6">
+            {/* Right Interactive Ustozation-Style Student Progress Card */}
+            <div className="relative lg:col-span-6 lg:pl-4">
+              {/* Faint Architectural Background Letters */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-[#6A5CFF]/12 via-[#F2A83D]/10 to-transparent blur-2xl"
-              />
+                className="pointer-events-none absolute -top-10 right-2 hidden select-none font-display text-[170px] font-black leading-none tracking-tighter text-[#141229]/[0.035] sm:block dark:text-white/[0.04]"
+              >
+                DE
+              </div>
 
-              <div className="relative overflow-hidden rounded-[32px] border border-[#E7E5DF] bg-white p-6 shadow-xl sm:p-8 dark:border-white/10 dark:bg-[#14132B]">
-                {/* Top Gamified Live Indicators */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECFF] px-3 py-1 text-xs font-extrabold text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]">
-                    <LummeoIcon
-                      name="bolt"
-                      className="size-3.5 text-[#F2A83D]"
+              {/* Floating Top-Right Telegram Bot Card */}
+              <a
+                href="https://t.me/lummeo_bot"
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-20 mb-3 ml-auto flex w-fit items-center gap-2.5 rounded-2xl border border-[#E8E6DF] bg-white px-3.5 py-2 shadow-md hover:border-[#6A5CFF]/40 transition-colors sm:absolute sm:-top-5 sm:right-2 sm:mb-0 dark:border-white/10 dark:bg-[#19172F]"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2AABEE] text-white">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="size-4 -translate-x-px"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21.2 4.4L3.5 11.3c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.4-6.6c.5-.3.9-.1.6.2l-8.4 7.6-.3 4.6c.5 0 .7-.2.9-.4l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l3-14c.3-1.2-.4-1.7-1.1-1.6z"
+                      fill="currentColor"
                     />
-                    +25 XP har bir dars
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4E2] px-3 py-1 text-xs font-extrabold text-[#8A5513] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
-                    <LummeoIcon name="flame" className="size-3.5" />
-                    Kunlik seriya + Himoya
-                  </span>
+                  </svg>
+                </span>
+                <div className="leading-tight">
+                  <p className="text-xs font-extrabold text-[#141229] dark:text-white">
+                    @lummeo_bot
+                  </p>
+                  <p className="text-[11px] text-[#504B78] dark:text-[#BCB7DE]">
+                    Telegram Mini Ilova · Kundalik dars
+                  </p>
                 </div>
+              </a>
 
-                {/* Center Stage: Lumi Speech Bubble + Large SVG LumiMascot */}
-                <div className="mt-5 flex flex-col items-center text-center">
-                  <div className="relative w-full max-w-md rounded-2xl border border-[#E7E5DF] bg-[#FAF9F6] px-4 py-3 text-left shadow-xs dark:border-white/10 dark:bg-[#1C1A3B]">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6A5CFF] dark:text-[#B9AEFF]">
-                          Lumi · Sizning hamrohingiz
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold leading-5 text-[#141328] dark:text-[#F5F4FF]">
-                          “{activeShowcase.lumiSayUz}”
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label="Nemischa misolni tinglash"
-                        onClick={() =>
-                          playGermanAudio(
-                            activeShowcase.sampleSentenceDe,
-                            "normal",
-                          )
-                        }
-                        className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#6A5CFF] text-white hover:bg-[#5A4FE0] transition-colors cursor-pointer dark:bg-[#9C90FF]"
-                      >
-                        <LummeoIcon name="volume" className="size-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Large crisp SVG Mascot Avatar */}
-                  <div className="relative my-3 flex items-center justify-center">
-                    <div
-                      aria-hidden="true"
-                      className="absolute size-40 rounded-full bg-gradient-to-tr from-[#6A5CFF]/18 via-[#9C90FF]/15 to-[#F2A83D]/15 blur-xl dark:from-[#8577FF]/25"
-                    />
-                    <LumiMascot
-                      pose={activeShowcase.pose}
-                      size={184}
-                      className="relative drop-shadow-[0_12px_20px_rgba(67,56,202,0.18)] transition-transform duration-300"
-                    />
-                  </div>
-
-                  {/* Interactive German Phrase Pill below Lumi */}
-                  <div className="w-full rounded-2xl border border-[#D7CFFF] bg-[#EFECFF]/75 px-4 py-3 text-left dark:border-[#6A5CFF]/40 dark:bg-[#1E1B4B]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        {activeShowcase.sampleArticle && (
-                          <ArticleChip
-                            article={activeShowcase.sampleArticle}
-                            size="sm"
-                          />
-                        )}
-                        <span className="font-display text-base font-extrabold text-[#141328] dark:text-white">
-                          {activeShowcase.sampleWordDe}
-                        </span>
-                      </div>
-                      <span className="text-xs font-bold text-[#6A5CFF] dark:text-[#B9AEFF]">
-                        — {activeShowcase.sampleWordUz}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs font-medium text-[#565472] dark:text-[#C7C5E6]">
-                      “{activeShowcase.sampleSentenceDe}”
+              {/* Main Clean Student Card */}
+              <div className="relative z-10 rounded-[28px] border border-[#E8E6DF] bg-white p-5 shadow-[0_24px_60px_-20px_rgba(20,18,41,0.12)] sm:p-7 dark:border-white/10 dark:bg-[#16142E]">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold text-[#504B78] dark:text-[#BCB7DE]">
+                      Guten Tag! 👋
+                    </p>
+                    <p className="font-display text-lg font-extrabold text-[#141229] dark:text-white">
+                      Xayrli kun, O‘quvchi
                     </p>
                   </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4E2] px-3 py-1 text-xs font-extrabold text-[#9B6212] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
+                    <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
+                    12 kun
+                  </span>
                 </div>
 
-                {/* Bottom Level Switcher (changes Lumi's pose, speech & German example) */}
-                <div className="mt-4 grid grid-cols-5 gap-1.5 rounded-2xl bg-[#F4F3EE] p-1.5 dark:bg-[#1C1A3B]">
-                  {(["A0", "A1", "A2", "B1", "B2"] as const).map((lv) => {
-                    const active = selectedLevel === lv;
-                    return (
-                      <button
-                        key={lv}
-                        type="button"
-                        onClick={() => setSelectedLevel(lv)}
-                        className={`min-h-[38px] rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                          active
-                            ? "bg-[#6A5CFF] text-white shadow-xs dark:bg-[#9C90FF]"
-                            : "text-[#565472] hover:text-[#141328] dark:text-[#A5A3C6] dark:hover:text-white"
-                        }`}
-                      >
-                        {lv}
-                      </button>
-                    );
-                  })}
+                {/* Clickable CEFR Level Stepper */}
+                <div className="mt-5 grid grid-cols-6 gap-1.5 sm:gap-2">
+                  {(["A0", "A1", "A2", "B1", "B2", "C1"] as const).map(
+                    (lv, idx) => {
+                      const activeIdx = ["A0", "A1", "A2", "B1", "B2", "C1"].indexOf(
+                        selectedLevel,
+                      );
+                      const completed = idx < activeIdx;
+                      const active = lv === selectedLevel;
+                      return (
+                        <button
+                          key={lv}
+                          type="button"
+                          onClick={() => setSelectedLevel(lv)}
+                          className="flex flex-col items-center gap-1 cursor-pointer group"
+                        >
+                          <span
+                            className={`grid size-10 place-items-center rounded-full text-xs font-extrabold transition-all ${
+                              completed
+                                ? "bg-[#6A5CFF] text-white dark:bg-[#8577FF] dark:text-[#0C0B1E]"
+                                : active
+                                  ? "border-2 border-[#6A5CFF] bg-[#EFECFF] text-[#6A5CFF] ring-4 ring-[#6A5CFF]/15 dark:border-[#9C90FF] dark:bg-[#1F1C44] dark:text-white"
+                                  : "border border-[#E8E6DF] bg-[#FAF9F6] text-[#504B78] group-hover:border-[#6A5CFF]/50 dark:border-white/15 dark:bg-[#19172F] dark:text-[#BCB7DE]"
+                            }`}
+                          >
+                            {lv}
+                          </span>
+                          <span className="text-[10px] font-bold text-[#504B78] dark:text-[#BCB7DE]">
+                            {completed ? "Tayyor" : active ? "Faol" : "—"}
+                          </span>
+                        </button>
+                      );
+                    },
+                  )}
                 </div>
+
+                {/* Warm Tinted DAVOM ETISH Card */}
+                <div className="mt-5 rounded-2xl border border-[#E5E0FF] bg-[#F7F5FF] p-4 dark:border-[#6A5CFF]/30 dark:bg-[#1E1B40]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-white border border-[#E8E6DF] shadow-xs dark:bg-[#16142E] dark:border-white/10">
+                        <BrandMark className="size-8" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#6A5CFF] dark:text-[#B9AEFF]">
+                          DAVOM ETISH · {selectedLevel}
+                        </p>
+                        <p className="mt-0.5 truncate font-display text-sm font-extrabold text-[#141229] dark:text-white">
+                          {activeShowcase.sampleWordDe} —{" "}
+                          {activeShowcase.sampleWordUz}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-[#504B78] dark:text-[#BCB7DE]">
+                          “{activeShowcase.sampleSentenceDe}”
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Nemischa misolni tinglash"
+                      onClick={() =>
+                        playGermanAudio(
+                          activeShowcase.sampleSentenceDe,
+                          "normal",
+                        )
+                      }
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-[#6A5CFF] text-white hover:bg-[#5848EE] transition-colors cursor-pointer dark:bg-[#8577FF] dark:text-[#0C0B1E]"
+                    >
+                      <LummeoIcon name="volume" className="size-4" />
+                    </button>
+                  </div>
+
+                  <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-white dark:bg-[#16142E]">
+                    <div className="h-full w-[46%] rounded-full bg-gradient-to-r from-[#6A5CFF] to-[#FFB648]" />
+                  </div>
+                </div>
+
+                {/* 3 Clean Metric Boxes */}
+                <div className="mt-4 grid grid-cols-3 gap-2.5">
+                  {[
+                    { num: "825+", sub: "Asosiy so‘z" },
+                    { num: "125+", sub: "Qisqa dars" },
+                    { num: "A1–B2", sub: "Mock testlar" },
+                  ].map((m) => (
+                    <div
+                      key={m.sub}
+                      className="rounded-xl border border-[#E8E6DF]/80 bg-[#FAF9F6] px-3 py-2.5 dark:border-white/10 dark:bg-[#19172F]"
+                    >
+                      <p className="font-display text-base font-extrabold text-[#141229] dark:text-white sm:text-lg">
+                        {m.num}
+                      </p>
+                      <p className="text-[11px] font-medium text-[#504B78] dark:text-[#BCB7DE]">
+                        {m.sub}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Floating Bottom-Left Dark AI Correction Card */}
+              <div className="relative z-20 mt-3 w-full max-w-[300px] rounded-2xl border border-white/10 bg-[#141229] p-4 text-white shadow-xl sm:absolute sm:-bottom-8 sm:-left-2 sm:mt-0">
+                <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#BCB7DE]">
+                  <span className="size-1.5 rounded-full bg-[#FFB648]" />
+                  AI REPETITOR
+                </p>
+                <p className="mt-1.5 text-xs text-white/50 line-through">
+                  Morgen ich lerne Deutsch.
+                </p>
+                <p className="mt-0.5 font-display text-base font-extrabold text-white">
+                  Morgen lerne ich Deutsch.
+                </p>
+                <p className="mt-1.5 text-[11px] leading-4 text-[#BCB7DE]">
+                  Darak gapda fe’l har doim 2-o‘rinda (V2) turadi.
+                </p>
               </div>
             </div>
           </div>
@@ -707,7 +784,7 @@ export function LandingPage() {
               <div className="pt-2">
                 <Link
                   href={`/register?next=${encodeURIComponent(activeShowcase.nextHref)}`}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#6A5CFF] px-5 text-sm font-bold text-white hover:bg-[#5A4FE0] transition-colors dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#6A5CFF] px-6 text-sm font-bold text-white hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
                 >
                   {activeShowcase.ctaLabelUz}
                   <LummeoIcon name="arrowRight" className="size-4" />
@@ -855,7 +932,7 @@ export function LandingPage() {
                 <div className="pt-1">
                   <Link
                     href="/register?next=/tutor"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-[#171449] shadow-sm hover:bg-[#F4F3EE] transition-colors"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-extrabold text-[#171449] shadow-sm hover:bg-[#F4F3EE] transition-colors"
                   >
                     AI Repetitor bilan gaplashish
                     <LummeoIcon name="arrowRight" className="size-4" />
@@ -989,111 +1066,128 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 8. FREE LEARNING TRACKS */}
+        {/* 8. FREE LEARNING TRACKS (Ustozation Course Card Aesthetic + Lummeo Logo) */}
         <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
           <div className="max-w-2xl space-y-2.5">
-            <span className="inline-flex items-center rounded-full bg-[#E4F7EE] px-3 py-1 text-xs font-extrabold text-[#13835A] dark:bg-[#052E16] dark:text-[#7FE8BC]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECFF] px-3 py-1 text-xs font-extrabold text-[#6A5CFF] dark:bg-[#8577FF]/20 dark:text-[#B9AEFF]">
+              <span className="size-1.5 rounded-full bg-[#FFB648]" />
               100% Bepul · Hisob ochib boshlang
             </span>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
-              Maqsadingiz nima? O‘zingizga mosini tanlang.
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141229] sm:text-4xl dark:text-[#F6F5FF]">
+              Maqsadingiz nima? O‘zingizga mos kursni tanlang.
             </h2>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[
               {
-                tag: "A0 · Noldan",
-                title: "Mutlaqo boshidan",
+                badge: "A0 · START",
+                tag: "Umumiy nemis tili",
+                title: "START · Noldan boshlash",
                 desc: "Alifbo, ä/ö/ü/ß talaffuzi va 75 ta yengil dars bilan hech qanday bosimsiz boshlang.",
+                stats: "15 bo‘lim · 375 so‘z",
                 bullets: [
-                  "15 ta mavzu bo‘limi",
-                  "375 ta asosiy so‘z",
-                  "Tovush viktorinasi",
+                  "Harflar va tovush viktorinasi",
+                  "Der · Die · Das rangli artikllar",
+                  "Taymersiz bosqichma-bosqich mashq",
                 ],
-                href: "/register?next=/a0",
-                cta: "Bepul boshlash",
+                href: "/register?next=%2Froadmap%3Flevel%3DA0",
+                cta: "Ko‘rish",
+                tint: "bg-[#FFF5E5] dark:bg-[#2B2118]",
                 featured: false,
               },
               {
-                tag: "A1–A2 · Asosiy",
-                title: "Kundalik hayot va ish",
-                desc: "Rangli artikllar, aqlli lug‘at, AI Repetitor va hayotiy suhbatlar bilan tez til chiqaring.",
+                badge: "A1–C1 · ASOSIY",
+                tag: "To‘liq dastur",
+                title: "BEGINNER → ADVANCED",
+                desc: "Kundalik hayot, ish, Ausbildung va universitet uchun bosqichma-bosqich dastur.",
+                stats: "125+ dars · FSRS",
                 bullets: [
-                  "125+ interaktiv dars",
+                  "4 qadamli interaktiv dars moduli",
                   "Unutmaslik tizimi (FSRS)",
-                  "AI Repetitor va Insho",
+                  "AI Repetitor va Insho tekshiruvi",
                 ],
-                href: "/register?next=/roadmap",
-                cta: "Ro‘yxatdan o‘tib boshlash",
+                href: "/register?next=%2Froadmap",
+                cta: "Bepul boshlash",
+                tint: "bg-[#EFECFF] dark:bg-[#1E1B40]",
                 featured: true,
               },
               {
-                tag: "A1–B2 · Sinov",
-                title: "Imtihonga tayyorgarlik",
-                desc: "Goethe, ÖSD va telc formatidagi 4 ko‘nikmali mock test hamda zaif mavzular tahlili.",
+                badge: "A1–B2 · MOCK",
+                tag: "Imtihonga tayyorlov",
+                title: "CEFR & GOETHE MOCK",
+                desc: "4 ko‘nikma bo‘yicha imtihon formatidagi sinov testlari va zaif mavzular tahlili.",
+                stats: "4 ko‘nikma · Tahlil",
                 bullets: [
                   "Hören, Lesen, Schreiben, Sprechen",
                   "Zaif mavzular diagnostikasi",
-                  "Ulashiladigan hisobot",
+                  "Ulashiladigan batafsil hisobot",
                 ],
-                href: "/register?next=/tests",
-                cta: "Testni sinab ko‘rish",
+                href: "/register?next=%2Fmock",
+                cta: "Sinab ko‘rish",
+                tint: "bg-[#FAF9F6] dark:bg-[#19172F]",
                 featured: false,
               },
             ].map((track) => (
               <div
                 key={track.title}
-                className={`flex flex-col justify-between rounded-[26px] border p-6 ${
+                className={`flex flex-col justify-between overflow-hidden rounded-[26px] border bg-white dark:bg-[#16142E] ${
                   track.featured
-                    ? "border-[#6A5CFF] bg-white shadow-lg dark:border-[#8577FF] dark:bg-[#14132B]"
-                    : "border-[#E7E5DF] bg-white shadow-xs dark:border-white/10 dark:bg-[#14132B]"
+                    ? "border-[#6A5CFF] shadow-lg dark:border-[#8577FF]"
+                    : "border-[#E8E6DF] shadow-xs dark:border-white/10"
                 }`}
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold ${
-                        track.featured
-                          ? "bg-[#EFECFF] text-[#6A5CFF] dark:bg-[#6A5CFF]/30 dark:text-[#B9AEFF]"
-                          : "bg-[#F4F3EE] text-[#565472] dark:bg-[#1C1A3B] dark:text-[#A5A3C6]"
-                      }`}
-                    >
+                <div>
+                  <div
+                    className={`flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E8E6DF]/80 dark:border-white/10 ${track.tint}`}
+                  >
+                    <span className="rounded-md bg-white px-2.5 py-1 text-[11px] font-extrabold text-[#141229] shadow-2xs dark:bg-[#16142E] dark:text-white">
+                      {track.badge}
+                    </span>
+                    <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#504B78] dark:bg-[#16142E] dark:text-[#BCB7DE]">
                       {track.tag}
                     </span>
-                    <span className="text-xs font-extrabold text-[#13835A] dark:text-[#7FE8BC]">
-                      Bepul
-                    </span>
                   </div>
-                  <h3 className="font-display text-xl font-extrabold text-[#141328] dark:text-[#F5F4FF]">
-                    {track.title}
-                  </h3>
-                  <p className="text-xs leading-5 text-[#565472] sm:text-sm sm:leading-6 dark:text-[#A5A3C6]">
-                    {track.desc}
-                  </p>
-                  <ul className="space-y-2 pt-2">
-                    {track.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex items-center gap-2 text-xs font-semibold text-[#141328] dark:text-[#F5F4FF]"
-                      >
-                        <LummeoIcon
-                          name="check"
-                          className="size-4 shrink-0 text-[#1FAE74] dark:text-[#35D399]"
-                        />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className="space-y-3 p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-lg font-extrabold text-[#141229] dark:text-[#F6F5FF]">
+                        {track.title}
+                      </h3>
+                      <span className="text-xs font-extrabold text-[#177F55] dark:text-[#35D399]">
+                        Bepul
+                      </span>
+                    </div>
+                    <p className="text-xs leading-5 text-[#504B78] sm:text-sm sm:leading-6 dark:text-[#BCB7DE]">
+                      {track.desc}
+                    </p>
+                    <p className="text-[11px] font-bold text-[#6A5CFF] dark:text-[#9C90FF]">
+                      {track.stats}
+                    </p>
+                    <ul className="space-y-2 pt-1">
+                      {track.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-center gap-2 text-xs font-semibold text-[#141229] dark:text-[#F6F5FF]"
+                        >
+                          <LummeoIcon
+                            name="check"
+                            className="size-4 shrink-0 text-[#177F55] dark:text-[#35D399]"
+                          />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <div className="pt-6">
+                <div className="px-6 pb-6 pt-1">
                   <Link
                     href={track.href}
-                    className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition-colors ${
+                    className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-colors ${
                       track.featured
-                        ? "bg-[#6A5CFF] text-white hover:bg-[#5A4FE0] dark:bg-[#9C90FF] dark:hover:bg-[#6A5CFF]"
-                        : "border border-[#D8D6CE] bg-[#FAF9F6] text-[#141328] hover:bg-[#EFECE6] dark:border-white/15 dark:bg-[#1C1A3B] dark:text-white dark:hover:bg-[#262350]"
+                        ? "bg-[#6A5CFF] text-white hover:bg-[#5848EE] dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
+                        : "border border-[#D8D5CB] bg-[#FAF9F6] text-[#141229] hover:bg-[#F4F3EE] dark:border-white/15 dark:bg-[#19172F] dark:text-white dark:hover:bg-[#262350]"
                     }`}
                   >
                     {track.cta}
@@ -1111,10 +1205,10 @@ export function LandingPage() {
           className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:pb-20"
         >
           <div className="text-center space-y-2">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141328] sm:text-4xl dark:text-[#F5F4FF]">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#141229] sm:text-4xl dark:text-[#F6F5FF]">
               Ko‘p so‘raladigan savollar
             </h2>
-            <p className="text-sm text-[#565472] dark:text-[#A5A3C6]">
+            <p className="text-sm text-[#504B78] dark:text-[#BCB7DE]">
               Boshlashdan oldin bilishingiz kerak bo‘lgan hamma narsa
             </p>
           </div>
@@ -1125,7 +1219,7 @@ export function LandingPage() {
               return (
                 <div
                   key={item.q}
-                  className="overflow-hidden rounded-2xl border border-[#E7E5DF] bg-white dark:border-white/10 dark:bg-[#14132B]"
+                  className="overflow-hidden rounded-2xl border border-[#E8E6DF] bg-white dark:border-white/10 dark:bg-[#16142E]"
                 >
                   <button
                     type="button"
@@ -1133,16 +1227,16 @@ export function LandingPage() {
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                   >
-                    <h3 className="font-display text-sm font-bold text-[#141328] sm:text-base dark:text-[#F5F4FF]">
+                    <h3 className="font-display text-sm font-bold text-[#141229] sm:text-base dark:text-[#F6F5FF]">
                       {item.q}
                     </h3>
                     <LummeoIcon
                       name={isOpen ? "chevronUp" : "chevronDown"}
-                      className="size-4 shrink-0 text-[#565472] dark:text-[#A5A3C6]"
+                      className="size-4 shrink-0 text-[#504B78] dark:text-[#BCB7DE]"
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-[#E7E5DF] px-5 py-4 text-xs leading-6 text-[#565472] sm:text-sm dark:border-white/10 dark:text-[#A5A3C6]">
+                    <div className="border-t border-[#E8E6DF] px-5 py-4 text-xs leading-6 text-[#504B78] sm:text-sm dark:border-white/10 dark:text-[#BCB7DE]">
                       {item.a}
                     </div>
                   )}
@@ -1154,25 +1248,29 @@ export function LandingPage() {
 
         {/* 10. FINAL CTA */}
         <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-          <div className="rounded-[32px] border border-[#2E2B5F] bg-gradient-to-br from-[#171449] via-[#4B3EDB] to-[#6A5CFF] px-6 py-10 text-center text-white shadow-xl sm:px-10 sm:py-14">
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
+          <div className="rounded-[32px] border border-[#2E2B5F] bg-[#141229] px-6 py-10 text-center text-white shadow-xl sm:px-10 sm:py-14">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#FFB648]">
+              <span className="size-1.5 rounded-full bg-[#FFB648]" />
+              Lummeo · A0–C1
+            </span>
+            <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
               Birinchi nemischa gappingizni bugunoq tuzing.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#BCB7DE] sm:text-base">
               Hoziroq ro‘yxatdan o‘ting — bir daqiqada shaxsiy kabinetingiz
               ochiladi va Lumi bilan darsni boshlaysiz.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/register"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-white px-6 text-sm font-extrabold text-[#171449] shadow-sm hover:bg-[#F4F3EE] transition-colors"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FFB648] px-7 text-sm font-extrabold text-[#2B1B02] shadow-sm hover:brightness-105 transition-all"
               >
-                Ro‘yxatdan o‘tish
+                Bepul boshlash
                 <LummeoIcon name="arrowRight" className="size-4" />
               </Link>
               <Link
                 href="/login"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-6 text-sm font-bold text-white hover:bg-white/20 transition-colors"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 text-sm font-bold text-white hover:bg-white/20 transition-colors"
               >
                 Kirish
               </Link>

@@ -1,15 +1,15 @@
 /* Lummeo Aurora UI Tokens — Light, Dark, and System Auto */
 :root,
 :root[data-theme="light"] {
-  --lm-bg: #f6f5fc;
+  --lm-bg: #faf9f6;
   --lm-surface: #ffffff;
-  --lm-surface-muted: #efecff;
+  --lm-surface-muted: #f4f3ee;
   --lm-surface-elevated: #ffffff;
   --lm-ink: #141229;
   --lm-ink-secondary: #504b78;
   --lm-ink-muted: #827daa;
-  --lm-border: #e7e4f6;
-  --lm-border-strong: #d3cef0;
+  --lm-border: #e8e6df;
+  --lm-border-strong: #d8d5cb;
 
   --lm-primary: #6a5cff;
   --lm-primary-hover: #5848ee;
@@ -61,10 +61,10 @@
   --lm-radius-full: 9999px;
 
   --lm-shadow-card:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 12px 32px -8px rgba(90, 79, 224, 0.16);
-  --lm-shadow-floating: 0 20px 48px -12px rgba(90, 79, 224, 0.22);
-  --lm-shadow-overlay: 0 32px 80px -16px rgba(20, 18, 41, 0.3);
+    0 1px 2px rgba(20, 18, 41, 0.04),
+    0 10px 28px -16px rgba(20, 18, 41, 0.09);
+  --lm-shadow-floating: 0 18px 42px -14px rgba(20, 18, 41, 0.16);
+  --lm-shadow-overlay: 0 32px 80px -16px rgba(20, 18, 41, 0.28);
 
   --lm-motion-squash: 120ms;
   --lm-motion-flip: 350ms;
