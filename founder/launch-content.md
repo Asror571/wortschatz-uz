@@ -16,7 +16,7 @@ Havola: `https://lummeo.vercel.app/ausbildung?utm_source=telegram&utm_campaign=l
 >
 > [havola]
 >
-> 100% bepul, ro'yxatdan o'tish shart emas.
+> 100% bepul, ro'yxatdan o'tish bor-yo'g'i 30 soniya (email yoki Google).
 
 ## 2. Telegram, Lummeo kanali (pre-launch post 2)
 
