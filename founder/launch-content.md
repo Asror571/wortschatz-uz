@@ -4,11 +4,11 @@
 
 Har bir havolada `utm_source`/`utm_campaign` bor, shuning uchun qaysi kanal ko'proq ro'yxatdan o'tish keltirganini keyin PostHog/analytics orqali solishtirish mumkin bo'ladi (ko'rish: founder/go-to-market.md, 5-metrika). Havolalarni o'zgartirmasdan ishlating.
 
-Yangi sahifa: https://wortschatz-uz.vercel.app/ausbildung (Ausbildung uchun til darajasi, FAQ, bepul test tugmasi bilan).
+Yangi sahifa: https://lummeo.vercel.app/ausbildung (Ausbildung uchun til darajasi, FAQ, bepul test tugmasi bilan).
 
 ## 1. Telegram, Lummeo kanali (pre-launch post 1)
 
-Havola: `https://wortschatz-uz.vercel.app/ausbildung?utm_source=telegram&utm_campaign=launch_ausbildung`
+Havola: `https://lummeo.vercel.app/ausbildung?utm_source=telegram&utm_campaign=launch_ausbildung`
 
 > Germaniyaga Ausbildung uchun qancha nemis tili bilishingiz kerak?
 >
@@ -20,7 +20,7 @@ Havola: `https://wortschatz-uz.vercel.app/ausbildung?utm_source=telegram&utm_cam
 
 ## 2. Telegram, Lummeo kanali (pre-launch post 2)
 
-Havola: `https://wortschatz-uz.vercel.app/a0?utm_source=telegram&utm_campaign=launch_fsrs`
+Havola: `https://lummeo.vercel.app/a0?utm_source=telegram&utm_campaign=launch_fsrs`
 
 > 10 kunda 100 nemis so'zini qanday yodlab qolish mumkin?
 >
@@ -42,7 +42,7 @@ Sarlavha formati (ularning qoidasiga ko'ra): `[IWantOut] 20s, Uzbekistan -> Germ
 >
 > Happy to answer questions if anyone's working through this right now.
 
-Izohda so'ralsa: "I've been using a free app called Lummeo built for Uzbek speakers learning German (A0 to B2, with a free level test). Link: `https://wortschatz-uz.vercel.app/ausbildung?utm_source=reddit&utm_campaign=iwantout_ausbildung`"
+Izohda so'ralsa: "I've been using a free app called Lummeo built for Uzbek speakers learning German (A0 to B2, with a free level test). Link: `https://lummeo.vercel.app/ausbildung?utm_source=reddit&utm_campaign=iwantout_ausbildung`"
 
 ## 4. Instagram Reels (demo, 20-25 soniya)
 
@@ -61,7 +61,7 @@ Caption:
 > A0 dan B2 gacha bepul nemis tili, o'zbek tilida tushuntirilgan.
 > Bio'dagi havola orqali bepul sinab ko'ring.
 
-Bio havolasi: `https://wortschatz-uz.vercel.app/?utm_source=instagram&utm_campaign=launch_reels_artikl`
+Bio havolasi: `https://lummeo.vercel.app/?utm_source=instagram&utm_campaign=launch_reels_artikl`
 
 ## 5. TikTok (demo, 10-12 soniya)
 
@@ -70,7 +70,7 @@ Skript: AI insho tekshiruvi ekranini yozib olish, o'zbekcha matn qo'shib.
 > Nemischa insho yozdingiz, lekin xatolaringizni bilmayapsizmi?
 > AI 10 soniyada tekshirib, aynan qayerda xato qilganingizni ko'rsatadi. Bepul.
 
-Bio havolasi: `https://wortschatz-uz.vercel.app/ai-essay?utm_source=tiktok&utm_campaign=launch_ai_essay`
+Bio havolasi: `https://lummeo.vercel.app/ai-essay?utm_source=tiktok&utm_campaign=launch_ai_essay`
 
 ## 6. Instagram Reels / TikTok, video darslar demosi (2026-12-16 qo'shildi)
 
@@ -88,7 +88,7 @@ Caption:
 > 20 dan ortiq video dars, A1 dan C2 gacha. Har bir so'zni bosib lug'atingizga saqlang, keyin tushunish testidan o'ting.
 > Bio'dagi havola orqali bepul sinab ko'ring.
 
-Bio havolasi: `https://wortschatz-uz.vercel.app/video?utm_source=instagram&utm_campaign=video_lessons`
+Bio havolasi: `https://lummeo.vercel.app/video?utm_source=instagram&utm_campaign=video_lessons`
 
 Tekshirildi (2026-12-16): `/video` da 20 ta dars bor (A1-C2), shuning uchun "20 dan ortiq video dars, A1 dan C2 gacha" deb aniq son bilan yozish mumkin — "minglab" yoki "yuzlab" kabi haqiqiy bo'lmagan sonlar ishlatilmasin.
 
