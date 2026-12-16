@@ -1,4 +1,4 @@
-<!-- /founder:go-to-market companion · 2026-12-12 · ready-to-post copy for the pre-launch posts listed in founder/go-to-market.md -->
+<!-- /founder:go-to-market companion · 2026-12-16 · ready-to-post copy for the pre-launch posts listed in founder/go-to-market.md (post 6 added for video darslar) -->
 
 # Lummeo launch posts: copy-paste tayyor
 
@@ -71,6 +71,26 @@ Skript: AI insho tekshiruvi ekranini yozib olish, o'zbekcha matn qo'shib.
 > AI 10 soniyada tekshirib, aynan qayerda xato qilganingizni ko'rsatadi. Bepul.
 
 Bio havolasi: `https://wortschatz-uz.vercel.app/ai-essay?utm_source=tiktok&utm_campaign=launch_ai_essay`
+
+## 6. Instagram Reels / TikTok, video darslar demosi (2026-12-16 qo'shildi)
+
+Format: haqiqiy video darsdan 15 soniyalik kesma — suhbat + gap-gap subtitr + bitta so'zni bosib lug'atga saqlash harakati ekranda ko'rinadi.
+
+Skript:
+
+1. (0-4s) "Nemis filmini subtitrsiz tushunmoqchimisiz?" (ekran: video dars boshlanishi, subtitr bilan)
+2. (4-11s) suhbatdan qisqa parcha, gap-gap subtitr ko'rinadi, bitta notanish so'z bosiladi va lug'atga saqlanadi
+3. (11-15s) "A1 dan C2 gacha, bepul, o'zbek tilida" + ekranda havola
+
+Caption:
+
+> Endi nemis tilidagi real suhbatlarni tushunishni video darslar bilan mashq qilasiz 🎬
+> Har bir so'zni bosib lug'atingizga saqlang, keyin tushunish testidan o'ting.
+> Bio'dagi havola orqali bepul sinab ko'ring.
+
+Bio havolasi: `https://wortschatz-uz.vercel.app/video?utm_source=instagram&utm_campaign=video_lessons`
+
+Eslatma: bu postni joylashtirishdan oldin `/video` sahifasida kamida 8-10 ta dars chop etilganini tekshiring (1-bo'lim, "Launch tayyorligi"dagi xavfga qarang). Kam bo'lsa, "yangi qo'shilmoqda" degan kutish yaratmasdan, mavjud darslar sonini to'g'ri ko'rsating.
 
 ## Keyingi qadam
 
