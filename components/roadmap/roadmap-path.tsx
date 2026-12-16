@@ -17,10 +17,7 @@ import {
   saveRoadmapScroll,
   type LessonProgressRecord,
 } from "@/lib/roadmap/progress-store";
-import {
-  LESSON_PASS_THRESHOLD,
-  isLessonPassed,
-} from "@/packages/gamification";
+import { LESSON_PASS_THRESHOLD, isLessonPassed } from "@/packages/gamification";
 import {
   loadLessonCardCompletionMap,
   type LessonCardCompletionMap,
@@ -146,10 +143,15 @@ export function RoadmapPath() {
         }
         const paramId = params.get("lesson");
         if (paramId) {
-          const targetLesson = ALL_ROADMAP_LESSONS.find((l) => l.id === paramId);
+          const targetLesson = ALL_ROADMAP_LESSONS.find(
+            (l) => l.id === paramId,
+          );
           if (targetLesson) {
             setLevel(targetLesson.level);
-            setOpenUnitIds((prev) => ({ ...prev, [targetLesson.unitId]: true }));
+            setOpenUnitIds((prev) => ({
+              ...prev,
+              [targetLesson.unitId]: true,
+            }));
           }
         }
       }
@@ -192,14 +194,14 @@ export function RoadmapPath() {
     [level],
   );
 
-  const levelLessons = useMemo(
-    () => units.flatMap((u) => u.lessons),
-    [units],
-  );
+  const levelLessons = useMemo(() => units.flatMap((u) => u.lessons), [units]);
 
   // Compute node status with unlock rule: next lesson unlocks when previous score >= 90%
   const lessonStatuses = useMemo(() => {
-    const map: Record<string, "locked" | "available" | "current" | "completed"> = {};
+    const map: Record<
+      string,
+      "locked" | "available" | "current" | "completed"
+    > = {};
     let currentAssigned = false;
 
     for (let i = 0; i < levelLessons.length; i++) {
@@ -311,6 +313,11 @@ export function RoadmapPath() {
               <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-[var(--lm-ink-secondary)]">
                 {levelMeta.summaryUz}
               </p>
+              <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-[var(--lm-ink-muted)]">
+                CEFR me&rsquo;yori: {level} darajasiga yetish uchun odatda jami
+                ~{levelMeta.hours} mashq talab qilinadi (butun yo&rsquo;l
+                davomida, nafaqat quyidagi {levelLessons.length} ta darsda).
+              </p>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
@@ -361,7 +368,7 @@ export function RoadmapPath() {
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span className="text-[var(--lm-ink-secondary)]">
                 {units.length} ta bo‘lim · {levelLessons.length} ta dars ·{" "}
-                {levelTotalWords} ta so‘z · {levelMeta.hours} ·{" "}
+                {levelTotalWords} ta so‘z ·{" "}
                 <span className="text-[var(--lm-primary)]">
                   {LESSON_PASS_THRESHOLD}%+ mezon
                 </span>
@@ -371,27 +378,28 @@ export function RoadmapPath() {
               </span>
             </div>
             <ProgressBar value={percentComplete} tone="primary" />
-            {levelLessons.length > 0 && completedCount === levelLessons.length && (
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)] px-3 py-2 text-xs">
-                <span className="font-bold text-[var(--lm-ink)]">
-                  🎉 {level} darajasi 100% yakunlandi!
-                </span>
-                <div className="flex items-center gap-3">
-                  <Link
-                    href="/tests"
-                    className="font-extrabold text-[var(--lm-primary)] underline"
-                  >
-                    Sertifikat testi →
-                  </Link>
-                  <Link
-                    href="/games"
-                    className="font-extrabold text-[var(--lm-primary)] underline"
-                  >
-                    O‘yinlar ligasi →
-                  </Link>
+            {levelLessons.length > 0 &&
+              completedCount === levelLessons.length && (
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)] px-3 py-2 text-xs">
+                  <span className="font-bold text-[var(--lm-ink)]">
+                    🎉 {level} darajasi 100% yakunlandi!
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href="/tests"
+                      className="font-extrabold text-[var(--lm-primary)] underline"
+                    >
+                      Sertifikat testi →
+                    </Link>
+                    <Link
+                      href="/games"
+                      className="font-extrabold text-[var(--lm-primary)] underline"
+                    >
+                      O‘yinlar ligasi →
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
           </div>
         </LummeoCard>
 
@@ -445,7 +453,8 @@ export function RoadmapPath() {
               </div>
 
               <p className="text-xs font-medium text-[var(--lm-ink-muted)]">
-                Jami {units.length} ta bo‘lim · {filteredUnits.length} tasi ko‘rsatilmoqda
+                Jami {units.length} ta bo‘lim · {filteredUnits.length} tasi
+                ko‘rsatilmoqda
               </p>
             </div>
 
@@ -470,7 +479,8 @@ export function RoadmapPath() {
                     (l) => lessonStatuses[l.id] === "completed",
                   ).length;
                   const unitComplete =
-                    unit.lessons.length > 0 && unitPassed === unit.lessons.length;
+                    unit.lessons.length > 0 &&
+                    unitPassed === unit.lessons.length;
                   const unitHasCurrent = unit.lessons.some(
                     (l) => lessonStatuses[l.id] === "current",
                   );
@@ -536,7 +546,9 @@ export function RoadmapPath() {
                           {unit.lessons.map((lesson) => {
                             const st = lessonStatuses[lesson.id] ?? "locked";
                             const rec = progressMap[lesson.id];
-                            const isDownloaded = downloadedIds.includes(lesson.id);
+                            const isDownloaded = downloadedIds.includes(
+                              lesson.id,
+                            );
                             const lessonCards = cardCompletionMap[lesson.id];
                             const passed = st === "completed";
                             const locked = st === "locked";
@@ -544,7 +556,8 @@ export function RoadmapPath() {
                               ? 4
                               : (
                                   ["intro", "vocab", "grammar", "test"] as const
-                                ).filter((k) => Boolean(lessonCards?.[k])).length;
+                                ).filter((k) => Boolean(lessonCards?.[k]))
+                                  .length;
 
                             const stepRows: Array<{
                               cardKey: LessonCardKey;
@@ -622,14 +635,17 @@ export function RoadmapPath() {
                                       )}
                                     </div>
                                     <p className="mt-0.5 text-[11px] font-semibold text-[var(--lm-ink-muted)]">
-                                      {cardsDoneCount}/4 karta · {lesson.titleDe}
+                                      {cardsDoneCount}/4 karta ·{" "}
+                                      {lesson.titleDe}
                                       {isDownloaded ? " · Oflayn" : ""}
                                     </p>
                                   </div>
 
                                   <button
                                     type="button"
-                                    onClick={() => openLessonPage(lesson.id, "grammar")}
+                                    onClick={() =>
+                                      openLessonPage(lesson.id, "grammar")
+                                    }
                                     className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-extrabold cursor-pointer touch-manipulation ${
                                       locked
                                         ? "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-muted)]"
@@ -652,7 +668,9 @@ export function RoadmapPath() {
                                     <button
                                       key={`${lesson.id}-${row.cardKey}`}
                                       type="button"
-                                      onClick={() => openLessonPage(lesson.id, row.cardKey)}
+                                      onClick={() =>
+                                        openLessonPage(lesson.id, row.cardKey)
+                                      }
                                       className={`flex min-h-[50px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer touch-manipulation ${
                                         locked
                                           ? "border-[var(--lm-border)] bg-[var(--lm-surface)]/70 opacity-75"
