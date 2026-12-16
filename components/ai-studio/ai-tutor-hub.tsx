@@ -146,13 +146,17 @@ export function AiTutorHub() {
     <Shell>
       <div className="mx-auto max-w-3xl space-y-5 pb-28">
         {/* Header */}
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-4 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-4 sm:p-5 shadow-[var(--lm-shadow-card)]">
           <LumiMascot pose="cheer" size={56} className="shrink-0" />
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)]">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--lm-primary)]">
+              <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
+              24/7 Nemis tili ustozi
+            </p>
+            <h1 className="mt-0.5 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--lm-ink)]">
               AI Repetitor
             </h1>
-            <p className="text-sm text-[var(--lm-ink-secondary)]">
+            <p className="text-xs sm:text-sm text-[var(--lm-ink-secondary)]">
               Nemis grammatikasini o‘zbek tili bilan taqqoslab tushuntirish va
               jonli rolli suhbatlar
             </p>

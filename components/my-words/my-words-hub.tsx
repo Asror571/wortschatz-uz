@@ -16,11 +16,15 @@ export function MyWordsHub() {
   return (
     <Shell>
       <div className="space-y-6 pb-10">
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
+        <div className="border-b border-[var(--lm-border)] pb-4">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--lm-primary)]">
+            <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
+            Shaxsiy lug‘at va FSRS
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-3xl">
             So‘zlarim
           </h1>
-          <p className="text-sm text-[var(--lm-ink-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--lm-ink-secondary)]">
             Saqlangan so‘zlar, kategoriyalar, artikllar va imtihon iboralari —
             bitta joyda
           </p>

@@ -18,24 +18,24 @@ export function AuthFrame({
   const { isDark, toggleTheme } = useThemeMode();
 
   return (
-    <div className="min-h-dvh bg-[#FAF9F6] text-[#141328] transition-colors duration-200 dark:bg-[#0B0A1A] dark:text-[#F5F4FF] lg:grid lg:grid-cols-[0.95fr_1.05fr]">
+    <div className="min-h-dvh bg-[#FAF9F6] text-[#141229] transition-colors duration-200 dark:bg-[#0B0A1A] dark:text-[#F6F5FF] lg:grid lg:grid-cols-[0.95fr_1.05fr]">
       <a
         href="#auth-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4 dark:focus:bg-[#14132B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-white focus:p-4 dark:focus:bg-[#16142E]"
       >
         {t("skip")}
       </a>
 
-      {/* LEFT BRAND SHOWCASE (matched directly to Lummeo BrandMark palette) */}
-      <aside className="relative overflow-hidden bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] px-6 py-5 text-white sm:px-10 lg:flex lg:min-h-dvh lg:flex-col lg:px-14 lg:py-10">
-        {/* Soft architectural arcs echoing the BrandMark */}
+      {/* LEFT BRAND SHOWCASE (Clean #141229 Editorial Canvas + Lummeo Logo Colors) */}
+      <aside className="relative overflow-hidden bg-[#141229] px-6 py-5 text-white sm:px-10 lg:flex lg:min-h-dvh lg:flex-col lg:px-14 lg:py-10">
+        {/* Soft architectural accents echoing Lummeo Logo (#6A5CFF + #FFB648) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#7C76F0]/25 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#6A5CFF]/25 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 size-64 rounded-full bg-[#F59E0B]/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 size-64 rounded-full bg-[#FFB648]/14 blur-3xl"
         />
 
         <div className="relative z-10 flex items-center justify-between gap-3">
@@ -51,27 +51,27 @@ export function AuthFrame({
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Yorug‘ rejim" : "Tungi rejim"}
-            className="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer lg:hidden"
           >
             <LummeoIcon name={isDark ? "sun" : "moon"} className="size-4" />
           </button>
         </div>
 
         <div className="relative z-10 mx-auto hidden w-full max-w-lg py-14 lg:my-auto lg:block">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#FDE68A]">
-            <span className="size-2 rounded-full bg-[#F59E0B]" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#FFE7B8]">
+            <span className="size-2 rounded-full bg-[#FFB648]" />
             {mode === "register"
-              ? "100% BEPUL HISOB · A0 → B2"
+              ? "100% BEPUL HISOB · A0 → C1"
               : t("heroEyebrow")}
           </span>
 
-          <h2 className="mt-7 max-w-md font-display text-[clamp(2.2rem,3.2vw,3.1rem)] font-extrabold leading-[1.12] tracking-tight text-white">
+          <h2 className="mt-7 max-w-md font-display text-[clamp(2.2rem,3.2vw,3.1rem)] font-extrabold leading-[1.1] tracking-tight text-white">
             {mode === "register"
               ? "Nemis tilini bugundan tizimli boshlang."
               : t("heroTitle")}
           </h2>
 
-          <p className="mt-5 max-w-md text-base leading-7 text-white/80">
+          <p className="mt-5 max-w-md text-base leading-7 text-[#BCB7DE]">
             {t("heroDescription")}
           </p>
 
@@ -85,7 +85,7 @@ export function AuthFrame({
                 key={item.text}
                 className="flex items-center gap-3 text-sm font-medium text-white/95"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-[#FDE68A]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-[#FFB648]">
                   <LummeoIcon name={item.icon} className="size-5" />
                 </span>
                 <span>{item.text}</span>
@@ -94,14 +94,14 @@ export function AuthFrame({
           </ul>
 
           {/* Mini Logo-matched German Preview Card */}
-          <div className="mt-10 rounded-2xl border border-white/15 bg-[#100F26]/55 p-5 backdrop-blur-sm">
+          <div className="mt-10 rounded-2xl border border-white/15 bg-[#1D1A3B]/80 p-5 backdrop-blur-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ArticleChip article="der" size="sm" />
                 <ArticleChip article="die" size="sm" />
                 <ArticleChip article="das" size="sm" />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FDE68A]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB648]">
                 10 daqiqa / kun
               </span>
             </div>
@@ -118,7 +118,7 @@ export function AuthFrame({
           der die das
         </p>
 
-        <p className="relative z-10 hidden text-xs font-medium text-white/70 lg:block">
+        <p className="relative z-10 hidden text-xs font-medium text-[#BCB7DE] lg:block">
           {t("heroFooter")}
         </p>
       </aside>
@@ -131,7 +131,7 @@ export function AuthFrame({
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2.5 text-sm font-bold text-[#565472] hover:bg-[#EFECE6] hover:text-[#141328] transition-colors dark:text-[#A5A3C6] dark:hover:bg-white/10 dark:hover:text-white"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm font-bold text-[#504B78] hover:bg-[#F4F3EE] hover:text-[#141229] transition-colors dark:text-[#BCB7DE] dark:hover:bg-white/10 dark:hover:text-white"
           >
             <LummeoIcon name="arrowLeft" className="size-4" />
             <span>Bosh sahifa</span>
@@ -141,19 +141,19 @@ export function AuthFrame({
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Yorug‘ rejim" : "Tungi rejim"}
-            className="hidden lg:grid size-10 place-items-center rounded-xl border border-[#E7E5DF] bg-white text-[#565472] hover:text-[#141328] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#14132B] dark:text-[#A5A3C6] dark:hover:text-white"
+            className="hidden lg:grid size-10 place-items-center rounded-full border border-[#E8E6DF] bg-white text-[#504B78] hover:text-[#141229] transition-colors cursor-pointer dark:border-white/10 dark:bg-[#16142E] dark:text-[#BCB7DE] dark:hover:text-white"
           >
             <LummeoIcon name={isDark ? "sun" : "moon"} className="size-4" />
           </button>
         </div>
 
         <div className="mx-auto my-auto w-full max-w-[460px] py-4 sm:py-6">
-          <div className="rounded-[28px] border border-[#E7E5DF] bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#14132B]">
+          <div className="rounded-[28px] border border-[#E8E6DF] bg-white p-6 shadow-xs sm:p-8 dark:border-white/10 dark:bg-[#16142E]">
             {children}
           </div>
         </div>
 
-        <p className="mx-auto max-w-[460px] text-center text-xs leading-5 text-[#565472] dark:text-[#A5A3C6]">
+        <p className="mx-auto max-w-[460px] text-center text-xs leading-5 text-[#504B78] dark:text-[#BCB7DE]">
           {t("sameAccount")}
         </p>
       </main>

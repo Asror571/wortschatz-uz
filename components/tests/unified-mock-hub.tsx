@@ -185,74 +185,72 @@ export function UnifiedMockHub() {
   return (
     <Shell>
       <div className="mx-auto max-w-6xl space-y-6 pb-20">
-        {/* 1. Minimalist Brand Hero + Target Card */}
-        <section className="relative overflow-hidden rounded-[26px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-lg sm:p-7">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-14 -top-14 size-60 rounded-full bg-[#F59E0B]/15 blur-3xl"
-          />
-
-          <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
-            <div className="space-y-3.5 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-xs">
-                <BrandMark className="size-5 shrink-0" />
-                <span className="text-xs font-semibold tracking-wide text-[#FFE29A]">
-                  Mock Imtihon
-                </span>
+        {/* 1. Ustozation Editorial Mock Hero + Target Card */}
+        <section className="rounded-[28px] border border-[var(--line)] bg-[var(--card)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-xs font-extrabold text-[var(--lm-primary)]">
+                <BrandMark className="size-4 shrink-0" />
+                <span>MOCK IMTIHON · GOETHE / ÖSD / TELC</span>
+                <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
               </div>
 
-              <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-4xl">
                 Imtihon{" "}
-                <span className="relative inline-block text-[#FFE29A]">
-                  ritmida
+                <span className="relative inline-block">
+                  <span className="relative z-10">ritmida</span>
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-1 left-0 right-0 h-1 rounded-full bg-[#F59E0B]"
+                    className="absolute inset-x-0 bottom-0.5 h-2.5 sm:h-3 rounded-sm bg-[#FFB648]/60 dark:bg-[#FFB648]/35"
                   />
                 </span>{" "}
                 tayyorlaning
               </h1>
 
-              <p className="max-w-lg text-sm font-normal leading-6 text-white/80">
-                Goethe, ÖSD va telc A1–B2 formatidagi bepul mock testlar.
+              <p className="max-w-lg text-sm font-normal leading-6 text-[var(--lm-ink-secondary)]">
+                Goethe, ÖSD va telc A1–B2 formatidagi bepul mock testlar va
+                batafsil xato tahlili.
               </p>
 
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   href="/tests"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#F59E0B] px-5 text-sm font-bold text-[#171449] shadow-md hover:bg-[#FFE29A] transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--lm-primary)] px-6 text-sm font-extrabold text-[var(--lm-on-primary)] shadow-xs hover:bg-[var(--lm-primary-hover)] transition-colors"
                 >
                   Tezkor Mock
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
                 <Link
                   href="/tests/placement"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--lm-border-strong)] bg-[var(--bg)] px-5 text-sm font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] transition-colors"
                 >
-                  <LummeoIcon name="compass" className="size-4 text-[#FFE29A]" />
+                  <LummeoIcon
+                    name="compass"
+                    className="size-4 text-[var(--lm-primary)]"
+                  />
                   Daraja aniqlash
                 </Link>
               </div>
             </div>
 
             {/* Right Target Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-white/15 bg-[#0F0D30]/85 p-5 shadow-2xl backdrop-blur-md">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="rounded-3xl border border-[var(--line)] bg-[var(--bg)] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFE29A]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-amber-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--lm-amber-edge)] dark:text-[#FFE29A]">
                     <LummeoIcon name="sparkles" className="size-3" />
                     Maqsad
                   </span>
-                  <div className="flex flex-wrap justify-end gap-1 rounded-xl bg-white/5 p-1">
+                  <div className="flex flex-wrap justify-end gap-1 rounded-xl border border-[var(--line)] bg-[var(--card)] p-1">
                     {LEVELS.map((lv) => (
                       <button
                         key={lv}
                         type="button"
                         onClick={() => handleTargetLevelChange(lv)}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
+                        className={`rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer transition-colors ${
                           stationState.targetLevel === lv
-                            ? "bg-[#5B52EE] text-white shadow-xs"
-                            : "text-white/65 hover:text-white"
+                            ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs"
+                            : "text-[var(--lm-ink-muted)] hover:text-[var(--lm-ink)]"
                         }`}
                       >
                         {lv}
@@ -263,10 +261,10 @@ export function UnifiedMockHub() {
 
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-display text-4xl font-bold tracking-tight text-white">
+                    <span className="font-display text-4xl font-extrabold tracking-tight text-[var(--lm-ink)]">
                       {stationState.targetLevel}
                     </span>
-                    <span className="text-xs font-semibold text-[#FFE29A] tabular-nums">
+                    <span className="text-xs font-bold text-[var(--lm-primary)] tabular-nums">
                       {metrics.overallReadiness > 0
                         ? `${metrics.overallReadiness}%`
                         : "Tayyor"}
@@ -275,9 +273,9 @@ export function UnifiedMockHub() {
                   <LumiMascot pose="trophy" size={48} />
                 </div>
 
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--card)] border border-[var(--line)]/70">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#7C76F0] to-[#5B52EE] transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[var(--lm-primary)] to-[var(--lm-amber)] transition-all duration-300"
                     style={{
                       width: `${Math.max(10, metrics.overallReadiness)}%`,
                     }}
@@ -292,12 +290,12 @@ export function UnifiedMockHub() {
                     return (
                       <div
                         key={sk}
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2"
+                        className="flex items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--card)] px-3 py-2"
                       >
-                        <span className="font-medium text-white/75">
+                        <span className="font-medium text-[var(--lm-ink-secondary)]">
                           {SKILL_TITLE_UZ[sk]}
                         </span>
-                        <span className="font-semibold tabular-nums text-white">
+                        <span className="font-bold tabular-nums text-[var(--lm-ink)]">
                           {typeof score === "number" ? `${score}%` : "—"}
                         </span>
                       </div>
@@ -310,7 +308,7 @@ export function UnifiedMockHub() {
         </section>
 
         {/* 2. STATION TABS + FILTERS */}
-        <section className="min-w-0 rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-3.5 shadow-xs sm:p-6 space-y-4 sm:space-y-5">
+        <section className="min-w-0 rounded-[26px] border border-[var(--line)] bg-[var(--card)] p-3.5 shadow-[var(--lm-shadow-card)] sm:p-6 space-y-4 sm:space-y-5">
           <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-1.5 sm:grid-cols-3 md:flex md:flex-wrap">
             {(
               [
@@ -335,17 +333,17 @@ export function UnifiedMockHub() {
                       setPartFilter("all");
                     }
                   }}
-                  className={`inline-flex min-h-[40px] min-w-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer md:flex-1 sm:px-3.5 sm:text-sm ${
+                  className={`inline-flex min-h-[40px] min-w-0 whitespace-nowrap items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer md:flex-1 sm:px-3.5 sm:text-sm ${
                     tab.id === "full_mock" ? "col-span-2 sm:col-span-1 " : ""
                   }${
                     active
-                      ? "bg-[#4338CA] text-white shadow-xs dark:bg-[#5B52EE]"
+                      ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs"
                       : "text-[var(--lm-ink-muted)] hover:bg-[var(--card)] hover:text-[var(--lm-ink)]"
                   }`}
                 >
                   <LummeoIcon
                     name={tab.icon}
-                    className={`size-4 ${active ? "text-[#FFE29A]" : ""}`}
+                    className={`size-4 ${active ? "text-[var(--lm-amber)]" : ""}`}
                   />
                   <span>{tab.label}</span>
                 </button>
@@ -575,7 +573,7 @@ export function UnifiedMockHub() {
                         onClick={() =>
                           setRunnerTarget({ kind: "writing", card, mode })
                         }
-                        className="flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--lm-primary)] px-4 text-xs font-semibold text-white hover:opacity-95 transition-opacity cursor-pointer"
+                        className="flex min-h-[42px] w-full items-center justify-center rounded-full bg-[var(--lm-primary)] px-4 text-xs font-bold text-[var(--lm-on-primary)] hover:bg-[var(--lm-primary-hover)] transition-colors cursor-pointer"
                       >
                         Boshlash
                       </button>
@@ -629,7 +627,7 @@ export function UnifiedMockHub() {
                       onClick={() =>
                         setRunnerTarget({ kind: "speaking", card, mode })
                       }
-                      className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--lm-primary)] px-4 text-xs font-semibold text-white hover:opacity-95 transition-opacity cursor-pointer"
+                      className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[var(--lm-primary)] px-4 text-xs font-bold text-[var(--lm-on-primary)] hover:bg-[var(--lm-primary-hover)] transition-colors cursor-pointer"
                     >
                       <LummeoIcon name="mic" className="size-3.5" />
                       Boshlash
@@ -688,7 +686,7 @@ export function UnifiedMockHub() {
                         </div>
                         <Link
                           href={`/tests?level=${lv}&pack=all`}
-                          className="inline-flex min-h-[38px] items-center justify-center rounded-xl bg-[var(--lm-primary)] px-3 text-xs font-semibold text-white"
+                          className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[var(--lm-primary)] px-4 text-xs font-bold text-[var(--lm-on-primary)] hover:bg-[var(--lm-primary-hover)] transition-colors"
                         >
                           Boshlash →
                         </Link>

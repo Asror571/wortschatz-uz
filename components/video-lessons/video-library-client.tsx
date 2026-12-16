@@ -102,36 +102,38 @@ export function VideoLibraryClient() {
   return (
     <Shell>
       <div className="mx-auto max-w-[1380px] space-y-6 pb-24 md:pb-10">
-        {/* Aurora Hero + Featured Cover Preview + Progress */}
-        <section className="relative overflow-hidden rounded-[28px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] p-5 text-white shadow-[var(--lm-shadow-floating)] sm:p-7">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 size-56 rounded-full bg-[#F59E0B]/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-16 left-1/3 size-48 rounded-full bg-[#7C76F0]/25 blur-3xl"
-          />
-          <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
-            <div className="min-w-0 space-y-3.5 lg:col-span-7">
+        {/* Ustozation Editorial Hero + Featured Cover Preview + Progress */}
+        <section className="rounded-[28px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold text-[#FFE29A]">
-                  <LummeoIcon name="play" className="size-3.5" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-xs font-extrabold text-[var(--lm-primary)]">
+                  <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
                   VIDEO DARSLAR · {allVideoTracks.length} TA REAL SUHBAT
                 </span>
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/85">
+                <span className="rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--lm-ink-secondary)]">
                   {curriculumTotals.youtubeVideos} video ·{" "}
                   {curriculumTotals.vocabCount} so‘z ·{" "}
                   {curriculumTotals.questionCount} test
                 </span>
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/85">
+                <span className="rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--lm-ink-secondary)]">
                   DW & Easy German
                 </span>
               </div>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[34px] lg:leading-tight">
-                Real suhbatlarni ko‘rib, tinglab va gapirib o‘rganing
+
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--lm-ink)] sm:text-3xl lg:text-[36px] lg:leading-tight">
+                Real suhbatlarni ko‘rib,{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10">tinglab va gapirib</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0.5 h-2.5 rounded-sm bg-[#FFB648]/55 dark:bg-[#FFB648]/35"
+                  />
+                </span>{" "}
+                o‘rganing
               </h1>
-              <p className="max-w-xl text-sm leading-6 text-white/85">
+
+              <p className="max-w-xl text-sm leading-6 text-[var(--lm-ink-secondary)]">
                 Har bir video dars: bosiladigan nemischa subtitrlar, rangli
                 artikllar, 0.5x–1x audio, «So‘zlarim»ga saqlash, qoida tahlili
                 va test.
@@ -141,7 +143,7 @@ export function VideoLibraryClient() {
                 {nextTrack ? (
                   <Link
                     href={`/video/${nextTrack.id}`}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#F59E0B] px-5 text-sm font-extrabold text-[#171449] shadow-md transition hover:bg-[#FFE29A]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--lm-primary)] px-6 text-sm font-extrabold text-[var(--lm-on-primary)] shadow-xs transition hover:bg-[var(--lm-primary-hover)]"
                   >
                     <LummeoIcon name="play" className="size-4" />
                     {stats.completedCount > 0 || stats.watchedCount > 0
@@ -152,20 +154,23 @@ export function VideoLibraryClient() {
                 ) : null}
                 <Link
                   href="/hoeren"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/20"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] px-5 text-xs font-bold text-[var(--lm-ink)] transition hover:border-[var(--lm-primary)]"
                 >
-                  <LummeoIcon name="headphones" className="size-4" />
+                  <LummeoIcon
+                    name="headphones"
+                    className="size-4 text-[var(--lm-primary)]"
+                  />
                   Hören testlari
                 </Link>
               </div>
             </div>
 
-            <div className="space-y-3 lg:col-span-5">
+            <div className="min-w-0 space-y-3 lg:col-span-5">
               {/* Featured Next Video Cover */}
               {nextTrack ? (
                 <Link
                   href={`/video/${nextTrack.id}`}
-                  className="group block overflow-hidden rounded-2xl border border-white/20 bg-black/30 shadow-lg transition hover:border-[#F59E0B]/60"
+                  className="group block overflow-hidden rounded-2xl border border-[var(--lm-border)] bg-black/90 shadow-sm transition hover:border-[var(--lm-primary)]/60"
                 >
                   <VideoCover
                     trackId={nextTrack.id}
@@ -178,26 +183,26 @@ export function VideoLibraryClient() {
                 </Link>
               ) : null}
 
-              <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] px-4 py-3">
                 <ProgressRing
                   value={stats.completionPct}
-                  tone="amber"
-                  size={56}
+                  tone="primary"
+                  size={52}
                   strokeWidth={5}
                   label="Video darslar jarayoni"
                 >
-                  <span className="font-display text-xs font-extrabold text-white tabular-nums">
+                  <span className="font-display text-xs font-extrabold text-[var(--lm-ink)] tabular-nums">
                     {stats.completedCount}/{stats.totalCount}
                   </span>
                 </ProgressRing>
                 <div className="min-w-0 space-y-0.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFE29A]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--lm-primary)]">
                     Video progress
                   </p>
-                  <p className="text-sm font-extrabold text-white">
+                  <p className="text-sm font-extrabold text-[var(--lm-ink)]">
                     {stats.completedCount} ta dars yakunlandi
                   </p>
-                  <p className="text-xs text-white/80 tabular-nums">
+                  <p className="text-xs text-[var(--lm-ink-secondary)] tabular-nums">
                     {stats.practicedLinesTotal} ta gap talaffuz mashqida
                     tekshirildi
                   </p>
@@ -353,10 +358,10 @@ export function VideoLibraryClient() {
 
                     <Link
                       href={`/video/${track.id}`}
-                      className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[16px] px-4 text-sm font-bold transition ${
+                      className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition ${
                         done
                           ? "border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
-                          : "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-[var(--lm-glow-primary)] hover:bg-[var(--lm-primary-hover)]"
+                          : "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs hover:bg-[var(--lm-primary-hover)]"
                       }`}
                     >
                       <LummeoIcon
