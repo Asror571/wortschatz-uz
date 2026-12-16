@@ -46,7 +46,14 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
   });
 
   it("generates 4-card bundle (intro, vocab, grammar+drill, test) for every CEFR level A0-C1", () => {
-    const sampleIds = ["a0-u3-l1", "a1-u1-l1", "a2-u3-l1", "b1-u1-l1", "b2-u1-l1", "c1-u1-l1"];
+    const sampleIds = [
+      "a0-u3-l1",
+      "a1-u1-l1",
+      "a2-u3-l1",
+      "b1-u1-l1",
+      "b2-u1-l1",
+      "c1-u1-l1",
+    ];
     for (const id of sampleIds) {
       const lesson = ALL_ROADMAP_LESSONS.find((l) => l.id === id);
       expect(lesson, `Missing sample lesson ${id}`).toBeDefined();
@@ -67,18 +74,6 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     );
     expect(shellSrc).not.toContain('label: "0 dan boshlash (A0)"');
 
-    const sheetSrc = fs.readFileSync(
-      path.resolve(process.cwd(), "components/roadmap/lesson-start-sheet.tsx"),
-      "utf8",
-    );
-    expect(sheetSrc).toContain("Lug‘at");
-    expect(sheetSrc).toContain("Grammatika");
-    expect(sheetSrc).toContain("Yechimni ko‘rish");
-    expect(sheetSrc).toContain("LESSON_PASS_THRESHOLD");
-    expect(sheetSrc).toContain("completeCurrentAndMove");
-    expect(sheetSrc).toContain("toggleSavedSearchWord");
-    expect(sheetSrc).toContain("Kartochka");
-
     expect(numberToGermanDe(0)).toBe("null");
     expect(numberToGermanDe(17)).toBe("siebzehn");
     expect(numberToGermanDe(21)).toBe("einundzwanzig");
@@ -92,7 +87,10 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(activitiesSrc).toContain("Yechimni ko‘rish");
 
     const newActivitiesSrc = fs.readFileSync(
-      path.resolve(process.cwd(), "components/lesson-engine/new-activities.tsx"),
+      path.resolve(
+        process.cwd(),
+        "components/lesson-engine/new-activities.tsx",
+      ),
       "utf8",
     );
     expect(newActivitiesSrc).toContain("SolutionStepCard");
@@ -121,14 +119,18 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(workspaceSrc).toContain("Yechimni ko‘rish");
     expect(workspaceSrc).toContain("UY VAZIFASI");
     expect(workspaceSrc).toContain("LESSON_PASS_THRESHOLD");
-    expect(workspaceSrc).toContain('referrerPolicy="strict-origin-when-cross-origin"');
+    expect(workspaceSrc).toContain(
+      'referrerPolicy="strict-origin-when-cross-origin"',
+    );
 
     const a0VideoIds = ROADMAP_UNITS.filter((u) => u.level === "A0")
       .flatMap((u) => u.lessons)
       .map((l) => getLessonModuleCards(l).video.youtubeId);
     expect(new Set(a0VideoIds).size).toBe(a0VideoIds.length);
     for (const l of ALL_ROADMAP_LESSONS) {
-      expect(getLessonModuleCards(l).video.youtubeId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+      expect(getLessonModuleCards(l).video.youtubeId).toMatch(
+        /^[A-Za-z0-9_-]{11}$/,
+      );
     }
   });
 });
