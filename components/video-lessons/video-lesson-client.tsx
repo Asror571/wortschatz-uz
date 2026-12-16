@@ -1040,9 +1040,10 @@ function VideoEmbed({
       <div className="relative aspect-video w-full">
         {playing ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1`}
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
             title={video.title_de}
             className="absolute inset-0 h-full w-full"
+            referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />

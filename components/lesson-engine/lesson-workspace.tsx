@@ -164,7 +164,7 @@ export function LessonWorkspace({
 
   return (
     <Shell>
-      <div className="mx-auto max-w-[1240px] space-y-4 pb-20">
+      <div className="mx-auto max-w-[1240px] space-y-5 pb-24 md:pb-12">
         {/* Clean Minimal Ustozation Lesson Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -234,41 +234,62 @@ export function LessonWorkspace({
             <div className="min-w-0 space-y-5">
               {/* 1. CLEAN 16:9 TOPIC VIDEO PLAYER */}
               <section className="overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)]">
-                <div className="aspect-video w-full bg-black">
-                  <iframe
-                    key={activeVideo.youtubeId}
-                    src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?rel=0`}
-                    title={activeVideo.titleDe}
-                    className="h-full w-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                <div className="bg-[#0B0F1A]">
+                  <div className="aspect-video w-full">
+                    <iframe
+                      key={activeVideo.youtubeId}
+                      src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?rel=0&modestbranding=1`}
+                      title={activeVideo.titleDe}
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="h-full w-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-                  <div className="min-w-0">
-                    <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                      <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
-                      VIDEO DARS · {lesson.level} · {activeVideo.durationLabel}
-                    </p>
-                    <h1 className="mt-0.5 truncate font-display text-base sm:text-xl font-extrabold text-[var(--lm-ink)]">
+                <div className="flex flex-col gap-3 border-t border-[var(--lm-border)] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                        <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
+                        VIDEO DARS · {lesson.level}
+                      </span>
+                      <span className="text-[11px] font-bold text-[var(--lm-ink-muted)]">
+                        {activeVideo.durationLabel}
+                      </span>
+                    </div>
+                    <h1 className="truncate font-display text-base sm:text-xl font-extrabold text-[var(--lm-ink)]">
                       {lesson.titleUz}
                     </h1>
+                    <p className="truncate text-xs font-medium text-[var(--lm-ink-secondary)]">
+                      {activeVideo.titleDe}
+                    </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => markStepDone("intro")}
-                    className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${
-                      doneForLesson.intro || passed
-                        ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                        : "border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
-                    }`}
-                  >
-                    {doneForLesson.intro || passed
-                      ? "✓ Video ko‘rildi"
-                      : "Ko‘rdim ✓"}
-                  </button>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <a
+                      href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-3.5 text-xs font-bold text-[var(--lm-ink-secondary)] transition-colors hover:border-[var(--lm-primary)] hover:text-[var(--lm-ink)]"
+                    >
+                      YouTube ↗
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => markStepDone("intro")}
+                      className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${
+                        doneForLesson.intro || passed
+                          ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                          : "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] hover:opacity-95"
+                      }`}
+                    >
+                      {doneForLesson.intro || passed
+                        ? "✓ Video ko‘rildi"
+                        : "Ko‘rdim ✓"}
+                    </button>
+                  </div>
                 </div>
               </section>
 
@@ -276,7 +297,7 @@ export function LessonWorkspace({
               <div
                 role="tablist"
                 aria-label="Dars qismlari"
-                className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5"
+                className="flex gap-1.5 overflow-x-auto rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 shadow-[var(--lm-shadow-card)] sm:grid sm:grid-cols-5 sm:overflow-visible"
               >
                 {(
                   [
@@ -315,9 +336,9 @@ export function LessonWorkspace({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveTab(t.id)}
-                      className={`inline-flex min-h-10 flex-1 min-w-[105px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
+                      className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors ${
                         active
-                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)]"
+                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-sm"
                           : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-bg)] hover:text-[var(--lm-ink)]"
                       }`}
                     >
