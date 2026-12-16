@@ -30,6 +30,7 @@ import {
   type MockSkillKind,
 } from "@/lib/tests/mock-exam-bank";
 import { recordLearningActivity } from "@/lib/retention/streak-xp-srs";
+import { useLearning } from "@/components/learning/provider";
 import {
   AnswerOption,
   Badge,
@@ -60,28 +61,84 @@ const PLACEMENT_BANK: Record<
   Array<{ promptDe: string; options: string[]; correct: number }>
 > = {
   A0: [
-    { promptDe: "Was bedeutet 'Hallo'?", options: ["Salom", "Xayr", "Rahmat", "Uy"], correct: 0 },
-    { promptDe: "Was bedeutet 'Danke'?", options: ["Kitob", "Rahmat", "Suv", "Olma"], correct: 1 },
+    {
+      promptDe: "Was bedeutet 'Hallo'?",
+      options: ["Salom", "Xayr", "Rahmat", "Uy"],
+      correct: 0,
+    },
+    {
+      promptDe: "Was bedeutet 'Danke'?",
+      options: ["Kitob", "Rahmat", "Suv", "Olma"],
+      correct: 1,
+    },
   ],
   A1: [
-    { promptDe: "Ich ___ aus Usbekistan.", options: ["komme", "kommst", "kommt", "kommen"], correct: 0 },
-    { promptDe: "Welcher Artikel passt? ___ Apfel", options: ["die", "das", "der", "den"], correct: 2 },
+    {
+      promptDe: "Ich ___ aus Usbekistan.",
+      options: ["komme", "kommst", "kommt", "kommen"],
+      correct: 0,
+    },
+    {
+      promptDe: "Welcher Artikel passt? ___ Apfel",
+      options: ["die", "das", "der", "den"],
+      correct: 2,
+    },
   ],
   A2: [
-    { promptDe: "Gestern ___ ich ein interessantes Buch gelesen.", options: ["bin", "habe", "hatte", "werde"], correct: 1 },
-    { promptDe: "Ich komme nicht, ___ ich krank bin.", options: ["denn", "aber", "weil", "oder"], correct: 2 },
+    {
+      promptDe: "Gestern ___ ich ein interessantes Buch gelesen.",
+      options: ["bin", "habe", "hatte", "werde"],
+      correct: 1,
+    },
+    {
+      promptDe: "Ich komme nicht, ___ ich krank bin.",
+      options: ["denn", "aber", "weil", "oder"],
+      correct: 2,
+    },
   ],
   B1: [
-    { promptDe: "___ es stark regnete, gingen wir spazieren.", options: ["Obwohl", "Weil", "Deshalb", "Trotz"], correct: 0 },
-    { promptDe: "Das Projekt muss bis Freitag ___ werden.", options: ["abschließen", "abgeschlossen", "abgeschloss", "schließt"], correct: 1 },
+    {
+      promptDe: "___ es stark regnete, gingen wir spazieren.",
+      options: ["Obwohl", "Weil", "Deshalb", "Trotz"],
+      correct: 0,
+    },
+    {
+      promptDe: "Das Projekt muss bis Freitag ___ werden.",
+      options: ["abschließen", "abgeschlossen", "abgeschloss", "schließt"],
+      correct: 1,
+    },
   ],
   B2: [
-    { promptDe: "Je mehr man übt, ___ sicherer spricht man.", options: ["so", "als", "desto", "wie"], correct: 2 },
-    { promptDe: "Er tat so, als ___ er nichts gehört.", options: ["hat", "hätte", "habe", "würde"], correct: 1 },
+    {
+      promptDe: "Je mehr man übt, ___ sicherer spricht man.",
+      options: ["so", "als", "desto", "wie"],
+      correct: 2,
+    },
+    {
+      promptDe: "Er tat so, als ___ er nichts gehört.",
+      options: ["hat", "hätte", "habe", "würde"],
+      correct: 1,
+    },
   ],
 };
 
 const AUTOSAVE_TEST_KEY = "lummeo_level_test_autosave_v2";
+const GUEST_RESULT_KEY = "lummeo_level_test_guest_result_v1";
+
+type StoredGuestResult = {
+  activeSkills: MockSkillKind[];
+  selectedLevel: MockExamLevel;
+  selectedPack: MockScenarioPackId;
+  learnerName: string;
+  finalResult: {
+    overall: number;
+    estimatedLevel: PlacementCefrLevel;
+    skillScores: Record<MockSkillKind, number>;
+    diagnostics: MockDiagnosticSummary;
+    certCode: string;
+    date: string;
+  };
+};
 
 function buildCertificateQuery(params: {
   name: string;
@@ -99,14 +156,20 @@ function buildCertificateQuery(params: {
     code: params.code,
     date: params.date,
   });
-  if (params.activeSkills.includes("hoeren")) qs.set("h", String(params.skillScores.hoeren));
-  if (params.activeSkills.includes("lesen")) qs.set("l", String(params.skillScores.lesen));
-  if (params.activeSkills.includes("schreiben")) qs.set("w", String(params.skillScores.schreiben));
-  if (params.activeSkills.includes("sprechen")) qs.set("s", String(params.skillScores.sprechen));
+  if (params.activeSkills.includes("hoeren"))
+    qs.set("h", String(params.skillScores.hoeren));
+  if (params.activeSkills.includes("lesen"))
+    qs.set("l", String(params.skillScores.lesen));
+  if (params.activeSkills.includes("schreiben"))
+    qs.set("w", String(params.skillScores.schreiben));
+  if (params.activeSkills.includes("sprechen"))
+    qs.set("s", String(params.skillScores.sprechen));
   return qs.toString();
 }
 
 export function LevelTestsHub() {
+  const { catalog, status: learningStatus } = useLearning();
+  const isGuest = learningStatus !== "loading" && !catalog?.user;
   const [selectedLevel, setSelectedLevel] = useState<MockExamLevel>("A1");
   const [selectedPack, setSelectedPack] = useState<MockScenarioPackId>("core");
   const [mode, setMode] = useState<RunnerMode>("home");
@@ -133,7 +196,8 @@ export function LevelTestsHub() {
   const [placementState, setPlacementState] = useState(() =>
     createPlacementSession(12, 20),
   );
-  const [placementResult, setPlacementResult] = useState<PlacementResult | null>(null);
+  const [placementResult, setPlacementResult] =
+    useState<PlacementResult | null>(null);
 
   // Final result state
   const [finalResult, setFinalResult] = useState<{
@@ -178,10 +242,40 @@ export function LevelTestsHub() {
           queueMicrotask(() => setAnswers(parsed.answers!));
         }
       }
+
+      // A guest who finished a test and left to sign up returns here to the
+      // same result instead of losing it.
+      const savedResultRaw = window.localStorage.getItem(GUEST_RESULT_KEY);
+      if (savedResultRaw) {
+        const saved = JSON.parse(savedResultRaw) as StoredGuestResult;
+        if (saved.finalResult) {
+          queueMicrotask(() => {
+            setActiveSkills(saved.activeSkills);
+            setSelectedLevel(saved.selectedLevel);
+            setSelectedPack(saved.selectedPack);
+            setLearnerName(saved.learnerName);
+            setFinalResult(saved.finalResult);
+            setMode("result");
+          });
+        }
+      }
     } catch {
       // ignore
     }
   }, []);
+
+  // Once the guest signs in, the locally-held result has served its purpose
+  // as a preview; drop it so a later guest session on the same device
+  // doesn't resurface someone else's result.
+  useEffect(() => {
+    if (!isGuest) {
+      try {
+        window.localStorage.removeItem(GUEST_RESULT_KEY);
+      } catch {
+        // ignore
+      }
+    }
+  }, [isGuest]);
 
   useEffect(() => {
     if (mode !== "skill_test") return;
@@ -243,19 +337,28 @@ export function LevelTestsHub() {
     if (finishing) return;
     setFinishing(true);
     try {
-      const hoerenQs = activeObjectiveQuestions.filter((q) => q.skill === "hoeren");
-      const lesenQs = activeObjectiveQuestions.filter((q) => q.skill === "lesen");
+      const hoerenQs = activeObjectiveQuestions.filter(
+        (q) => q.skill === "hoeren",
+      );
+      const lesenQs = activeObjectiveQuestions.filter(
+        (q) => q.skill === "lesen",
+      );
 
       const scoreSection = (qs: MockObjectiveQuestion[]) =>
         qs.length === 0
           ? 0
           : Math.round(
-              (qs.filter((q) => answers[q.id] === q.correctIndex).length / qs.length) *
+              (qs.filter((q) => answers[q.id] === q.correctIndex).length /
+                qs.length) *
                 100,
             );
 
-      const hoerenScore = activeSkills.includes("hoeren") ? scoreSection(hoerenQs) : 0;
-      const lesenScore = activeSkills.includes("lesen") ? scoreSection(lesenQs) : 0;
+      const hoerenScore = activeSkills.includes("hoeren")
+        ? scoreSection(hoerenQs)
+        : 0;
+      const lesenScore = activeSkills.includes("lesen")
+        ? scoreSection(lesenQs)
+        : 0;
 
       let schreibenScore = 0;
       if (activeSkills.includes("schreiben")) {
@@ -275,7 +378,9 @@ export function LevelTestsHub() {
               }),
             });
             if (res.ok) {
-              const data = (await res.json()) as { rubric?: { scorePct?: number } };
+              const data = (await res.json()) as {
+                rubric?: { scorePct?: number };
+              };
               if (typeof data.rubric?.scorePct === "number") {
                 aiScore = Math.round(data.rubric.scorePct);
               }
@@ -285,7 +390,8 @@ export function LevelTestsHub() {
           }
           schreibenScore =
             aiScore ??
-            evaluateEssayHeuristic(trimmedWriting, activeEssayTopic).overall_score;
+            evaluateEssayHeuristic(trimmedWriting, activeEssayTopic)
+              .overall_score;
         } else {
           schreibenScore = 25;
         }
@@ -310,22 +416,26 @@ export function LevelTestsHub() {
       const activeValues = activeSkills.map((k) => skillScores[k]);
       const overall =
         activeValues.length > 0
-          ? Math.round(activeValues.reduce((a, b) => a + b, 0) / activeValues.length)
+          ? Math.round(
+              activeValues.reduce((a, b) => a + b, 0) / activeValues.length,
+            )
           : 0;
 
       const LEVEL_ORDER: PlacementCefrLevel[] = ["A0", "A1", "A2", "B1", "B2"];
       const testedIdx = LEVEL_ORDER.indexOf(selectedLevel);
       const estimatedLevel: PlacementCefrLevel =
-        overall >= 60
-          ? selectedLevel
-          : LEVEL_ORDER[Math.max(0, testedIdx - 1)];
+        overall >= 60 ? selectedLevel : LEVEL_ORDER[Math.max(0, testedIdx - 1)];
 
       const diagnostics = analyzeMockWeakTopics({
         questions: activeObjectiveQuestions,
         answers,
         activeSkills,
-        schreibenScore: activeSkills.includes("schreiben") ? schreibenScore : undefined,
-        sprechenScore: activeSkills.includes("sprechen") ? sprechenScore : undefined,
+        schreibenScore: activeSkills.includes("schreiben")
+          ? schreibenScore
+          : undefined,
+        sprechenScore: activeSkills.includes("sprechen")
+          ? sprechenScore
+          : undefined,
       });
 
       recordLearningActivity({
@@ -335,16 +445,30 @@ export function LevelTestsHub() {
         sourceType: "mock_exam",
       });
 
-      setFinalResult({
+      const result = {
         overall,
         estimatedLevel,
         skillScores,
         diagnostics,
         certCode: generateCertificateCode(),
         date: new Date().toISOString().slice(0, 10),
-      });
+      };
+      setFinalResult(result);
       try {
         window.localStorage.removeItem(AUTOSAVE_TEST_KEY);
+        if (isGuest) {
+          const toStore: StoredGuestResult = {
+            activeSkills,
+            selectedLevel,
+            selectedPack,
+            learnerName,
+            finalResult: result,
+          };
+          window.localStorage.setItem(
+            GUEST_RESULT_KEY,
+            JSON.stringify(toStore),
+          );
+        }
       } catch {
         // ignore
       }
@@ -361,7 +485,10 @@ export function LevelTestsHub() {
         : verifyPath;
     const shareTitle = `Lummeo tayyorgarlik hisoboti — ${finalResult?.estimatedLevel ?? selectedLevel} (${finalResult?.overall ?? 0}%)`;
     try {
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      if (
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function"
+      ) {
         await navigator.share({
           title: shareTitle,
           text: `${shareTitle} (taxminiy daraja, rasmiy imtihon emas)`,
@@ -372,7 +499,9 @@ export function LevelTestsHub() {
       }
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(shareUrl);
-        setShareFeedback("Tekshirish havolasi nusxalandi — Telegram yoki do‘stlaringizga yuboring.");
+        setShareFeedback(
+          "Tekshirish havolasi nusxalandi — Telegram yoki do‘stlaringizga yuboring.",
+        );
       }
     } catch {
       // user cancelled native share sheet
@@ -433,7 +562,10 @@ export function LevelTestsHub() {
                     }}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
                   >
-                    <LummeoIcon name="compass" className="size-4 text-[#FFE29A]" />
+                    <LummeoIcon
+                      name="compass"
+                      className="size-4 text-[#FFE29A]"
+                    />
                     Daraja testi
                   </button>
                   <button
@@ -596,12 +728,14 @@ export function LevelTestsHub() {
               <>
                 <ProgressBar
                   value={
-                    (placementState.answeredCount / placementState.maxItems) * 100
+                    (placementState.answeredCount / placementState.maxItems) *
+                    100
                   }
                 />
                 <LummeoCard padding="lg" className="space-y-4">
                   <p className="font-mono text-xs text-[var(--lm-ink-muted)]">
-                    Savol {placementState.answeredCount + 1} / ~{placementState.maxItems}
+                    Savol {placementState.answeredCount + 1} / ~
+                    {placementState.maxItems}
                   </p>
                   <h2 className="font-display text-xl font-bold text-[var(--lm-ink)]">
                     {currentPlacementQ.promptDe}
@@ -643,7 +777,10 @@ export function LevelTestsHub() {
                       <LummeoIcon name="arrowRight" className="size-4" />
                     </LummeoButton>
                   </Link>
-                  <LummeoButton variant="secondary" onClick={() => setMode("home")}>
+                  <LummeoButton
+                    variant="secondary"
+                    onClick={() => setMode("home")}
+                  >
                     Testlarga qaytish
                   </LummeoButton>
                 </div>
@@ -668,7 +805,9 @@ export function LevelTestsHub() {
                 <Badge tone="indigo">{selectedLevel} Mock</Badge>
                 <span
                   className={`inline-flex items-center gap-1 font-mono text-sm font-bold ${
-                    secondsLeft <= 60 ? "text-[#E11D48]" : "text-[var(--lm-primary)]"
+                    secondsLeft <= 60
+                      ? "text-[#E11D48]"
+                      : "text-[var(--lm-primary)]"
                   }`}
                 >
                   <LummeoIcon name="clock" className="size-4" />
@@ -723,7 +862,9 @@ export function LevelTestsHub() {
                   name="flag"
                   className={`size-3.5 ${flagged.includes(`step-${stepIdx}`) ? "text-[var(--lm-amber)]" : ""}`}
                 />
-                {flagged.includes(`step-${stepIdx}`) ? "Belgilangan" : "Qayta ko‘rish"}
+                {flagged.includes(`step-${stepIdx}`)
+                  ? "Belgilangan"
+                  : "Qayta ko‘rish"}
               </button>
             </div>
 
@@ -796,7 +937,9 @@ export function LevelTestsHub() {
                             key={opt}
                             indexLabel={String.fromCharCode(65 + idx)}
                             title={opt}
-                            state={answers[q.id] === idx ? "selected" : "default"}
+                            state={
+                              answers[q.id] === idx ? "selected" : "default"
+                            }
                             onClick={() => {
                               const next = { ...answers, [q.id]: idx };
                               setAnswers(next);
@@ -856,7 +999,9 @@ export function LevelTestsHub() {
                   <Badge tone="indigo">Sprechen ({selectedLevel})</Badge>
                   <button
                     type="button"
-                    onClick={() => playGermanAudio(activeSpeakingTask.targetDe, "normal")}
+                    onClick={() =>
+                      playGermanAudio(activeSpeakingTask.targetDe, "normal")
+                    }
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--lm-surface-muted)] px-3 py-1.5 text-xs font-bold text-[var(--lm-primary)] cursor-pointer"
                   >
                     <LummeoIcon name="volume" className="size-3.5" />
@@ -916,225 +1061,275 @@ export function LevelTestsHub() {
         )}
 
         {/* 4. RESULT SCREEN + WEAK-TOPIC DIAGNOSTICS + SHAREABLE READINESS REPORT */}
-        {mode === "result" && finalResult && (() => {
-          const certQuery = buildCertificateQuery({
-            name: learnerName,
-            level: finalResult.estimatedLevel,
-            score: finalResult.overall,
-            code: finalResult.certCode,
-            date: finalResult.date,
-            activeSkills,
-            skillScores: finalResult.skillScores,
-          });
-          const certSvgUrl = `/api/tests/certificate?${certQuery}`;
-          const verifyUrl = `/tests/verify/${finalResult.certCode}?${certQuery}`;
+        {mode === "result" &&
+          finalResult &&
+          (() => {
+            const certQuery = buildCertificateQuery({
+              name: learnerName,
+              level: finalResult.estimatedLevel,
+              score: finalResult.overall,
+              code: finalResult.certCode,
+              date: finalResult.date,
+              activeSkills,
+              skillScores: finalResult.skillScores,
+            });
+            const certSvgUrl = `/api/tests/certificate?${certQuery}`;
+            const verifyUrl = `/tests/verify/${finalResult.certCode}?${certQuery}`;
 
-          return (
-            <div className="space-y-5">
-              <LummeoCard padding="lg" className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="grid size-20 shrink-0 place-items-center rounded-full border-4 border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] font-mono text-xl font-bold text-[var(--lm-primary)] sm:size-24 sm:text-2xl">
-                      {finalResult.overall}%
-                    </div>
-                    <div>
-                      <Badge tone="amber">
-                        Taxminiy daraja: {finalResult.estimatedLevel}
-                      </Badge>
-                      <h2 className="mt-1 font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
-                        Lummeo tayyorgarlik hisoboti
-                      </h2>
-                      <p className="text-xs text-[var(--lm-ink-muted)]">
-                        Taxminiy daraja — mashq natijasi, rasmiy Goethe / ÖSD /
-                        telc imtihoni emas. (+25 XP qo‘shildi)
-                      </p>
-                    </div>
-                  </div>
-                  <LummeoButton variant="secondary" onClick={() => setMode("home")}>
-                    Testlarga qaytish
-                  </LummeoButton>
-                </div>
-
-                {/* Per-skill bars */}
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {activeSkills.map((sk) => (
-                    <div key={sk} className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold">
-                        <span className="text-[var(--lm-ink-secondary)]">
-                          {SKILL_LABELS[sk]}
-                        </span>
-                        <span className="font-mono text-[var(--lm-ink)]">
-                          {finalResult.skillScores[sk]}%
-                        </span>
-                      </div>
-                      <ProgressBar
-                        value={finalResult.skillScores[sk]}
-                        tone={finalResult.skillScores[sk] >= 70 ? "success" : "primary"}
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                {/* WEAK-TOPIC DIAGNOSTICS */}
-                <div className="space-y-3 border-t border-[var(--lm-border)] pt-4">
-                  <div className="flex items-center gap-2">
-                    <span className="grid size-8 place-items-center rounded-lg bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
-                      <LummeoIcon name="target" className="size-4" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-base font-bold text-[var(--lm-ink)]">
-                        Mavzular diagnostikasi: nimani takrorlash kerak?
-                      </h3>
-                      <p className="text-xs text-[var(--lm-ink-muted)]">
-                        Javoblaringiz asosida aniqlangan zaif va kuchli yo‘nalishlar
-                      </p>
-                    </div>
-                  </div>
-
-                  {finalResult.diagnostics.weakTopics.length > 0 ? (
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {finalResult.diagnostics.weakTopics.map((wt) => (
-                        <div
-                          key={wt.topicId}
-                          className="flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/40 bg-[var(--lm-surface-muted)] p-3.5"
-                        >
-                          <div className="space-y-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-display text-sm font-bold text-[var(--lm-ink)]">
-                                {wt.titleUz}
-                              </span>
-                              <Badge tone="amber">{wt.accuracyPct}%</Badge>
-                            </div>
-                            <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
-                              {wt.adviceUz}
-                            </p>
-                          </div>
-                          <Link
-                            href={wt.reviewHref}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--indigo)] hover:underline"
-                          >
-                            {wt.reviewCtaUz}
-                            <LummeoIcon name="arrowRight" className="size-3.5" />
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="rounded-[16px] border border-[#22A06B]/30 bg-[#ECFDF5] p-3.5 text-xs font-medium text-[#166534] dark:bg-[#052E16]/50 dark:text-[#6EE7B7]">
-                      Ajoyib natija! Barcha sinov mavzularida 70% va undan yuqori
-                      ko‘rsatkich qayd etdingiz — keyingi darajaga o‘tishga tayyorsiz.
-                    </div>
-                  )}
-
-                  {finalResult.diagnostics.strongTopics.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-xs font-semibold text-[var(--lm-ink-muted)]">
-                        Kuchli mavzular:
+            return (
+              <div className="space-y-5">
+                {isGuest && (
+                  <LummeoCard
+                    padding="md"
+                    className="flex flex-wrap items-center justify-between gap-3 border-[#F59E0B]/40 bg-[#FFFBEB] dark:bg-[#3F2D16]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FCD34D]">
+                        <LummeoIcon name="user" className="size-5" />
                       </span>
-                      {finalResult.diagnostics.strongTopics.map((st) => (
-                        <Badge key={st.topicId} tone="success">
-                          {st.titleUz} ({st.accuracyPct}%)
-                        </Badge>
-                      ))}
+                      <div>
+                        <p className="font-display text-sm font-bold text-[var(--lm-ink)]">
+                          Natijangizni saqlang
+                        </p>
+                        <p className="text-xs text-[var(--lm-ink-secondary)]">
+                          Siz mehmon sifatida test topshirdingiz. Ro‘yxatdan
+                          o‘ting — natija va tavsiya etilgan darslar
+                          hisobingizga bog‘lanadi.
+                        </p>
+                      </div>
                     </div>
-                  )}
-                </div>
-
-                {/* Shareable Readiness Report */}
-                <div className="space-y-3 border-t border-[var(--lm-border)] pt-4">
-                  <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div className="w-full sm:w-64">
-                      <Input
-                        label="Hisobotdagi ismingiz"
-                        value={learnerName}
-                        onChange={(e) => setLearnerName(e.target.value)}
-                      />
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <LummeoButton
-                        size="sm"
-                        variant="amber"
-                        onClick={() => shareReadinessReport(verifyUrl)}
-                      >
-                        <LummeoIcon name="share" className="size-4" />
-                        Hisobotni ulashish
-                      </LummeoButton>
-                      <a
-                        href={certSvgUrl}
-                        download={`lummeo-hisobot-${finalResult.certCode}.svg`}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] bg-[var(--lm-primary)] px-4 text-xs font-bold text-white"
-                      >
-                        <LummeoIcon name="download" className="size-4" />
-                        Yuklab olish
-                      </a>
-                      <Link
-                        href={verifyUrl}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)]"
-                      >
-                        <LummeoIcon name="link" className="size-4" />
-                        Tekshirish havolasi
+                    <div className="flex shrink-0 flex-wrap gap-2">
+                      <Link href="/register?next=%2Ftests">
+                        <LummeoButton size="sm" variant="amber">
+                          Ro‘yxatdan o‘tish
+                        </LummeoButton>
+                      </Link>
+                      <Link href="/login?next=%2Ftests">
+                        <LummeoButton size="sm" variant="secondary">
+                          Kirish
+                        </LummeoButton>
                       </Link>
                     </div>
+                  </LummeoCard>
+                )}
+                <LummeoCard padding="lg" className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="grid size-20 shrink-0 place-items-center rounded-full border-4 border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] font-mono text-xl font-bold text-[var(--lm-primary)] sm:size-24 sm:text-2xl">
+                        {finalResult.overall}%
+                      </div>
+                      <div>
+                        <Badge tone="amber">
+                          Taxminiy daraja: {finalResult.estimatedLevel}
+                        </Badge>
+                        <h2 className="mt-1 font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
+                          Lummeo tayyorgarlik hisoboti
+                        </h2>
+                        <p className="text-xs text-[var(--lm-ink-muted)]">
+                          Taxminiy daraja — mashq natijasi, rasmiy Goethe / ÖSD
+                          / telc imtihoni emas. (+25 XP qo‘shildi)
+                        </p>
+                      </div>
+                    </div>
+                    <LummeoButton
+                      variant="secondary"
+                      onClick={() => setMode("home")}
+                    >
+                      Testlarga qaytish
+                    </LummeoButton>
                   </div>
 
-                  {shareFeedback && (
-                    <Toast tone="info" title={shareFeedback} />
-                  )}
+                  {/* Per-skill bars */}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {activeSkills.map((sk) => (
+                      <div key={sk} className="space-y-1">
+                        <div className="flex justify-between text-xs font-bold">
+                          <span className="text-[var(--lm-ink-secondary)]">
+                            {SKILL_LABELS[sk]}
+                          </span>
+                          <span className="font-mono text-[var(--lm-ink)]">
+                            {finalResult.skillScores[sk]}%
+                          </span>
+                        </div>
+                        <ProgressBar
+                          value={finalResult.skillScores[sk]}
+                          tone={
+                            finalResult.skillScores[sk] >= 70
+                              ? "success"
+                              : "primary"
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
 
-                  {/* Live responsive SVG report preview */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={certSvgUrl}
-                    alt="Lummeo tayyorgarlik hisoboti"
-                    className="w-full rounded-[18px] border border-[var(--lm-border)] shadow-[var(--lm-shadow-card)]"
-                  />
-                </div>
+                  {/* WEAK-TOPIC DIAGNOSTICS */}
+                  <div className="space-y-3 border-t border-[var(--lm-border)] pt-4">
+                    <div className="flex items-center gap-2">
+                      <span className="grid size-8 place-items-center rounded-lg bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]">
+                        <LummeoIcon name="target" className="size-4" />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-base font-bold text-[var(--lm-ink)]">
+                          Mavzular diagnostikasi: nimani takrorlash kerak?
+                        </h3>
+                        <p className="text-xs text-[var(--lm-ink-muted)]">
+                          Javoblaringiz asosida aniqlangan zaif va kuchli
+                          yo‘nalishlar
+                        </p>
+                      </div>
+                    </div>
 
-                {/* Review mode toggle */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-                  <LummeoButton
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setShowReview((s) => !s)}
-                  >
-                    {showReview ? "Savollar tahlilini yashirish" : "Savollar tahlilini ko‘rish"}
-                    <LummeoIcon
-                      name={showReview ? "chevronUp" : "chevronDown"}
-                      className="size-4"
+                    {finalResult.diagnostics.weakTopics.length > 0 ? (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {finalResult.diagnostics.weakTopics.map((wt) => (
+                          <div
+                            key={wt.topicId}
+                            className="flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/40 bg-[var(--lm-surface-muted)] p-3.5"
+                          >
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-display text-sm font-bold text-[var(--lm-ink)]">
+                                  {wt.titleUz}
+                                </span>
+                                <Badge tone="amber">{wt.accuracyPct}%</Badge>
+                              </div>
+                              <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                                {wt.adviceUz}
+                              </p>
+                            </div>
+                            <Link
+                              href={wt.reviewHref}
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--indigo)] hover:underline"
+                            >
+                              {wt.reviewCtaUz}
+                              <LummeoIcon
+                                name="arrowRight"
+                                className="size-3.5"
+                              />
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="rounded-[16px] border border-[#22A06B]/30 bg-[#ECFDF5] p-3.5 text-xs font-medium text-[#166534] dark:bg-[#052E16]/50 dark:text-[#6EE7B7]">
+                        Ajoyib natija! Barcha sinov mavzularida 70% va undan
+                        yuqori ko‘rsatkich qayd etdingiz — keyingi darajaga
+                        o‘tishga tayyorsiz.
+                      </div>
+                    )}
+
+                    {finalResult.diagnostics.strongTopics.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span className="text-xs font-semibold text-[var(--lm-ink-muted)]">
+                          Kuchli mavzular:
+                        </span>
+                        {finalResult.diagnostics.strongTopics.map((st) => (
+                          <Badge key={st.topicId} tone="success">
+                            {st.titleUz} ({st.accuracyPct}%)
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Shareable Readiness Report */}
+                  <div className="space-y-3 border-t border-[var(--lm-border)] pt-4">
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div className="w-full sm:w-64">
+                        <Input
+                          label="Hisobotdagi ismingiz"
+                          value={learnerName}
+                          onChange={(e) => setLearnerName(e.target.value)}
+                        />
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <LummeoButton
+                          size="sm"
+                          variant="amber"
+                          onClick={() => shareReadinessReport(verifyUrl)}
+                        >
+                          <LummeoIcon name="share" className="size-4" />
+                          Hisobotni ulashish
+                        </LummeoButton>
+                        <a
+                          href={certSvgUrl}
+                          download={`lummeo-hisobot-${finalResult.certCode}.svg`}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] bg-[var(--lm-primary)] px-4 text-xs font-bold text-white"
+                        >
+                          <LummeoIcon name="download" className="size-4" />
+                          Yuklab olish
+                        </a>
+                        <Link
+                          href={verifyUrl}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)]"
+                        >
+                          <LummeoIcon name="link" className="size-4" />
+                          Tekshirish havolasi
+                        </Link>
+                      </div>
+                    </div>
+
+                    {shareFeedback && (
+                      <Toast tone="info" title={shareFeedback} />
+                    )}
+
+                    {/* Live responsive SVG report preview */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={certSvgUrl}
+                      alt="Lummeo tayyorgarlik hisoboti"
+                      className="w-full rounded-[18px] border border-[var(--lm-border)] shadow-[var(--lm-shadow-card)]"
                     />
-                  </LummeoButton>
-                  <Link href="/roadmap">
-                    <LummeoButton size="sm" variant="primary">
-                      Tavsiya etilgan darslarga o‘tish
-                      <LummeoIcon name="arrowRight" className="size-4" />
-                    </LummeoButton>
-                  </Link>
-                </div>
-              </LummeoCard>
+                  </div>
 
-              {showReview && (
-                <div className="space-y-3">
-                  {activeObjectiveQuestions.map((q) => {
-                    const picked = answers[q.id];
-                    const ok = picked === q.correctIndex;
-                    return (
-                      <Toast
-                        key={q.id}
-                        tone={ok ? "success" : "error"}
-                        title={`${q.promptUz} — ${
-                          ok
-                            ? "To‘g‘ri javob"
-                            : `To‘g‘ri javob: ${q.options[q.correctIndex]}`
-                        }`}
-                        description={q.explanationUz}
+                  {/* Review mode toggle */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <LummeoButton
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setShowReview((s) => !s)}
+                    >
+                      {showReview
+                        ? "Savollar tahlilini yashirish"
+                        : "Savollar tahlilini ko‘rish"}
+                      <LummeoIcon
+                        name={showReview ? "chevronUp" : "chevronDown"}
+                        className="size-4"
                       />
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })()}
+                    </LummeoButton>
+                    <Link href="/roadmap">
+                      <LummeoButton size="sm" variant="primary">
+                        Tavsiya etilgan darslarga o‘tish
+                        <LummeoIcon name="arrowRight" className="size-4" />
+                      </LummeoButton>
+                    </Link>
+                  </div>
+                </LummeoCard>
+
+                {showReview && (
+                  <div className="space-y-3">
+                    {activeObjectiveQuestions.map((q) => {
+                      const picked = answers[q.id];
+                      const ok = picked === q.correctIndex;
+                      return (
+                        <Toast
+                          key={q.id}
+                          tone={ok ? "success" : "error"}
+                          title={`${q.promptUz} — ${
+                            ok
+                              ? "To‘g‘ri javob"
+                              : `To‘g‘ri javob: ${q.options[q.correctIndex]}`
+                          }`}
+                          description={q.explanationUz}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
       </div>
     </Shell>
   );
