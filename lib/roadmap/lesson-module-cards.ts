@@ -142,32 +142,109 @@ const TOPIC_VIDEO_OVERRIDES: Record<string, LessonVideoSpec> = {
     durationLabel: "2:27",
     courseUrl: "https://www.youtube.com/watch?v=cOqqe61msNg",
   },
+  "a1-u1-l3": {
+    youtubeId: "D8vA_QMrq9g",
+    titleDe: "DW Deutschtrainer · Daily routine (Tagesablauf)",
+    titleUz: "Kun tartibi",
+    durationLabel: "2:15",
+    courseUrl: "https://www.youtube.com/watch?v=D8vA_QMrq9g",
+  },
+  "a1-u1-l4": {
+    youtubeId: "SEV3kmyQCII",
+    titleDe: "DW Nicos Weg | Folge 33: Wie spät ist es?",
+    titleUz: "Vaqt va uchrashuv",
+    durationLabel: "2:10",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u1-l5": {
+    youtubeId: "jmt4_rmaUos",
+    titleDe: "DW Deutschtrainer · Telling time (Uhrzeit)",
+    titleUz: "1-bo‘lim nazorati: soat va tanishuv",
+    durationLabel: "2:15",
+    courseUrl: "https://www.youtube.com/watch?v=jmt4_rmaUos",
+  },
+  "a1-u2-l1": {
+    youtubeId: "kpsunyYYPOM",
+    titleDe: "DW Deutschtrainer · Family (Meine Familie)",
+    titleUz: "Yaqin oila a’zolari",
+    durationLabel: "2:20",
+    courseUrl: "https://www.youtube.com/watch?v=kpsunyYYPOM",
+  },
+  "a1-u2-l2": {
+    youtubeId: "6CQ32OWDyq4",
+    titleDe: "DW Nicos Weg | Folge 61: Meine Familie",
+    titleUz: "Katta oila va qarindoshlar",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u3-l4": {
+    youtubeId: "baNJ1euMsRs",
+    titleDe: "A1 Deutsch · Im Café oder Restaurant bestellen",
+    titleUz: "Restoranda buyurtma",
+    durationLabel: "4:30",
+    courseUrl: "https://www.youtube.com/watch?v=baNJ1euMsRs",
+  },
   "a1-u4-l1": {
     youtubeId: "Fz_AuTNFa8k",
-    titleDe: "Nicos Weg | Folge 41: Wo ist der Bahnhof?",
+    titleDe: "DW Nicos Weg | Folge 41: Wo ist der Bahnhof?",
     titleUz: "Shahar joylari va yo‘l so‘rash",
     durationLabel: "2:25",
     courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
   },
   "a1-u4-l2": {
     youtubeId: "4us1ZoH9K04",
-    titleDe: "Nicos Weg | Folge 43: Mit Bus und Bahn",
+    titleDe: "DW Nicos Weg | Folge 43: Mit Bus und Bahn",
     titleUz: "Jamoat transporti: avtobus va poyezd",
     durationLabel: "2:20",
     courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
   },
   "a1-u4-l3": {
     youtubeId: "5_pXp3akjr4",
-    titleDe: "Nicos Weg | Folge 42: An der Ampel links",
+    titleDe: "DW Nicos Weg | Folge 42: An der Ampel links",
     titleUz: "Yo‘nalish ko‘rsatish (chapga / o‘ngga)",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u5-l1": {
+    youtubeId: "YRWehEtSPQY",
+    titleDe: "DW Nicos Weg | Folge 26: Meine Wohnung",
+    titleUz: "Xonalar va uy tuzilishi",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u6-l1": {
+    youtubeId: "jsL5ckCF_jw",
+    titleDe: "DW Deutschtrainer · Body parts (Der Körper)",
+    titleUz: "Tana a’zolari",
+    durationLabel: "2:25",
+    courseUrl: "https://www.youtube.com/watch?v=jsL5ckCF_jw",
+  },
+  "a1-u6-l2": {
+    youtubeId: "cTJ1KFzmhbc",
+    titleDe: "DW Nicos Weg | Folge 70: Beim Arzt",
+    titleUz: "Shifokor qabulida",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u6-l3": {
+    youtubeId: "EQ3vQS3JUNQ",
+    titleDe: "DW Deutschtrainer · At the doctor's (Beim Arzt)",
+    titleUz: "Dorixona va davolanish",
+    durationLabel: "2:20",
+    courseUrl: "https://www.youtube.com/watch?v=EQ3vQS3JUNQ",
+  },
+  "a1-u6-l4": {
+    youtubeId: "0b66BzvKgMY",
+    titleDe: "DW Nicos Weg | Folge 69: Geht es dir gut?",
+    titleUz: "Sog‘lom turmush tarzi",
     durationLabel: "2:15",
     courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
   },
   "a2-u3-l1": {
     youtubeId: "cWFjOK9sfBw",
-    titleDe: "Das Perfekt mit haben — Vergangenheit",
+    titleDe: "YourGermanTeacher · Das Perfekt mit haben",
     titleUz: "O‘tgan zamon (Perfekt) tushuntirishi",
-    durationLabel: "10:15",
+    durationLabel: "20:11",
     courseUrl: "https://www.youtube.com/watch?v=cWFjOK9sfBw",
   },
 };
@@ -220,7 +297,11 @@ export function resolveVideoForLesson(
 ): LessonVideoSpec {
   const override = TOPIC_VIDEO_OVERRIDES[lesson.id];
   if (override) return override;
-  const v = track.videos?.[0];
+  const videos = track.videos ?? [];
+  const v =
+    videos.length > 0
+      ? videos[Math.max(0, lesson.number - 1) % videos.length]
+      : undefined;
   return {
     youtubeId: v?.youtubeId ?? "dC6ZGLzdaTs",
     titleDe: v?.title_de ?? lesson.titleDe,

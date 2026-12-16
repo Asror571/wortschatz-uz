@@ -121,5 +121,14 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(workspaceSrc).toContain("Yechimni ko‘rish");
     expect(workspaceSrc).toContain("UY VAZIFASI");
     expect(workspaceSrc).toContain("LESSON_PASS_THRESHOLD");
+    expect(workspaceSrc).toContain('referrerPolicy="strict-origin-when-cross-origin"');
+
+    const a0VideoIds = ROADMAP_UNITS.filter((u) => u.level === "A0")
+      .flatMap((u) => u.lessons)
+      .map((l) => getLessonModuleCards(l).video.youtubeId);
+    expect(new Set(a0VideoIds).size).toBe(a0VideoIds.length);
+    for (const l of ALL_ROADMAP_LESSONS) {
+      expect(getLessonModuleCards(l).video.youtubeId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+    }
   });
 });
