@@ -52,8 +52,10 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
       const bundle = getLessonModuleCards(lesson!);
       expect(bundle.introTitleUz.length).toBeGreaterThan(3);
       expect(bundle.grammar.ruleUz.length).toBeGreaterThan(15);
+      expect(bundle.grammar.formulaRows.length).toBeGreaterThan(0);
       expect(bundle.grammar.drill.options).toHaveLength(3);
       expect(bundle.grammar.drill.explanationUz.length).toBeGreaterThan(10);
+      expect(bundle.videoTrack.videos?.length ?? 0).toBeGreaterThan(0);
     }
   });
 
@@ -103,6 +105,20 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(roadmapSrc).toContain("Hammasini ochish");
     expect(roadmapSrc).toContain("Kursga nimalar kiradi");
     expect(roadmapSrc).toContain("4-QADAM: YAKUNIY TEST");
-    expect(roadmapSrc).toContain("initialCard");
+    expect(roadmapSrc).toContain("/lesson/");
+    expect(roadmapSrc).not.toContain("<LessonStartSheet");
+
+    const workspaceSrc = fs.readFileSync(
+      path.resolve(
+        process.cwd(),
+        "components/lesson-engine/lesson-workspace.tsx",
+      ),
+      "utf8",
+    );
+    expect(workspaceSrc).toContain("VIDEO DARS");
+    expect(workspaceSrc).toContain("Sodda va aniq grammatika");
+    expect(workspaceSrc).toContain("Yechimni ko‘rish");
+    expect(workspaceSrc).toContain("UY VAZIFASI");
+    expect(workspaceSrc).toContain("LESSON_PASS_THRESHOLD");
   });
 });

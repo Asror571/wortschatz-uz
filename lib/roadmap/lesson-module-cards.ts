@@ -8,14 +8,28 @@ import {
 import {
   A1_SYLLABUS_DETAILS,
   A2_SYLLABUS_DETAILS,
+  CEFR_FEHLERANALYSE_ITEMS,
 } from "./a1-a2-syllabus-data";
 import {
   A1_A2_MODULE_MINI_DRILLS,
   type ModuleMiniDrill,
 } from "./a1-a2-practice-drills";
+import { HOEREN_TRACKS, type HoerenTrack } from "@/lib/hoeren/tracks";
 import { selectMiniDialogForTopic } from "@/lib/lesson-engine/exercise-generator";
 
 export type LessonCardKey = "intro" | "vocab" | "grammar" | "test";
+
+export interface LessonGrammarRow {
+  patternDe: string;
+  uzbekMeaning: string;
+  tipUz?: string;
+}
+
+export interface LessonGrammarMistake {
+  wrongDe: string;
+  correctDe: string;
+  reasonUz: string;
+}
 
 export interface LessonGrammarGuide {
   titleUz: string;
@@ -23,6 +37,9 @@ export interface LessonGrammarGuide {
   l1TipUz: string;
   exampleDe: string;
   exampleUz: string;
+  formulaRows: LessonGrammarRow[];
+  commonMistake?: LessonGrammarMistake;
+  canDoChecksUz?: string[];
   drill: ModuleMiniDrill;
 }
 
@@ -35,6 +52,40 @@ export interface LessonCardBundle {
   tprCommands: typeof A0_KURSRAUM_TPR_COMMANDS;
   dialog: ReturnType<typeof selectMiniDialogForTopic>;
   grammar: LessonGrammarGuide;
+  videoTrack: HoerenTrack;
+}
+
+const LESSON_VIDEO_TRACK_OVERRIDES: Record<string, string> = {
+  "a0-u1-l1": "hoeren-a1-vorstellung",
+  "a0-u1-l2": "hoeren-a1-vorstellung",
+  "a0-u1-cp": "hoeren-a1-vorstellung",
+  "a0-u2-l1": "hoeren-a1-cafe",
+  "a0-u2-l2": "hoeren-a1-supermarkt",
+  "a0-u2-cp": "hoeren-a1-cafe",
+  "a0-u3-l1": "hoeren-a1-familie",
+  "a0-u3-l2": "hoeren-a1-supermarkt",
+  "a0-u3-cp": "hoeren-a1-familie",
+  "a1-u1-l1": "hoeren-a1-vorstellung",
+  "a1-u2-l1": "hoeren-a1-familie",
+  "a1-u4-l1": "hoeren-a1-cafe",
+  "a1-u5-l1": "hoeren-a1-supermarkt",
+};
+
+export function resolveVideoTrackForLesson(lesson: RoadmapLesson): HoerenTrack {
+  const overrideId = LESSON_VIDEO_TRACK_OVERRIDES[lesson.id];
+  if (overrideId) {
+    const found = HOEREN_TRACKS.find((t) => t.id === overrideId);
+    if (found) return found;
+  }
+
+  const targetLevel = lesson.level === "A0" ? "A1" : lesson.level;
+  const levelTracks = HOEREN_TRACKS.filter(
+    (t) => t.level === targetLevel && t.videos && t.videos.length > 0,
+  );
+  if (levelTracks.length > 0) {
+    return levelTracks[Math.max(0, lesson.number - 1) % levelTracks.length];
+  }
+  return HOEREN_TRACKS[0];
 }
 
 const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
@@ -46,6 +97,27 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
       "O‘zbekchada ham ergash gap fe’li oxirida keladi, nemischada verguldan keyingi asosiy gap fe’l bilan boshlanishini unutmang.",
     exampleDe: "Obwohl ich müde bin, lerne ich heute noch dreißig Minuten Deutsch.",
     exampleUz: "Garchi charchagan bo‘lsam ham, bugun yana 30 daqiqa nemis tili o‘rganaman.",
+    formulaRows: [
+      {
+        patternDe: "obwohl + Ega + ... + Fe’l (oxirida)",
+        uzbekMeaning: "garchi ... bo‘lsa ham",
+        tipUz: "Ergash gap ichida tuslangan fe’l har doim oxirida turadi.",
+      },
+      {
+        patternDe: "deshalb + Fe’l (2-o‘rin) + Ega + ...",
+        uzbekMeaning: "shuning uchun ...",
+        tipUz: "deshalb dan keyin ega emas, darhol fe’l keladi.",
+      },
+    ],
+    commonMistake: {
+      wrongDe: "Obwohl es regnet, wir gehen spazieren.",
+      correctDe: "Obwohl es regnet, gehen wir spazieren.",
+      reasonUz: "Ergash gap 1-o‘rinni egallagani uchun asosiy gapda fe’l («gehen») darhol verguldan keyin turadi.",
+    },
+    canDoChecksUz: [
+      "obwohl va deshalb bilan sabab-to‘siq gaplarini ayta olaman.",
+      "Murakkab gapda fe’l o‘rnini to‘g‘ri qo‘ya olaman.",
+    ],
     drill: {
       promptUz: "«obwohl» bilan to‘g‘ri gap tuzilishini tanlang:",
       options: [
@@ -67,6 +139,27 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
       "O‘zbek tilidagi «-ladi / -ildi» majhul nisbatiga nemis tilida «werden + Partizip II» shakli mos keladi.",
     exampleDe: "Das neue Projekt wird nächste Woche im Seminar vorgestellt.",
     exampleUz: "Yangi loyiha kelasi hafta seminarda taqdim etiladi.",
+    formulaRows: [
+      {
+        patternDe: "Ega + wird / werden + ... + Partizip II",
+        uzbekMeaning: "Majhul nisbat (Passiv Präsens)",
+        tipUz: "Harakatni bajaruvchi emas, natija muhim bo‘lganda qo‘llanadi.",
+      },
+      {
+        patternDe: "je + sifat (-er) + ... + fe’l, desto + sifat (-er) + fe’l",
+        uzbekMeaning: "qancha ... shuncha ...",
+        tipUz: "je qismida fe’l oxirida, desto da esa sifatdan keyin keladi.",
+      },
+    ],
+    commonMistake: {
+      wrongDe: "Der Bericht hat heute vom Team geprüft.",
+      correctDe: "Der Bericht wird heute vom Team geprüft.",
+      reasonUz: "Passiv hozirgi zamonida «hat» emas, yordamchi fe’l «wird / werden» ishlatiladi.",
+    },
+    canDoChecksUz: [
+      "Passiv (werden + Partizip II) tuzilmasini rasmiy matnda qo‘llay olaman.",
+      "je … desto bilan qiyosiy fikr bildira olaman.",
+    ],
     drill: {
       promptUz: "Majhul nisbat (Passiv Präsens) to‘g‘ri tuzilgan qator:",
       options: [
@@ -88,6 +181,27 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
       "O‘zbekchada «... tufayli / ... ga qaramay» deb beriladigan akademik jumlalarda nemis tilida Genitiv boshqaruvchi predloglar qo‘llanadi.",
     exampleDe: "Aufgrund der steigenden Nachfrage wurden neue Kurse eröffnet.",
     exampleUz: "Talab ortib borayotgani sababli yangi kurslar ochildi.",
+    formulaRows: [
+      {
+        patternDe: "aufgrund / wegen + Genitiv (des / der)",
+        uzbekMeaning: "... sababli / tufayli (rasmiy)",
+        tipUz: "«weil» o‘rniga bitta ixcham ot birikmasi beradi.",
+      },
+      {
+        patternDe: "trotz + Genitiv (des / der)",
+        uzbekMeaning: "... ga qaramay (rasmiy)",
+        tipUz: "«obwohl» ning ixcham akademik muqobili.",
+      },
+    ],
+    commonMistake: {
+      wrongDe: "Trotz dem schlechtes Wetter fand das Treffen statt.",
+      correctDe: "Trotz des schlechten Wetters fand das Treffen statt.",
+      reasonUz: "C1 yozma uslubida «trotz» Genitiv («des ... -s / der») bilan keladi.",
+    },
+    canDoChecksUz: [
+      "Ergash gaplarni Nominalstil (Genitiv predloglari) ga aylantira olaman.",
+      "Ilmiy va tahliliy uslubda ixcham gap tuza olaman.",
+    ],
     drill: {
       promptUz: "«trotz» (ga qaramay) Genitiv predlogi bilan to‘g‘ri variant:",
       options: [
@@ -135,12 +249,34 @@ function resolveA0Guide(lesson: RoadmapLesson): LessonGrammarGuide {
     "Guten Nacht am Morgen!",
   ]) as [string, string, string];
 
+  const a0Mistake: LessonGrammarMistake =
+    modIdx === 0
+      ? {
+          wrongDe: "«Guten Tag» da «v/w/ei/sch» ni inglizcha o‘qish",
+          correctDe: "ei = «ay» (mein), ie = «i:» (wie), v = «f» (Vater), w = «v» (wir)",
+          reasonUz: "Nemis tilida har bir harf birikmasi o‘zgarmas aniq qoidaga bo‘ysunadi.",
+        }
+      : modIdx <= 2
+        ? {
+            wrongDe: "«Ich Taschkent wohne.» / «zwanzig-eins»",
+            correctDe: "Ich wohne in Taschkent. · einundzwanzig (21)",
+            reasonUz: "Darak gapda fe’l 2-o‘rinda turadi; 21–99 sonlar esa teskari (birlik + und + o‘nlik) o‘qiladi.",
+          }
+        : {
+            wrongDe: "«Ich habe der Apfel.» / «das Lampe»",
+            correctDe: "Ich habe einen Apfel (der). · die Lampe",
+            reasonUz: "Har bir otni artikli (der/die/das) bilan yodlash shart, chunki Akkusativda «der» o‘zgarib «den / einen» bo‘ladi.",
+          };
+
   return {
     titleUz: `${mod.code} · ${mod.titleUz}`,
     ruleUz: mod.grammarSummaryUz,
     l1TipUz: mod.nutqVazifalariUz,
     exampleDe: mod.leksika[0]?.exampleDe ?? "Hallo! Ich lerne Deutsch.",
     exampleUz: mod.leksika[0]?.exampleUz ?? "Salom! Men nemis tilini o‘rganyapman.",
+    formulaRows: mod.grammarRows.slice(0, 4),
+    commonMistake: a0Mistake,
+    canDoChecksUz: mod.canDoChecksUz,
     drill: {
       promptUz: quiz?.promptUz ?? "To‘g‘ri variantni tanlang:",
       options: opts,
@@ -156,18 +292,48 @@ function resolveA0Guide(lesson: RoadmapLesson): LessonGrammarGuide {
 function resolveCefrGuide(
   lesson: RoadmapLesson,
   level: "A1" | "A2",
+  videoTrack: HoerenTrack,
 ): LessonGrammarGuide {
   const details = level === "A1" ? A1_SYLLABUS_DETAILS : A2_SYLLABUS_DETAILS;
   const matched =
     details.find((d) => d.linkedLessonId === lesson.id) ??
     details[Math.max(0, lesson.number - 1) % details.length];
   const drill = A1_A2_MODULE_MINI_DRILLS[matched.code];
+  const fehlerList = CEFR_FEHLERANALYSE_ITEMS.filter((f) => f.level === level);
+  const matchedFehler =
+    fehlerList[Math.max(0, lesson.number - 1) % fehlerList.length];
+
+  const formulaRows: LessonGrammarRow[] = (videoTrack.grammarNotes ?? [])
+    .slice(0, 2)
+    .map((n) => ({
+      patternDe: n.patternDe,
+      uzbekMeaning: n.titleUz,
+      tipUz: n.explanationUz,
+    }));
+
+  if (formulaRows.length === 0) {
+    formulaRows.push({
+      patternDe: matched.audioExampleDe,
+      uzbekMeaning: matched.audioExampleUz,
+      tipUz: matched.grammatikaUz,
+    });
+  }
+
   return {
     titleUz: `${matched.code} · ${matched.titleUz}`,
     ruleUz: matched.grammatikaUz,
     l1TipUz: matched.culturalTipUz ?? matched.nutqVazifalariUz,
     exampleDe: matched.audioExampleDe,
     exampleUz: matched.audioExampleUz,
+    formulaRows,
+    commonMistake: matchedFehler
+      ? {
+          wrongDe: matchedFehler.wrongDe,
+          correctDe: matchedFehler.correctDe,
+          reasonUz: matchedFehler.reasonUz,
+        }
+      : undefined,
+    canDoChecksUz: matched.canDoChecksUz,
     drill,
   };
 }
@@ -175,6 +341,7 @@ function resolveCefrGuide(
 export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
   const topic = lesson.words[0]?.topic ?? "kundalik";
   const dialog = selectMiniDialogForTopic(topic);
+  const videoTrack = resolveVideoTrackForLesson(lesson);
 
   const introMode: LessonCardBundle["introMode"] =
     lesson.id === "a0-u1-l1"
@@ -207,7 +374,7 @@ export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
     lesson.level === "A0"
       ? resolveA0Guide(lesson)
       : lesson.level === "A1" || lesson.level === "A2"
-        ? resolveCefrGuide(lesson, lesson.level)
+        ? resolveCefrGuide(lesson, lesson.level, videoTrack)
         : UPPER_LEVEL_GRAMMAR[lesson.level];
 
   return {
@@ -219,6 +386,7 @@ export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
     tprCommands: A0_KURSRAUM_TPR_COMMANDS,
     dialog,
     grammar,
+    videoTrack,
   };
 }
 

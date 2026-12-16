@@ -2,12 +2,12 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
 import {
   ALL_ROADMAP_LESSONS,
   ROADMAP_UNITS,
   type CefrLevelCode,
-  type RoadmapLesson,
 } from "@/lib/roadmap/curriculum";
 import {
   flushPendingLessonEvents,
@@ -15,7 +15,6 @@ import {
   loadRoadmapProgress,
   loadRoadmapScroll,
   saveRoadmapScroll,
-  toggleDownloadedLesson,
   type LessonProgressRecord,
 } from "@/lib/roadmap/progress-store";
 import {
@@ -37,7 +36,6 @@ import {
   ProgressBar,
   Toast,
 } from "@/components/lummeo";
-import { LessonStartSheet } from "./lesson-start-sheet";
 import { RoadmapSyllabusDrawer } from "./roadmap-syllabus-drawer";
 
 const LEVELS: CefrLevelCode[] = ["A0", "A1", "A2", "B1", "B2", "C1"];
@@ -103,6 +101,7 @@ const LEVEL_COURSE_META: Record<
 };
 
 export function RoadmapPath() {
+  const router = useRouter();
   const [level, setLevel] = useState<CefrLevelCode>("A0");
   const [progressMap, setProgressMap] = useState<
     Record<string, LessonProgressRecord>
@@ -110,11 +109,6 @@ export function RoadmapPath() {
   const [cardCompletionMap, setCardCompletionMap] =
     useState<LessonCardCompletionMap>({});
   const [downloadedIds, setDownloadedIds] = useState<string[]>([]);
-  const [selectedLesson, setSelectedLesson] = useState<{
-    lesson: RoadmapLesson;
-    status: "locked" | "available" | "current" | "completed";
-    initialCard: LessonCardKey;
-  } | null>(null);
   const [offline, setOffline] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
@@ -123,6 +117,18 @@ export function RoadmapPath() {
   const [openUnitIds, setOpenUnitIds] = useState<Record<string, boolean>>({});
 
   const currentNodeRef = useRef<HTMLDivElement>(null);
+
+  function openLessonPage(lessonId: string, card: LessonCardKey = "grammar") {
+    const tabParam =
+      card === "vocab"
+        ? "?tab=vocab"
+        : card === "intro"
+          ? "?tab=intro"
+          : card === "test"
+            ? "?tab=test"
+            : "";
+    router.push(`/lesson/${lessonId}${tabParam}`);
+  }
 
   useEffect(() => {
     const map = loadRoadmapProgress();
@@ -143,20 +149,7 @@ export function RoadmapPath() {
           const targetLesson = ALL_ROADMAP_LESSONS.find((l) => l.id === paramId);
           if (targetLesson) {
             setLevel(targetLesson.level);
-            const unitLessons = ROADMAP_UNITS.filter(
-              (u) => u.level === targetLesson.level,
-            ).flatMap((u) => u.lessons);
-            const idx = unitLessons.findIndex((l) => l.id === targetLesson.id);
-            const passed = isLessonPassed(map[targetLesson.id]?.bestScore ?? 0);
-            const prevPassed =
-              idx <= 0 ||
-              isLessonPassed(map[unitLessons[idx - 1]?.id ?? ""]?.bestScore ?? 0);
             setOpenUnitIds((prev) => ({ ...prev, [targetLesson.unitId]: true }));
-            setSelectedLesson({
-              lesson: targetLesson,
-              status: passed ? "completed" : prevPassed ? "current" : "locked",
-              initialCard: "intro",
-            });
           }
         }
       }
@@ -293,18 +286,7 @@ export function RoadmapPath() {
       levelLessons.find((l) => lessonStatuses[l.id] === "current") ??
       levelLessons[0];
     if (!targetLesson) return;
-    setOpenUnitIds((prev) => ({ ...prev, [targetLesson.unitId]: true }));
-    requestAnimationFrame(() => {
-      currentNodeRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    });
-    setSelectedLesson({
-      lesson: targetLesson,
-      status: lessonStatuses[targetLesson.id] ?? "current",
-      initialCard: "intro",
-    });
+    openLessonPage(targetLesson.id, "grammar");
   }
 
   const levelMeta = LEVEL_COURSE_META[level];
@@ -575,14 +557,14 @@ export function RoadmapPath() {
                                 cardKey: "intro",
                                 label:
                                   lesson.id === "a0-u1-l1"
-                                    ? "1-QADAM: ALIFBO VA TALAFUZ"
+                                    ? "1-QADAM: VIDEO DARS & ALIFBO"
                                     : lesson.id === "a0-u2-l1"
-                                      ? "1-QADAM: SONLAR (0–100)"
-                                      : "1-QADAM: MAVZU VA DIALOG",
+                                      ? "1-QADAM: VIDEO DARS & SONLAR (0–100)"
+                                      : "1-QADAM: VIDEO VA MAVZU",
                                 meta:
                                   lesson.id === "a0-u1-l1"
-                                    ? "Alifbo · 30 harf & IPA"
-                                    : `Mavzu · ~${lesson.estimatedMinutes} daq`,
+                                    ? "Video + 30 harf & IPA"
+                                    : `Video + dialog · ~${lesson.estimatedMinutes} daq`,
                                 icon: "play",
                                 done: Boolean(lessonCards?.intro || passed),
                               },
@@ -647,14 +629,8 @@ export function RoadmapPath() {
 
                                   <button
                                     type="button"
-                                    onClick={() =>
-                                      setSelectedLesson({
-                                        lesson,
-                                        status: st,
-                                        initialCard: "intro",
-                                      })
-                                    }
-                                    className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-extrabold cursor-pointer touch-manipulation ${
+                                    onClick={() => openLessonPage(lesson.id, "grammar")}
+                                    className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-extrabold cursor-pointer touch-manipulation ${
                                       locked
                                         ? "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-muted)]"
                                         : passed
@@ -666,7 +642,7 @@ export function RoadmapPath() {
                                       ? "Yopiq"
                                       : passed
                                         ? "Takrorlash"
-                                        : "Bo‘limni ochish"}
+                                        : "Darsni ochish →"}
                                   </button>
                                 </div>
 
@@ -676,13 +652,7 @@ export function RoadmapPath() {
                                     <button
                                       key={`${lesson.id}-${row.cardKey}`}
                                       type="button"
-                                      onClick={() =>
-                                        setSelectedLesson({
-                                          lesson,
-                                          status: st,
-                                          initialCard: row.cardKey,
-                                        })
-                                      }
+                                      onClick={() => openLessonPage(lesson.id, row.cardKey)}
                                       className={`flex min-h-[50px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer touch-manipulation ${
                                         locked
                                           ? "border-[var(--lm-border)] bg-[var(--lm-surface)]/70 opacity-75"
@@ -748,20 +718,7 @@ export function RoadmapPath() {
               <RoadmapSyllabusDrawer
                 level={level}
                 onSelectLessonId={(lessonId) => {
-                  const target = ALL_ROADMAP_LESSONS.find(
-                    (l) => l.id === lessonId,
-                  );
-                  if (target) {
-                    setOpenUnitIds((prev) => ({
-                      ...prev,
-                      [target.unitId]: true,
-                    }));
-                    setSelectedLesson({
-                      lesson: target,
-                      status: lessonStatuses[target.id] ?? "available",
-                      initialCard: "intro",
-                    });
-                  }
+                  openLessonPage(lessonId, "grammar");
                 }}
               />
             )}
@@ -843,25 +800,6 @@ export function RoadmapPath() {
           </aside>
         </div>
       </div>
-
-      <LessonStartSheet
-        lesson={selectedLesson?.lesson ?? null}
-        status={selectedLesson?.status ?? "locked"}
-        initialCard={selectedLesson?.initialCard ?? "intro"}
-        progress={
-          selectedLesson ? progressMap[selectedLesson.lesson.id] : undefined
-        }
-        downloaded={
-          selectedLesson
-            ? downloadedIds.includes(selectedLesson.lesson.id)
-            : false
-        }
-        onToggleDownload={(id) => setDownloadedIds(toggleDownloadedLesson(id))}
-        onClose={() => {
-          setSelectedLesson(null);
-          setCardCompletionMap(loadLessonCardCompletionMap());
-        }}
-      />
     </Shell>
   );
 }
