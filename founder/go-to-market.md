@@ -70,6 +70,8 @@ O'zgarishsiz 5 metrika (2026-12-12 versiyasi), faqat 1-tasiga va 5-tasiga video 
 
 To'liq metrika tizimi: `/founder:metrics-dashboard`.
 
-## 6. Byudjet ($0-$500/oy)
+## 6. Byudjet ($0)
 
-O'zgarishsiz: $0 majburiy qism (Telegram, Reddit, organik IG/TikTok, Goethe-Institut va fledu.uz'ga hamkorlik so'rovi). $100-150 eng yuqori kutilgan daromadli sarf: Ausbildung/Germaniya mavzusidagi mikro-influencer sponsorlik posti, endi video darslar demosi bilan ko'rsatiladi (yangi feature reklama uchun kuchliroq "hook"). Qolgan $300-350: eng yaxshi ishlagan kanalga qo'shimcha.
+Fact: founder pullik reklama qila olmaydi (2026-12-16 da aytilgan), shuning uchun byudjet butunlay $0 ga qisqartirildi. Mikro-influencer sponsorlik posti rejadan olib tashlandi.
+
+Hamma o'sish shu bepul harakatlar orqali bo'ladi: Telegram (o'z kanal + 3-5 guruhga ulashish), Reddit (r/IWantOut, r/Uzbekistan — faqat haqiqiy yordam, havolasiz), Instagram/TikTok organik qisqa videolar, Goethe-Institut O'zbekiston va fledu.uz'ga bepul resurs sifatida hamkorlik so'rovi. Bularning barchasi `founder/launch-content.md` da tayyor matn bilan bor. Pul kerak bo'lmagan yagona "ko'paytiruvchi": sertifikat/Share Progress viral halqasi, chunki infratuzilma allaqachon kodda bor (`/api/tests/certificate`).
