@@ -15,6 +15,7 @@ import {
   loadRoadmapProgress,
   loadRoadmapScroll,
   saveRoadmapScroll,
+  syncRoadmapProgressFromServer,
   type LessonProgressRecord,
 } from "@/lib/roadmap/progress-store";
 import { LESSON_PASS_THRESHOLD, isLessonPassed } from "@/packages/gamification";
@@ -179,7 +180,9 @@ export function RoadmapPath() {
     window.addEventListener("offline", onOffline);
 
     if (typeof navigator !== "undefined" && navigator.onLine) {
-      void flushPendingLessonEvents();
+      void flushPendingLessonEvents().then(() => {
+        void syncRoadmapProgressFromServer().then(setProgressMap);
+      });
     }
 
     return () => {

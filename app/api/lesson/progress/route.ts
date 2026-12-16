@@ -7,6 +7,48 @@ import { awardXpEvents } from "@/lib/xp/server";
 import { jsonError, rateLimit, sameOrigin } from "@/lib/auth/http";
 import { checkSlidingRateLimit, extractClientIp } from "@/lib/security/request";
 
+export async function GET(request: NextRequest) {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return jsonError("unauthorized", 401);
+    }
+    if (!(await rateLimit(request, `roadmap-progress-get:${user.id}`, 60))) {
+      return jsonError("rateLimit", 429);
+    }
+
+    const admin = createAdmin();
+    const { data, error } = await admin
+      .from("roadmap_lesson_progress")
+      .select("lesson_id, best_score, stars, attempts, completed_at")
+      .eq("user_id", user.id);
+    if (error) throw error;
+
+    const progress = Object.fromEntries(
+      (data ?? []).map((row) => [
+        row.lesson_id,
+        {
+          lessonId: row.lesson_id,
+          bestScore: row.best_score,
+          stars: row.stars as 0 | 1 | 2 | 3,
+          attempts: row.attempts,
+          completedAt: row.completed_at,
+        },
+      ]),
+    );
+
+    return NextResponse.json(
+      { ok: true, progress },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
+  } catch {
+    return jsonError("unavailable", 503);
+  }
+}
+
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -50,8 +92,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { clientEventId, lessonId, level, attemptId, platform, score, stars, xpEarned } =
-    parsed.data;
+  const {
+    clientEventId,
+    lessonId,
+    level,
+    attemptId,
+    platform,
+    score,
+    stars,
+    xpEarned,
+  } = parsed.data;
 
   if (seenClientEvents.has(clientEventId)) {
     return NextResponse.json({ ok: true, duplicate: true });
@@ -69,14 +119,18 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return NextResponse.json({ ok: true, persisted: "guest", duplicate: false });
+      return NextResponse.json({
+        ok: true,
+        persisted: "guest",
+        duplicate: false,
+      });
     }
     if (!(await rateLimit(request, `lesson-progress:${user.id}`, 20))) {
       return jsonError("rateLimit", 429);
     }
 
+    const admin = createAdmin();
     if (UUID_REGEX.test(lessonId)) {
-      const admin = createAdmin();
       const upsertRes = await admin.from("lesson_progress").upsert(
         {
           user_id: user.id,
@@ -85,6 +139,38 @@ export async function POST(request: NextRequest) {
           score,
           attempts: 1,
           completed_at: stars > 0 ? new Date().toISOString() : null,
+        },
+        { onConflict: "user_id,lesson_id" },
+      );
+      if (upsertRes.error) {
+        throw upsertRes.error;
+      }
+    } else {
+      // Roadmap lessons (e.g. "a0-u1-l1") aren't rows in public.lessons, so they
+      // live in their own table instead of public.lesson_progress. Merge with
+      // the existing best score/stars/attempts rather than overwrite, since the
+      // client only sends the latest attempt's result.
+      const { data: existing } = await admin
+        .from("roadmap_lesson_progress")
+        .select("best_score, stars, attempts, completed_at")
+        .eq("user_id", user.id)
+        .eq("lesson_id", lessonId)
+        .maybeSingle();
+
+      const nextBestScore = Math.max(existing?.best_score ?? 0, score);
+      const nextStars = Math.max(existing?.stars ?? 0, stars);
+      const nextCompletedAt =
+        stars > 0 ? new Date().toISOString() : (existing?.completed_at ?? null);
+
+      const upsertRes = await admin.from("roadmap_lesson_progress").upsert(
+        {
+          user_id: user.id,
+          lesson_id: lessonId,
+          best_score: nextBestScore,
+          stars: nextStars,
+          attempts: (existing?.attempts ?? 0) + 1,
+          completed_at: nextCompletedAt,
+          updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id,lesson_id" },
       );
@@ -129,6 +215,10 @@ export async function POST(request: NextRequest) {
       streak: awardResult?.streak,
     });
   } catch {
-    return NextResponse.json({ ok: true, persisted: "local", duplicate: false });
+    return NextResponse.json({
+      ok: true,
+      persisted: "local",
+      duplicate: false,
+    });
   }
 }

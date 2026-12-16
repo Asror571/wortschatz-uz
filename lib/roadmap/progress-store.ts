@@ -45,7 +45,11 @@ export function saveLessonCompletionLocal(
   score: number,
   stars: 0 | 1 | 2 | 3,
   xpEarned: number,
-): { record: LessonProgressRecord; event: GamificationEvent; savedOk: boolean } {
+): {
+  record: LessonProgressRecord;
+  event: GamificationEvent;
+  savedOk: boolean;
+} {
   const all = loadRoadmapProgress();
   const prev = all[lessonId];
   const record: LessonProgressRecord = {
@@ -55,7 +59,7 @@ export function saveLessonCompletionLocal(
     attempts: (prev?.attempts ?? 0) + 1,
     completedAt: isLessonPassed(score)
       ? new Date().toISOString()
-      : prev?.completedAt ?? null,
+      : (prev?.completedAt ?? null),
   };
   all[lessonId] = record;
 
@@ -133,6 +137,50 @@ export async function flushPendingLessonEvents(meta?: {
   return syncedCount;
 }
 
+/**
+ * Pulls server-side roadmap progress for the current (authenticated) user and
+ * merges it into localStorage so progress carries across devices/browsers.
+ * /roadmap is login-gated, so any caller here is assumed authenticated;
+ * the endpoint itself still checks the session and no-ops for guests.
+ */
+export async function syncRoadmapProgressFromServer(): Promise<
+  Record<string, LessonProgressRecord>
+> {
+  const local = loadRoadmapProgress();
+  if (typeof window === "undefined" || !navigator.onLine) return local;
+
+  try {
+    const res = await fetch("/api/lesson/progress", { method: "GET" });
+    if (!res.ok) return local;
+    const body = (await res.json()) as {
+      ok: boolean;
+      progress?: Record<string, LessonProgressRecord>;
+    };
+    const remote = body.progress ?? {};
+
+    const merged: Record<string, LessonProgressRecord> = { ...local };
+    for (const [lessonId, remoteRecord] of Object.entries(remote)) {
+      const localRecord = merged[lessonId];
+      merged[lessonId] = {
+        lessonId,
+        bestScore: Math.max(
+          localRecord?.bestScore ?? 0,
+          remoteRecord.bestScore,
+        ),
+        stars: Math.max(localRecord?.stars ?? 0, remoteRecord.stars) as
+          0 | 1 | 2 | 3,
+        attempts: Math.max(localRecord?.attempts ?? 0, remoteRecord.attempts),
+        completedAt: localRecord?.completedAt ?? remoteRecord.completedAt,
+      };
+    }
+
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(merged));
+    return merged;
+  } catch {
+    return local;
+  }
+}
+
 export function loadDownloadedLessonIds(): string[] {
   if (typeof window === "undefined") return [];
   try {
@@ -158,7 +206,9 @@ export function toggleDownloadedLesson(lessonId: string): string[] {
   return next;
 }
 
-export function loadAutosavedSession(lessonId: string): AutosavedSession | null {
+export function loadAutosavedSession(
+  lessonId: string,
+): AutosavedSession | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(`${AUTOSAVE_KEY}:${lessonId}`);
