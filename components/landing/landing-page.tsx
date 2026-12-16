@@ -367,10 +367,10 @@ export function LandingPage() {
             </Link>
 
             <Link
-              href="/register"
+              href="/tests"
               className="hidden sm:inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#6A5CFF] px-5 text-sm font-bold text-white shadow-xs hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
             >
-              Bepul boshlash
+              Darajani aniqlash
               <LummeoIcon name="arrowRight" className="size-4" />
             </Link>
 
@@ -417,10 +417,10 @@ export function LandingPage() {
                   Kirish
                 </Link>
                 <Link
-                  href="/register"
+                  href="/tests"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#6A5CFF] text-sm font-bold text-white dark:bg-[#8577FF] dark:text-[#0C0B1E]"
                 >
-                  Bepul boshlash
+                  Darajani aniqlash
                 </Link>
               </div>
             </nav>
@@ -435,7 +435,7 @@ export function LandingPage() {
             {/* Left Copy */}
             <div className="min-w-0 space-y-6 lg:col-span-6">
               <Link
-                href="/register?next=/roadmap"
+                href="/tests"
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E8E6DF] bg-white px-3 py-1.5 text-xs font-bold text-[#141229] shadow-xs hover:border-[#6A5CFF]/40 transition-colors dark:border-white/15 dark:bg-[#16142E] dark:text-[#F6F5FF]"
               >
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EFECFF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#6A5CFF] dark:bg-[#8577FF]/20 dark:text-[#B9AEFF]">
@@ -443,7 +443,7 @@ export function LandingPage() {
                   Yangi
                 </span>
                 <span className="truncate">
-                  A0–C1 Yo‘l xaritasi va AI Repetitor ulandi
+                  Ro‘yxatdan o‘tmasdan darajangizni bepul sinab ko‘ring
                 </span>
                 <LummeoIcon
                   name="arrowRight"
@@ -452,71 +452,58 @@ export function LandingPage() {
               </Link>
 
               <h1 className="font-display text-[34px] font-extrabold leading-[1.1] tracking-tight text-[#141229] sm:text-5xl lg:text-[54px] dark:text-[#F6F5FF]">
-                Nemis tili A0 dan C1 gacha.{" "}
+                Ausbildung yoki viza uchun{" "}
                 <span className="relative inline-block">
-                  <span className="relative z-10">Oson va tizimli</span>
+                  <span className="relative z-10">nemis tili darajangizni</span>
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 bottom-1 h-3 sm:h-3.5 rounded-sm bg-[#FFB648]/60 dark:bg-[#FFB648]/35"
                   />
                 </span>{" "}
                 <span className="text-[#6A5CFF] dark:text-[#9C90FF]">
-                  gapiring.
+                  hoziroq bepul bilib oling.
                 </span>
               </h1>
 
               <p className="max-w-xl text-base leading-7 text-[#504B78] sm:text-lg dark:text-[#BCB7DE]">
-                O‘zbekcha izohlar,{" "}
-                <ArticleChip article="der" size="sm" />{" "}
+                Ro‘yxatdan o‘tmasdan turib 5 daqiqalik daraja testini topshiring
+                — A1–B2 oralig‘ida qayerda turganingizni va qaysi mavzularni
+                qaytarish kerakligini darhol ko‘rasiz. Keyin A0–C1 yo‘l
+                xaritasi, <ArticleChip article="der" size="sm" />{" "}
                 <ArticleChip article="die" size="sm" />{" "}
-                <ArticleChip article="das" size="sm" /> rangli artikllar,
-                kuniga 5 daqiqalik qisqa darslar, jonli AI Repetitor va 4
-                ko‘nikmali mock testlar — hammasi bitta ilovada.
+                <ArticleChip article="das" size="sm" /> rangli artikllar va
+                jonli AI Repetitor bilan davom etasiz — hammasi bepul.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/register"
+                  href="/tests"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#6A5CFF] px-7 text-sm font-extrabold text-white shadow-sm hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
                 >
-                  Bepul boshlash
+                  Darajangizni bepul aniqlang
                   <LummeoIcon name="arrowRight" className="size-4" />
                 </Link>
-                <a
-                  href="#darajalar"
+                <Link
+                  href="/register"
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#D8D5CB] bg-white px-6 text-sm font-extrabold text-[#141229] hover:bg-[#F4F3EE] transition-colors dark:border-white/15 dark:bg-[#16142E] dark:text-[#F6F5FF] dark:hover:bg-[#1E1B40]"
                 >
-                  <LummeoIcon
-                    name="play"
-                    className="size-4 text-[#6A5CFF] dark:text-[#9C90FF]"
-                  />
-                  Dasturni ko‘rish
-                </a>
+                  Ro‘yxatdan o‘tib boshlash
+                </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-semibold text-[#504B78] dark:text-[#BCB7DE]">
-                <div className="flex -space-x-2">
-                  {[
-                    { code: "MT", cls: "bg-[#FFB648] text-[#2B1B02]" },
-                    { code: "AZ", cls: "bg-[#EFECFF] text-[#6A5CFF]" },
-                    { code: "DL", cls: "bg-[#6A5CFF] text-white" },
-                    { code: "ST", cls: "bg-[#FFF4E2] text-[#9B6212]" },
-                    { code: "NR", cls: "bg-[#E4F7EE] text-[#177F55]" },
-                  ].map((av) => (
-                    <span
-                      key={av.code}
-                      className={`inline-flex size-7 items-center justify-center rounded-full border-2 border-[#FAF9F6] text-[10px] font-extrabold dark:border-[#0C0B1E] ${av.cls}`}
-                    >
-                      {av.code}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold text-[#504B78] dark:text-[#BCB7DE]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFECFF] px-2.5 py-1 dark:bg-[#8577FF]/20">
+                  <LummeoIcon
+                    name="check"
+                    className="size-3.5 text-[#1FAE74] dark:text-[#35D399]"
+                  />
+                  Ro‘yxatdan o‘tish shart emas
+                </span>
                 <span>
                   <strong className="font-extrabold text-[#141229] dark:text-white">
                     825+ so‘z · 125+ dars
                   </strong>{" "}
-                  Toshkentdan Nukusgacha{" "}
-                  <span className="text-[#F59E0B]">★★★★★</span> 4.9
+                  · A0–C1 · 100% bepul
                 </span>
               </div>
             </div>
@@ -573,7 +560,10 @@ export function LandingPage() {
                     </p>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF4E2] px-2.5 sm:px-3 py-1 text-xs font-extrabold text-[#9B6212] dark:bg-[#3F2D16] dark:text-[#FFD98A]">
-                    <LummeoIcon name="flame" className="size-3.5 text-[#F59E0B]" />
+                    <LummeoIcon
+                      name="flame"
+                      className="size-3.5 text-[#F59E0B]"
+                    />
                     12 kun
                   </span>
                 </div>
@@ -582,9 +572,14 @@ export function LandingPage() {
                 <div className="mt-5 grid grid-cols-6 gap-1 sm:gap-2">
                   {(["A0", "A1", "A2", "B1", "B2", "C1"] as const).map(
                     (lv, idx) => {
-                      const activeIdx = ["A0", "A1", "A2", "B1", "B2", "C1"].indexOf(
-                        selectedLevel,
-                      );
+                      const activeIdx = [
+                        "A0",
+                        "A1",
+                        "A2",
+                        "B1",
+                        "B2",
+                        "C1",
+                      ].indexOf(selectedLevel);
                       const completed = idx < activeIdx;
                       const active = lv === selectedLevel;
                       return (
@@ -783,7 +778,11 @@ export function LandingPage() {
               </ul>
               <div className="pt-2">
                 <Link
-                  href={`/register?next=${encodeURIComponent(activeShowcase.nextHref)}`}
+                  href={
+                    activeShowcase.nextHref === "/tests"
+                      ? activeShowcase.nextHref
+                      : `/register?next=${encodeURIComponent(activeShowcase.nextHref)}`
+                  }
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#6A5CFF] px-6 text-sm font-bold text-white hover:bg-[#5848EE] transition-colors dark:bg-[#8577FF] dark:text-[#0C0B1E] dark:hover:bg-[#9C90FF]"
                 >
                   {activeShowcase.ctaLabelUz}
@@ -1254,25 +1253,25 @@ export function LandingPage() {
               Lummeo · A0–C1
             </span>
             <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">
-              Birinchi nemischa gappingizni bugunoq tuzing.
+              Darajangizni bugunoq, bepul va ro‘yxatdan o‘tmasdan bilib oling.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#BCB7DE] sm:text-base">
-              Hoziroq ro‘yxatdan o‘ting — bir daqiqada shaxsiy kabinetingiz
-              ochiladi va Lumi bilan darsni boshlaysiz.
+              5 daqiqalik test natijangizni darhol ko‘rsatadi. Keyin xohlasangiz
+              shaxsiy kabinet ochib, Lumi bilan darsni davom ettirasiz.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/register"
+                href="/tests"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FFB648] px-7 text-sm font-extrabold text-[#2B1B02] shadow-sm hover:brightness-105 transition-all"
               >
-                Bepul boshlash
+                Darajangizni bepul aniqlang
                 <LummeoIcon name="arrowRight" className="size-4" />
               </Link>
               <Link
-                href="/login"
+                href="/register"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 text-sm font-bold text-white hover:bg-white/20 transition-colors"
               >
-                Kirish
+                Ro‘yxatdan o‘tish
               </Link>
             </div>
           </div>
@@ -1319,7 +1318,7 @@ export function LandingPage() {
                 Aqlli lug‘at va Qidirish
               </Link>
               <Link
-                href="/register?next=/tests"
+                href="/tests"
                 className="hover:text-[#141328] dark:hover:text-white"
               >
                 Sinov testlari (A1–B2)
