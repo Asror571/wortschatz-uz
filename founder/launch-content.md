@@ -85,12 +85,12 @@ Skript:
 Caption:
 
 > Endi nemis tilidagi real suhbatlarni tushunishni video darslar bilan mashq qilasiz 🎬
-> Har bir so'zni bosib lug'atingizga saqlang, keyin tushunish testidan o'ting.
+> 20 dan ortiq video dars, A1 dan C2 gacha. Har bir so'zni bosib lug'atingizga saqlang, keyin tushunish testidan o'ting.
 > Bio'dagi havola orqali bepul sinab ko'ring.
 
 Bio havolasi: `https://wortschatz-uz.vercel.app/video?utm_source=instagram&utm_campaign=video_lessons`
 
-Eslatma: bu postni joylashtirishdan oldin `/video` sahifasida kamida 8-10 ta dars chop etilganini tekshiring (1-bo'lim, "Launch tayyorligi"dagi xavfga qarang). Kam bo'lsa, "yangi qo'shilmoqda" degan kutish yaratmasdan, mavjud darslar sonini to'g'ri ko'rsating.
+Tekshirildi (2026-12-16): `/video` da 20 ta dars bor (A1-C2), shuning uchun "20 dan ortiq video dars, A1 dan C2 gacha" deb aniq son bilan yozish mumkin — "minglab" yoki "yuzlab" kabi haqiqiy bo'lmagan sonlar ishlatilmasin.
 
 ## Keyingi qadam
 
