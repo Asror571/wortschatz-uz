@@ -524,7 +524,7 @@ export function RoadmapPath() {
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <h3 className="truncate font-display text-sm sm:text-base font-bold text-[var(--lm-ink)]">
+                              <h3 className="line-clamp-2 break-words font-display text-sm sm:text-base font-bold text-[var(--lm-ink)] sm:truncate sm:line-clamp-none">
                                 {unit.titleUz}
                               </h3>
                               {unitHasCurrent && (
@@ -698,7 +698,7 @@ export function RoadmapPath() {
                                           />
                                         </span>
                                         <div className="min-w-0">
-                                          <p className="truncate text-xs font-extrabold text-[var(--lm-ink)]">
+                                          <p className="line-clamp-2 break-words text-xs font-extrabold text-[var(--lm-ink)] sm:truncate sm:line-clamp-none">
                                             {row.label}
                                           </p>
                                           <p className="truncate text-[11px] font-medium text-[var(--lm-ink-muted)]">

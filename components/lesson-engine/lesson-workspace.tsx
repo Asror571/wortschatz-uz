@@ -39,11 +39,7 @@ import {
 } from "@/components/lummeo";
 
 export type LessonWorkspaceTab =
-  | "grammar"
-  | "intro"
-  | "vocab"
-  | "homework"
-  | "test";
+  "grammar" | "intro" | "vocab" | "homework" | "test";
 
 const NUMBER_PRESETS = [0, 7, 12, 17, 21, 35, 50, 84, 100] as const;
 
@@ -94,8 +90,7 @@ export function LessonWorkspace({
 
   const cardsBundle = useMemo(() => getLessonModuleCards(lesson), [lesson]);
   const unit = useMemo(
-    () =>
-      ROADMAP_UNITS.find((u) => u.id === lesson.unitId) ?? ROADMAP_UNITS[0],
+    () => ROADMAP_UNITS.find((u) => u.id === lesson.unitId) ?? ROADMAP_UNITS[0],
     [lesson.unitId],
   );
 
@@ -114,8 +109,7 @@ export function LessonWorkspace({
   const progress = progressMap[lesson.id];
   const passed = progress ? isLessonPassed(progress.bestScore) : false;
   const prevPassed =
-    !prevLesson ||
-    isLessonPassed(progressMap[prevLesson.id]?.bestScore ?? 0);
+    !prevLesson || isLessonPassed(progressMap[prevLesson.id]?.bestScore ?? 0);
   const isLocked = currentLevelIdx > 0 && !passed && !prevPassed;
 
   const doneForLesson = cardDoneMap[lesson.id] ?? {};
@@ -294,70 +288,76 @@ export function LessonWorkspace({
               </section>
 
               {/* 2. CLEAN COMPACT TABS RIGHT BELOW VIDEO */}
-              <div
-                role="tablist"
-                aria-label="Dars qismlari"
-                className="flex gap-1.5 overflow-x-auto rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 shadow-[var(--lm-shadow-card)] sm:grid sm:grid-cols-5 sm:overflow-visible"
-              >
-                {(
-                  [
-                    {
-                      id: "grammar" as const,
-                      label: "Grammatika",
-                      done: Boolean(doneForLesson.grammar || passed),
-                    },
-                    {
-                      id: "intro" as const,
-                      label: practiceTabLabel,
-                      done: Boolean(doneForLesson.intro || passed),
-                    },
-                    {
-                      id: "vocab" as const,
-                      label: `Lug‘at (${lesson.wordCount})`,
-                      done: Boolean(doneForLesson.vocab || passed),
-                    },
-                    {
-                      id: "homework" as const,
-                      label: "Uy vazifasi",
-                      done: Boolean(homeworkDone || passed),
-                    },
-                    {
-                      id: "test" as const,
-                      label: `Test (${LESSON_PASS_THRESHOLD}%+)`,
-                      done: passed,
-                    },
-                  ] as const
-                ).map((t) => {
-                  const active = activeTab === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveTab(t.id)}
-                      className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors ${
-                        active
-                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-sm"
-                          : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-bg)] hover:text-[var(--lm-ink)]"
-                      }`}
-                    >
-                      <span>{t.label}</span>
-                      {t.done && (
-                        <span
-                          aria-hidden="true"
-                          className={`text-[11px] ${
-                            active
-                              ? "text-[#FFE29A]"
-                              : "text-[var(--lm-success)]"
-                          }`}
-                        >
-                          ✓
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 rounded-r-2xl bg-gradient-to-l from-[var(--lm-surface)] to-transparent sm:hidden"
+                />
+                <div
+                  role="tablist"
+                  aria-label="Dars qismlari"
+                  className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 shadow-[var(--lm-shadow-card)] sm:grid sm:grid-cols-5 sm:overflow-visible"
+                >
+                  {(
+                    [
+                      {
+                        id: "grammar" as const,
+                        label: "Grammatika",
+                        done: Boolean(doneForLesson.grammar || passed),
+                      },
+                      {
+                        id: "intro" as const,
+                        label: practiceTabLabel,
+                        done: Boolean(doneForLesson.intro || passed),
+                      },
+                      {
+                        id: "vocab" as const,
+                        label: `Lug‘at (${lesson.wordCount})`,
+                        done: Boolean(doneForLesson.vocab || passed),
+                      },
+                      {
+                        id: "homework" as const,
+                        label: "Uy vazifasi",
+                        done: Boolean(homeworkDone || passed),
+                      },
+                      {
+                        id: "test" as const,
+                        label: `Test (${LESSON_PASS_THRESHOLD}%+)`,
+                        done: passed,
+                      },
+                    ] as const
+                  ).map((t) => {
+                    const active = activeTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveTab(t.id)}
+                        className={`inline-flex min-h-10 shrink-0 snap-start items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                          active
+                            ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-sm"
+                            : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-bg)] hover:text-[var(--lm-ink)]"
+                        }`}
+                      >
+                        <span>{t.label}</span>
+                        {t.done && (
+                          <span
+                            aria-hidden="true"
+                            className={`text-[11px] ${
+                              active
+                                ? "text-[#FFE29A]"
+                                : "text-[var(--lm-success)]"
+                            }`}
+                          >
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* TAB 1 (DEFAULT): SIMPLE & IDEAL GRAMMAR BELOW VIDEO */}
@@ -433,7 +433,10 @@ export function LessonWorkspace({
                         <button
                           type="button"
                           onClick={() =>
-                            playGermanAudio(cardsBundle.grammar.exampleDe, "slow")
+                            playGermanAudio(
+                              cardsBundle.grammar.exampleDe,
+                              "slow",
+                            )
                           }
                           className="min-h-8 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink)] cursor-pointer"
                         >
@@ -498,7 +501,9 @@ export function LessonWorkspace({
                         onClick={() => setShowSolution((s) => !s)}
                         className="text-xs font-extrabold text-[var(--lm-primary)] underline cursor-pointer"
                       >
-                        {showSolution ? "Yechimni yopish" : "📖 Yechimni ko‘rish"}
+                        {showSolution
+                          ? "Yechimni yopish"
+                          : "📖 Yechimni ko‘rish"}
                       </button>
                     </div>
                     <p className="text-sm font-bold text-[var(--lm-ink)]">
@@ -627,7 +632,8 @@ export function LessonWorkspace({
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                            Fonetik birikmalar ({cardsBundle.phoneticCombos.length})
+                            Fonetik birikmalar (
+                            {cardsBundle.phoneticCombos.length})
                           </span>
                           <button
                             type="button"
@@ -693,7 +699,9 @@ export function LessonWorkspace({
                           </button>
                           <LummeoButton
                             size="sm"
-                            onClick={() => playGermanAudio(germanNumWord, "slow")}
+                            onClick={() =>
+                              playGermanAudio(germanNumWord, "slow")
+                            }
                           >
                             🔊
                           </LummeoButton>
@@ -748,27 +756,31 @@ export function LessonWorkspace({
                           Muloqot namunalari (bosib eshiting)
                         </p>
                         <div className="space-y-2">
-                          {cardsBundle.videoTrack.lines.slice(0, 5).map((line) => (
-                            <button
-                              key={line.de}
-                              type="button"
-                              onClick={() => playGermanAudio(line.de, "normal")}
-                              className="flex w-full items-start justify-between gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-3 text-left hover:border-[var(--lm-primary)] cursor-pointer"
-                            >
-                              <div className="min-w-0">
-                                <p className="text-sm font-bold text-[var(--lm-ink)]">
-                                  {line.de}
-                                </p>
-                                <p className="mt-0.5 text-xs text-[var(--lm-ink-secondary)]">
-                                  {line.uz}
-                                </p>
-                              </div>
-                              <LummeoIcon
-                                name="volume"
-                                className="size-4 shrink-0 text-[var(--lm-primary)]"
-                              />
-                            </button>
-                          ))}
+                          {cardsBundle.videoTrack.lines
+                            .slice(0, 5)
+                            .map((line) => (
+                              <button
+                                key={line.de}
+                                type="button"
+                                onClick={() =>
+                                  playGermanAudio(line.de, "normal")
+                                }
+                                className="flex w-full items-start justify-between gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-3 text-left hover:border-[var(--lm-primary)] cursor-pointer"
+                              >
+                                <div className="min-w-0">
+                                  <p className="text-sm font-bold text-[var(--lm-ink)]">
+                                    {line.de}
+                                  </p>
+                                  <p className="mt-0.5 text-xs text-[var(--lm-ink-secondary)]">
+                                    {line.uz}
+                                  </p>
+                                </div>
+                                <LummeoIcon
+                                  name="volume"
+                                  className="size-4 shrink-0 text-[var(--lm-primary)]"
+                                />
+                              </button>
+                            ))}
                         </div>
                       </div>
                     )}
@@ -1110,13 +1122,7 @@ export function LessonWorkspace({
                           </p>
                         </div>
                         <span className="shrink-0">
-                          {ulPassed
-                            ? "✓"
-                            : ulLocked
-                              ? "🔒"
-                              : isCur
-                                ? "●"
-                                : "→"}
+                          {ulPassed ? "✓" : ulLocked ? "🔒" : isCur ? "●" : "→"}
                         </span>
                       </Link>
                     );
