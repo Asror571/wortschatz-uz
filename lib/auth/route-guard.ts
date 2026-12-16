@@ -12,6 +12,7 @@ const PUBLIC_EXACT_ROUTES = new Set<string>([
   "/terms",
   "/tg",
   "/design-system",
+  "/tests",
   "/icon.svg",
   "/lummeo-icon.svg",
   "/sw.js",
@@ -26,7 +27,7 @@ const PUBLIC_PREFIX_ROUTES = [
   "/api/",
   "/admin",
   "/dev/",
-  "/tests/verify/",
+  "/tests/",
   "/_next/",
 ];
 

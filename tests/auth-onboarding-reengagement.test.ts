@@ -28,6 +28,20 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
     expect(isPublicLearnerRoute("/roadmap")).toBe(false);
     expect(isPublicLearnerRoute("/onboarding")).toBe(false);
 
+    // Level test hub stays open to guests, so Telegram/Instagram traffic can
+    // try it before signing up.
+    expect(isPublicLearnerRoute("/tests")).toBe(true);
+    expect(isPublicLearnerRoute("/tests/cefr")).toBe(true);
+    expect(isPublicLearnerRoute("/tests/placement")).toBe(true);
+    expect(isPublicLearnerRoute("/tests/verify/LM-TEST-2026")).toBe(true);
+    expect(
+      resolveGuardedRedirect({
+        pathname: "/tests",
+        isAuthenticated: false,
+        onboardingCompleted: false,
+      }),
+    ).toBeNull();
+
     // Unauthenticated guest on "/" stays on landing page, on "/roadmap" goes to "/login?next=%2Froadmap"
     expect(
       resolveGuardedRedirect({
@@ -122,9 +136,10 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
     expect(canSendWithinFrequencyCap([], now)).toEqual({ allowed: true });
 
     // Already sent today (Tashkent day) -> blocked by daily_cap
-    expect(
-      canSendWithinFrequencyCap(["2026-12-08T04:00:00Z"], now),
-    ).toEqual({ allowed: false, reason: "daily_cap" });
+    expect(canSendWithinFrequencyCap(["2026-12-08T04:00:00Z"], now)).toEqual({
+      allowed: false,
+      reason: "daily_cap",
+    });
 
     // 3 messages within past 7 days on different days -> blocked by weekly_cap
     expect(
@@ -173,8 +188,12 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
       `);
       await db.exec(readSql("migrations/202611160001_initial.sql"));
       await db.exec(readSql("migrations/202612020001_auth_rbac_tma.sql"));
-      await db.exec(readSql("migrations/202612050001_phase1_foundation_schema.sql"));
-      await db.exec(readSql("migrations/202612080001_auth_onboarding_reengagement.sql"));
+      await db.exec(
+        readSql("migrations/202612050001_phase1_foundation_schema.sql"),
+      );
+      await db.exec(
+        readSql("migrations/202612080001_auth_onboarding_reengagement.sql"),
+      );
 
       const userId = "11111111-1111-4111-8111-111111111111";
       await db.query(
