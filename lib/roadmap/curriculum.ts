@@ -18,10 +18,13 @@ import {
   A2_WORK_LISTENING,
   A2_WORK_READING,
   B1_ENVIRONMENT_WORDS,
+  B1_HEALTH_WORDS,
   B1_MEDIA_DIGITAL_WORDS,
   B1_OPINION_EXAM_WORDS,
   B1_OPINION_READING,
   B1_TRAVEL_WORDS,
+  B1_WORK_CAREER_WORDS,
+  B1_WORK_INTERVIEW_READING,
   B2_ACADEMIC_PRO_WORDS,
   B2_SOCIETY_POLITICS_WORDS,
   B2_ECONOMY_WORDS,
@@ -458,7 +461,8 @@ function mapA0SectionWords(
   topic: string,
   limit = 8,
 ): LessonWordItem[] {
-  const sections = (a0CurriculumRaw as { sections: RawA0Section[] }).sections ?? [];
+  const sections =
+    (a0CurriculumRaw as { sections: RawA0Section[] }).sections ?? [];
   const sec = sections.find((s) => s.id === sectionId);
   if (!sec) return [];
   const rawWords = sec.lessons.flatMap((l) => l.words).slice(0, limit);
@@ -488,7 +492,11 @@ const A0_NUMBERS_WORDS = [
   ...mapA0SectionWords("a0-s05-sonlar-100", "kundalik", 4),
 ];
 const A0_KURSRAUM_WORDS = mapA0SectionWords("a0-s09-kundalik", "uy", 8);
-const A0_ARTICLE_FOUNDATION_WORDS = mapA0SectionWords("a0-s06-artikllar", "kundalik", 8);
+const A0_ARTICLE_FOUNDATION_WORDS = mapA0SectionWords(
+  "a0-s06-artikllar",
+  "kundalik",
+  8,
+);
 const A0_COLORS_VERBS_WORDS = [
   ...mapA0SectionWords("a0-s08-ranglar", "kiyim", 4),
   ...mapA0SectionWords("a0-s13-fellar", "kundalik", 2),
@@ -502,7 +510,8 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
     order: 1,
     titleUz: "1-bo‘lim: Alifbo, tovushlar va salomlashish",
     titleDe: "A0.1–A0.2 · Alphabet & Begrüßung",
-    descriptionUz: "Nemis alifbosi (30 harf), IPA tovushlar, salomlashish va ilk tanishuv.",
+    descriptionUz:
+      "Nemis alifbosi (30 harf), IPA tovushlar, salomlashish va ilk tanishuv.",
     lessons: [
       {
         id: "a0-u1-l1",
@@ -554,7 +563,8 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
     order: 2,
     titleUz: "2-bo‘lim: Sonlar (0–100) va Im Kursraum",
     titleDe: "A0.3–A0.4 · Zahlen & Im Kursraum",
-    descriptionUz: "0 dan 100 gacha sonlar, telefon raqami va sinfxonada ko‘p ishlatiladigan iboralar.",
+    descriptionUz:
+      "0 dan 100 gacha sonlar, telefon raqami va sinfxonada ko‘p ishlatiladigan iboralar.",
     lessons: [
       {
         id: "a0-u2-l1",
@@ -606,7 +616,8 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
     order: 3,
     titleUz: "3-bo‘lim: Artikl (der/die/das), ranglar va ilk suhbat",
     titleDe: "A0.5–A0.8 · Artikel, Farben & Erstes Gespräch",
-    descriptionUz: "Otlar jinsini rang bilan yodlash, sein/haben fe’llari va W-savollar.",
+    descriptionUz:
+      "Otlar jinsini rang bilan yodlash, sein/haben fe’llari va W-savollar.",
     lessons: [
       {
         id: "a0-u3-l1",
@@ -1113,6 +1124,64 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_ENVIRONMENT_WORDS.slice(0, 5),
         ],
         activities: makeStandardActivities("b1-u2-cp"),
+      },
+    ],
+  },
+  {
+    id: "b1-u3",
+    level: "B1",
+    order: 3,
+    titleUz: "B1: Ish va sog‘liq",
+    titleDe: "Beruf & Gesundheit",
+    descriptionUz:
+      "Ariza topshirish, ish suhbati, mehnat shartnomasi va shifokorga borish uchun kerakli so‘zlar.",
+    lessons: [
+      {
+        id: "b1-u3-l1",
+        number: 1,
+        unitId: "b1-u3",
+        level: "B1",
+        titleUz: "Dars 1: Ishga ariza va suhbat",
+        titleDe: "Lektion 1: Bewerbung & Vorstellungsgespräch",
+        kind: "lesson",
+        wordCount: B1_WORK_CAREER_WORDS.length,
+        estimatedMinutes: 9,
+        words: B1_WORK_CAREER_WORDS,
+        activities: makeStandardActivities(
+          "b1-u3-l1",
+          true,
+          B1_WORK_INTERVIEW_READING,
+          A2_WORK_LISTENING,
+        ),
+      },
+      {
+        id: "b1-u3-l2",
+        number: 2,
+        unitId: "b1-u3",
+        level: "B1",
+        titleUz: "Dars 2: Shifokorda va dorixonada",
+        titleDe: "Lektion 2: Beim Arzt & in der Apotheke",
+        kind: "lesson",
+        wordCount: B1_HEALTH_WORDS.length,
+        estimatedMinutes: 8,
+        words: B1_HEALTH_WORDS,
+        activities: makeStandardActivities("b1-u3-l2"),
+      },
+      {
+        id: "b1-u3-cp",
+        number: 3,
+        unitId: "b1-u3",
+        level: "B1",
+        titleUz: "B1 Nazorat testi 3",
+        titleDe: "B1 Checkpoint 3",
+        kind: "checkpoint",
+        wordCount: 10,
+        estimatedMinutes: 9,
+        words: [
+          ...B1_WORK_CAREER_WORDS.slice(0, 5),
+          ...B1_HEALTH_WORDS.slice(0, 5),
+        ],
+        activities: makeStandardActivities("b1-u3-cp"),
       },
     ],
   },
