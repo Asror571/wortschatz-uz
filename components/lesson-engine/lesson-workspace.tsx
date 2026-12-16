@@ -18,9 +18,7 @@ import {
   type LessonCardKey,
 } from "@/lib/roadmap/lesson-module-cards";
 import {
-  loadDownloadedLessonIds,
   loadRoadmapProgress,
-  toggleDownloadedLesson,
   type LessonProgressRecord,
 } from "@/lib/roadmap/progress-store";
 import { LESSON_PASS_THRESHOLD, isLessonPassed } from "@/packages/gamification";
@@ -34,11 +32,9 @@ import {
   ArticleChip,
   Badge,
   LockedItem,
-  LumiMascot,
   LummeoButton,
   LummeoCard,
   LummeoIcon,
-  ProgressBar,
   Textarea,
 } from "@/components/lummeo";
 
@@ -65,46 +61,29 @@ export function LessonWorkspace({
     Record<string, LessonProgressRecord>
   >({});
   const [cardDoneMap, setCardDoneMap] = useState<LessonCardCompletionMap>({});
-  const [downloadedIds, setDownloadedIds] = useState<string[]>([]);
   const [savedLemmas, setSavedLemmas] = useState<Set<string>>(new Set());
 
-  // Video selector & A0 interactive states
-  const [videoIdx, setVideoIdx] = useState(0);
+  // Interactive practice states
   const [selectedAlphaIdx, setSelectedAlphaIdx] = useState(0);
   const [showAllCombos, setShowAllCombos] = useState(false);
   const [activeNumber, setActiveNumber] = useState(21);
-
-  // Vocab tab states
   const [vocabMode, setVocabMode] = useState<"cards" | "list">("cards");
   const [flashIdx, setFlashIdx] = useState(0);
   const [flashRevealed, setFlashRevealed] = useState(false);
-
-  // Grammar drill & solution state
   const [drillAnswer, setDrillAnswer] = useState<number | null>(null);
   const [showSolution, setShowSolution] = useState(false);
-
-  // Homework state
   const [homeworkDraft, setHomeworkDraft] = useState("");
   const [showHomeworkSample, setShowHomeworkSample] = useState(false);
   const [homeworkDone, setHomeworkDone] = useState(false);
-
-  // Final Test launcher options
-  const [directions, setDirections] = useState<Array<"lesen" | "hoeren">>([
-    "lesen",
-    "hoeren",
-  ]);
-  const [includeEssay, setIncludeEssay] = useState(false);
 
   useEffect(() => {
     queueMicrotask(() => {
       setActiveTab(initialTab);
       setProgressMap(loadRoadmapProgress());
       setCardDoneMap(loadLessonCardCompletionMap());
-      setDownloadedIds(loadDownloadedLessonIds());
       setSavedLemmas(
         new Set(loadSavedSearchWords().map((w) => w.lemma.toLowerCase())),
       );
-      setVideoIdx(0);
       setDrillAnswer(null);
       setShowSolution(false);
       setFlashIdx(0);
@@ -125,7 +104,8 @@ export function LessonWorkspace({
     [lesson.level],
   );
   const currentLevelIdx = levelLessons.findIndex((l) => l.id === lesson.id);
-  const prevLesson = currentLevelIdx > 0 ? levelLessons[currentLevelIdx - 1] : null;
+  const prevLesson =
+    currentLevelIdx > 0 ? levelLessons[currentLevelIdx - 1] : null;
   const nextLesson =
     currentLevelIdx >= 0 && currentLevelIdx + 1 < levelLessons.length
       ? levelLessons[currentLevelIdx + 1]
@@ -139,10 +119,7 @@ export function LessonWorkspace({
   const isLocked = currentLevelIdx > 0 && !passed && !prevPassed;
 
   const doneForLesson = cardDoneMap[lesson.id] ?? {};
-  const isDownloaded = downloadedIds.includes(lesson.id);
-
-  const videos = cardsBundle.videoTrack.videos ?? [];
-  const activeVideo = videos[videoIdx] ?? videos[0];
+  const activeVideo = cardsBundle.video;
 
   const activeLetter =
     cardsBundle.alphabetLetters[selectedAlphaIdx] ??
@@ -152,12 +129,6 @@ export function LessonWorkspace({
     : cardsBundle.phoneticCombos.slice(0, 8);
   const currentFlashWord = lesson.words[flashIdx] ?? lesson.words[0];
   const germanNumWord = numberToGermanDe(activeNumber);
-
-  const hasEssayActivity = lesson.activities.some((a) => a.type === "essay");
-  const hasReadingActivity = lesson.activities.some((a) => a.type === "reading");
-  const hasListeningActivity = lesson.activities.some(
-    (a) => a.type === "listening",
-  );
 
   function markStepDone(step: LessonCardKey, nextTab?: LessonWorkspaceTab) {
     setCardDoneMap(markLessonCardDone(lesson.id, step));
@@ -177,89 +148,56 @@ export function LessonWorkspace({
     setSavedLemmas(new Set(res.items.map((item) => item.lemma.toLowerCase())));
   }
 
-  function toggleDirection(dir: "lesen" | "hoeren") {
-    setDirections((prev) =>
-      prev.includes(dir)
-        ? prev.length === 1
-          ? prev
-          : prev.filter((d) => d !== dir)
-        : [...prev, dir],
-    );
-  }
-
   function startFinalTest() {
     markLessonCardDone(lesson.id, "intro");
     markLessonCardDone(lesson.id, "grammar");
     markLessonCardDone(lesson.id, "vocab");
-    const params = new URLSearchParams();
-    params.set("play", "1");
-    params.set("dirs", directions.join(","));
-    if (includeEssay) params.set("essay", "1");
-    router.push(`/lesson/${lesson.id}?${params.toString()}`);
+    router.push(`/lesson/${lesson.id}?play=1&dirs=lesen,hoeren`);
   }
 
-  const cardsCompletedCount = passed
-    ? 4
-    : (["intro", "grammar", "vocab", "test"] as const).filter((k) =>
-        Boolean(doneForLesson[k]),
-      ).length;
+  const practiceTabLabel =
+    cardsBundle.introMode === "alphabet"
+      ? "Alifbo (30 harf)"
+      : cardsBundle.introMode === "numbers"
+        ? "Sonlar (0–100)"
+        : "Dialog & Matn";
 
   return (
     <Shell>
-      <div className="mx-auto max-w-[1280px] space-y-5 pb-20">
-        {/* TOP USTOZATION LESSON BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 py-3 shadow-[var(--lm-shadow-card)]">
-          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+      <div className="mx-auto max-w-[1240px] space-y-4 pb-20">
+        {/* Clean Minimal Ustozation Lesson Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href={`/roadmap?level=${lesson.level}`}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] px-3.5 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] transition-colors"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3.5 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] transition-colors"
             >
               <LummeoIcon name="arrowLeft" className="size-3.5" />
-              <span>Dasturga qaytish</span>
+              <span>Dastur</span>
             </Link>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-bold uppercase tracking-wider text-[var(--lm-primary)]">
-                {lesson.level} · {unit.titleUz}
-              </p>
-              <h1 className="truncate font-display text-base sm:text-lg font-extrabold text-[var(--lm-ink)]">
-                {lesson.titleUz}
-              </h1>
-            </div>
+            <span className="hidden text-xs text-[var(--lm-ink-muted)] sm:inline">
+              /
+            </span>
+            <p className="hidden truncate text-xs font-bold text-[var(--lm-ink-secondary)] sm:block">
+              {lesson.level} · {unit.titleUz}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={passed ? "success" : "indigo"}>
-              {cardsCompletedCount}/4 bosqich
-            </Badge>
-            <button
-              type="button"
-              onClick={() => setDownloadedIds(toggleDownloadedLesson(lesson.id))}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-3 text-xs font-bold text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)] cursor-pointer"
-            >
-              <LummeoIcon
-                name={isDownloaded ? "check" : "download"}
-                className="size-3.5"
-              />
-              <span className="hidden sm:inline">
-                {isDownloaded ? "Oflayn yuklangan" : "Oflayn"}
-              </span>
-            </button>
+          <div className="flex items-center gap-1.5">
             {prevLesson && (
               <Link
                 href={`/lesson/${prevLesson.id}`}
-                aria-label="Oldingi dars"
-                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-3 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
+                className="inline-flex min-h-9 items-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
               >
-                ←
+                ← Oldingi
               </Link>
             )}
             {nextLesson && !isLocked && (
               <Link
                 href={`/lesson/${nextLesson.id}`}
-                aria-label="Keyingi dars"
-                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-3 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
+                className="inline-flex min-h-9 items-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
               >
-                →
+                Keyingi →
               </Link>
             )}
           </div>
@@ -286,111 +224,59 @@ export function LessonWorkspace({
                 href={`/roadmap?level=${lesson.level}`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] px-5 text-sm font-bold text-[var(--lm-ink)]"
               >
-                Yo‘l xaritasiga qaytish
+                Dasturga qaytish
               </Link>
             </div>
           </LummeoCard>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
-            {/* LEFT COLUMN: TOP VIDEO + SIMPLE IDEAL GRAMMAR BELOW IT */}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start">
+            {/* LEFT: SINGLE FOCUSED VIDEO + SIMPLE GRAMMAR BELOW IT */}
             <div className="min-w-0 space-y-5">
-              {/* 1. VIDEO STAGE CARD */}
+              {/* 1. CLEAN 16:9 TOPIC VIDEO PLAYER */}
               <section className="overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--lm-border)] px-4 py-3 sm:px-5">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--lm-primary)]">
-                      <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
-                      VIDEO DARS
-                    </span>
-                    <p className="truncate text-xs sm:text-sm font-bold text-[var(--lm-ink)]">
-                      {activeVideo?.title_de ?? lesson.titleDe}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-[var(--lm-border)] bg-[var(--lm-bg)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--lm-ink-secondary)]">
-                      {cardsBundle.videoTrack.duration_label}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => markStepDone("intro")}
-                      className={`min-h-8 rounded-full px-3 text-xs font-bold cursor-pointer transition-colors ${
-                        doneForLesson.intro || passed
-                          ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
-                          : "border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
-                      }`}
-                    >
-                      {doneForLesson.intro || passed
-                        ? "✓ Video ko‘rildi"
-                        : "Ko‘rdim ✓"}
-                    </button>
-                  </div>
+                <div className="aspect-video w-full bg-black">
+                  <iframe
+                    key={activeVideo.youtubeId}
+                    src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?rel=0`}
+                    title={activeVideo.titleDe}
+                    className="h-full w-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
                 </div>
 
-                {activeVideo ? (
-                  <div className="bg-black">
-                    <div className="aspect-video w-full">
-                      <iframe
-                        key={activeVideo.youtubeId}
-                        src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?rel=0`}
-                        title={activeVideo.title_de}
-                        className="h-full w-full border-0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
-                    </div>
-                  </div>
-                ) : null}
-
-                {/* Video footer bar: video selector + pronunciation audio tip */}
-                <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--lm-bg)]/70 px-4 py-3 text-xs sm:px-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {videos.length > 1 &&
-                      videos.map((v, idx) => (
-                        <button
-                          key={v.youtubeId}
-                          type="button"
-                          onClick={() => setVideoIdx(idx)}
-                          className={`min-h-8 rounded-full px-3 text-xs font-bold cursor-pointer ${
-                            videoIdx === idx
-                              ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)]"
-                              : "border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                          }`}
-                        >
-                          {idx + 1}-video
-                        </button>
-                      ))}
-                    {activeVideo && (
-                      <a
-                        href={activeVideo.course_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-semibold text-[var(--lm-primary)] hover:underline"
-                      >
-                        {activeVideo.source_label_uz}
-                      </a>
-                    )}
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+                  <div className="min-w-0">
+                    <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                      <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
+                      VIDEO DARS · {lesson.level} · {activeVideo.durationLabel}
+                    </p>
+                    <h1 className="mt-0.5 truncate font-display text-base sm:text-xl font-extrabold text-[var(--lm-ink)]">
+                      {lesson.titleUz}
+                    </h1>
                   </div>
 
-                  {cardsBundle.videoTrack.pronunciationTipUz && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        playGermanAudio(cardsBundle.grammar.exampleDe, "normal")
-                      }
-                      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-primary)] cursor-pointer hover:border-[var(--lm-primary)]"
-                    >
-                      <LummeoIcon name="volume" className="size-3.5" />
-                      Misolni tinglash
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => markStepDone("intro")}
+                    className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${
+                      doneForLesson.intro || passed
+                        ? "bg-[var(--lm-success-soft)] text-[var(--lm-success)]"
+                        : "border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] text-[var(--lm-ink)] hover:border-[var(--lm-primary)]"
+                    }`}
+                  >
+                    {doneForLesson.intro || passed
+                      ? "✓ Video ko‘rildi"
+                      : "Ko‘rdim ✓"}
+                  </button>
                 </div>
               </section>
 
-              {/* 2. LESSON CONTENT TABS (Grammar is default right below the video!) */}
+              {/* 2. CLEAN COMPACT TABS RIGHT BELOW VIDEO */}
               <div
                 role="tablist"
-                aria-label="Dars bo‘limlari"
-                className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 shadow-[var(--lm-shadow-card)]"
+                aria-label="Dars qismlari"
+                className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5"
               >
                 {(
                   [
@@ -401,12 +287,7 @@ export function LessonWorkspace({
                     },
                     {
                       id: "intro" as const,
-                      label:
-                        cardsBundle.introMode === "alphabet"
-                          ? "Alifbo (30 harf)"
-                          : cardsBundle.introMode === "numbers"
-                            ? "Sonlar (0–100)"
-                            : "Dialog & Subtitr",
+                      label: practiceTabLabel,
                       done: Boolean(doneForLesson.intro || passed),
                     },
                     {
@@ -421,7 +302,7 @@ export function LessonWorkspace({
                     },
                     {
                       id: "test" as const,
-                      label: `Yakuniy Test (${LESSON_PASS_THRESHOLD}%+)`,
+                      label: `Test (${LESSON_PASS_THRESHOLD}%+)`,
                       done: passed,
                     },
                   ] as const
@@ -434,9 +315,9 @@ export function LessonWorkspace({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveTab(t.id)}
-                      className={`inline-flex min-h-10 flex-1 min-w-[115px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
+                      className={`inline-flex min-h-10 flex-1 min-w-[105px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
                         active
-                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)] shadow-xs"
+                          ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)]"
                           : "text-[var(--lm-ink-secondary)] hover:bg-[var(--lm-bg)] hover:text-[var(--lm-ink)]"
                       }`}
                     >
@@ -445,7 +326,9 @@ export function LessonWorkspace({
                         <span
                           aria-hidden="true"
                           className={`text-[11px] ${
-                            active ? "text-[#FFE29A]" : "text-[var(--lm-success)]"
+                            active
+                              ? "text-[#FFE29A]"
+                              : "text-[var(--lm-success)]"
                           }`}
                         >
                           ✓
@@ -456,95 +339,82 @@ export function LessonWorkspace({
                 })}
               </div>
 
-              {/* TAB PANEL 1: IDEAL & SIMPLE GRAMMAR RIGHT BELOW THE VIDEO */}
+              {/* TAB 1 (DEFAULT): SIMPLE & IDEAL GRAMMAR BELOW VIDEO */}
               {activeTab === "grammar" && (
                 <section className="space-y-5 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
-                  {/* Heading + Lumi Badge */}
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--lm-border)] pb-4">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lm-primary-soft)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                        <span className="size-1.5 rounded-full bg-[var(--lm-amber)]" />
-                        Sodda va aniq grammatika
-                      </span>
-                      <h2 className="mt-2 font-display text-xl sm:text-2xl font-extrabold text-[var(--lm-ink)]">
-                        {cardsBundle.grammar.titleUz}
-                      </h2>
-                    </div>
-                    <LumiMascot pose="think" size={52} />
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
+                      Sodda va aniq grammatika
+                    </p>
+                    <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[var(--lm-ink)]">
+                      {cardsBundle.grammar.titleUz}
+                    </h2>
                   </div>
 
-                  {/* Step 1: Plain Uzbek Rule */}
-                  <div className="rounded-2xl border border-[var(--lm-primary)]/20 bg-[var(--lm-primary-soft)]/50 p-4 sm:p-5 space-y-2">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                      1. Asosiy qoida (oddiy tilda)
-                    </p>
+                  {/* Plain Rule + Uzbek Tip */}
+                  <div className="rounded-2xl border border-[var(--lm-primary)]/18 bg-[var(--lm-primary-soft)]/45 p-4 sm:p-5 space-y-2.5">
                     <p className="text-sm sm:text-base font-medium leading-7 text-[var(--lm-ink)]">
                       {cardsBundle.grammar.ruleUz}
                     </p>
-                    <div className="rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--lm-ink-secondary)]">
+                    <p className="rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--lm-ink-secondary)]">
                       <strong className="text-[var(--lm-ink)]">
-                        🇺🇿 O‘zbekcha kalit:{" "}
+                        O‘zbekcha kalit:{" "}
                       </strong>
                       {cardsBundle.grammar.l1TipUz}
-                    </div>
+                    </p>
                   </div>
 
-                  {/* Step 2: Formula / Qolip Cards */}
+                  {/* Pattern / Formula Cards */}
                   {cardsBundle.grammar.formulaRows.length > 0 && (
-                    <div className="space-y-2.5">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                        2. Gap qoliplari va formulalar (bosib eshiting)
-                      </p>
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        {cardsBundle.grammar.formulaRows.map((row) => (
-                          <div
-                            key={row.patternDe}
-                            className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="min-w-0">
-                                <p className="font-display text-sm sm:text-base font-extrabold text-[var(--lm-primary)]">
-                                  {row.patternDe}
-                                </p>
-                                <p className="mt-0.5 text-xs font-bold text-[var(--lm-ink)]">
-                                  {row.uzbekMeaning}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                aria-label={`${row.patternDe} ni tinglash`}
-                                onClick={() =>
-                                  playGermanAudio(row.patternDe, "slow")
-                                }
-                                className="grid size-9 shrink-0 place-items-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer hover:border-[var(--lm-primary)]"
-                              >
-                                <LummeoIcon name="volume" className="size-4" />
-                              </button>
-                            </div>
-                            {row.tipUz && (
-                              <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
-                                {row.tipUz}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {cardsBundle.grammar.formulaRows.map((row) => (
+                        <div
+                          key={row.patternDe}
+                          className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-display text-sm sm:text-base font-extrabold text-[var(--lm-primary)]">
+                                {row.patternDe}
                               </p>
-                            )}
+                              <p className="mt-0.5 text-xs font-bold text-[var(--lm-ink)]">
+                                {row.uzbekMeaning}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              aria-label={`${row.patternDe} ni tinglash`}
+                              onClick={() =>
+                                playGermanAudio(row.patternDe, "slow")
+                              }
+                              className="grid size-8 shrink-0 place-items-center rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-primary)] cursor-pointer hover:border-[var(--lm-primary)]"
+                            >
+                              <LummeoIcon name="volume" className="size-3.5" />
+                            </button>
                           </div>
-                        ))}
-                      </div>
+                          {row.tipUz && (
+                            <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
+                              {row.tipUz}
+                            </p>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   )}
 
-                  {/* Step 3: Highlighted Audio Example + Der/Die/Das Colors */}
-                  <div className="rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4 sm:p-5 space-y-3">
+                  {/* Spoken Example + Audio */}
+                  <div className="rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4 sm:p-5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                        3. Jonli misol (sekin va tabiiy talaffuz)
-                      </p>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+                        Jonli misol
+                      </span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() =>
                             playGermanAudio(cardsBundle.grammar.exampleDe, "slow")
                           }
-                          className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink)] cursor-pointer hover:border-[var(--lm-primary)]"
+                          className="min-h-8 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-3 text-xs font-bold text-[var(--lm-ink)] cursor-pointer"
                         >
                           0.7x Sekin
                         </button>
@@ -556,48 +426,27 @@ export function LessonWorkspace({
                               "normal",
                             )
                           }
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[var(--lm-primary)] px-3.5 text-xs font-bold text-[var(--lm-on-primary)] cursor-pointer"
+                          className="inline-flex min-h-8 items-center gap-1 rounded-full bg-[var(--lm-primary)] px-3.5 text-xs font-bold text-[var(--lm-on-primary)] cursor-pointer"
                         >
                           <LummeoIcon name="volume" className="size-3.5" />
                           Eshitish
                         </button>
                       </div>
                     </div>
-
                     <p className="font-display text-lg font-extrabold text-[var(--lm-ink)]">
                       “{cardsBundle.grammar.exampleDe}”
                     </p>
                     <p className="text-sm text-[var(--lm-ink-secondary)]">
                       — {cardsBundle.grammar.exampleUz}
                     </p>
-
-                    {lesson.words.some((w) => w.article) && (
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-[11px] font-bold text-[var(--lm-ink-muted)]">
-                          Dars artikllari:
-                        </span>
-                        {lesson.words
-                          .filter((w) => w.article)
-                          .slice(0, 4)
-                          .map((w) => (
-                            <span
-                              key={w.id}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lm-border)] bg-[var(--lm-surface)] px-2.5 py-1 text-xs font-bold"
-                            >
-                              <ArticleChip article={w.article!} size="sm" />
-                              <span>{w.lemma}</span>
-                            </span>
-                          ))}
-                      </div>
-                    )}
                   </div>
 
-                  {/* Step 4: Common Mistake Comparison (❌ vs ✅) */}
+                  {/* Mistake vs Correct Comparison */}
                   {cardsBundle.grammar.commonMistake && (
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div className="rounded-2xl border border-[var(--lm-danger)]/35 bg-[var(--lm-danger-soft)]/70 p-4 space-y-1">
                         <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-danger)]">
-                          ❌ Ko‘p uchraydigan xato
+                          ❌ Noto‘g‘ri
                         </p>
                         <p className="text-sm font-bold text-[var(--lm-ink)] line-through decoration-[var(--lm-danger)]">
                           {cardsBundle.grammar.commonMistake.wrongDe}
@@ -605,7 +454,7 @@ export function LessonWorkspace({
                       </div>
                       <div className="rounded-2xl border border-[var(--lm-success)]/35 bg-[var(--lm-success-soft)]/70 p-4 space-y-1">
                         <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--lm-success)]">
-                          ✅ To‘g‘ri nemischa shakl
+                          ✅ To‘g‘ri
                         </p>
                         <p className="text-sm font-bold text-[var(--lm-ink)]">
                           {cardsBundle.grammar.commonMistake.correctDe}
@@ -617,11 +466,11 @@ export function LessonWorkspace({
                     </div>
                   )}
 
-                  {/* Step 5: Interactive Mini-Drill + Yechimni ko‘rish */}
+                  {/* Quick 1-Question Check */}
                   <div className="rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4 sm:p-5 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                        4. Tezkor mustahkamlash (1 savol)
+                        Tezkor tekshiruv
                       </p>
                       <button
                         type="button"
@@ -631,11 +480,9 @@ export function LessonWorkspace({
                         {showSolution ? "Yechimni yopish" : "📖 Yechimni ko‘rish"}
                       </button>
                     </div>
-
                     <p className="text-sm font-bold text-[var(--lm-ink)]">
                       {cardsBundle.grammar.drill.promptUz}
                     </p>
-
                     <div className="space-y-2">
                       {cardsBundle.grammar.drill.options.map((opt, idx) => {
                         const chosen = drillAnswer === idx;
@@ -664,7 +511,6 @@ export function LessonWorkspace({
                         );
                       })}
                     </div>
-
                     {showSolution && (
                       <div className="rounded-xl border border-[var(--lm-primary)]/30 bg-[var(--lm-primary-soft)] p-3.5 text-xs leading-5 text-[var(--lm-ink)]">
                         <strong className="font-extrabold">Yechim: </strong>
@@ -673,28 +519,25 @@ export function LessonWorkspace({
                     )}
                   </div>
 
-                  {/* Next Step Footer */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <LummeoButton
-                      variant="primary"
-                      size="md"
                       onClick={() => markStepDone("grammar", "vocab")}
                       className="rounded-full"
                     >
-                      Keyingi qadam: Lug‘at ({lesson.wordCount} so‘z) →
+                      Keyingi: Lug‘at ({lesson.wordCount} so‘z) →
                     </LummeoButton>
                     <button
                       type="button"
                       onClick={startFinalTest}
                       className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] px-5 text-xs font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] cursor-pointer"
                     >
-                      To‘g‘ridan-to‘g‘ri Testni boshlash →
+                      Testni boshlash →
                     </button>
                   </div>
                 </section>
               )}
 
-              {/* TAB PANEL 2: ALPHABET / NUMBERS / DIALOG + VIDEO SUBTITLES */}
+              {/* TAB 2: PRACTICE (ALPHABET / NUMBERS / KURSRAUM / DIALOG) */}
               {activeTab === "intro" && (
                 <section className="space-y-4 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
                   <div>
@@ -835,7 +678,6 @@ export function LessonWorkspace({
                           </LummeoButton>
                         </div>
                       </div>
-
                       <div className="flex flex-wrap gap-1.5">
                         {NUMBER_PRESETS.map((num) => (
                           <button
@@ -873,23 +715,19 @@ export function LessonWorkspace({
                           <p className="mt-0.5 text-xs font-semibold text-[var(--lm-ink)]">
                             {cmd.uz}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-[var(--lm-ink-muted)]">
-                            {cmd.actionHintUz}
-                          </p>
                         </button>
                       ))}
                     </div>
                   )}
 
-                  {/* Video transcript lines for every lesson */}
                   {cardsBundle.videoTrack.lines &&
                     cardsBundle.videoTrack.lines.length > 0 && (
-                      <div className="space-y-2 pt-2 border-t border-[var(--lm-border)]">
+                      <div className="space-y-2 border-t border-[var(--lm-border)] pt-3">
                         <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                          Video dialog matni (bosib tinglang)
+                          Muloqot namunalari (bosib eshiting)
                         </p>
                         <div className="space-y-2">
-                          {cardsBundle.videoTrack.lines.slice(0, 6).map((line) => (
+                          {cardsBundle.videoTrack.lines.slice(0, 5).map((line) => (
                             <button
                               key={line.de}
                               type="button"
@@ -914,18 +752,16 @@ export function LessonWorkspace({
                       </div>
                     )}
 
-                  <div className="pt-2">
-                    <LummeoButton
-                      onClick={() => markStepDone("intro", "grammar")}
-                      className="rounded-full"
-                    >
-                      Grammatikani ko‘rish →
-                    </LummeoButton>
-                  </div>
+                  <LummeoButton
+                    onClick={() => markStepDone("intro", "grammar")}
+                    className="rounded-full"
+                  >
+                    Grammatikani ko‘rish →
+                  </LummeoButton>
                 </section>
               )}
 
-              {/* TAB PANEL 3: VOCABULARY (DER/DIE/DAS + FLASHCARDS + LIST) */}
+              {/* TAB 3: VOCABULARY */}
               {activeTab === "vocab" && (
                 <section className="space-y-4 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -986,19 +822,13 @@ export function LessonWorkspace({
                             ? `${currentFlashWord.article} ${currentFlashWord.lemma}`
                             : currentFlashWord.lemma}
                         </p>
-                        {currentFlashWord.ipa && (
-                          <p className="font-mono text-xs text-[var(--lm-ink-muted)]">
-                            {currentFlashWord.ipa}
-                          </p>
-                        )}
                         {flashRevealed ? (
                           <div className="space-y-1 border-t border-[var(--lm-border)] pt-3">
                             <p className="text-base font-bold text-[var(--lm-primary)]">
                               {currentFlashWord.translationUz}
                             </p>
                             <p className="text-xs text-[var(--lm-ink-secondary)]">
-                              “{currentFlashWord.exampleDe}” —{" "}
-                              {currentFlashWord.exampleUz}
+                              “{currentFlashWord.exampleDe}”
                             </p>
                           </div>
                         ) : (
@@ -1065,8 +895,8 @@ export function LessonWorkspace({
                           }}
                         >
                           {flashIdx + 1 < lesson.words.length
-                            ? "Keyingi so‘z →"
-                            : "Uy vazifasiga o‘tish →"}
+                            ? "Keyingi →"
+                            : "Uy vazifasiga →"}
                         </LummeoButton>
                       </div>
                     </div>
@@ -1087,11 +917,6 @@ export function LessonWorkspace({
                                 <span className="font-display text-sm font-extrabold text-[var(--lm-ink)]">
                                   {w.lemma}
                                 </span>
-                                {w.ipa && (
-                                  <span className="font-mono text-[11px] text-[var(--lm-ink-muted)]">
-                                    {w.ipa}
-                                  </span>
-                                )}
                               </div>
                               <p className="text-xs text-[var(--lm-ink-secondary)]">
                                 {w.translationUz}
@@ -1125,19 +950,10 @@ export function LessonWorkspace({
                       })}
                     </div>
                   )}
-
-                  <div className="pt-2">
-                    <LummeoButton
-                      onClick={() => markStepDone("vocab", "homework")}
-                      className="rounded-full"
-                    >
-                      Lug‘atni tugatdim → Uy vazifasi
-                    </LummeoButton>
-                  </div>
                 </section>
               )}
 
-              {/* TAB PANEL 4: HOMEWORK (UY VAZIFASI) */}
+              {/* TAB 4: HOMEWORK */}
               {activeTab === "homework" && (
                 <section className="space-y-4 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
                   <div>
@@ -1147,32 +963,7 @@ export function LessonWorkspace({
                     <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--lm-ink)]">
                       Bugungi mavzuda 2 ta mustaqil gap yozing
                     </h2>
-                    <p className="mt-1 text-sm text-[var(--lm-ink-secondary)]">
-                      Yuqoridagi videoda va grammatikada o‘rganilgan qolipdan
-                      foydalanib nemischa gap tuzing.
-                    </p>
                   </div>
-
-                  {cardsBundle.grammar.canDoChecksUz && (
-                    <div className="rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4 space-y-2">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                        O‘z-o‘zini tekshirish mezonlari:
-                      </p>
-                      <ul className="space-y-1.5">
-                        {cardsBundle.grammar.canDoChecksUz.map((c) => (
-                          <li
-                            key={c}
-                            className="flex items-start gap-2 text-xs sm:text-sm text-[var(--lm-ink)]"
-                          >
-                            <span className="text-[var(--lm-success)] font-bold">
-                              ✓
-                            </span>
-                            <span>{c}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
 
                   <Textarea
                     label="Sizning nemischa javobingiz:"
@@ -1190,7 +981,7 @@ export function LessonWorkspace({
                       }}
                       className="rounded-full"
                     >
-                      Vazifani bajarilgan deb belgilash → Test
+                      Bajarildi deb belgilash → Test
                     </LummeoButton>
                     <button
                       type="button"
@@ -1199,15 +990,12 @@ export function LessonWorkspace({
                     >
                       {showHomeworkSample
                         ? "Namunani yopish"
-                        : "Namunaviy javobni ko‘rish"}
+                        : "Namunani ko‘rish"}
                     </button>
                   </div>
 
                   {showHomeworkSample && (
                     <div className="rounded-2xl border border-[var(--lm-primary)]/25 bg-[var(--lm-primary-soft)] p-4 text-xs sm:text-sm space-y-1">
-                      <p className="font-bold text-[var(--lm-primary)]">
-                        Namuna:
-                      </p>
                       <p className="font-extrabold text-[var(--lm-ink)]">
                         {cardsBundle.grammar.exampleDe}
                       </p>
@@ -1219,17 +1007,17 @@ export function LessonWorkspace({
                 </section>
               )}
 
-              {/* TAB PANEL 5: FINAL TEST LAUNCHER */}
+              {/* TAB 5: FINAL TEST */}
               {activeTab === "test" && (
                 <section className="space-y-4 rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-primary)]">
-                        YAKUNIY NAZORAT TESTI
+                        YAKUNIY TEST
                       </p>
                       <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--lm-ink)]">
-                        Keyingi bo‘limni ochish uchun {LESSON_PASS_THRESHOLD}%+
-                        natija to‘plang
+                        Keyingi darsni ochish uchun {LESSON_PASS_THRESHOLD}%+
+                        to‘plang
                       </h2>
                     </div>
                     <Badge tone={passed ? "success" : "amber"}>
@@ -1237,57 +1025,6 @@ export function LessonWorkspace({
                         ? `Eng yaxshi: ${progress?.bestScore}%`
                         : `${LESSON_PASS_THRESHOLD}%+ mezon`}
                     </Badge>
-                  </div>
-
-                  <ProgressBar
-                    value={(cardsCompletedCount / 4) * 100}
-                    label="Dars bosqichlari"
-                    tone="primary"
-                  />
-
-                  <div className="rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4 space-y-2.5">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                      Mashq yo‘nalishlari
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        disabled={!hasReadingActivity}
-                        onClick={() => toggleDirection("lesen")}
-                        className={`min-h-9 rounded-full border px-3.5 text-xs font-bold cursor-pointer ${
-                          directions.includes("lesen")
-                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                            : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                        }`}
-                      >
-                        ✓ O‘qish (Lesen)
-                      </button>
-                      <button
-                        type="button"
-                        disabled={!hasListeningActivity}
-                        onClick={() => toggleDirection("hoeren")}
-                        className={`min-h-9 rounded-full border px-3.5 text-xs font-bold cursor-pointer ${
-                          directions.includes("hoeren")
-                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                            : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                        }`}
-                      >
-                        ✓ Tinglash (Hören)
-                      </button>
-                      {hasEssayActivity && (
-                        <button
-                          type="button"
-                          onClick={() => setIncludeEssay((v) => !v)}
-                          className={`min-h-9 rounded-full border px-3.5 text-xs font-bold cursor-pointer ${
-                            includeEssay
-                              ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
-                              : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)]"
-                          }`}
-                        >
-                          {includeEssay ? "✓ Yozma mashq" : "+ Yozma mashq"}
-                        </button>
-                      )}
-                    </div>
                   </div>
 
                   <LummeoButton
@@ -1304,123 +1041,66 @@ export function LessonWorkspace({
               )}
             </div>
 
-            {/* RIGHT SIDEBAR: USTOZATION COURSE PLAYLIST & STEP TRACKER */}
-            <aside className="space-y-4 lg:sticky lg:top-20">
+            {/* RIGHT SIDEBAR: CLEAN USTOZATION UNIT PLAYLIST ONLY */}
+            <aside className="lg:sticky lg:top-20">
               <div className="rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-5 shadow-[var(--lm-shadow-card)] space-y-4">
                 <div className="border-b border-[var(--lm-border)] pb-3">
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--lm-primary)]">
-                    {String(unit.order).padStart(2, "0")} · BO‘LIM DASTURI
+                    {String(unit.order).padStart(2, "0")} · BO‘LIM DARSLARI
                   </p>
                   <h2 className="mt-1 font-display text-base font-extrabold text-[var(--lm-ink)]">
                     {unit.titleUz}
                   </h2>
                 </div>
 
-                {/* Steps inside current lesson */}
-                <div className="space-y-1.5">
-                  {[
-                    {
-                      tab: "grammar" as const,
-                      title: "Video & Grammatika",
-                      sub: "Sodda tushuntirish + formula",
-                      done: Boolean(doneForLesson.grammar || passed),
-                    },
-                    {
-                      tab: "intro" as const,
-                      title:
-                        cardsBundle.introMode === "alphabet"
-                          ? "Alifbo va tovushlar"
-                          : cardsBundle.introMode === "numbers"
-                            ? "Sonlar (0–100)"
-                            : "Dialog & Video matni",
-                      sub: "Talaffuz va audio mashq",
-                      done: Boolean(doneForLesson.intro || passed),
-                    },
-                    {
-                      tab: "vocab" as const,
-                      title: `Lug‘at (${lesson.wordCount} so‘z)`,
-                      sub: "der / die / das kartochkalari",
-                      done: Boolean(doneForLesson.vocab || passed),
-                    },
-                    {
-                      tab: "homework" as const,
-                      title: "Uy vazifasi",
-                      sub: "Amaliy gap tuzish",
-                      done: Boolean(homeworkDone || passed),
-                    },
-                    {
-                      tab: "test" as const,
-                      title: "Yakuniy Test",
-                      sub: `${LESSON_PASS_THRESHOLD}%+ o‘tish mezoni`,
-                      done: passed,
-                    },
-                  ].map((item, idx) => {
-                    const active = activeTab === item.tab;
+                <div className="space-y-2">
+                  {unit.lessons.map((ul) => {
+                    const isCur = ul.id === lesson.id;
+                    const ulPassed = isLessonPassed(
+                      progressMap[ul.id]?.bestScore ?? 0,
+                    );
+                    const ulIdx = levelLessons.findIndex((x) => x.id === ul.id);
+                    const ulPrevPassed =
+                      ulIdx <= 0 ||
+                      isLessonPassed(
+                        progressMap[levelLessons[ulIdx - 1]?.id ?? ""]
+                          ?.bestScore ?? 0,
+                      );
+                    const ulLocked = ulIdx > 0 && !ulPassed && !ulPrevPassed;
+
                     return (
-                      <button
-                        key={item.tab}
-                        type="button"
-                        onClick={() => setActiveTab(item.tab)}
-                        className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left cursor-pointer transition-colors ${
-                          active
-                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)]"
-                            : "border-[var(--lm-border)] bg-[var(--lm-bg)] hover:border-[var(--lm-primary)]/40"
+                      <Link
+                        key={ul.id}
+                        href={`/lesson/${ul.id}`}
+                        className={`flex items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs transition-colors ${
+                          isCur
+                            ? "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] font-extrabold text-[var(--lm-primary)]"
+                            : ulLocked
+                              ? "border-[var(--lm-border)] bg-[var(--lm-bg)]/60 text-[var(--lm-ink-muted)]"
+                              : "border-[var(--lm-border)] bg-[var(--lm-bg)] font-bold text-[var(--lm-ink)] hover:border-[var(--lm-primary)]/40"
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span
-                            className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${
-                              item.done
-                                ? "bg-[var(--lm-success)] text-white"
-                                : active
-                                  ? "bg-[var(--lm-primary)] text-white"
-                                  : "bg-[var(--lm-surface)] text-[var(--lm-ink-muted)]"
-                            }`}
-                          >
-                            {item.done ? "✓" : idx + 1}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-extrabold text-[var(--lm-ink)]">
-                              {item.title}
-                            </p>
-                            <p className="truncate text-[11px] text-[var(--lm-ink-muted)]">
-                              {item.sub}
-                            </p>
-                          </div>
+                        <div className="min-w-0">
+                          <p className="truncate">{ul.titleUz}</p>
+                          <p className="mt-0.5 truncate text-[11px] font-medium text-[var(--lm-ink-muted)]">
+                            {ul.kind === "checkpoint"
+                              ? "Nazorat testi"
+                              : `Video · ${ul.wordCount} so‘z`}
+                          </p>
                         </div>
-                      </button>
+                        <span className="shrink-0">
+                          {ulPassed
+                            ? "✓"
+                            : ulLocked
+                              ? "🔒"
+                              : isCur
+                                ? "●"
+                                : "→"}
+                        </span>
+                      </Link>
                     );
                   })}
                 </div>
-
-                {/* Other lessons in same unit */}
-                {unit.lessons.length > 1 && (
-                  <div className="space-y-1.5 border-t border-[var(--lm-border)] pt-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
-                      Shu bo‘limdagi darslar
-                    </p>
-                    {unit.lessons.map((ul) => {
-                      const isCur = ul.id === lesson.id;
-                      const ulPassed = isLessonPassed(
-                        progressMap[ul.id]?.bestScore ?? 0,
-                      );
-                      return (
-                        <Link
-                          key={ul.id}
-                          href={`/lesson/${ul.id}`}
-                          className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                            isCur
-                              ? "bg-[var(--lm-primary)] text-[var(--lm-on-primary)]"
-                              : "bg-[var(--lm-bg)] text-[var(--lm-ink)] hover:bg-[var(--lm-surface-muted)]"
-                          }`}
-                        >
-                          <span className="truncate">{ul.titleUz}</span>
-                          <span>{ulPassed ? "✓" : isCur ? "●" : "→"}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
 
                 <LummeoButton
                   fullWidth
@@ -1429,22 +1109,6 @@ export function LessonWorkspace({
                 >
                   Yakuniy testni boshlash →
                 </LummeoButton>
-              </div>
-
-              <div className="rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] p-4 shadow-[var(--lm-shadow-card)] space-y-2">
-                <p className="text-xs font-extrabold text-[var(--lm-ink)]">
-                  Qoida bo‘yicha savol bormi?
-                </p>
-                <p className="text-xs text-[var(--lm-ink-secondary)]">
-                  AI Repetitor o‘zbek tili bilan solishtirib darhol tushuntirib
-                  beradi.
-                </p>
-                <Link
-                  href="/tutor"
-                  className="inline-flex min-h-9 w-full items-center justify-center rounded-full border border-[var(--lm-border-strong)] bg-[var(--lm-bg)] px-3 text-xs font-bold text-[var(--lm-primary)] hover:border-[var(--lm-primary)]"
-                >
-                  AI Repetitordan so‘rash →
-                </Link>
               </div>
             </aside>
           </div>

@@ -43,6 +43,14 @@ export interface LessonGrammarGuide {
   drill: ModuleMiniDrill;
 }
 
+export interface LessonVideoSpec {
+  youtubeId: string;
+  titleDe: string;
+  titleUz: string;
+  durationLabel: string;
+  courseUrl: string;
+}
+
 export interface LessonCardBundle {
   introMode: "alphabet" | "numbers" | "kursraum" | "dialog";
   introTitleUz: string;
@@ -52,29 +60,147 @@ export interface LessonCardBundle {
   tprCommands: typeof A0_KURSRAUM_TPR_COMMANDS;
   dialog: ReturnType<typeof selectMiniDialogForTopic>;
   grammar: LessonGrammarGuide;
+  video: LessonVideoSpec;
   videoTrack: HoerenTrack;
 }
 
-const LESSON_VIDEO_TRACK_OVERRIDES: Record<string, string> = {
-  "a0-u1-l1": "hoeren-a1-vorstellung",
-  "a0-u1-l2": "hoeren-a1-vorstellung",
-  "a0-u1-cp": "hoeren-a1-vorstellung",
-  "a0-u2-l1": "hoeren-a1-cafe",
-  "a0-u2-l2": "hoeren-a1-supermarkt",
-  "a0-u2-cp": "hoeren-a1-cafe",
-  "a0-u3-l1": "hoeren-a1-familie",
-  "a0-u3-l2": "hoeren-a1-supermarkt",
-  "a0-u3-cp": "hoeren-a1-familie",
-  "a1-u1-l1": "hoeren-a1-vorstellung",
-  "a1-u2-l1": "hoeren-a1-familie",
-  "a1-u4-l1": "hoeren-a1-cafe",
-  "a1-u5-l1": "hoeren-a1-supermarkt",
+const TOPIC_VIDEO_OVERRIDES: Record<string, LessonVideoSpec> = {
+  "a0-u1-l1": {
+    youtubeId: "CsjuXVpY-dk",
+    titleDe: "Das deutsche Alphabet (A–Z, Ä, Ö, Ü, ß)",
+    titleUz: "Nemis alifbosi va tovushlar (1-dars)",
+    durationLabel: "11:20",
+    courseUrl: "https://www.youtube.com/watch?v=CsjuXVpY-dk",
+  },
+  "a0-u1-l2": {
+    youtubeId: "dC6ZGLzdaTs",
+    titleDe: "Nicos Weg | Folge 1: Hallo! (Begrüßung)",
+    titleUz: "Salomlashish va tanishuv",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a0-u1-cp": {
+    youtubeId: "-qAuGimugds",
+    titleDe: "Nicos Weg | Folge 4: Von A bis Z",
+    titleUz: "Alifbo va ismni harflab aytish",
+    durationLabel: "2:10",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a0-u2-l1": {
+    youtubeId: "p1dci7nBJRo",
+    titleDe: "Nicos Weg | Folge 9: Zahlen von 1 bis 100",
+    titleUz: "Sonlar 0 dan 100 gacha",
+    durationLabel: "2:35",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a0-u2-l2": {
+    youtubeId: "PKoI0Fx4RxQ",
+    titleDe: "Sprache im Kurs · Im Kursraum",
+    titleUz: "Sinfxona buyruqlari va savollar",
+    durationLabel: "8:40",
+    courseUrl: "https://www.youtube.com/watch?v=PKoI0Fx4RxQ",
+  },
+  "a0-u2-cp": {
+    youtubeId: "Tv5k0Y6tlEk",
+    titleDe: "Zahlen 1–100 · Alter & Preise Dialoge",
+    titleUz: "Sonlar, yosh va narxlar bo‘yicha dialoglar",
+    durationLabel: "6:15",
+    courseUrl: "https://www.youtube.com/watch?v=Tv5k0Y6tlEk",
+  },
+  "a0-u3-l1": {
+    youtubeId: "KhkCwwAxyBs",
+    titleDe: "Der, Die, Das — Deutsche Artikel einfach erklärt",
+    titleUz: "Der, die, das artikllarini oson ajratish",
+    durationLabel: "9:30",
+    courseUrl: "https://www.youtube.com/watch?v=KhkCwwAxyBs",
+  },
+  "a0-u3-l2": {
+    youtubeId: "7euPPqMFnqE",
+    titleDe: "W-Fragen (Wer, Was, Wo, Wie) & Satzbau",
+    titleUz: "Savol so‘zlari (W-Fragen) va gap tartibi",
+    durationLabel: "8:50",
+    courseUrl: "https://www.youtube.com/watch?v=7euPPqMFnqE",
+  },
+  "a0-u3-cp": {
+    youtubeId: "YAmWZMyhrYo",
+    titleDe: "DW Deutschtrainer · Farben & Grundwortschatz",
+    titleUz: "Ranglar va asosiy so‘zlar takrori",
+    durationLabel: "4:15",
+    courseUrl: "https://www.youtube.com/watch?v=YAmWZMyhrYo",
+  },
+  "a1-u1-l1": {
+    youtubeId: "KhkCwwAxyBs",
+    titleDe: "Erste Wörter & der/die/das Artikel",
+    titleUz: "Ilk so‘zlar va artikllar",
+    durationLabel: "9:30",
+    courseUrl: "https://www.youtube.com/watch?v=KhkCwwAxyBs",
+  },
+  "a1-u1-l2": {
+    youtubeId: "cOqqe61msNg",
+    titleDe: "DW Deutschtrainer · Sich vorstellen",
+    titleUz: "O‘zini tanishtirish",
+    durationLabel: "3:45",
+    courseUrl: "https://www.youtube.com/watch?v=cOqqe61msNg",
+  },
+  "a1-u4-l1": {
+    youtubeId: "Fz_AuTNFa8k",
+    titleDe: "Nicos Weg | Folge 41: Wo ist der Bahnhof?",
+    titleUz: "Shahar joylari va yo‘l so‘rash",
+    durationLabel: "2:25",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u4-l2": {
+    youtubeId: "4us1ZoH9K04",
+    titleDe: "Nicos Weg | Folge 43: Mit Bus und Bahn",
+    titleUz: "Jamoat transporti: avtobus va poyezd",
+    durationLabel: "2:20",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a1-u4-l3": {
+    youtubeId: "5_pXp3akjr4",
+    titleDe: "Nicos Weg | Folge 42: An der Ampel links",
+    titleUz: "Yo‘nalish ko‘rsatish (chapga / o‘ngga)",
+    durationLabel: "2:15",
+    courseUrl: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+  },
+  "a2-u3-l1": {
+    youtubeId: "cWFjOK9sfBw",
+    titleDe: "Das Perfekt mit haben — Vergangenheit",
+    titleUz: "O‘tgan zamon (Perfekt) tushuntirishi",
+    durationLabel: "10:15",
+    courseUrl: "https://www.youtube.com/watch?v=cWFjOK9sfBw",
+  },
+};
+
+const UNIT_FALLBACK_TRACKS: Record<string, string> = {
+  "a1-u1": "hoeren-a1-vorstellung",
+  "a1-u2": "hoeren-a1-familie",
+  "a1-u3": "hoeren-a1-supermarkt",
+  "a1-u4": "hoeren-a1-cafe",
+  "a1-u5": "hoeren-a2-wohnung",
+  "a1-u6": "hoeren-a2-arzt",
+  "a1-u7": "hoeren-b1-ausbildung",
+  "a1-u8": "hoeren-a1-cafe",
+  "a1-u9": "hoeren-a2-kleidung",
+  "a1-u10": "hoeren-a2-reisen",
+  "a2-u1": "hoeren-a2-arzt",
+  "a2-u2": "hoeren-a2-wohnung",
+  "a2-u3": "hoeren-a2-kleidung",
+  "a2-u4": "hoeren-b1-umwelt",
+  "a2-u5": "hoeren-b2-digital",
+  "a2-u6": "hoeren-b1-bewerbung",
+  "b1-u1": "hoeren-b1-bahnhof",
+  "b1-u2": "hoeren-b1-umwelt",
+  "b2-u1": "hoeren-b2-interview",
+  "b2-u2": "hoeren-b2-digital",
+  "c1-u1": "hoeren-c1-philosophie",
+  "c1-u2": "hoeren-c1-ki",
 };
 
 export function resolveVideoTrackForLesson(lesson: RoadmapLesson): HoerenTrack {
-  const overrideId = LESSON_VIDEO_TRACK_OVERRIDES[lesson.id];
-  if (overrideId) {
-    const found = HOEREN_TRACKS.find((t) => t.id === overrideId);
+  const unitTrackId = UNIT_FALLBACK_TRACKS[lesson.unitId];
+  if (unitTrackId) {
+    const found = HOEREN_TRACKS.find((t) => t.id === unitTrackId);
     if (found) return found;
   }
 
@@ -86,6 +212,22 @@ export function resolveVideoTrackForLesson(lesson: RoadmapLesson): HoerenTrack {
     return levelTracks[Math.max(0, lesson.number - 1) % levelTracks.length];
   }
   return HOEREN_TRACKS[0];
+}
+
+export function resolveVideoForLesson(
+  lesson: RoadmapLesson,
+  track: HoerenTrack,
+): LessonVideoSpec {
+  const override = TOPIC_VIDEO_OVERRIDES[lesson.id];
+  if (override) return override;
+  const v = track.videos?.[0];
+  return {
+    youtubeId: v?.youtubeId ?? "dC6ZGLzdaTs",
+    titleDe: v?.title_de ?? lesson.titleDe,
+    titleUz: lesson.titleUz,
+    durationLabel: track.duration_label || "4:00",
+    courseUrl: v?.course_url ?? "https://learngerman.dw.com",
+  };
 }
 
 const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
@@ -342,6 +484,7 @@ export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
   const topic = lesson.words[0]?.topic ?? "kundalik";
   const dialog = selectMiniDialogForTopic(topic);
   const videoTrack = resolveVideoTrackForLesson(lesson);
+  const video = resolveVideoForLesson(lesson, videoTrack);
 
   const introMode: LessonCardBundle["introMode"] =
     lesson.id === "a0-u1-l1"
@@ -386,6 +529,7 @@ export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
     tprCommands: A0_KURSRAUM_TPR_COMMANDS,
     dialog,
     grammar,
+    video,
     videoTrack,
   };
 }

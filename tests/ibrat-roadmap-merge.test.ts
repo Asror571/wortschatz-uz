@@ -33,6 +33,7 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
     expect(alphaLesson).toBeDefined();
     const alphaBundle = getLessonModuleCards(alphaLesson);
     expect(alphaBundle.introMode).toBe("alphabet");
+    expect(alphaBundle.video.youtubeId).toBe("CsjuXVpY-dk");
     expect(alphaBundle.alphabetLetters).toHaveLength(30);
     expect(alphaBundle.phoneticCombos).toHaveLength(14);
 
