@@ -28,7 +28,7 @@ const FAQ = [
   },
   {
     q: "Ausbildung uchun Goethe yoki telc sertifikati majburiymi?",
-    a: "Ko‘p holatlarda rasmiy sertifikat (Goethe-Zertifikat yoki telc) talab qilinadi, chunki u darajangizni hujjat bilan tasdiqlaydi. Lummeo sertifikat bermaydi, lekin Goethe/telc formatidagi mock testlar orqali haqiqiy imtihondan oldin darajangizni bepul tekshirishga yordam beradi.",
+    a: "Ko‘p holatlarda rasmiy sertifikat (Goethe-Zertifikat yoki telc) talab qilinadi, chunki u darajangizni hujjat bilan tasdiqlaydi. Lummeo rasmiy Goethe/telc sertifikati bermaydi — buni faqat Goethe-Institut yoki telc imtihon markazi beradi — lekin to‘liq Hören/Lesen/Schreiben/Sprechen mock testini topshirganingizdan so‘ng, tekshirilishi mumkin bo‘lgan havola bilan bepul natija hisobotini (daraja va ko‘nikma bo‘yicha ballar) olasiz. Buni konsalting agentligi yoki ish beruvchiga haqiqiy imtihondan oldin tayyorligingizni ko‘rsatish uchun ulashishingiz mumkin.",
   },
   {
     q: "Lummeo buning uchun pullikmi?",
@@ -126,6 +126,7 @@ export default function AusbildungPage() {
             {[
               "A0 dan B1/B2 gacha bosqichma-bosqich yo‘l xaritasi",
               "Goethe/telc formatidagi bepul daraja testi (Hören, Lesen, Schreiben, Sprechen)",
+              "Testdan so‘ng tekshirilishi mumkin bo‘lgan, ulashiladigan natija hisoboti",
               "FSRS unutmaslik tizimi bilan so‘z yodlash",
               "AI Repetitor bilan suhbat mashqi va AI insho tekshiruvi",
             ].map((b) => (
