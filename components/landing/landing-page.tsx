@@ -344,6 +344,12 @@ export function LandingPage() {
             >
               Savollar
             </a>
+            <Link
+              href="/ausbildung"
+              className="hover:text-[#141229] dark:hover:text-white transition-colors"
+            >
+              Ausbildung
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -399,6 +405,7 @@ export function LandingPage() {
                 { href: "#ai-repetitor", label: "AI Repetitor" },
                 { href: "#jarayon", label: "Qanday ishlaydi" },
                 { href: "#savollar", label: "Savollar" },
+                { href: "/ausbildung", label: "Ausbildung" },
               ].map((item) => (
                 <a
                   key={item.href}
@@ -506,6 +513,14 @@ export function LandingPage() {
                   · A0–C1 · 100% bepul
                 </span>
               </div>
+
+              <Link
+                href="/ausbildung"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6A5CFF] hover:underline dark:text-[#9C90FF]"
+              >
+                Ausbildung yoki viza uchun qaysi daraja kerakligini bilib oling
+                <LummeoIcon name="arrowRight" className="size-3.5" />
+              </Link>
             </div>
 
             {/* Right Interactive Ustozation-Style Student Progress Card */}
@@ -1374,6 +1389,12 @@ export function LandingPage() {
                 className="hover:text-[#141328] dark:hover:text-white"
               >
                 Ro‘yxatdan o‘tish
+              </Link>
+              <Link
+                href="/ausbildung"
+                className="hover:text-[#141328] dark:hover:text-white"
+              >
+                Ausbildung uchun nemis tili
               </Link>
               <Link
                 href="/admin/login"
