@@ -1074,6 +1074,7 @@ export function LevelTestsHub() {
               skillScores: finalResult.skillScores,
             });
             const certSvgUrl = `/api/tests/certificate?${certQuery}`;
+            const certStorySvgUrl = `/api/tests/certificate-story?${certQuery}`;
             const verifyUrl = `/tests/verify/${finalResult.certCode}?${certQuery}`;
 
             return (
@@ -1259,6 +1260,14 @@ export function LevelTestsHub() {
                         >
                           <LummeoIcon name="download" className="size-4" />
                           Yuklab olish
+                        </a>
+                        <a
+                          href={certStorySvgUrl}
+                          download={`lummeo-hisobot-${finalResult.certCode}-story.svg`}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border border-[var(--lm-border-strong)] bg-[var(--lm-surface)] px-4 text-xs font-bold text-[var(--lm-ink)]"
+                        >
+                          <LummeoIcon name="camera" className="size-4" />
+                          Story uchun (IG/Telegram)
                         </a>
                         <Link
                           href={verifyUrl}

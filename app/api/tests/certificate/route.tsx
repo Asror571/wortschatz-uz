@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/seo/site";
+
+const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 function escapeXml(str: string): string {
   return str
@@ -23,7 +26,10 @@ export async function GET(request: NextRequest) {
     rawName.length > 34 ? `${rawName.slice(0, 33).trimEnd()}…` : rawName;
   const name = escapeXml(clampedName);
   const level = escapeXml((sp.get("level") ?? "A1").slice(0, 4));
-  const score = Math.max(0, Math.min(100, Number(sp.get("score") ?? "82") || 0));
+  const score = Math.max(
+    0,
+    Math.min(100, Number(sp.get("score") ?? "82") || 0),
+  );
   const code = escapeXml((sp.get("code") ?? "LM-DEMO-2026").slice(0, 24));
   const date = escapeXml(
     (sp.get("date") ?? new Date().toISOString().slice(0, 10)).slice(0, 16),
@@ -96,7 +102,7 @@ export async function GET(request: NextRequest) {
 
   <!-- Footer & Verification -->
   <text x="64" y="550" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#E3E0F4">Taxminiy daraja — mashq natijasi, rasmiy Goethe/ÖSD/telc imtihoni emas.</text>
-  <text x="64" y="580" font-family="ui-monospace, monospace" font-size="15" fill="#A5B4FC">Tekshirish: wortschatz-uz.vercel.app/tests/verify/${code}</text>
+  <text x="64" y="580" font-family="ui-monospace, monospace" font-size="15" fill="#A5B4FC">Tekshirish: ${SITE_HOST}/tests/verify/${code}</text>
   <text x="1136" y="568" text-anchor="end" font-family="ui-monospace, monospace" font-size="22" font-weight="800" fill="#FCD34D">${code}</text>
 </svg>`;
 
@@ -104,7 +110,8 @@ export async function GET(request: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+      "Content-Security-Policy":
+        "default-src 'none'; style-src 'unsafe-inline'",
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600, s-maxage=3600",
     },
