@@ -24,6 +24,53 @@ import {
 } from "@/lib/roadmap/progress-store";
 import { levelFromXp, type LevelInfo } from "@/lib/xp/config";
 import { loadRetentionSnapshot } from "@/lib/retention/streak-xp-srs";
+import { loadGuestSnapshot } from "@/lib/auth/guest-merge";
+
+interface GoalRecommendation {
+  badge: string;
+  title: string;
+  sub: string;
+  href: string;
+  icon: "shield" | "graduation" | "user" | "target" | "book";
+}
+
+const GOAL_RECOMMENDATIONS: Record<string, GoalRecommendation> = {
+  family: {
+    badge: "OILAVIY KO‘CHISH UCHUN",
+    title: "Oila va hujjatlar darsi",
+    sub: "Familienzusammenführung uchun zarur so‘z va iboralar",
+    href: "/lesson/b1-u6-l1",
+    icon: "user",
+  },
+  work: {
+    badge: "ISH VA KARYERA UCHUN",
+    title: "Mehnat xavfsizligi va muloqot darsi",
+    sub: "Ish joyida kerak bo‘ladigan amaliy lug‘at",
+    href: "/lesson/b2-u6-l1",
+    icon: "shield",
+  },
+  study: {
+    badge: "O‘QISH UCHUN",
+    title: "Studienkolleg va universitet darsi",
+    sub: "Germaniyada o‘qish uchun akademik lug‘at",
+    href: "/lesson/c1-u5-l2",
+    icon: "graduation",
+  },
+  move: {
+    badge: "GERMANIYAGA KO‘CHISH UCHUN",
+    title: "Hayot va viza bo‘yicha sinov",
+    sub: "Kundalik hayot va rasmiy ishlar uchun mock test",
+    href: "/tests?level=B1&pack=hayot_viza",
+    icon: "target",
+  },
+  cert: {
+    badge: "SERTIFIKATGA TAYYORGARLIK",
+    title: "Goethe/telc mock imtihon",
+    sub: "To‘liq 4 ko‘nikma bo‘yicha sinov topshiring",
+    href: "/tests",
+    icon: "book",
+  },
+};
 
 export function CleanHome() {
   const router = useRouter();
@@ -37,10 +84,13 @@ export function CleanHome() {
   const [levelProgressList, setLevelProgressList] = useState<
     { level: string; done: number; total: number; pct: number }[]
   >([]);
+  const [goalRec, setGoalRec] = useState<GoalRecommendation | null>(null);
 
   useEffect(() => {
     queueMicrotask(() => {
       setSavedCount(loadSavedSearchWords().length);
+      const goalId = loadGuestSnapshot().onboarding?.goal;
+      setGoalRec(goalId ? (GOAL_RECOMMENDATIONS[goalId] ?? null) : null);
       const progress = loadRoadmapProgress();
       const passedCount = ALL_ROADMAP_LESSONS.filter((l) =>
         isLessonPassed(progress[l.id]?.bestScore ?? 0),
@@ -244,9 +294,7 @@ export function CleanHome() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={
-                  nextLesson ? `/lesson/${nextLesson.id}` : "/roadmap"
-                }
+                href={nextLesson ? `/lesson/${nextLesson.id}` : "/roadmap"}
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--lm-primary)] px-6 text-sm font-bold text-[var(--lm-on-primary)] shadow-xs transition hover:bg-[var(--lm-primary-hover)]"
               >
                 <LummeoIcon name="play" className="size-4" />
@@ -344,6 +392,35 @@ export function CleanHome() {
             </Link>
           </div>
         </section>
+
+        {goalRec ? (
+          <Link href={goalRec.href} className="group block">
+            <LummeoCard
+              variant="interactive"
+              padding="md"
+              className="flex items-center gap-3 border-[var(--lm-border)]"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-amber-soft)] text-[var(--lm-amber-edge)]">
+                <LummeoIcon name={goalRec.icon} className="size-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--lm-amber-edge)]">
+                  {goalRec.badge}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-bold text-[var(--lm-ink)]">
+                  {goalRec.title}
+                </p>
+                <p className="truncate text-xs text-[var(--lm-ink-secondary)]">
+                  {goalRec.sub}
+                </p>
+              </div>
+              <LummeoIcon
+                name="arrowRight"
+                className="size-4 shrink-0 text-[var(--lm-ink-secondary)]"
+              />
+            </LummeoCard>
+          </Link>
+        ) : null}
 
         <LummeoCard
           padding="md"
