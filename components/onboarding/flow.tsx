@@ -72,6 +72,13 @@ const GOALS: Array<{
     mappedPurpose: "exam",
   },
   {
+    id: "family",
+    label: "Oilaviy ko‘chish (Familienzusammenführung)",
+    sub: "Oila birlashuvi va kundalik hayot uchun",
+    emoji: "👨‍👩‍👧",
+    mappedPurpose: "family",
+  },
+  {
     id: "hobby",
     label: "Shaxsiy qiziqish",
     sub: "Erkin suhbat va sayohat",
@@ -216,7 +223,8 @@ export function OnboardingFlow({
       };
       if (!res.ok || !data.url) {
         setTgLinkStatus(
-          data.error ?? "Bot havolasini yaratib bo‘lmadi. Keyinroq sozlamalardan ulashingiz mumkin.",
+          data.error ??
+            "Bot havolasini yaratib bo‘lmadi. Keyinroq sozlamalardan ulashingiz mumkin.",
         );
         return;
       }
@@ -225,7 +233,9 @@ export function OnboardingFlow({
         "Telegram bot ochildi — botda Start tugmasini bosing va shu sahifada davom eting.",
       );
     } catch {
-      setTgLinkStatus("Tarmoq xatoligi — keyinroq profildan ulashingiz mumkin.");
+      setTgLinkStatus(
+        "Tarmoq xatoligi — keyinroq profildan ulashingiz mumkin.",
+      );
     } finally {
       setTgLinking(false);
     }
@@ -234,11 +244,7 @@ export function OnboardingFlow({
   async function persistAnswers() {
     const chosenGoal = GOALS.find((g) => g.id === goalId) ?? GOALS[0];
     const mappedLegacyLevel: OnboardingInput["level"] =
-      level === "A2"
-        ? "A2"
-        : level === "B1" || level === "B2"
-          ? "B1+"
-          : "A1";
+      level === "A2" ? "A2" : level === "B1" || level === "B2" ? "B1+" : "A1";
 
     const profile: OnboardingInput = {
       ...defaults,
@@ -351,7 +357,10 @@ export function OnboardingFlow({
           key={step}
           initial={reduced ? false : { opacity: 0, x: 14 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: reduced ? 0 : 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+          transition={{
+            duration: reduced ? 0 : 0.22,
+            ease: [0.2, 0.8, 0.2, 1],
+          }}
         >
           {/* STEP 1: GOAL */}
           {step === 0 && (
@@ -577,12 +586,16 @@ export function OnboardingFlow({
               {initial?.canLinkTelegram && !tgLinked && (
                 <div className="rounded-2xl border border-[#229ED9]/30 bg-[#229ED9]/8 p-4 space-y-2.5">
                   <div className="flex items-center gap-2 text-sm font-bold text-[var(--lm-ink)]">
-                    <LummeoIcon name="sparkles" className="size-4 text-[#229ED9]" />
+                    <LummeoIcon
+                      name="sparkles"
+                      className="size-4 text-[#229ED9]"
+                    />
                     <span>Telegram bot orqali bepul eslatma olish</span>
                   </div>
                   <p className="text-xs leading-5 text-[var(--lm-ink-secondary)]">
                     Botni hisobingizga bog‘lab qo‘ysangiz, kunlik seriya va
-                    takrorlash eslatmalarini to‘g‘ridan-to‘g‘ri Telegram’da olasiz.
+                    takrorlash eslatmalarini to‘g‘ridan-to‘g‘ri Telegram’da
+                    olasiz.
                   </p>
                   <button
                     type="button"
@@ -590,7 +603,9 @@ export function OnboardingFlow({
                     onClick={() => void connectTelegramBot()}
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 text-xs font-extrabold text-white hover:bg-[#1B8BC2] disabled:opacity-60 cursor-pointer"
                   >
-                    {tgLinking ? "Havola tayyorlanmoqda..." : "Telegram botni ulash"}
+                    {tgLinking
+                      ? "Havola tayyorlanmoqda..."
+                      : "Telegram botni ulash"}
                   </button>
                   {tgLinkStatus && (
                     <p className="text-xs font-medium text-[var(--lm-ink-secondary)]">
