@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllSeoWordSlugs } from "@/lib/search/german-search";
-
-const SITE =
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://wortschatz-uz.vercel.app";
+import { SITE_URL as SITE } from "@/lib/seo/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

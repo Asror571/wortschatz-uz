@@ -14,6 +14,13 @@ import { LearningProvider } from "@/components/learning/provider";
 import { TelegramMiniAppProvider } from "@/components/telegram/tma-provider";
 import { RegisterServiceWorker } from "@/components/pwa/register-sw";
 import { XpFeedbackOverlay } from "@/components/xp/xp-feedback";
+import { serializeJsonLd } from "@/lib/security/request";
+import {
+  SITE_URL,
+  SITE_DESCRIPTION,
+  ORGANIZATION_JSON_LD,
+  WEBSITE_JSON_LD,
+} from "@/lib/seo/site";
 
 const displayFont = Outfit({
   subsets: ["latin"],
@@ -47,10 +54,37 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");
   return {
-    title: t("name"),
-    description: t("description"),
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: `${t("name")} — Nemis tilini noldan B2 gacha bepul o‘rganing`,
+      template: `%s | ${t("name")}`,
+    },
+    description: SITE_DESCRIPTION,
+    keywords: [
+      "nemis tili o'rganish",
+      "nemis tili onlayn",
+      "Ausbildung uchun nemis tili",
+      "Goethe A1 tayyorlov",
+      "telc tayyorgarlik",
+      "nemischa-o'zbekcha lug'at",
+      "Lummeo",
+    ],
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, statusBarStyle: "default", title: "Lummeo" },
+    openGraph: {
+      siteName: t("name"),
+      type: "website",
+      locale: "uz_UZ",
+      url: SITE_URL,
+      title: `${t("name")} — Nemis tilini noldan B2 gacha bepul o‘rganing`,
+      description: SITE_DESCRIPTION,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${t("name")} — Nemis tilini noldan B2 gacha bepul o‘rganing`,
+      description: SITE_DESCRIPTION,
+    },
+    alternates: { canonical: "/" },
   };
 }
 export default async function RootLayout({
@@ -74,6 +108,18 @@ export default async function RootLayout({
       <body
         className={`${displayFont.variable} ${uiFont.variable} ${monoFont.variable}`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(ORGANIZATION_JSON_LD),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(WEBSITE_JSON_LD),
+          }}
+        />
         <Script
           src="https://telegram.org/js/telegram-web-app.js"
           strategy="beforeInteractive"
