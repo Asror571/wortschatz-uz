@@ -92,6 +92,10 @@ export default async function VerifyCertificatePage({
   if (sp.s) qs.set("s", sp.s);
 
   const imgUrl = `/api/tests/certificate?${qs.toString()}`;
+  const storyImgUrl = `/api/tests/certificate-story?${qs.toString()}`;
+  const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "https://lummeo.vercel.app"}/tests/verify/${code}`;
+  const shareText = `Men nemis tilimni Lummeo'da bepul tekshirdim — ${level} daraja, ${score}/100 ball! Siz ham tekshiring:`;
+  const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(verifyUrl)}&text=${encodeURIComponent(shareText)}`;
 
   return (
     <Shell>
@@ -129,9 +133,29 @@ export default async function VerifyCertificatePage({
           />
         </LummeoCard>
 
+        <div className="flex flex-wrap gap-2.5">
+          <a
+            href={telegramShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#4338CA] px-4 text-sm font-extrabold text-white hover:opacity-90 transition-opacity"
+          >
+            <LummeoIcon name="share" className="size-4" />
+            Telegramda ulashish
+          </a>
+          <a
+            href={storyImgUrl}
+            download={`lummeo-${code}-story.svg`}
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[var(--lm-border)] bg-[var(--lm-surface)] px-4 text-sm font-extrabold text-[var(--lm-ink)] hover:border-[var(--lm-primary)] transition-colors"
+          >
+            <LummeoIcon name="download" className="size-4" />
+            Instagram/Telegram Story uchun yuklab olish
+          </a>
+        </div>
+
         <p className="text-xs text-[var(--lm-ink-muted)]">
-          Izoh: Ushbu hisobot Lummeo platformasidagi mashq testi asosida berilgan
-          taxminiy daraja bo‘lib, rasmiy Goethe-Institut, ÖSD yoki telc
+          Izoh: Ushbu hisobot Lummeo platformasidagi mashq testi asosida
+          berilgan taxminiy daraja bo‘lib, rasmiy Goethe-Institut, ÖSD yoki telc
           imtihoni sertifikati hisoblanmaydi.
         </p>
       </div>
