@@ -1,4 +1,4 @@
-export type HoerenLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+export type HoerenLevel = "A0" | "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 
 export type HoerenVocab = {
   de: string;
@@ -60,6 +60,7 @@ export type HoerenTrack = {
 };
 
 export const HOEREN_LEVELS: readonly HoerenLevel[] = [
+  "A0",
   "A1",
   "A2",
   "B1",
@@ -69,6 +70,121 @@ export const HOEREN_LEVELS: readonly HoerenLevel[] = [
 ];
 
 export const HOEREN_TRACKS: HoerenTrack[] = [
+  {
+    id: "hoeren-a0-alifbo",
+    level: "A0",
+    title_uz: "1. Nemis alifbosi va harflarni o‘qish",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Alifbo va talaffuz",
+    duration_label: "0:20",
+    videos: [
+      {
+        youtubeId: "AXLqCxubXs0",
+        title_de: "1. Birinchi dars | Nemis alifbosi, to‘g‘ri o‘qish qoidalari",
+        source_label_uz:
+          "Manba: «Blitz nemis tili markazi» — o‘zbek tilida izohlangan dars",
+        course_url: "https://www.youtube.com/watch?v=AXLqCxubXs0",
+        link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "Das deutsche Alphabet hat 26 Buchstaben, plus die Umlaute ä, ö, ü und das ß. Ich heiße Nodira: N-O-D-I-R-A. Mein Bruder heißt Jahongir: J-A-H-O-N-G-I-R. Wie heißt du? Buchstabiere bitte deinen Namen!",
+    transcript_uz:
+      "Nemis alifbosida 26 ta harf bor, shuningdek ä, ö, ü umlautlari va ß harfi ham bor. Mening ismim Nodira: N-O-D-I-R-A. Akamning ismi Jahongir: J-A-H-O-N-G-I-R. Sening isming nima? Iltimos, ismingni harflab ayt!",
+    vocab: [
+      { de: "das Alphabet", uz: "alifbo" },
+      { de: "der Buchstabe", uz: "harf" },
+      { de: "buchstabieren", uz: "harflab aytmoq" },
+      { de: "die Aussprache", uz: "talaffuz" },
+      { de: "der Umlaut", uz: "umlaut (ä, ö, ü belgili harf)" },
+      { de: "das Wort", uz: "so‘z" },
+    ],
+    pronunciationTipUz:
+      "ä, ö, ü — bu alohida tovushlar, «a», «o», «u» bilan bir xil emas (masalan, «ü» aytish uchun «i» deb lab yumaloqlab ayting). «ß» = qattiq «s» (masalan, «heißt» so‘zida). «sch» = «sh», «ch» esa so‘zga qarab yumshoq yoki qattiq «x» kabi o‘qiladi.",
+    grammarNotes: [
+      {
+        patternDe: "ä, ö, ü",
+        titleUz: "Umlautlar alifboning qismi",
+        explanationUz:
+          "Nemis alifbosida 26 lotin harfidan tashqari ä, ö, ü umlautlari bor — bular alohida harf hisoblanadi va so‘z ma’nosini butunlay o‘zgartirishi mumkin (masalan, «schon» va «schön»).",
+      },
+      {
+        patternDe: "ß (das Eszett)",
+        titleUz: "ß harfi — qattiq «s»",
+        explanationUz:
+          "ß faqat kichik harf shaklida yoziladi va «ss» kabi qattiq talaffuz qilinadi. Shveytsariyada ß o‘rniga odatda «ss» yoziladi.",
+      },
+      {
+        patternDe: "Nomen werden großgeschrieben (das Alphabet, der Buchstabe)",
+        titleUz: "Otlar har doim bosh harf bilan yoziladi",
+        explanationUz:
+          "Nemis tilida boshqa Yevropa tillaridan farqli o‘laroq, HAR QANDAY ot (gap o‘rtasida bo‘lsa ham) bosh harf bilan yoziladi — «das Alphabet», «der Buchstabe».",
+      },
+    ],
+    lines: [
+      {
+        de: "Das deutsche Alphabet hat 26 Buchstaben, plus die Umlaute ä, ö, ü und das ß.",
+        uz: "Nemis alifbosida 26 ta harf bor, shuningdek ä, ö, ü umlautlari va ß harfi ham bor.",
+      },
+      {
+        de: "Ich heiße Nodira: N-O-D-I-R-A.",
+        uz: "Mening ismim Nodira: N-O-D-I-R-A.",
+      },
+      {
+        de: "Mein Bruder heißt Jahongir: J-A-H-O-N-G-I-R.",
+        uz: "Akamning ismi Jahongir: J-A-H-O-N-G-I-R.",
+      },
+      { de: "Wie heißt du?", uz: "Sening isming nima?" },
+      {
+        de: "Buchstabiere bitte deinen Namen!",
+        uz: "Iltimos, ismingni harflab ayt!",
+      },
+    ],
+    questions: [
+      {
+        id: "a0-q1",
+        prompt_uz: "Nemis alifbosida nechta asosiy (lotin) harf bor?",
+        options: ["24", "26", "28", "30"],
+        correct_answer: "26",
+        explanation_uz:
+          "«Das deutsche Alphabet hat 26 Buchstaben» — nemis alifbosida 26 ta asosiy harf bor, bundan tashqari ä, ö, ü va ß ham ishlatiladi.",
+      },
+      {
+        id: "a0-q2",
+        prompt_uz: "Matnda qanday maxsus harflar (umlautlar) tilga olingan?",
+        options: ["ä, ö, ü", "â, ê, î", "å, æ, ø", "é, è, ê"],
+        correct_answer: "ä, ö, ü",
+        explanation_uz:
+          "«die Umlaute ä, ö, ü und das ß» — bular nemis tiliga xos maxsus harflar.",
+      },
+      {
+        id: "a0-q3",
+        prompt_uz: "«Buchstabiere bitte deinen Namen!» nimani anglatadi?",
+        options: [
+          "Ismingni ayt",
+          "Iltimos, ismingni harflab ayt",
+          "Familiyangni yoz",
+          "Necha yoshdasan?",
+        ],
+        correct_answer: "Iltimos, ismingni harflab ayt",
+        explanation_uz:
+          "«buchstabieren» — «harflab aytmoq» degani, shu sababli bu so‘roq ismni harf-harf aytishni so‘raydi.",
+      },
+      {
+        id: "a0-q4",
+        prompt_uz:
+          "Nemis tilida otlar (das Alphabet, der Buchstabe kabi) qanday yoziladi?",
+        options: [
+          "Har doim kichik harf bilan",
+          "Faqat gap boshida bosh harf bilan",
+          "Har doim bosh harf bilan",
+          "Faqat atoqli otlar bosh harf bilan",
+        ],
+        correct_answer: "Har doim bosh harf bilan",
+        explanation_uz:
+          "Nemis tilida barcha otlar — gapning istalgan joyida bo‘lsa ham — doim bosh harf bilan yoziladi.",
+      },
+    ],
+  },
   {
     id: "hoeren-a1-vorstellung",
     level: "A1",

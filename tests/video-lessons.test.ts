@@ -109,7 +109,7 @@ describe("Video darslar (/video & /video/[id])", () => {
     const videoTracks = HOEREN_TRACKS.filter(
       (t) => t.lines && t.lines.length > 0,
     );
-    expect(videoTracks.length).toBeGreaterThanOrEqual(24);
+    expect(videoTracks.length).toBeGreaterThanOrEqual(25);
 
     const trackIds = new Set<string>();
     const questionIds = new Set<string>();
