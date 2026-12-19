@@ -56,7 +56,7 @@ const SKILL_LABELS: Record<MockSkillKind, string> = {
   sprechen: "Sprechen (Gapirish)",
 };
 
-const PLACEMENT_BANK: Record<
+export const PLACEMENT_BANK: Record<
   PlacementCefrLevel,
   Array<{ promptDe: string; options: string[]; correct: number }>
 > = {
@@ -71,6 +71,26 @@ const PLACEMENT_BANK: Record<
       options: ["Kitob", "Rahmat", "Suv", "Olma"],
       correct: 1,
     },
+    {
+      promptDe: "Was bedeutet 'Tschüss'?",
+      options: ["Xayr", "Salom", "Ha", "Yo‘q"],
+      correct: 0,
+    },
+    {
+      promptDe: "Was bedeutet 'Bitte'?",
+      options: ["Kechirasiz", "Marhamat", "Xayr", "Salom"],
+      correct: 1,
+    },
+    {
+      promptDe: "Wie sagt man 'Ha' auf Usbekisch?",
+      options: ["Yo‘q", "Ha", "Balki", "Yaxshi"],
+      correct: 1,
+    },
+    {
+      promptDe: "Was bedeutet 'Wasser'?",
+      options: ["Non", "Sut", "Suv", "Choy"],
+      correct: 2,
+    },
   ],
   A1: [
     {
@@ -81,6 +101,26 @@ const PLACEMENT_BANK: Record<
     {
       promptDe: "Welcher Artikel passt? ___ Apfel",
       options: ["die", "das", "der", "den"],
+      correct: 2,
+    },
+    {
+      promptDe: "Meine Mutter ___ Lehrerin.",
+      options: ["bin", "ist", "sind", "bist"],
+      correct: 1,
+    },
+    {
+      promptDe: "___ Buch ist neu.",
+      options: ["Der", "Die", "Das", "Den"],
+      correct: 2,
+    },
+    {
+      promptDe: "Wir ___ heute ins Kino.",
+      options: ["gehe", "gehst", "gehen", "geht"],
+      correct: 2,
+    },
+    {
+      promptDe: "Hast du ___ Bruder?",
+      options: ["ein", "eine", "einen", "eins"],
       correct: 2,
     },
   ],
@@ -95,6 +135,26 @@ const PLACEMENT_BANK: Record<
       options: ["denn", "aber", "weil", "oder"],
       correct: 2,
     },
+    {
+      promptDe: "Er ist müde, ___ er hat lange gearbeitet.",
+      options: ["obwohl", "weil", "denn", "aber"],
+      correct: 2,
+    },
+    {
+      promptDe: "Ich möchte ___ Hund kaufen.",
+      options: ["ein", "eine", "einen", "einem"],
+      correct: 2,
+    },
+    {
+      promptDe: "Wenn es regnet, ___ wir zu Hause.",
+      options: ["bleiben", "blieben", "geblieben", "bleibt"],
+      correct: 0,
+    },
+    {
+      promptDe: "Letztes Jahr ___ wir nach Deutschland gereist.",
+      options: ["sind", "haben", "sein", "war"],
+      correct: 0,
+    },
   ],
   B1: [
     {
@@ -107,6 +167,26 @@ const PLACEMENT_BANK: Record<
       options: ["abschließen", "abgeschlossen", "abgeschloss", "schließt"],
       correct: 1,
     },
+    {
+      promptDe: "Ich weiß nicht, ___ er kommt.",
+      options: ["dass", "ob", "wenn", "als"],
+      correct: 1,
+    },
+    {
+      promptDe: "Die E-Mail wurde gestern ___.",
+      options: ["schicken", "geschickt", "schickte", "schickst"],
+      correct: 1,
+    },
+    {
+      promptDe: "Nachdem er gegessen hatte, ___ er spazieren.",
+      options: ["ging", "geht", "gegangen", "gehen"],
+      correct: 0,
+    },
+    {
+      promptDe: "Das Auto, ___ ich gekauft habe, ist sehr schnell.",
+      options: ["das", "der", "die", "dem"],
+      correct: 0,
+    },
   ],
   B2: [
     {
@@ -116,6 +196,27 @@ const PLACEMENT_BANK: Record<
     },
     {
       promptDe: "Er tat so, als ___ er nichts gehört.",
+      options: ["hat", "hätte", "habe", "würde"],
+      correct: 1,
+    },
+    {
+      promptDe: "___ ich mehr Zeit hätte, würde ich mehr lesen.",
+      options: ["Wenn", "Als", "Ob", "Dass"],
+      correct: 0,
+    },
+    {
+      promptDe: "Er spricht, ___ er alles wüsste.",
+      options: ["als ob", "weil", "obwohl", "damit"],
+      correct: 0,
+    },
+    {
+      promptDe: "Kaum hatte er das Haus verlassen, ___ es zu regnen.",
+      options: ["begann", "beginnt", "begonnen", "begänne"],
+      correct: 0,
+    },
+    {
+      promptDe:
+        "Kein Schüler hätte die Prüfung bestanden, wenn er nicht gelernt ___.",
       options: ["hat", "hätte", "habe", "würde"],
       correct: 1,
     },
