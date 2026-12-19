@@ -133,4 +133,53 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
       );
     }
   });
+
+  it("matches the A1/A2 grammar guide to the lesson's own vocabulary when no lesson is explicitly linked, instead of an unrelated module picked by lesson number", async () => {
+    // Regression guard for a real self-study bug: most A1/A2 lessons have no
+    // linkedLessonId in a1-a2-syllabus-data.ts, so without keyword matching
+    // they fell back to `details[lessonNumber % details.length]` — handing a
+    // learner a grammar explanation unrelated to the vocabulary they just
+    // studied, purely because of the lesson's position in the unit list.
+    const { A1_SYLLABUS_DETAILS, A2_SYLLABUS_DETAILS } =
+      await import("../lib/roadmap/a1-a2-syllabus-data");
+
+    const countOverlap = (lemmas: string[], keywords: string[]) => {
+      const set = new Set(lemmas.map((l) => l.toLowerCase()));
+      return keywords.reduce(
+        (score, kw) => score + (set.has(kw.toLowerCase()) ? 1 : 0),
+        0,
+      );
+    };
+
+    for (const level of ["A1", "A2"] as const) {
+      const details =
+        level === "A1" ? A1_SYLLABUS_DETAILS : A2_SYLLABUS_DETAILS;
+      const lessons = ALL_ROADMAP_LESSONS.filter((l) => l.level === level);
+      for (const lesson of lessons) {
+        const hasExplicitLink = details.some(
+          (d) => d.linkedLessonId === lesson.id,
+        );
+        if (hasExplicitLink) continue;
+
+        const lemmas = lesson.words.map((w) => w.lemma);
+        const bestScore = Math.max(
+          0,
+          ...details.map((d) => countOverlap(lemmas, d.leksikaKeywords)),
+        );
+        if (bestScore === 0) continue; // no module shares any vocabulary — modulo fallback is unavoidable here
+
+        const resolvedCode =
+          getLessonModuleCards(lesson).grammar.titleUz.split(" · ")[0];
+        const resolvedDetail = details.find((d) => d.code === resolvedCode);
+        expect(
+          resolvedDetail,
+          `Lesson ${lesson.id} resolved to unknown module code ${resolvedCode}`,
+        ).toBeDefined();
+        expect(
+          countOverlap(lemmas, resolvedDetail!.leksikaKeywords),
+          `Lesson ${lesson.id} shares vocabulary with a better-fitting module than the one it resolved to (${resolvedCode})`,
+        ).toBe(bestScore);
+      }
+    }
+  });
 });

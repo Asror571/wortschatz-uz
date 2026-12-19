@@ -318,8 +318,10 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
       "«obwohl» (garchi ... bo‘lsa ham) ergash gapida tuslangan fe’l gap oxiriga tushadi; «deshalb» (shuning uchun) dan keyin esa fe’l darhol 2-o‘rinda turadi.",
     l1TipUz:
       "O‘zbekchada ham ergash gap fe’li oxirida keladi, nemischada verguldan keyingi asosiy gap fe’l bilan boshlanishini unutmang.",
-    exampleDe: "Obwohl ich müde bin, lerne ich heute noch dreißig Minuten Deutsch.",
-    exampleUz: "Garchi charchagan bo‘lsam ham, bugun yana 30 daqiqa nemis tili o‘rganaman.",
+    exampleDe:
+      "Obwohl ich müde bin, lerne ich heute noch dreißig Minuten Deutsch.",
+    exampleUz:
+      "Garchi charchagan bo‘lsam ham, bugun yana 30 daqiqa nemis tili o‘rganaman.",
     formulaRows: [
       {
         patternDe: "obwohl + Ega + ... + Fe’l (oxirida)",
@@ -335,7 +337,8 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
     commonMistake: {
       wrongDe: "Obwohl es regnet, wir gehen spazieren.",
       correctDe: "Obwohl es regnet, gehen wir spazieren.",
-      reasonUz: "Ergash gap 1-o‘rinni egallagani uchun asosiy gapda fe’l («gehen») darhol verguldan keyin turadi.",
+      reasonUz:
+        "Ergash gap 1-o‘rinni egallagani uchun asosiy gapda fe’l («gehen») darhol verguldan keyin turadi.",
     },
     canDoChecksUz: [
       "obwohl va deshalb bilan sabab-to‘siq gaplarini ayta olaman.",
@@ -377,7 +380,8 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
     commonMistake: {
       wrongDe: "Der Bericht hat heute vom Team geprüft.",
       correctDe: "Der Bericht wird heute vom Team geprüft.",
-      reasonUz: "Passiv hozirgi zamonida «hat» emas, yordamchi fe’l «wird / werden» ishlatiladi.",
+      reasonUz:
+        "Passiv hozirgi zamonida «hat» emas, yordamchi fe’l «wird / werden» ishlatiladi.",
     },
     canDoChecksUz: [
       "Passiv (werden + Partizip II) tuzilmasini rasmiy matnda qo‘llay olaman.",
@@ -419,7 +423,8 @@ const UPPER_LEVEL_GRAMMAR: Record<"B1" | "B2" | "C1", LessonGrammarGuide> = {
     commonMistake: {
       wrongDe: "Trotz dem schlechtes Wetter fand das Treffen statt.",
       correctDe: "Trotz des schlechten Wetters fand das Treffen statt.",
-      reasonUz: "C1 yozma uslubida «trotz» Genitiv («des ... -s / der») bilan keladi.",
+      reasonUz:
+        "C1 yozma uslubida «trotz» Genitiv («des ... -s / der») bilan keladi.",
     },
     canDoChecksUz: [
       "Ergash gaplarni Nominalstil (Genitiv predloglari) ga aylantira olaman.",
@@ -476,19 +481,23 @@ function resolveA0Guide(lesson: RoadmapLesson): LessonGrammarGuide {
     modIdx === 0
       ? {
           wrongDe: "«Guten Tag» da «v/w/ei/sch» ni inglizcha o‘qish",
-          correctDe: "ei = «ay» (mein), ie = «i:» (wie), v = «f» (Vater), w = «v» (wir)",
-          reasonUz: "Nemis tilida har bir harf birikmasi o‘zgarmas aniq qoidaga bo‘ysunadi.",
+          correctDe:
+            "ei = «ay» (mein), ie = «i:» (wie), v = «f» (Vater), w = «v» (wir)",
+          reasonUz:
+            "Nemis tilida har bir harf birikmasi o‘zgarmas aniq qoidaga bo‘ysunadi.",
         }
       : modIdx <= 2
         ? {
             wrongDe: "«Ich Taschkent wohne.» / «zwanzig-eins»",
             correctDe: "Ich wohne in Taschkent. · einundzwanzig (21)",
-            reasonUz: "Darak gapda fe’l 2-o‘rinda turadi; 21–99 sonlar esa teskari (birlik + und + o‘nlik) o‘qiladi.",
+            reasonUz:
+              "Darak gapda fe’l 2-o‘rinda turadi; 21–99 sonlar esa teskari (birlik + und + o‘nlik) o‘qiladi.",
           }
         : {
             wrongDe: "«Ich habe der Apfel.» / «das Lampe»",
             correctDe: "Ich habe einen Apfel (der). · die Lampe",
-            reasonUz: "Har bir otni artikli (der/die/das) bilan yodlash shart, chunki Akkusativda «der» o‘zgarib «den / einen» bo‘ladi.",
+            reasonUz:
+              "Har bir otni artikli (der/die/das) bilan yodlash shart, chunki Akkusativda «der» o‘zgarib «den / einen» bo‘ladi.",
           };
 
   return {
@@ -496,7 +505,8 @@ function resolveA0Guide(lesson: RoadmapLesson): LessonGrammarGuide {
     ruleUz: mod.grammarSummaryUz,
     l1TipUz: mod.nutqVazifalariUz,
     exampleDe: mod.leksika[0]?.exampleDe ?? "Hallo! Ich lerne Deutsch.",
-    exampleUz: mod.leksika[0]?.exampleUz ?? "Salom! Men nemis tilini o‘rganyapman.",
+    exampleUz:
+      mod.leksika[0]?.exampleUz ?? "Salom! Men nemis tilini o‘rganyapman.",
     formulaRows: mod.grammarRows.slice(0, 4),
     commonMistake: a0Mistake,
     canDoChecksUz: mod.canDoChecksUz,
@@ -512,14 +522,48 @@ function resolveA0Guide(lesson: RoadmapLesson): LessonGrammarGuide {
   };
 }
 
+function countKeywordOverlap(
+  lessonLemmas: string[],
+  keywords: string[],
+): number {
+  const lemmaSet = new Set(lessonLemmas.map((lemma) => lemma.toLowerCase()));
+  return keywords.reduce(
+    (score, keyword) => score + (lemmaSet.has(keyword.toLowerCase()) ? 1 : 0),
+    0,
+  );
+}
+
 function resolveCefrGuide(
   lesson: RoadmapLesson,
   level: "A1" | "A2",
   videoTrack: HoerenTrack,
 ): LessonGrammarGuide {
   const details = level === "A1" ? A1_SYLLABUS_DETAILS : A2_SYLLABUS_DETAILS;
+  const explicitMatch = details.find((d) => d.linkedLessonId === lesson.id);
+  // Most lessons have no explicit linkedLessonId (the syllabus data only
+  // covers one representative lesson per module), so instead of blindly
+  // cycling through modules by lesson number — which can hand a learner a
+  // grammar explanation unrelated to the vocabulary they just studied —
+  // pick the module whose keyword list actually overlaps this lesson's
+  // words, and only fall back to the lesson-number cycle when no module
+  // shares any vocabulary with the lesson at all.
+  const bestKeywordMatch = explicitMatch
+    ? undefined
+    : details.reduce<
+        { detail: (typeof details)[number]; score: number } | undefined
+      >((best, detail) => {
+        const score = countKeywordOverlap(
+          lesson.words.map((w) => w.lemma),
+          detail.leksikaKeywords,
+        );
+        if (score > 0 && (!best || score > best.score)) {
+          return { detail, score };
+        }
+        return best;
+      }, undefined);
   const matched =
-    details.find((d) => d.linkedLessonId === lesson.id) ??
+    explicitMatch ??
+    bestKeywordMatch?.detail ??
     details[Math.max(0, lesson.number - 1) % details.length];
   const drill = A1_A2_MODULE_MINI_DRILLS[matched.code];
   const fehlerList = CEFR_FEHLERANALYSE_ITEMS.filter((f) => f.level === level);
@@ -617,7 +661,10 @@ export function getLessonModuleCards(lesson: RoadmapLesson): LessonCardBundle {
 
 const LESSON_CARDS_STORAGE_KEY = "lummeo_lesson_cards_v1";
 
-export type LessonCardCompletionMap = Record<string, Partial<Record<LessonCardKey, boolean>>>;
+export type LessonCardCompletionMap = Record<
+  string,
+  Partial<Record<LessonCardKey, boolean>>
+>;
 
 export function loadLessonCardCompletionMap(): LessonCardCompletionMap {
   if (typeof window === "undefined") return {};
@@ -643,7 +690,10 @@ export function markLessonCardDone(
   };
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(LESSON_CARDS_STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(
+        LESSON_CARDS_STORAGE_KEY,
+        JSON.stringify(next),
+      );
     } catch {
       // ignore storage errors
     }
