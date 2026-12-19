@@ -711,11 +711,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_WORK_CAREER_WORDS.length,
         estimatedMinutes: 7,
         words: A2_WORK_CAREER_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u1-l1",
-          true,
-          A2_WORK_READING,
-          A2_WORK_LISTENING,
+          A2_WORK_CAREER_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_WORK_READING,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -729,7 +732,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_HEALTH_TRAVEL_WORDS.length,
         estimatedMinutes: 7,
         words: A2_HEALTH_TRAVEL_WORDS,
-        activities: makeStandardActivities("a2-u1-l2"),
+        activities: generateVariedLessonActivities(
+          "a2-u1-l2",
+          A2_HEALTH_TRAVEL_WORDS,
+          {},
+        ),
       },
       {
         id: "a2-u1-cp",
@@ -745,7 +752,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_WORK_CAREER_WORDS.slice(0, 5),
           ...A2_HEALTH_TRAVEL_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u1-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u1-cp",
+          [
+            ...A2_WORK_CAREER_WORDS.slice(0, 5),
+            ...A2_HEALTH_TRAVEL_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -769,11 +783,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_DAILY_HOUSEHOLD_WORDS.length,
         estimatedMinutes: 7,
         words: A2_DAILY_HOUSEHOLD_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u2-l1",
-          true,
-          A2_LESSON_SUITES["a2-u2-l1"].reading,
-          A2_WORK_LISTENING,
+          A2_DAILY_HOUSEHOLD_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_LESSON_SUITES["a2-u2-l1"].reading,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -787,7 +804,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_HOBBIES_FREETIME_WORDS.length,
         estimatedMinutes: 7,
         words: A2_HOBBIES_FREETIME_WORDS,
-        activities: makeStandardActivities("a2-u2-l2"),
+        activities: generateVariedLessonActivities(
+          "a2-u2-l2",
+          A2_HOBBIES_FREETIME_WORDS,
+          {},
+        ),
       },
       {
         id: "a2-u2-cp",
@@ -803,7 +824,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_DAILY_HOUSEHOLD_WORDS.slice(0, 5),
           ...A2_HOBBIES_FREETIME_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u2-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u2-cp",
+          [
+            ...A2_DAILY_HOUSEHOLD_WORDS.slice(0, 5),
+            ...A2_HOBBIES_FREETIME_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -827,11 +855,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_PAST_BIO_WORDS.length,
         estimatedMinutes: 8,
         words: A2_PAST_BIO_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u3-l1",
-          true,
-          A2_LESSON_SUITES["a2-u3-l1"].reading,
-          A2_WORK_LISTENING,
+          A2_PAST_BIO_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_LESSON_SUITES["a2-u3-l1"].reading,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -845,7 +876,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_APPEARANCE_MODE_WORDS.length,
         estimatedMinutes: 8,
         words: A2_APPEARANCE_MODE_WORDS,
-        activities: makeStandardActivities("a2-u3-l2"),
+        activities: generateVariedLessonActivities(
+          "a2-u3-l2",
+          A2_APPEARANCE_MODE_WORDS,
+          {},
+        ),
       },
       {
         id: "a2-u3-cp",
@@ -861,7 +896,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_PAST_BIO_WORDS.slice(0, 5),
           ...A2_APPEARANCE_MODE_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u3-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u3-cp",
+          [
+            ...A2_PAST_BIO_WORDS.slice(0, 5),
+            ...A2_APPEARANCE_MODE_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -885,7 +927,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_ENVIRONMENT_WORDS.length,
         estimatedMinutes: 8,
         words: A2_ENVIRONMENT_WORDS,
-        activities: makeStandardActivities("a2-u4-l1"),
+        activities: generateVariedLessonActivities(
+          "a2-u4-l1",
+          A2_ENVIRONMENT_WORDS,
+          {},
+        ),
       },
       {
         id: "a2-u4-l2",
@@ -898,11 +944,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_FESTIVALS_CULTURE_WORDS.length,
         estimatedMinutes: 8,
         words: A2_FESTIVALS_CULTURE_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u4-l2",
-          true,
-          A2_TRADITION_READING,
-          A2_WORK_LISTENING,
+          A2_FESTIVALS_CULTURE_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_TRADITION_READING,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -919,7 +968,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_ENVIRONMENT_WORDS.slice(0, 5),
           ...A2_FESTIVALS_CULTURE_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u4-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u4-cp",
+          [
+            ...A2_ENVIRONMENT_WORDS.slice(0, 5),
+            ...A2_FESTIVALS_CULTURE_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -943,11 +999,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_MEDIA_TECH_WORDS.length,
         estimatedMinutes: 8,
         words: A2_MEDIA_TECH_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u5-l1",
-          true,
-          A2_DIGITAL_READING,
-          A2_BEHOERDE_LISTENING,
+          A2_MEDIA_TECH_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_DIGITAL_READING,
+            listening: A2_BEHOERDE_LISTENING,
+          },
         ),
       },
       {
@@ -961,7 +1020,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_EDUCATION_CAREER_WORDS.length,
         estimatedMinutes: 8,
         words: A2_EDUCATION_CAREER_WORDS,
-        activities: makeStandardActivities("a2-u5-l2"),
+        activities: generateVariedLessonActivities(
+          "a2-u5-l2",
+          A2_EDUCATION_CAREER_WORDS,
+          {},
+        ),
       },
       {
         id: "a2-u5-cp",
@@ -977,7 +1040,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_MEDIA_TECH_WORDS.slice(0, 5),
           ...A2_EDUCATION_CAREER_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u5-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u5-cp",
+          [
+            ...A2_MEDIA_TECH_WORDS.slice(0, 5),
+            ...A2_EDUCATION_CAREER_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1001,11 +1071,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_SERVICES_OFFICES_WORDS.length,
         estimatedMinutes: 8,
         words: A2_SERVICES_OFFICES_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u6-l1",
-          true,
-          A2_DIGITAL_READING,
-          A2_BEHOERDE_LISTENING,
+          A2_SERVICES_OFFICES_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_DIGITAL_READING,
+            listening: A2_BEHOERDE_LISTENING,
+          },
         ),
       },
       {
@@ -1019,11 +1092,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: A2_FUTURE_DREAMS_WORDS.length,
         estimatedMinutes: 8,
         words: A2_FUTURE_DREAMS_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "a2-u6-l2",
-          true,
-          A2_LESSON_SUITES["a2-u6-l2"].reading,
-          A2_BEHOERDE_LISTENING,
+          A2_FUTURE_DREAMS_WORDS,
+          {
+            includeFullSuite: true,
+            reading: A2_LESSON_SUITES["a2-u6-l2"].reading,
+            listening: A2_BEHOERDE_LISTENING,
+          },
         ),
       },
       {
@@ -1040,7 +1116,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...A2_SERVICES_OFFICES_WORDS.slice(0, 5),
           ...A2_FUTURE_DREAMS_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("a2-u6-cp"),
+        activities: generateVariedLessonActivities(
+          "a2-u6-cp",
+          [
+            ...A2_SERVICES_OFFICES_WORDS.slice(0, 5),
+            ...A2_FUTURE_DREAMS_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1064,11 +1147,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_OPINION_EXAM_WORDS.length,
         estimatedMinutes: 8,
         words: B1_OPINION_EXAM_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "b1-u1-l1",
-          true,
-          B1_OPINION_READING,
-          A2_WORK_LISTENING,
+          B1_OPINION_EXAM_WORDS,
+          {
+            includeFullSuite: true,
+            reading: B1_OPINION_READING,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -1082,7 +1168,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_MEDIA_DIGITAL_WORDS.length,
         estimatedMinutes: 8,
         words: B1_MEDIA_DIGITAL_WORDS,
-        activities: makeStandardActivities("b1-u1-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u1-l2",
+          B1_MEDIA_DIGITAL_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u1-cp",
@@ -1098,7 +1188,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_OPINION_EXAM_WORDS.slice(0, 5),
           ...B1_MEDIA_DIGITAL_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u1-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u1-cp",
+          [
+            ...B1_OPINION_EXAM_WORDS.slice(0, 5),
+            ...B1_MEDIA_DIGITAL_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1122,7 +1219,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_TRAVEL_WORDS.length,
         estimatedMinutes: 8,
         words: B1_TRAVEL_WORDS,
-        activities: makeStandardActivities("b1-u2-l1"),
+        activities: generateVariedLessonActivities(
+          "b1-u2-l1",
+          B1_TRAVEL_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u2-l2",
@@ -1135,7 +1236,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_ENVIRONMENT_WORDS.length,
         estimatedMinutes: 8,
         words: B1_ENVIRONMENT_WORDS,
-        activities: makeStandardActivities("b1-u2-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u2-l2",
+          B1_ENVIRONMENT_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u2-cp",
@@ -1151,7 +1256,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_TRAVEL_WORDS.slice(0, 5),
           ...B1_ENVIRONMENT_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u2-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u2-cp",
+          [...B1_TRAVEL_WORDS.slice(0, 5), ...B1_ENVIRONMENT_WORDS.slice(0, 5)],
+          {},
+        ),
       },
     ],
   },
@@ -1175,11 +1284,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_WORK_CAREER_WORDS.length,
         estimatedMinutes: 9,
         words: B1_WORK_CAREER_WORDS,
-        activities: makeStandardActivities(
+        activities: generateVariedLessonActivities(
           "b1-u3-l1",
-          true,
-          B1_WORK_INTERVIEW_READING,
-          A2_WORK_LISTENING,
+          B1_WORK_CAREER_WORDS,
+          {
+            includeFullSuite: true,
+            reading: B1_WORK_INTERVIEW_READING,
+            listening: A2_WORK_LISTENING,
+          },
         ),
       },
       {
@@ -1193,7 +1305,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_HEALTH_WORDS.length,
         estimatedMinutes: 8,
         words: B1_HEALTH_WORDS,
-        activities: makeStandardActivities("b1-u3-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u3-l2",
+          B1_HEALTH_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u3-cp",
@@ -1209,7 +1325,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_WORK_CAREER_WORDS.slice(0, 5),
           ...B1_HEALTH_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u3-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u3-cp",
+          [...B1_WORK_CAREER_WORDS.slice(0, 5), ...B1_HEALTH_WORDS.slice(0, 5)],
+          {},
+        ),
       },
     ],
   },
@@ -1233,7 +1353,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_HOUSING_WORDS.length,
         estimatedMinutes: 8,
         words: B1_HOUSING_WORDS,
-        activities: makeStandardActivities("b1-u4-l1"),
+        activities: generateVariedLessonActivities(
+          "b1-u4-l1",
+          B1_HOUSING_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u4-l2",
@@ -1246,7 +1370,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_BUREAUCRACY_BASICS_WORDS.length,
         estimatedMinutes: 8,
         words: B1_BUREAUCRACY_BASICS_WORDS,
-        activities: makeStandardActivities("b1-u4-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u4-l2",
+          B1_BUREAUCRACY_BASICS_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u4-cp",
@@ -1262,7 +1390,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_HOUSING_WORDS.slice(0, 5),
           ...B1_BUREAUCRACY_BASICS_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u4-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u4-cp",
+          [
+            ...B1_HOUSING_WORDS.slice(0, 5),
+            ...B1_BUREAUCRACY_BASICS_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1286,7 +1421,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_FINANCE_WORDS.length,
         estimatedMinutes: 8,
         words: B1_FINANCE_WORDS,
-        activities: makeStandardActivities("b1-u5-l1"),
+        activities: generateVariedLessonActivities(
+          "b1-u5-l1",
+          B1_FINANCE_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u5-l2",
@@ -1299,7 +1438,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_HEALTHCARE_SYSTEM_WORDS.length,
         estimatedMinutes: 8,
         words: B1_HEALTHCARE_SYSTEM_WORDS,
-        activities: makeStandardActivities("b1-u5-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u5-l2",
+          B1_HEALTHCARE_SYSTEM_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u5-cp",
@@ -1315,7 +1458,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_FINANCE_WORDS.slice(0, 5),
           ...B1_HEALTHCARE_SYSTEM_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u5-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u5-cp",
+          [
+            ...B1_FINANCE_WORDS.slice(0, 5),
+            ...B1_HEALTHCARE_SYSTEM_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1339,7 +1489,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_FAMILY_RELATIONS_WORDS.length,
         estimatedMinutes: 8,
         words: B1_FAMILY_RELATIONS_WORDS,
-        activities: makeStandardActivities("b1-u6-l1"),
+        activities: generateVariedLessonActivities(
+          "b1-u6-l1",
+          B1_FAMILY_RELATIONS_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u6-l2",
@@ -1352,7 +1506,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_TRAFFIC_DRIVING_WORDS.length,
         estimatedMinutes: 8,
         words: B1_TRAFFIC_DRIVING_WORDS,
-        activities: makeStandardActivities("b1-u6-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u6-l2",
+          B1_TRAFFIC_DRIVING_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u6-cp",
@@ -1368,7 +1526,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_FAMILY_RELATIONS_WORDS.slice(0, 5),
           ...B1_TRAFFIC_DRIVING_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u6-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u6-cp",
+          [
+            ...B1_FAMILY_RELATIONS_WORDS.slice(0, 5),
+            ...B1_TRAFFIC_DRIVING_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
@@ -1392,7 +1557,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_CONSUMER_RIGHTS_WORDS.length,
         estimatedMinutes: 8,
         words: B1_CONSUMER_RIGHTS_WORDS,
-        activities: makeStandardActivities("b1-u7-l1"),
+        activities: generateVariedLessonActivities(
+          "b1-u7-l1",
+          B1_CONSUMER_RIGHTS_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u7-l2",
@@ -1405,7 +1574,11 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
         wordCount: B1_SCHOOL_SYSTEM_WORDS.length,
         estimatedMinutes: 8,
         words: B1_SCHOOL_SYSTEM_WORDS,
-        activities: makeStandardActivities("b1-u7-l2"),
+        activities: generateVariedLessonActivities(
+          "b1-u7-l2",
+          B1_SCHOOL_SYSTEM_WORDS,
+          {},
+        ),
       },
       {
         id: "b1-u7-cp",
@@ -1421,7 +1594,14 @@ export const ROADMAP_UNITS: RoadmapUnit[] = [
           ...B1_CONSUMER_RIGHTS_WORDS.slice(0, 5),
           ...B1_SCHOOL_SYSTEM_WORDS.slice(0, 5),
         ],
-        activities: makeStandardActivities("b1-u7-cp"),
+        activities: generateVariedLessonActivities(
+          "b1-u7-cp",
+          [
+            ...B1_CONSUMER_RIGHTS_WORDS.slice(0, 5),
+            ...B1_SCHOOL_SYSTEM_WORDS.slice(0, 5),
+          ],
+          {},
+        ),
       },
     ],
   },
