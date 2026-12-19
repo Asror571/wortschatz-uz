@@ -1,9 +1,17 @@
+import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { CleanHome } from "@/components/home/clean-home";
-import { TgAuthGate } from "@/components/telegram/tg-auth-gate";
 import { isUserOnboardingCompleted } from "@/lib/auth/bot-deep-link";
 import { createClient } from "@/lib/supabase/server";
+
+// Code-split: an unauthenticated Mini App launch never needs CleanHome's
+// roadmap curriculum data, and an authenticated one never needs TgAuthGate.
+const CleanHome = dynamic(() =>
+  import("@/components/home/clean-home").then((mod) => mod.CleanHome),
+);
+const TgAuthGate = dynamic(() =>
+  import("@/components/telegram/tg-auth-gate").then((mod) => mod.TgAuthGate),
+);
 
 /**
  * Telegram Mini App entry point (/tg).
