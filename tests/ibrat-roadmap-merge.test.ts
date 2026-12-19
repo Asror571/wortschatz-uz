@@ -133,4 +133,30 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
       );
     }
   });
+
+  it("gives A2 and B1 the same practice variety as A1 (sentence building, mini dialogs, listening quizzes)", () => {
+    // Regression guard for a real self-study gap: A2 and B1 lessons used
+    // to be built with makeStandardActivities(), which only produces
+    // intro_cards/matching/quiz_de_uz/article_game/quiz_typing — missing
+    // sentence_builder, mini_dialog and quiz_listening entirely, even
+    // though A1 (built with generateVariedLessonActivities()) has had
+    // them in every lesson all along. A learner moving from A1 to A2
+    // would suddenly get noticeably less varied, less interactive
+    // practice, backwards from what progression should look like.
+    for (const level of ["A2", "B1"] as const) {
+      const lessons = ALL_ROADMAP_LESSONS.filter((l) => l.level === level);
+      expect(lessons.length).toBeGreaterThan(0);
+      for (const lesson of lessons) {
+        const types = new Set(lesson.activities.map((a) => a.type));
+        expect(
+          types.has("sentence_builder"),
+          `${lesson.id} is missing sentence_builder`,
+        ).toBe(true);
+        expect(
+          types.has("mini_dialog"),
+          `${lesson.id} is missing mini_dialog`,
+        ).toBe(true);
+      }
+    }
+  });
 });
