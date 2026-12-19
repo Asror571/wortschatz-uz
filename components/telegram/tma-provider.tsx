@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { usePathname, useRouter } from "next/navigation";
 import { useLearning } from "@/components/learning/provider";
 import {
@@ -41,7 +42,10 @@ interface TgWebApp {
   setHeaderColor?: (color: string) => void;
   setBackgroundColor?: (color: string) => void;
   onEvent?: (event: "viewportChanged" | "themeChanged", cb: () => void) => void;
-  offEvent?: (event: "viewportChanged" | "themeChanged", cb: () => void) => void;
+  offEvent?: (
+    event: "viewportChanged" | "themeChanged",
+    cb: () => void,
+  ) => void;
   HapticFeedback?: {
     impactOccurred?: (style: "light" | "medium" | "heavy") => void;
     notificationOccurred?: (type: "success" | "warning" | "error") => void;
@@ -71,10 +75,12 @@ export function TelegramMiniAppProvider() {
   const { catalog, status, refresh } = useLearning();
   const attemptedAuth = useRef(false);
   const pendingStartRouteRef = useRef<string | null>(null);
+  const [sdkReady, setSdkReady] = useState(false);
 
   // Initialize Telegram WebApp SDK once
   useEffect(() => {
-    const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
+    const tg =
+      typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
     if (!tg) return;
     const isInsideTelegram =
       Boolean(tg.initData) || (tg.platform && tg.platform !== "unknown");
@@ -174,11 +180,12 @@ export function TelegramMiniAppProvider() {
     } catch {
       // Ignore WebApp SDK initialization errors outside Telegram
     }
-  }, [router]);
+  }, [router, sdkReady]);
 
   // Wire Telegram native BackButton to Next.js router
   useEffect(() => {
-    const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
+    const tg =
+      typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
     const backBtn = tg?.BackButton;
     if (!backBtn) return;
     const isInsideTelegram =
@@ -213,7 +220,7 @@ export function TelegramMiniAppProvider() {
     return () => {
       backBtn.offClick(handleBack);
     };
-  }, [pathname, router]);
+  }, [pathname, router, sdkReady]);
 
   // Auto-authenticate seamlessly via initData inside Telegram Mini App
   useEffect(() => {
@@ -227,7 +234,8 @@ export function TelegramMiniAppProvider() {
     }
     if (attemptedAuth.current) return;
     if (status !== "ready" || catalog?.user) return;
-    const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
+    const tg =
+      typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
     const initData = tg?.initData;
     if (!initData) return;
 
@@ -247,7 +255,10 @@ export function TelegramMiniAppProvider() {
             user?: { onboardingCompleted?: boolean };
           };
           await refresh();
-          if (json.user?.onboardingCompleted === false && pathname !== "/onboarding") {
+          if (
+            json.user?.onboardingCompleted === false &&
+            pathname !== "/onboarding"
+          ) {
             router.replace("/onboarding");
           } else if (targetAfterAuth && pathname !== targetAfterAuth) {
             router.replace(targetAfterAuth);
@@ -263,7 +274,13 @@ export function TelegramMiniAppProvider() {
         window.dispatchEvent(new Event("lummeo:tma-auth-failed"));
       }
     })();
-  }, [status, catalog?.user, refresh, router, pathname]);
+  }, [status, catalog?.user, refresh, router, pathname, sdkReady]);
 
-  return null;
+  return (
+    <Script
+      src="https://telegram.org/js/telegram-web-app.js"
+      strategy="afterInteractive"
+      onLoad={() => setSdkReady(true)}
+    />
+  );
 }

@@ -5,7 +5,6 @@ import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
 import { Geist_Mono, Inter, Outfit } from "next/font/google";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, getLocale } from "next-intl/server";
 import "./globals.css";
@@ -125,10 +124,6 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(WEBSITE_JSON_LD),
           }}
-        />
-        <Script
-          src="https://telegram.org/js/telegram-web-app.js"
-          strategy="beforeInteractive"
         />
         <NextIntlClientProvider>
           <ClientStateProvider>
