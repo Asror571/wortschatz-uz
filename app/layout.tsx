@@ -1,6 +1,6 @@
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { PageMetrics } from "@/components/preferences/metrics";
-import { PostHogProvider } from "@/components/analytics/posthog-provider";
 import { Experience } from "@/components/preferences/experience";
 import { cookies } from "next/headers";
 import { Geist_Mono, Inter, Outfit } from "next/font/google";
@@ -21,6 +21,12 @@ import {
   ORGANIZATION_JSON_LD,
   WEBSITE_JSON_LD,
 } from "@/lib/seo/site";
+
+const PostHogProvider = dynamic(() =>
+  import("@/components/analytics/posthog-provider").then(
+    (mod) => mod.PostHogProvider,
+  ),
+);
 
 const displayFont = Outfit({
   subsets: ["latin"],
