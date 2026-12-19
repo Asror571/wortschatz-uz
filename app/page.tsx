@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { CleanHome } from "@/components/home/clean-home";
-import { LandingPage } from "@/components/landing/landing-page";
 import { isUserOnboardingCompleted } from "@/lib/auth/bot-deep-link";
 import { createClient } from "@/lib/supabase/server";
+
+// Code-split: each visitor only needs one branch (guest landing page vs.
+// authenticated home + its roadmap curriculum data), never both.
+const CleanHome = dynamic(() =>
+  import("@/components/home/clean-home").then((mod) => mod.CleanHome),
+);
+const LandingPage = dynamic(() =>
+  import("@/components/landing/landing-page").then((mod) => mod.LandingPage),
+);
 
 export const metadata: Metadata = {
   title: "Lummeo — Nemis tilini o‘zbek tilida bepul o‘rganing (A0-B2)",
