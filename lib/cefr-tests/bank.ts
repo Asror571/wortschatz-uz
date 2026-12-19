@@ -354,6 +354,70 @@ export const PLACEMENT_POOL: PlacementQuestion[] = [
       "Ekologik tanlovlar hamyonbop va byurokratiyasiz bo‘lishi kerak",
     explanationUz: "bezahlbar und ohne bürokratische Hürden zugänglich.",
   },
+  {
+    id: "pl-b2-5",
+    level: "B2",
+    skill: "lesen",
+    promptUz:
+      "Bo‘sh joyga to‘g‘ri bog‘lovchini tanlang: ___ die Firma Verluste meldete, erhöhte sie die Gehälter.",
+    passageDe:
+      "Jahresbericht: ___ die Firma im ersten Quartal Verluste meldete, erhöhte sie überraschenderweise die Gehälter der Angestellten.",
+    options: ["Obwohl", "Weil", "Damit", "Falls"],
+    correctAnswer: "Obwohl",
+    explanationUz:
+      "Obwohl — qarama-qarshilik bildiruvchi bog‘lovchi (zarar ko‘rgan bo‘lsa-da, maosh oshirdi).",
+  },
+  {
+    id: "pl-b2-6",
+    level: "B2",
+    skill: "hoeren",
+    promptUz:
+      "Tinglang: shahar ma’muriyati trafik muammosini qanday hal qilmoqchi?",
+    audioText:
+      "Statt neue Straßen zu bauen, setzt die Stadtverwaltung künftig auf ein dichteres Netz an Fahrradwegen und vergünstigte Jahreskarten für den öffentlichen Nahverkehr.",
+    options: [
+      "Yangi yo‘llar qurish o‘rniga velosiped yo‘llari va arzon transport kartalarini rivojlantirish",
+      "Barcha avtomobillarni shahar markaziga kiritmaslik",
+      "Jamoat transportini butunlay bekor qilish",
+      "Faqat yangi avtomobil yo‘llari qurish",
+    ],
+    correctAnswer:
+      "Yangi yo‘llar qurish o‘rniga velosiped yo‘llari va arzon transport kartalarini rivojlantirish",
+    explanationUz:
+      "Statt ... zu bauen, setzt ... auf — qurish o‘rniga ... ga tayanadi.",
+  },
+  {
+    id: "pl-b2-7",
+    level: "B2",
+    skill: "lesen",
+    promptUz:
+      "Jumlani to‘g‘ri to‘ldiring: Wenn ich mehr Zeit gehabt hätte, ___ ich das Projekt sorgfältiger geplant.",
+    passageDe:
+      "Rückblick auf das Projekt: Wenn ich mehr Zeit gehabt hätte, ___ ich das Projekt sorgfältiger geplant.",
+    options: ["hätte", "würde", "habe", "werde"],
+    correctAnswer: "hätte",
+    explanationUz:
+      "Konjunktiv II o‘tgan zamon: wenn + hätte gehabt, ... hätte + Partizip II (o‘tmishdagi real bo‘lmagan shart).",
+  },
+  {
+    id: "pl-b2-8",
+    level: "B2",
+    skill: "hoeren",
+    promptUz:
+      "Tinglang: muallif masofaviy ishlashning qaysi kamchiligini ta’kidlaydi?",
+    audioText:
+      "Homeoffice bietet zwar Flexibilität, doch viele Angestellte berichten, dass ihnen der spontane fachliche Austausch mit Kollegen und damit wichtige Impulse für die eigene Arbeit fehlen.",
+    options: [
+      "Hamkasblar bilan erkin fikr almashish imkoniyati yetishmaydi",
+      "Ish haqi pasayadi",
+      "Internet tezligi doim past bo‘ladi",
+      "Ish vaqti qisqaradi",
+    ],
+    correctAnswer:
+      "Hamkasblar bilan erkin fikr almashish imkoniyati yetishmaydi",
+    explanationUz:
+      "der spontane fachliche Austausch ... fehlen — erkin kasbiy fikr almashish yetishmaydi.",
+  },
 ];
 
 // =========================================================
