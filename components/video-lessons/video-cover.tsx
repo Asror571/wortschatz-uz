@@ -8,6 +8,11 @@ const LEVEL_ACCENT: Record<
   HoerenLevel,
   { grad: string; pill: string; badgeText: string }
 > = {
+  A0: {
+    grad: "from-[#0F1440] via-[#1E2466] to-[#3730A3]",
+    pill: "bg-[#1E2466]/90 text-white border-white/20",
+    badgeText: "Nol daraja",
+  },
   A1: {
     grad: "from-[#1B1758] via-[#2B2595] to-[#4F46E5]",
     pill: "bg-[#312E81]/90 text-white border-white/20",
