@@ -33,8 +33,10 @@ import {
   markVideoWatched,
   recordVideoLinePracticed,
   recordVideoQuizResult,
+  type VideoProgressMap,
   type VideoTrackProgress,
 } from "@/lib/hoeren/video-progress";
+import { VideoCover } from "@/components/video-lessons/video-cover";
 import type {
   HoerenLevel,
   HoerenTrack,
@@ -66,6 +68,17 @@ export interface NextVideoTrackSummary {
   id: string;
   level: HoerenLevel;
   title_uz: string;
+}
+
+export interface LevelVideoTrackSummary {
+  id: string;
+  level: HoerenLevel;
+  title_uz: string;
+  subtitle_uz: string;
+  duration_label: string;
+  youtubeId?: string;
+  videoCount: number;
+  totalLines: number;
 }
 
 interface WordLookupInfo {
@@ -129,9 +142,11 @@ function cleanClickedToken(raw: string): string {
 export function VideoLessonClient({
   track,
   nextTrack = null,
+  levelTracks = [],
 }: {
   track: HoerenTrack;
   nextTrack?: NextVideoTrackSummary | null;
+  levelTracks?: LevelVideoTrackSummary[];
 }) {
   const lines = useMemo(() => track.lines ?? [], [track.lines]);
   const hasVideos = Boolean(track.videos && track.videos.length > 0);
@@ -152,13 +167,16 @@ export function VideoLessonClient({
   const [trackProgress, setTrackProgress] = useState<
     VideoTrackProgress | undefined
   >(undefined);
+  const [levelProgress, setLevelProgress] = useState<VideoProgressMap>({});
 
   const linesContainerRef = useRef<HTMLDivElement>(null);
   const dialogAutoPlayRef = useRef(false);
 
   useEffect(() => {
     const syncProgress = () => {
-      setTrackProgress(loadVideoProgress()[track.id]);
+      const map = loadVideoProgress();
+      setTrackProgress(map[track.id]);
+      setLevelProgress(map);
     };
     const syncWords = () => {
       setSavedItems(loadSavedSearchWords());
@@ -318,8 +336,7 @@ export function VideoLessonClient({
     const trackMatch = track.vocab.find((v) => {
       const normV = v.de.toLowerCase();
       return (
-        normV === lower ||
-        normV.split(/\s+/).some((part) => part === lower)
+        normV === lower || normV.split(/\s+/).some((part) => part === lower)
       );
     });
 
@@ -782,9 +799,7 @@ export function VideoLessonClient({
                     </span>
                     <button
                       type="button"
-                      onClick={() =>
-                        setCaptionMode((c) => CAPTION_CYCLE[c])
-                      }
+                      onClick={() => setCaptionMode((c) => CAPTION_CYCLE[c])}
                       className="rounded-lg border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)] cursor-pointer"
                     >
                       {CAPTION_LABEL[captionMode]}
@@ -920,6 +935,47 @@ export function VideoLessonClient({
             ) : null}
           </aside>
         </div>
+
+        {/* Shu daraja bo'yicha boshqa video darslar */}
+        {levelTracks.length > 0 ? (
+          <section className="space-y-3">
+            <h2 className="font-display text-sm font-extrabold text-[var(--lm-ink)]">
+              {track.level} darajasidagi boshqa video darslar
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {levelTracks.map((lt) => {
+                const entry = levelProgress[lt.id];
+                const done = isVideoLessonCompleted(entry, lt.totalLines);
+                return (
+                  <Link
+                    key={lt.id}
+                    href={`/video/${lt.id}`}
+                    aria-label={`${lt.title_uz} darsini ochish`}
+                    className="group block overflow-hidden rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] transition hover:border-[var(--lm-primary)]/50 hover:shadow-[var(--lm-glow-primary)]"
+                  >
+                    <VideoCover
+                      trackId={lt.id}
+                      level={lt.level}
+                      titleDe={lt.title_uz}
+                      durationLabel={lt.duration_label}
+                      youtubeId={lt.youtubeId}
+                      videoCount={lt.videoCount}
+                      completed={done}
+                    />
+                    <div className="space-y-0.5 p-3">
+                      <p className="line-clamp-1 text-xs font-extrabold text-[var(--lm-ink)]">
+                        {lt.title_uz}
+                      </p>
+                      <p className="line-clamp-1 text-[11px] text-[var(--lm-ink-secondary)]">
+                        {lt.subtitle_uz}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
 
         {/* Bottom Next Lesson / Hoeren Strip */}
         <LummeoCard
@@ -1123,7 +1179,9 @@ function DialogCinemaStage({
 }) {
   const active = lines[activeLineIdx];
   const progressPct =
-    lines.length > 0 ? Math.round(((activeLineIdx + 1) / lines.length) * 100) : 0;
+    lines.length > 0
+      ? Math.round(((activeLineIdx + 1) / lines.length) * 100)
+      : 0;
 
   return (
     <div className="relative overflow-hidden rounded-[22px] border border-[#7C76F0]/35 bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] text-white shadow-lg">
@@ -1289,7 +1347,9 @@ function WordStudyPopoverCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            {info.article ? <ArticleChip article={info.article} size="sm" /> : null}
+            {info.article ? (
+              <ArticleChip article={info.article} size="sm" />
+            ) : null}
             <p lang="de" className="font-display text-lg font-extrabold">
               {info.lemma}
             </p>
@@ -1305,12 +1365,18 @@ function WordStudyPopoverCard({
           </p>
           {info.plural ? (
             <p className="text-xs text-[var(--lm-ink-secondary)]">
-              Ko‘plik: <span lang="de" className="font-bold">{info.plural}</span>
+              Ko‘plik:{" "}
+              <span lang="de" className="font-bold">
+                {info.plural}
+              </span>
             </p>
           ) : null}
           {info.exampleDe ? (
             <p className="text-xs text-[var(--lm-ink-secondary)]">
-              Misol: <span lang="de" className="font-semibold">{info.exampleDe}</span>
+              Misol:{" "}
+              <span lang="de" className="font-semibold">
+                {info.exampleDe}
+              </span>
               {info.exampleUz ? ` — ${info.exampleUz}` : ""}
             </p>
           ) : null}
@@ -1532,7 +1598,8 @@ function GapirishTab({
   onLinePracticed: (index: number) => void;
 }) {
   const [transcript, setTranscript] = useState("");
-  const [inputChannel, setInputChannel] = useState<SpeakingInputChannel>("text");
+  const [inputChannel, setInputChannel] =
+    useState<SpeakingInputChannel>("text");
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -1932,7 +1999,8 @@ function VideoTestModal({
   const awardedQuizRef = useRef(false);
 
   const q = questions[qIdx];
-  const contextLineIdx = lines.length > 0 ? Math.min(qIdx, lines.length - 1) : -1;
+  const contextLineIdx =
+    lines.length > 0 ? Math.min(qIdx, lines.length - 1) : -1;
   const isCorrect = checked && selected === q?.correct_answer;
 
   function restart() {

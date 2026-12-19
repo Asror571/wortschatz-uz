@@ -40,7 +40,9 @@ export default async function VideoLessonPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const videoTracks = HOEREN_TRACKS.filter((t) => t.lines && t.lines.length > 0);
+  const videoTracks = HOEREN_TRACKS.filter(
+    (t) => t.lines && t.lines.length > 0,
+  );
   const trackIdx = videoTracks.findIndex((t) => t.id === id);
   const track = trackIdx >= 0 ? videoTracks[trackIdx] : undefined;
   if (!track || !track.lines || track.lines.length === 0) {
@@ -58,6 +60,19 @@ export default async function VideoLessonPage({
         title_uz: nextCandidate.title_uz,
       }
     : null;
+
+  const levelTracks = videoTracks
+    .filter((t) => t.level === track.level && t.id !== track.id)
+    .map((t) => ({
+      id: t.id,
+      level: t.level,
+      title_uz: t.title_uz,
+      subtitle_uz: t.subtitle_uz,
+      duration_label: t.duration_label,
+      youtubeId: t.videos?.[0]?.youtubeId,
+      videoCount: t.videos?.length ?? 0,
+      totalLines: t.lines?.length ?? 0,
+    }));
 
   const videos = track.videos ?? [];
   const jsonLdList = videos.map((video) => ({
@@ -79,7 +94,11 @@ export default async function VideoLessonPage({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       ))}
-      <VideoLessonClient track={track} nextTrack={nextTrack} />
+      <VideoLessonClient
+        track={track}
+        nextTrack={nextTrack}
+        levelTracks={levelTracks}
+      />
     </>
   );
 }
