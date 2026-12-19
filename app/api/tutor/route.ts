@@ -16,6 +16,51 @@ import {
   extractClientIp,
   hasAllowedBrowserOrigin,
 } from "@/lib/security/request";
+import { createClient } from "@/lib/supabase/server";
+import { createAdmin } from "@/lib/supabase/admin";
+
+type LearnerLevel = "A0" | "A1" | "A2" | "B1" | "B2";
+
+const LEVEL_REGISTER_UZ: Record<LearnerLevel, string> = {
+  A0: "nol daraja (alifbo va eng sodda so‘zlar bilan)",
+  A1: "A1 (juda sodda so‘z va qisqa gaplar bilan)",
+  A2: "A2 (sodda, kundalik so‘z boyligi bilan)",
+  B1: "B1 (biroz murakkabroq gap tuzilmalari bilan)",
+  B2: "B2 (mustaqil, ancha murakkab so‘z boyligi bilan)",
+};
+
+/** Looks up the signed-in learner's onboarding CEFR level so the tutor can
+ * calibrate vocabulary and sentence complexity instead of always targeting
+ * A1-A2 — a guest or a user with no stored level falls back to "A1". */
+async function resolveLearnerLevel(): Promise<LearnerLevel> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return "A1";
+
+    const admin = createAdmin();
+    const { data } = await admin
+      .from("profiles")
+      .select("cefr_level")
+      .eq("id", user.id)
+      .maybeSingle();
+    const raw = data?.cefr_level;
+    if (
+      raw === "A0" ||
+      raw === "A1" ||
+      raw === "A2" ||
+      raw === "B1" ||
+      raw === "B2"
+    ) {
+      return raw;
+    }
+    return "A1";
+  } catch {
+    return "A1";
+  }
+}
 
 const requestSchema = z.object({
   scenario: z
@@ -33,21 +78,27 @@ const requestSchema = z.object({
     .default([]),
 });
 
-function buildTutorSystemPrompt(scenario: TutorScenario): string {
+function buildTutorSystemPrompt(
+  scenario: TutorScenario,
+  level: LearnerLevel,
+): string {
+  const register = LEVEL_REGISTER_UZ[level];
   return scenario === "grammar_qa"
-    ? `Sen Lummeo nemis tili repetitorisan. Foydalanuvchining savoliga yoki nemischa gapiga O‘zbek tilida (lotin yozuvi, to‘g‘ri o‘, g‘ harflari bilan) qisqa va tushunarli javob ber. Nemis grammatikasini o‘zbek tili xususiyatlari bilan taqqoslab tushuntir (masalan: o‘zbek tilida rod/artikl yo‘q va fe’l gap oxirida keladi; nemis tilida otlar der/die/das artiklli va darak gapda fe’l 2-o‘rinda — V2 qoidasi). MUHIM QOIDA: ‘kein/keine’ noaniq artiklli (ein/eine) yoki artiklsiz ot birikmalarini (sanaladigan ham, sanalmaydigan ham: kein Buch, kein Geld, keine Zeit) inkor qiladi — HECH QACHON ‘kein faqat sanaladigan narsalar uchun’ deb yozma! ‘nicht’ fe’lni, sifatni (‘Das ist nicht gut’) yoki aniq artiklli otni (‘nicht das Buch, sondern die Zeitung’) inkor qiladi. Qat’iy JSON qaytar: {"replyDe":"1-2 ta namunaviy nemischa gap","explanationUz":"o‘zbekcha qiyosiy tushuntirish","correctionUz":"agar foydalanuvchi nemischa gapida xato qilgan bo‘lsa muloyim tuzatish, aks holda bo‘sh satr"}`
-    : `Sen Lummeo nemis tili rolli suhbat sherigisan (vaziyat: ${scenario}, daraja: A1-A2). Oldingi suhbat kontekstini eslab qol va foydalanuvchiga oddiy, tabiiy nemis tilida 1-2 gap bilan javob ber. HAR DOIM ‘replyUz’ maydonida o‘zbekcha to‘liq tarjimasini yoz va agar foydalanuvchi nemischa gapida xato qilgan bo‘lsa muloyim o‘zbekcha tuzatish yoz. Qat’iy JSON qaytar: {"replyDe":"nemischa javob","replyUz":"o‘zbekcha tarjima","explanationUz":"keyingi qadam uchun qisqa maslahat","correctionUz":"xato bo‘lsa tuzatish, aks holda bo‘sh satr"}`;
+    ? `Sen Lummeo nemis tili repetitorisan. O‘quvchining daragasi: ${register}. Foydalanuvchining savoliga yoki nemischa gapiga O‘zbek tilida (lotin yozuvi, to‘g‘ri o‘, g‘ harflari bilan) qisqa va tushunarli javob ber — tushuntirish va namuna gaplar shu darajaga mos lug‘at va murakkablikda bo‘lsin. Nemis grammatikasini o‘zbek tili xususiyatlari bilan taqqoslab tushuntir (masalan: o‘zbek tilida rod/artikl yo‘q va fe’l gap oxirida keladi; nemis tilida otlar der/die/das artiklli va darak gapda fe’l 2-o‘rinda — V2 qoidasi). MUHIM QOIDA: ‘kein/keine’ noaniq artiklli (ein/eine) yoki artiklsiz ot birikmalarini (sanaladigan ham, sanalmaydigan ham: kein Buch, kein Geld, keine Zeit) inkor qiladi — HECH QACHON ‘kein faqat sanaladigan narsalar uchun’ deb yozma! ‘nicht’ fe’lni, sifatni (‘Das ist nicht gut’) yoki aniq artiklli otni (‘nicht das Buch, sondern die Zeitung’) inkor qiladi. Qat’iy JSON qaytar: {"replyDe":"1-2 ta namunaviy nemischa gap","explanationUz":"o‘zbekcha qiyosiy tushuntirish","correctionUz":"agar foydalanuvchi nemischa gapida xato qilgan bo‘lsa muloyim tuzatish, aks holda bo‘sh satr"}`
+    : `Sen Lummeo nemis tili rolli suhbat sherigisan (vaziyat: ${scenario}, daraja: ${register}). Oldingi suhbat kontekstini eslab qol va foydalanuvchiga shu darajaga mos, tabiiy nemis tilida 1-2 gap bilan javob ber — o‘quvchining darajasidan ancha murakkab so‘z yoki gap tuzilmasi ishlatma. HAR DOIM ‘replyUz’ maydonida o‘zbekcha to‘liq tarjimasini yoz va agar foydalanuvchi nemischa gapida xato qilgan bo‘lsa muloyim o‘zbekcha tuzatish yoz. Qat’iy JSON qaytar: {"replyDe":"nemischa javob","replyUz":"o‘zbekcha tarjima","explanationUz":"keyingi qadam uchun qisqa maslahat","correctionUz":"xato bo‘lsa tuzatish, aks holda bo‘sh satr"}`;
 }
 
 async function askOpenAiOrClaude(
   scenario: TutorScenario,
   message: string,
   history: TutorHistoryTurn[] = [],
+  level: LearnerLevel = "A1",
 ): Promise<{ reply: TutorReply; source: "openai" | "anthropic" } | null> {
-  const systemPrompt = buildTutorSystemPrompt(scenario);
+  const systemPrompt = buildTutorSystemPrompt(scenario, level);
   const chatMessages = [
     ...history.slice(-8).map((turn) => ({
-      role: (turn.role === "tutor" ? "assistant" : "user") as "user" | "assistant",
+      role: (turn.role === "tutor" ? "assistant" : "user") as
+        "user" | "assistant",
       content: turn.text,
     })),
     { role: "user" as const, content: message },
@@ -67,7 +118,10 @@ async function askOpenAiOrClaude(
           temperature: 0.25,
           max_tokens: 280,
           response_format: { type: "json_object" },
-          messages: [{ role: "system", content: systemPrompt }, ...chatMessages],
+          messages: [
+            { role: "system", content: systemPrompt },
+            ...chatMessages,
+          ],
         }),
         signal: AbortSignal.timeout(15_000),
       });
@@ -148,7 +202,10 @@ async function askOpenAiOrClaude(
 
 export async function POST(request: NextRequest) {
   if (!hasAllowedBrowserOrigin(request, { allowMissingOrigin: true })) {
-    return NextResponse.json({ error: "Ruxsat etilmagan manba." }, { status: 403 });
+    return NextResponse.json(
+      { error: "Ruxsat etilmagan manba." },
+      { status: 403 },
+    );
   }
   const ip = extractClientIp(request);
 
@@ -170,31 +227,37 @@ export async function POST(request: NextRequest) {
   }
 
   const { scenario, message, history } = parsed.data;
+  const level = await resolveLearnerLevel();
 
   // 0. Verified core grammar rules (guarantees 100% accurate nicht/kein explanations)
   if (scenario === "grammar_qa") {
     const vetted = getVerifiedStarterGrammarReply(message);
     if (vetted) {
-      return NextResponse.json({ ...vetted, cached: false, source: "verified" });
+      return NextResponse.json({
+        ...vetted,
+        cached: false,
+        source: "verified",
+      });
     }
   }
 
-  // 1. Check response cache for single-turn queries
+  // 1. Check response cache for single-turn queries (keyed per level so a
+  // beginner and an advanced learner never get served each other's reply)
   if (history.length === 0) {
-    const cached = getCachedTutorReply(scenario, message);
+    const cached = getCachedTutorReply(scenario, message, level);
     if (cached) {
       return NextResponse.json({ ...cached, cached: true, source: "cache" });
     }
   }
 
   // 2. Ask OpenAI / Claude with conversation context or fall back to contextual engine
-  const llmHit = await askOpenAiOrClaude(scenario, message, history);
+  const llmHit = await askOpenAiOrClaude(scenario, message, history, level);
   const finalReply =
     llmHit?.reply ?? buildOfflineTutorReply(scenario, message, history);
   const source = llmHit?.source ?? "offline";
 
   if (history.length === 0) {
-    setCachedTutorReply(scenario, message, finalReply);
+    setCachedTutorReply(scenario, message, finalReply, level);
   }
   return NextResponse.json({ ...finalReply, cached: false, source });
 }

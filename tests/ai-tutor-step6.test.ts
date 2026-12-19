@@ -50,4 +50,28 @@ describe("Step 6: AI Tutor (Uzbek-Comparative Grammar, Roleplay, Cache & Abuse G
     expect(blocked.politeMessageUz).toBeTruthy();
     expect(blocked.politeMessageUz?.toLowerCase()).not.toContain("premium");
   });
+
+  it("keeps the reply cache separate per learner level, so an A0 and a B2 learner never get each other's cached reply", () => {
+    const beginnerReply = { explanationUz: "Oddiy javob" };
+    const advancedReply = { explanationUz: "Murakkab javob" };
+    setCachedTutorReply(
+      "dokonda",
+      "Ich möchte Brot kaufen.",
+      beginnerReply,
+      "A0",
+    );
+    setCachedTutorReply(
+      "dokonda",
+      "Ich möchte Brot kaufen.",
+      advancedReply,
+      "B2",
+    );
+
+    expect(
+      getCachedTutorReply("dokonda", "Ich möchte Brot kaufen.", "A0"),
+    ).toEqual(beginnerReply);
+    expect(
+      getCachedTutorReply("dokonda", "Ich möchte Brot kaufen.", "B2"),
+    ).toEqual(advancedReply);
+  });
 });
