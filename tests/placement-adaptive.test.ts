@@ -61,4 +61,20 @@ describe("Adaptive placement engine", () => {
     expect(first.skill).toBe("lesen");
     expect(second.skill).toBe("hoeren");
   });
+
+  it("has enough B2 items to cover a full session without exhausting the ceiling level", () => {
+    // B2 is the ceiling level (PLACEMENT_LEVEL_ORDER excludes C1), so a
+    // strong learner who climbs straight to B2 can be asked every
+    // remaining question at that level. Too few items here means the
+    // engine falls back to repeating adjacent-level questions instead of
+    // discriminating within B2 (the bug this test guards against).
+    const b2Items = PLACEMENT_POOL.filter((q) => q.level === "B2");
+    expect(b2Items.length).toBeGreaterThanOrEqual(8);
+    expect(
+      b2Items.filter((q) => q.skill === "lesen").length,
+    ).toBeGreaterThanOrEqual(3);
+    expect(
+      b2Items.filter((q) => q.skill === "hoeren").length,
+    ).toBeGreaterThanOrEqual(3);
+  });
 });
