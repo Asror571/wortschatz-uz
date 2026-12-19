@@ -129,6 +129,7 @@ export default function AusbildungPage() {
               "Testdan so‘ng tekshirilishi mumkin bo‘lgan, ulashiladigan natija hisoboti",
               "FSRS unutmaslik tizimi bilan so‘z yodlash",
               "AI Repetitor bilan suhbat mashqi va AI insho tekshiruvi",
+              "Video darslar: real nemis suhbatlari, gap-gap subtitr va tinglab tushunish testi (Hören — Ausbildung intervyusi uchun eng qiyin ko‘nikma)",
             ].map((b) => (
               <li
                 key={b}
@@ -142,6 +143,13 @@ export default function AusbildungPage() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/video"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-[var(--lm-primary)] hover:underline"
+          >
+            Video darslarni ko‘rish
+            <LummeoIcon name="arrowRight" className="size-4" />
+          </Link>
         </LummeoCard>
 
         <div className="space-y-3">
