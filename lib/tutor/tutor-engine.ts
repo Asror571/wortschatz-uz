@@ -1,8 +1,5 @@
 export type TutorScenario =
-  | "grammar_qa"
-  | "dokonda"
-  | "shifokorda"
-  | "ish_suhbati";
+  "grammar_qa" | "dokonda" | "shifokorda" | "ish_suhbati";
 
 export interface TutorHistoryTurn {
   role: "user" | "tutor";
@@ -18,7 +15,13 @@ export interface TutorReply {
 
 export const ROLEPLAY_OPENERS: Record<
   Exclude<TutorScenario, "grammar_qa">,
-  { titleUz: string; roleName: string; greetingDe: string; greetingUz: string; hintUz: string }
+  {
+    titleUz: string;
+    roleName: string;
+    greetingDe: string;
+    greetingUz: string;
+    hintUz: string;
+  }
 > = {
   dokonda: {
     titleUz: "Do‘konda",
@@ -50,15 +53,21 @@ export const ROLEPLAY_OPENERS: Record<
 const replyCache = new Map<string, TutorReply>();
 const MAX_CACHE_ENTRIES = 200;
 
-export function makeTutorCacheKey(scenario: TutorScenario, message: string): string {
-  return `${scenario}::${message.trim().toLowerCase().replace(/\s+/g, " ")}`;
+export function makeTutorCacheKey(
+  scenario: TutorScenario,
+  message: string,
+  level?: string,
+): string {
+  const levelPart = level ? `::${level}` : "";
+  return `${scenario}${levelPart}::${message.trim().toLowerCase().replace(/\s+/g, " ")}`;
 }
 
 export function getCachedTutorReply(
   scenario: TutorScenario,
   message: string,
+  level?: string,
 ): TutorReply | null {
-  const key = makeTutorCacheKey(scenario, message);
+  const key = makeTutorCacheKey(scenario, message, level);
   const hit = replyCache.get(key);
   if (!hit) return null;
   // Refresh LRU position
@@ -71,8 +80,9 @@ export function setCachedTutorReply(
   scenario: TutorScenario,
   message: string,
   reply: TutorReply,
+  level?: string,
 ): void {
-  const key = makeTutorCacheKey(scenario, message);
+  const key = makeTutorCacheKey(scenario, message, level);
   if (replyCache.size >= MAX_CACHE_ENTRIES) {
     const oldest = replyCache.keys().next().value;
     if (oldest) replyCache.delete(oldest);
@@ -151,7 +161,9 @@ export const VERIFIED_NICHT_KEIN_REPLY: TutorReply = {
  * Returns vetted Uzbek-German grammar explanations for core starter questions
  * and guards against self-contradictory claims (such as saying "kein is only for countable nouns").
  */
-export function getVerifiedStarterGrammarReply(rawMessage: string): TutorReply | null {
+export function getVerifiedStarterGrammarReply(
+  rawMessage: string,
+): TutorReply | null {
   const lower = rawMessage.trim().toLowerCase();
   if (lower.includes("nicht") && lower.includes("kein")) {
     return VERIFIED_NICHT_KEIN_REPLY;
@@ -243,12 +255,15 @@ export function buildOfflineTutorReply(
     : undefined;
 
   if (scenario === "dokonda") {
-    const convoText = `${history.map((h) => h.text).join(" ")} ${msg}`.toLowerCase();
+    const convoText =
+      `${history.map((h) => h.text).join(" ")} ${msg}`.toLowerCase();
     const mentionedItems: string[] = [];
     if (convoText.includes("brot")) mentionedItems.push("Brot");
     if (convoText.includes("milch")) mentionedItems.push("Milch");
-    if (convoText.includes("apfel") || convoText.includes("äpfel")) mentionedItems.push("Äpfel");
-    if (convoText.includes("käse") || convoText.includes("kase")) mentionedItems.push("Käse");
+    if (convoText.includes("apfel") || convoText.includes("äpfel"))
+      mentionedItems.push("Äpfel");
+    if (convoText.includes("käse") || convoText.includes("kase"))
+      mentionedItems.push("Käse");
     if (convoText.includes("wasser")) mentionedItems.push("Wasser");
 
     const mentionsPay =
@@ -260,22 +275,36 @@ export function buildOfflineTutorReply(
       lower.includes("bar");
 
     if (mentionsPay) {
-      const itemsLabelDe = mentionedItems.length > 0 ? mentionedItems.join(" und ") : "Ihre Sachen";
+      const itemsLabelDe =
+        mentionedItems.length > 0
+          ? mentionedItems.join(" und ")
+          : "Ihre Sachen";
       const priceEuro = Math.max(2, mentionedItems.length * 2 + 1);
       return {
         replyDe: `Für ${itemsLabelDe} macht das zusammen ${priceEuro} Euro. Zahlen Sie bar oder mit Karte?`,
         replyUz: `${itemsLabelDe} uchun hammasi bo‘lib ${priceEuro} yevro bo‘ladi. Naqd to‘laysizmi yoki karta bilan?`,
-        explanationUz: "Kassada ‘Mit Karte, bitte’ (karta bilan) yoki ‘Bar, bitte’ (naqd) deb javob berishingiz mumkin.",
+        explanationUz:
+          "Kassada ‘Mit Karte, bitte’ (karta bilan) yoki ‘Bar, bitte’ (naqd) deb javob berishingiz mumkin.",
         correctionUz,
       };
     }
 
-    if (lower.includes("kauf") || lower.includes("möchte") || lower.includes("brauche") || mentionedItems.length > 0) {
-      const itemSummary = mentionedItems.length > 0 ? mentionedItems.join(" va ") : "buyurtmangiz";
+    if (
+      lower.includes("kauf") ||
+      lower.includes("möchte") ||
+      lower.includes("brauche") ||
+      mentionedItems.length > 0
+    ) {
+      const itemSummary =
+        mentionedItems.length > 0
+          ? mentionedItems.join(" va ")
+          : "buyurtmangiz";
       return {
-        replyDe: "Sehr gerne! Ich packe das gleich ein. Möchten Sie sonst noch etwas?",
+        replyDe:
+          "Sehr gerne! Ich packe das gleich ein. Möchten Sie sonst noch etwas?",
         replyUz: `Bajonidil! Hozir ${itemSummary}ni o‘rab beraman. Yana biror narsa xohlaysizmi?`,
-        explanationUz: "Xaridni yakunlash uchun ‘Nein danke, das ist alles. Wie viel kostet das?’ deb so‘rab ko‘ring.",
+        explanationUz:
+          "Xaridni yakunlash uchun ‘Nein danke, das ist alles. Wie viel kostet das?’ deb so‘rab ko‘ring.",
         correctionUz,
       };
     }
@@ -283,16 +312,20 @@ export function buildOfflineTutorReply(
     return {
       replyDe: "Guten Tag! Möchten Sie heute Obst, Brot oder Milch kaufen?",
       replyUz: "Xayrli kun! Bugun meva, non yoki sut sotib olmoqchimisiz?",
-      explanationUz: "So‘rash uchun ‘Ich möchte bitte Brot und Milch kaufen’ qolipidan foydalaning.",
+      explanationUz:
+        "So‘rash uchun ‘Ich möchte bitte Brot und Milch kaufen’ qolipidan foydalaning.",
       correctionUz,
     };
   }
 
   if (scenario === "shifokorda") {
     return {
-      replyDe: "Seit wann haben Sie diese Beschwerden? Trinken Sie viel Wasser und ruhen Sie sich aus.",
-      replyUz: "Bu shikoyatlar qachondan beri bor? Ko‘p suv iching va yaxshi dam oling.",
-      explanationUz: "Vaqt davomiyligini aytish uchun ‘Seit gestern’ (kechadan beri) yoki ‘Seit zwei Tagen’ (ikki kundan beri) iborasini ishlating.",
+      replyDe:
+        "Seit wann haben Sie diese Beschwerden? Trinken Sie viel Wasser und ruhen Sie sich aus.",
+      replyUz:
+        "Bu shikoyatlar qachondan beri bor? Ko‘p suv iching va yaxshi dam oling.",
+      explanationUz:
+        "Vaqt davomiyligini aytish uchun ‘Seit gestern’ (kechadan beri) yoki ‘Seit zwei Tagen’ (ikki kundan beri) iborasini ishlating.",
       correctionUz,
     };
   }
@@ -301,7 +334,8 @@ export function buildOfflineTutorReply(
   return {
     replyDe: "Interessant! Warum möchten Sie bei unserer Firma arbeiten?",
     replyUz: "Qiziq! Nima uchun aynan bizning kompaniyamizda ishlamoqchisiz?",
-    explanationUz: "Sababni bildirishda ‘Ich möchte hier arbeiten, weil...’ (Chunki... — ‘weil’ dan keyin fe’l gap oxiriga o‘tadi) qolipidan foydalaning.",
+    explanationUz:
+      "Sababni bildirishda ‘Ich möchte hier arbeiten, weil...’ (Chunki... — ‘weil’ dan keyin fe’l gap oxiriga o‘tadi) qolipidan foydalaning.",
     correctionUz,
   };
 }
