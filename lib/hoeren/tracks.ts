@@ -428,7 +428,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "b1-q4",
-        prompt_uz: "ICE 572 poyezdi qaysi yo‘nalishga bormoqda va taxminan necha daqiqa kechikadi?",
+        prompt_uz:
+          "ICE 572 poyezdi qaysi yo‘nalishga bormoqda va taxminan necha daqiqa kechikadi?",
         options: [
           "Berlinga, 10 daqiqa",
           "Gamburgga, taxminan 20 daqiqa",
@@ -580,7 +581,10 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "zu kurz greifen", uz: "masalaga yuzaki/tor yondashmoq" },
       { de: "in Betracht ziehen", uz: "e’tiborga olmoq (Funktionsverbgefüge)" },
       { de: "vielmehr", uz: "aksincha / balki" },
-      { de: "die Urteilskraft", uz: "tanqidiy baholash va mulohaza qobiliyati" },
+      {
+        de: "die Urteilskraft",
+        uz: "tanqidiy baholash va mulohaza qobiliyati",
+      },
       { de: "die Weiterbildung", uz: "malaka oshirish / uzluksiz ta’lim" },
       { de: "zunehmend", uz: "tobora ortib borayotgan" },
     ],
@@ -663,7 +667,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "c1-q4",
-        prompt_uz: "Avtomatlashtirish ko‘proq qaysi turdagi ishlarga ta’sir qiladi?",
+        prompt_uz:
+          "Avtomatlashtirish ko‘proq qaysi turdagi ishlarga ta’sir qiladi?",
         options: [
           "Empatiya talab qiladigan suhbatlarga",
           "Oddiy takrorlanuvchi vazifalarga (Routineaufgaben)",
@@ -686,14 +691,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         youtubeId: "cOYJ4BniZnY",
         title_de: "Typical German Idioms | Easy German 94",
-        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        source_label_uz:
+          "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
         course_url: "https://www.easygerman.org",
         link_label_uz: "Easy German haqida →",
       },
       {
         youtubeId: "R_C1iGKXVBc",
         title_de: "Training Dialekte | Hörverstehen C2 | B2 C1 Deutsch",
-        source_label_uz: "Manba: Deutsch lernen mit Max — rasmiy YouTube kanali",
+        source_label_uz:
+          "Manba: Deutsch lernen mit Max — rasmiy YouTube kanali",
         course_url: "https://www.youtube.com/watch?v=R_C1iGKXVBc",
         link_label_uz: "YouTube’da ko‘rish →",
       },
@@ -817,7 +824,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     videos: [
       {
         youtubeId: "w-Zea1mverM",
-        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 15: Eine Pizza, bitte!",
+        title_de:
+          "Deutsch lernen (A1) | Nicos Weg | Folge 15: Eine Pizza, bitte!",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
@@ -923,8 +931,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         prompt_uz: "To‘lov jami qancha bo‘ldi?",
         options: ["5,50 yevro", "6,70 yevro", "7,50 yevro", "8,00 yevro"],
         correct_answer: "7,50 yevro",
-        explanation_uz:
-          "«sieben Euro fünfzig» — 7 yevro 50 sent (7,50 €).",
+        explanation_uz: "«sieben Euro fünfzig» — 7 yevro 50 sent (7,50 €).",
       },
       {
         id: "a1-cafe-q4",
@@ -950,14 +957,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     videos: [
       {
         youtubeId: "5Qu4i1syMyg",
-        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 42: Auf Wohnungssuche",
+        title_de:
+          "Deutsch lernen (A2) | Nicos Weg | Folge 42: Auf Wohnungssuche",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
       },
       {
         youtubeId: "JmjnyhFLXKg",
-        title_de: "Deutsch lernen (A2) | Nicos Weg | Folge 13: Wohngemeinschaft",
+        title_de:
+          "Deutsch lernen (A2) | Nicos Weg | Folge 13: Wohngemeinschaft",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
@@ -1026,7 +1035,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "a2-wohnung-q1",
-        prompt_uz: "Kvartira umumiy kommunal to‘lovlar bilan oyiga necha yevro (Warmmiete) turadi?",
+        prompt_uz:
+          "Kvartira umumiy kommunal to‘lovlar bilan oyiga necha yevro (Warmmiete) turadi?",
         options: ["600 yevro", "650 yevro", "750 yevro", "900 yevro"],
         correct_answer: "750 yevro",
         explanation_uz:
@@ -1050,8 +1060,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         prompt_uz: "Qachondan ko‘chib kirish mumkin?",
         options: ["Darhol", "1-apreldan", "1-maydan", "1-iyundan"],
         correct_answer: "1-maydan",
-        explanation_uz:
-          "«Ab dem ersten Mai können Sie einziehen» — 1-maydan.",
+        explanation_uz: "«Ab dem ersten Mai können Sie einziehen» — 1-maydan.",
       },
       {
         id: "a2-wohnung-q4",
@@ -1077,14 +1086,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     videos: [
       {
         youtubeId: "2Ufp1fCf3Kk",
-        title_de: "Einladung zum Gespräch | Deutsch im Job | B1 | DW Deutsch lernen",
+        title_de:
+          "Einladung zum Gespräch | Deutsch im Job | B1 | DW Deutsch lernen",
         source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
         link_label_uz: "DW kasbiy nemis tili →",
       },
       {
         youtubeId: "m0gtw44eMDI",
-        title_de: "Im Vorstellungsgespräch | Deutsch im Job | B1 | DW Deutsch lernen",
+        title_de:
+          "Im Vorstellungsgespräch | Deutsch im Job | B1 | DW Deutsch lernen",
         source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
         link_label_uz: "DW kasbiy nemis tili →",
@@ -1099,7 +1110,10 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       { de: "zuverlässig", uz: "ishonchli / mas’uliyatli" },
       { de: "die Geduld", uz: "sabr-toqat" },
       { de: "das Praktikum", uz: "ishlab chiqarish amaliyoti" },
-      { de: "die Pflegefachkraft", uz: "malakali hamshira / tibbiy parvarish mutaxassisi" },
+      {
+        de: "die Pflegefachkraft",
+        uz: "malakali hamshira / tibbiy parvarish mutaxassisi",
+      },
       { de: "der Patient", uz: "bemor" },
     ],
     pronunciationTipUz:
@@ -1145,7 +1159,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "b1-ausb-q1",
-        prompt_uz: "Nomzod qaysi yo‘nalish bo‘yicha Ausbildung’ga ariza bermoqda?",
+        prompt_uz:
+          "Nomzod qaysi yo‘nalish bo‘yicha Ausbildung’ga ariza bermoqda?",
         options: [
           "Dasturlash",
           "Hamshiralik / parvarish (Pflegefachkraft)",
@@ -1201,7 +1216,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-b2-krankenkasse",
     level: "B2",
     title_uz: "10. Shifokor, sug‘urta va kasallik varaqasi (Krankenkasse)",
-    subtitle_uz: "B2 kundalik tizim · Tibbiy sug‘urta va ish beruvchi qoidalari",
+    subtitle_uz:
+      "B2 kundalik tizim · Tibbiy sug‘urta va ish beruvchi qoidalari",
     duration_label: "0:55",
     videos: [
       {
@@ -1284,7 +1300,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "b2-kk-q2",
-        prompt_uz: "Kasal bo‘lib qolgan xodim birinchi navbatda nima qilishi kerak?",
+        prompt_uz:
+          "Kasal bo‘lib qolgan xodim birinchi navbatda nima qilishi kerak?",
         options: [
           "Hech kimga aytmasdan uyda qolish",
           "Ish beruvchini darhol xabardor qilish",
@@ -1317,7 +1334,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Faqat xususiy klinikalar ishlaydi",
           "Kasallik varaqasi 1 oy kech chiqadi",
         ],
-        correct_answer: "Sug‘urta kasallik ma’lumotnomasini to‘g‘ridan-to‘g‘ri ishxonaga yuboradi",
+        correct_answer:
+          "Sug‘urta kasallik ma’lumotnomasini to‘g‘ridan-to‘g‘ri ishxonaga yuboradi",
         explanation_uz:
           "«übermittelt Ihre Krankenkasse die Krankmeldung direkt an das Unternehmen» — qog‘oz varaqani pochta bilan yuborish shart emas.",
       },
@@ -1332,7 +1350,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     videos: [
       {
         youtubeId: "SRAk_KZlrwY",
-        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 51: Sonst noch etwas?",
+        title_de:
+          "Deutsch lernen (A1) | Nicos Weg | Folge 51: Sonst noch etwas?",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
@@ -1537,7 +1556,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a1-fam-q1",
         prompt_uz: "Katta aka qaysi kasbda ishlaydi?",
-        options: ["Shifokor", "Muhandis (Ingenieur)", "O‘qituvchi", "Dasturchi"],
+        options: [
+          "Shifokor",
+          "Muhandis (Ingenieur)",
+          "O‘qituvchi",
+          "Dasturchi",
+        ],
         correct_answer: "Muhandis (Ingenieur)",
         explanation_uz:
           "«mein älterer Bruder arbeitet als Ingenieur» — akasi muhandis bo‘lib ishlaydi.",
@@ -1553,19 +1577,15 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a1-fam-q3",
         prompt_uz: "Oila yakshanba kunlari ko‘pincha qayerda ovqat pishiradi?",
-        options: [
-          "Restoranda",
-          "Katta oshxonada",
-          "Hovlida",
-          "Mehmonxonada",
-        ],
+        options: ["Restoranda", "Katta oshxonada", "Hovlida", "Mehmonxonada"],
         correct_answer: "Katta oshxonada",
         explanation_uz:
           "«Am Sonntag kochen wir oft zusammen in der großen Küche.»",
       },
       {
         id: "a1-fam-q4",
-        prompt_uz: "Buvim va bobom mehmonxonada nima ichishni yaxshi ko‘rishadi?",
+        prompt_uz:
+          "Buvim va bobom mehmonxonada nima ichishni yaxshi ko‘rishadi?",
         options: ["Qora qahva", "Ko‘k choy", "Sharbat", "Gazlangan suv"],
         correct_answer: "Ko‘k choy",
         explanation_uz:
@@ -1668,7 +1688,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a2-reis-q2",
         prompt_uz: "Xona nechanchi qavatda joylashgan?",
-        options: ["1-qavatda", "2-qavatda", "3-qavatda (im dritten Stock)", "4-qavatda"],
+        options: [
+          "1-qavatda",
+          "2-qavatda",
+          "3-qavatda (im dritten Stock)",
+          "4-qavatda",
+        ],
         correct_answer: "3-qavatda (im dritten Stock)",
         explanation_uz:
           "«Ihr Zimmer liegt im dritten Stock» — uchinchi qavatda.",
@@ -1696,8 +1721,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Tashqarida",
         ],
         correct_answer: "Yer/birinchi qavatda (Erdgeschoss), lift chapda",
-        explanation_uz:
-          "«im Erdgeschoss» va «der Aufzug ist gleich links».",
+        explanation_uz: "«im Erdgeschoss» va «der Aufzug ist gleich links».",
       },
     ],
   },
@@ -1710,14 +1734,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     videos: [
       {
         youtubeId: "DiNQle2s1lQ",
-        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 57: Das ist jetzt modern",
+        title_de:
+          "Deutsch lernen (A1) | Nicos Weg | Folge 57: Das ist jetzt modern",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
       },
       {
         youtubeId: "9iJnx2PESSk",
-        title_de: "Deutsch lernen (A1) | Nicos Weg | Folge 58: Mein Lieblingspulli",
+        title_de:
+          "Deutsch lernen (A1) | Nicos Weg | Folge 58: Mein Lieblingspulli",
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
@@ -1783,12 +1809,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a2-kleid-q1",
         prompt_uz: "Mijoz qanday rangdagi kurtka qidirmoqda?",
-        options: [
-          "Qora",
-          "To‘q ko‘k (Dunkelblau)",
-          "Yashil",
-          "Och kulrang",
-        ],
+        options: ["Qora", "To‘q ko‘k (Dunkelblau)", "Yashil", "Och kulrang"],
         correct_answer: "To‘q ko‘k (Dunkelblau)",
         explanation_uz:
           "«eine warme Winterjacke in Dunkelblau» — to‘q ko‘k rangli qishki kurtka.",
@@ -1798,8 +1819,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         prompt_uz: "Mijoz odatda qaysi o‘lchamda kiyinadi?",
         options: ["S", "M", "L", "XL"],
         correct_answer: "M",
-        explanation_uz:
-          "«Normalerweise Größe M» — odatda M razmer.",
+        explanation_uz: "«Normalerweise Größe M» — odatda M razmer.",
       },
       {
         id: "a2-kleid-q3",
@@ -1913,14 +1933,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "b1-bew-q1",
-        prompt_uz: "To‘liq ariza (Bewerbung) uchun qanday asosiy ikki hujjat talab qilinadi?",
+        prompt_uz:
+          "To‘liq ariza (Bewerbung) uchun qanday asosiy ikki hujjat talab qilinadi?",
         options: [
           "Faqat diplom va tibbiy varaq",
           "Jadval ko‘rinishidagi rezyume (Lebenslauf) va motivatsion xat (Anschreiben)",
           "Pasport va haydovchilik guvohnomasi",
           "Bank hisoboti va ijara shartnomasi",
         ],
-        correct_answer: "Jadval ko‘rinishidagi rezyume (Lebenslauf) va motivatsion xat (Anschreiben)",
+        correct_answer:
+          "Jadval ko‘rinishidagi rezyume (Lebenslauf) va motivatsion xat (Anschreiben)",
         explanation_uz:
           "«braucht man einen tabellarischen Lebenslauf sowie ein überzeugendes Anschreiben».",
       },
@@ -1946,7 +1968,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Qayta e’lon beriladi",
           "Imtihonga yuboriladi",
         ],
-        correct_answer: "Ko‘pincha ish suhbatiga (Vorstellungsgespräch) taklif qilinadi",
+        correct_answer:
+          "Ko‘pincha ish suhbatiga (Vorstellungsgespräch) taklif qilinadi",
         explanation_uz:
           "«wird man meistens zu einem Vorstellungsgespräch eingeladen».",
       },
@@ -1981,7 +2004,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         youtubeId: "Nt6mmntjFWU",
-        title_de: "Learn German | B2-C1 | Podcast - Nachhaltigkeit | Sustainability",
+        title_de:
+          "Learn German | B2-C1 | Podcast - Nachhaltigkeit | Sustainability",
         source_label_uz: "Manba: Learn German — rasmiy YouTube kanali",
         course_url: "https://www.youtube.com/watch?v=Nt6mmntjFWU",
         link_label_uz: "YouTube’da ko‘rish →",
@@ -2049,13 +2073,15 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Chiqindi qutilari kamligi uchun",
           "Faqat maktablarda talab qilingani uchun",
         ],
-        correct_answer: "Ko‘plab xomashyolarni qayta ishlash (wiederverwerten) mumkinligi uchun",
+        correct_answer:
+          "Ko‘plab xomashyolarni qayta ishlash (wiederverwerten) mumkinligi uchun",
         explanation_uz:
           "«weil viele Rohstoffe wiederverwertet werden können» — xomashyo qayta ishlanishi sababli.",
       },
       {
         id: "b1-umw-q2",
-        prompt_uz: "Plastik chiqindini kamaytirish uchun odamlar do‘konga nima olib borishadi?",
+        prompt_uz:
+          "Plastik chiqindini kamaytirish uchun odamlar do‘konga nima olib borishadi?",
         options: [
           "Shisha bankalar",
           "Mato sumka (eine Stofftasche)",
@@ -2068,7 +2094,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "b1-umw-q3",
-        prompt_uz: "Matnda qaysi materiallar alohida qutilarga tashlanishi aytilgan?",
+        prompt_uz:
+          "Matnda qaysi materiallar alohida qutilarga tashlanishi aytilgan?",
         options: [
           "Faqat shisha va metall",
           "Qog‘oz, shisha va plastik",
@@ -2098,27 +2125,32 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-b2-digital",
     level: "B2",
     title_uz: "17. Raqamli texnologiyalar va media savodxonligi",
-    subtitle_uz: "B2 tahlil · Digitalisierung, algoritmlar va ma’lumot xavfsizligi",
+    subtitle_uz:
+      "B2 tahlil · Digitalisierung, algoritmlar va ma’lumot xavfsizligi",
     duration_label: "0:58",
     videos: [
       {
         youtubeId: "_UNWkf4x3kU",
-        title_de: "So spricht man über digitale Technologien und ihre Folgen | Deutsch B2 | Ep. 1",
+        title_de:
+          "So spricht man über digitale Technologien und ihre Folgen | Deutsch B2 | Ep. 1",
         source_label_uz: "Manba: Deutsch Doppel — rasmiy YouTube kanali",
         course_url: "https://www.youtube.com/watch?v=_UNWkf4x3kU",
         link_label_uz: "YouTube’da ko‘rish →",
       },
       {
         youtubeId: "whxPsewe7Fo",
-        title_de: "Über Digitalisierung im Alltag sprechen | Deutsch Podcast B1–B2",
-        source_label_uz: "Manba: Learn German Through Listening — rasmiy YouTube",
+        title_de:
+          "Über Digitalisierung im Alltag sprechen | Deutsch Podcast B1–B2",
+        source_label_uz:
+          "Manba: Learn German Through Listening — rasmiy YouTube",
         course_url: "https://www.youtube.com/watch?v=whxPsewe7Fo",
         link_label_uz: "YouTube’da ko‘rish →",
       },
       {
         youtubeId: "N547AZpkVk8",
         title_de: "Technologies of the future (2) | Easy German 33",
-        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        source_label_uz:
+          "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
         course_url: "https://www.easygerman.org",
         link_label_uz: "Easy German haqida →",
       },
@@ -2174,7 +2206,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "b2-dig-q1",
-        prompt_uz: "Raqamlashtirish bilan birga qaysi sohada yuqori talablar paydo bo‘lmoqda?",
+        prompt_uz:
+          "Raqamlashtirish bilan birga qaysi sohada yuqori talablar paydo bo‘lmoqda?",
         options: [
           "Qog‘oz arxivlashda",
           "Ma’lumotlarni himoya qilishda (Datenschutz)",
@@ -2187,14 +2220,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "b2-dig-q2",
-        prompt_uz: "«Filterblase» (axborot pufagi) nimaning natijasida paydo bo‘ladi?",
+        prompt_uz:
+          "«Filterblase» (axborot pufagi) nimaning natijasida paydo bo‘ladi?",
         options: [
           "Internet tezligi pasayishidan",
           "Ijtimoiy tarmoqlar kontentni algoritmlar orqali filtrlashidan",
           "Televideniye ko‘rishdan",
           "Kitob kam o‘qishdan",
         ],
-        correct_answer: "Ijtimoiy tarmoqlar kontentni algoritmlar orqali filtrlashidan",
+        correct_answer:
+          "Ijtimoiy tarmoqlar kontentni algoritmlar orqali filtrlashidan",
         explanation_uz:
           "«Da soziale Netzwerke Inhalte mithilfe von Algorithmen filtern, entsteht leicht eine sogenannte Filterblase.»",
       },
@@ -2207,7 +2242,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Internetdan butunlay voz kechish",
           "Faqat bitta blogga ishonish",
         ],
-        correct_answer: "Yangilik manbalarini tanqidiy tekshirish (kritisch überprüfen)",
+        correct_answer:
+          "Yangilik manbalarini tanqidiy tekshirish (kritisch überprüfen)",
         explanation_uz:
           "«Nachrichtenquellen kritisch zu überprüfen, anstatt jede Schlagzeile ungeprüft zu teilen».",
       },
@@ -2230,7 +2266,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-b2-arbeitskultur",
     level: "B2",
     title_uz: "18. Germaniyada ish madaniyati va jamoa yig‘ilishi",
-    subtitle_uz: "B2 kasbiy hayot · Work-Life-Balance, punktiallik va fikr bildirish",
+    subtitle_uz:
+      "B2 kasbiy hayot · Work-Life-Balance, punktiallik va fikr bildirish",
     duration_label: "0:56",
     videos: [
       {
@@ -2249,7 +2286,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         youtubeId: "UlvqYsdfu7Q",
-        title_de: "Berufliche Perspektiven | Deutsch im Job | B1 | DW Deutsch lernen",
+        title_de:
+          "Berufliche Perspektiven | Deutsch im Job | B1 | DW Deutsch lernen",
         source_label_uz: "Manba: DW „Deutsch lernen“ — Deutsch im Job",
         course_url: "https://learngerman.dw.com",
         link_label_uz: "DW kasbiy nemis tili →",
@@ -2262,7 +2300,10 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     vocab: [
       { de: "die Pünktlichkeit", uz: "vaqtga rioya qilish / aniqlik" },
       { de: "die Verlässlichkeit", uz: "ishonchlilik / so‘zida turish" },
-      { de: "der Feierabend", uz: "ish kunining tugashi / ishdan keyingi bo‘sh vaqt" },
+      {
+        de: "der Feierabend",
+        uz: "ish kunining tugashi / ishdan keyingi bo‘sh vaqt",
+      },
       { de: "dienstlich", uz: "xizmatga oid / rasmiy" },
       { de: "es sei denn", uz: "agar ... bo‘lmasa (istisno)" },
       { de: "der Notfall", uz: "favqulodda holat" },
@@ -2306,14 +2347,16 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "b2-arb-q1",
-        prompt_uz: "Nemis korxonalarida aniqlik (Pünktlichkeit) qanday baholanadi?",
+        prompt_uz:
+          "Nemis korxonalarida aniqlik (Pünktlichkeit) qanday baholanadi?",
         options: [
           "Faqat kichik odat sifatida",
           "Ishonchlilikning (Verlässlichkeit) ko‘rinishi sifatida",
           "Ixtiyoriy qoida sifatida",
           "Faqat rahbarlar uchun shart",
         ],
-        correct_answer: "Ishonchlilikning (Verlässlichkeit) ko‘rinishi sifatida",
+        correct_answer:
+          "Ishonchlilikning (Verlässlichkeit) ko‘rinishi sifatida",
         explanation_uz:
           "«gilt Pünktlichkeit nicht bloß als Höflichkeit, sondern als Ausdruck von Verlässlichkeit».",
       },
@@ -2332,27 +2375,31 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "b2-arb-q3",
-        prompt_uz: "Qachon ish vaqtidan keyin xizmat xabarlariga javob berilishi mumkin?",
+        prompt_uz:
+          "Qachon ish vaqtidan keyin xizmat xabarlariga javob berilishi mumkin?",
         options: [
           "Har oqshom soat 22:00 da",
           "Faqat shoshilinch favqulodda holat (Notfall) bo‘lganda",
           "Faqat dushanba kunlari",
           "Hech qachon javob berilmaydi",
         ],
-        correct_answer: "Faqat shoshilinch favqulodda holat (Notfall) bo‘lganda",
+        correct_answer:
+          "Faqat shoshilinch favqulodda holat (Notfall) bo‘lganda",
         explanation_uz:
           "«es sei denn, es liegt ein dringender Notfall vor» — faqat favqulodda vaziyatda.",
       },
       {
         id: "b2-arb-q4",
-        prompt_uz: "Xodimlar ish va bo‘sh vaqt o‘rtasida qanday chegara qo‘yishadi?",
+        prompt_uz:
+          "Xodimlar ish va bo‘sh vaqt o‘rtasida qanday chegara qo‘yishadi?",
         options: [
           "Ikkalasini aralashtirib yuborishadi",
           "Aniq va qat’iy ajratishga (klare Trennung) e’tibor berishadi",
           "Bo‘sh vaqtda faqat o‘qishadi",
           "Ish joyida uxlashadi",
         ],
-        correct_answer: "Aniq va qat’iy ajratishga (klare Trennung) e’tibor berishadi",
+        correct_answer:
+          "Aniq va qat’iy ajratishga (klare Trennung) e’tibor berishadi",
         explanation_uz:
           "«achten die Beschäftigten stark auf eine klare Trennung zwischen Beruf und Freizeit».",
       },
@@ -2362,7 +2409,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-c1-philosophie",
     level: "C1",
     title_uz: "19. Falsafa va etika: Abadiy yashash savoli",
-    subtitle_uz: "C1 akademik munozara · Qadriyatlar, vaqt va axloqiy dilemmalar",
+    subtitle_uz:
+      "C1 akademik munozara · Qadriyatlar, vaqt va axloqiy dilemmalar",
     duration_label: "1:04",
     videos: [
       {
@@ -2431,20 +2479,23 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "c1-phil-q1",
-        prompt_uz: "Ba’zi mutafakkirlar nima uchun vaqtning cheklanganligini ijobiy omil deb bilishadi?",
+        prompt_uz:
+          "Ba’zi mutafakkirlar nima uchun vaqtning cheklanganligini ijobiy omil deb bilishadi?",
         options: [
           "U odamlarni charchatmagani uchun",
           "Aynan cheklanganlik qarorlarga qadr-qimmat bag‘ishlagani uchun",
           "Ilm-fan rivojlanishini sekinlashtirgani uchun",
           "Falsafani soddalashtirgani uchun",
         ],
-        correct_answer: "Aynan cheklanganlik qarorlarga qadr-qimmat bag‘ishlagani uchun",
+        correct_answer:
+          "Aynan cheklanganlik qarorlarga qadr-qimmat bag‘ishlagani uchun",
         explanation_uz:
           "«dass erst die Begrenztheit unserer Zeit menschlichen Entscheidungen Gewicht verleiht».",
       },
       {
         id: "c1-phil-q2",
-        prompt_uz: "Matnga ko‘ra mazmunli hayot (erfülltes Dasein) nima bilan o‘lchanadi?",
+        prompt_uz:
+          "Matnga ko‘ra mazmunli hayot (erfülltes Dasein) nima bilan o‘lchanadi?",
         options: [
           "Faqat yashalgan yillar soni bilan",
           "Orttirilgan tajribalarning teranligi bilan",
@@ -2457,7 +2508,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
       {
         id: "c1-phil-q3",
-        prompt_uz: "«zu bedenken geben» iborasi kontekstda qanday vazifani bajaradi?",
+        prompt_uz:
+          "«zu bedenken geben» iborasi kontekstda qanday vazifani bajaradi?",
         options: [
           "Qat’iy buyruq berish",
           "Boshqa muhim jihatni mulohaza uchun eslatish",
@@ -2500,7 +2552,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         youtubeId: "cOYJ4BniZnY",
         title_de: "Typical German Idioms | Easy German 94",
-        source_label_uz: "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
+        source_label_uz:
+          "Manba: Easy Languages (Easy German) — rasmiy YouTube kanali",
         course_url: "https://www.easygerman.org",
         link_label_uz: "Easy German haqida →",
       },
@@ -2510,9 +2563,15 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     transcript_uz:
       "Madaniy identifikatsiyani bitta umumiy qolipga solib bo‘lmaydi, boz ustiga insonning shaxsiy qadriyatlari hayot davomida uzluksiz o‘zgarib boradi. Bir nechta til muhitlari o‘rtasida ulg‘aygan inson esa ko‘pincha bir qarashda birlashmaydigandek tuyulgan nuqtayi nazarlar o‘rtasida ko‘prik quradi. Aynan shu ko‘p qatlamlilik chinakam o‘zaro tushunish unib-o‘sadigan maydonni ochib beradi.",
     vocab: [
-      { de: "auf einen Nenner bringen", uz: "umumiy maxrajga / yagona qolipga keltirmoq" },
+      {
+        de: "auf einen Nenner bringen",
+        uz: "umumiy maxrajga / yagona qolipga keltirmoq",
+      },
       { de: "zumal", uz: "boz ustiga / ayniqsa shu sababli" },
-      { de: "die Wertvorstellung", uz: "axloqiy va madaniy qadriyatlar tizimi" },
+      {
+        de: "die Wertvorstellung",
+        uz: "axloqiy va madaniy qadriyatlar tizimi",
+      },
       { de: "Brücken schlagen", uz: "ko‘prik qurmoq / bog‘lamoq (majoziy)" },
       { de: "die Mehrschichtigkeit", uz: "ko‘p qatlamlilik / murakkab boylik" },
       { de: "gedeihen", uz: "unib-o‘smoq / rivoj topmoq" },
@@ -2556,7 +2615,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     questions: [
       {
         id: "c2-ges-q1",
-        prompt_uz: "«auf einen einzigen Nenner bringen» idiomasining ma’nosi nima?",
+        prompt_uz:
+          "«auf einen einzigen Nenner bringen» idiomasining ma’nosi nima?",
         options: [
           "Matematik hisob-kitob qilish",
           "Yagona umumiy ta’rif yoki qolipga keltirish",
@@ -2576,7 +2636,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Faqat bitta madaniyatni tanlaydi",
           "Muloqotdan qochadi",
         ],
-        correct_answer: "Turli qarashlar o‘rtasida ko‘prik (Brücken schlagen) quradi",
+        correct_answer:
+          "Turli qarashlar o‘rtasida ko‘prik (Brücken schlagen) quradi",
         explanation_uz:
           "«schlägt häufig Brücken zwischen scheinbar unvereinbaren Perspektiven».",
       },
@@ -2602,9 +2663,264 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Faqat yoshlikda shakllanadi",
           "Tashqi muhitga bog‘liq emas",
         ],
-        correct_answer: "Hayot davomida uzluksiz o‘zgarib boradi (fortlaufend wandeln)",
+        correct_answer:
+          "Hayot davomida uzluksiz o‘zgarib boradi (fortlaufend wandeln)",
         explanation_uz:
           "«zumal sich persönliche Wertvorstellungen im Laufe eines Lebens fortlaufend wandeln».",
+      },
+    ],
+  },
+  {
+    id: "hoeren-c1-politik",
+    level: "C1",
+    title_uz: "21. Siyosiy tizim va saylovlar: Germaniya misolida",
+    subtitle_uz: "C1 akademik tahlil · Davlat tuzilishi va fuqarolik ishtiroki",
+    duration_label: "1:02",
+    videos: [
+      {
+        youtubeId: "v-Wf1UoV-wU",
+        title_de: "Germany's Political System Explained | Easy German 388",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Das politische System Deutschlands beruht auf dem Prinzip der Gewaltenteilung, wobei Legislative, Exekutive und Judikative einander wechselseitig kontrollieren. Bei der Bundestagswahl entscheiden sich die Wählerinnen und Wähler nicht nur für eine Partei, sondern zugleich über die Zusammensetzung der künftigen Regierungskoalition. Gerade das Prinzip der Verhältniswahl sorgt dafür, dass auch kleinere Parteien parlamentarisch vertreten sein können, sofern sie die Fünf-Prozent-Hürde überwinden.",
+    transcript_uz:
+      "Germaniyaning siyosiy tizimi hokimiyatlar taqsimoti tamoyiliga asoslanadi: qonun chiqaruvchi, ijro etuvchi va sud hokimiyati bir-birini o‘zaro nazorat qiladi. Bundestag saylovlarida saylovchilar nafaqat bitta partiyani, balki bir vaqtning o‘zida bo‘lajak hukumat koalitsiyasining tarkibini ham belgilaydi. Aynan proporsional saylov tizimi tamoyili, agar besh foizlik to‘siqni yengib o‘tsa, kichikroq partiyalarning ham parlamentda vakil bo‘lishini ta’minlaydi.",
+    vocab: [
+      {
+        de: "die Gewaltenteilung",
+        uz: "hokimiyatlar taqsimoti (konstitutsiyaviy tamoyil)",
+      },
+      { de: "wechselseitig", uz: "o‘zaro / ikki tomonlama" },
+      { de: "die Zusammensetzung", uz: "tarkib / tuzilish" },
+      { de: "die Verhältniswahl", uz: "proporsional saylov tizimi" },
+      {
+        de: "parlamentarisch vertreten sein",
+        uz: "parlamentda vakillikka ega bo‘lmoq",
+      },
+      {
+        de: "die Fünf-Prozent-Hürde",
+        uz: "besh foizlik to‘siq (saylov bosqichi)",
+      },
+    ],
+    pronunciationTipUz:
+      "«Gewaltenteilung» so‘zida uchta bo‘g‘inni aniq ajrating: «ge-wal-ten-tai-lung»; «ü» tovushini esa «Fünf-Prozent-Hürde»da lablarni yumaloqlab talaffuz qiling.",
+    grammarNotes: [
+      {
+        patternDe: "wobei ... einander wechselseitig kontrollieren",
+        titleUz: "«wobei» bog‘lovchisi (izohlovchi ergash gap)",
+        explanationUz:
+          "Akademik nemis tilida «wobei» asosiy gapdagi fikrni kengaytirib, qo‘shimcha holat yoki natijani bildiradi — vergul bilan ajratiladi va so‘roq ma’nosi yo‘q.",
+      },
+      {
+        patternDe: "sofern sie die Fünf-Prozent-Hürde überwinden",
+        titleUz: "«sofern» — shartli bog‘lovchi (C1 uslubi)",
+        explanationUz:
+          "«sofern» = «agar ... bo‘lsa» ma’nosida rasmiy shart bildiradi va «wenn»ga qaraganda yuqori registrli matnlarda qo‘llanadi.",
+      },
+      {
+        patternDe:
+          "die künftige Regierungskoalition / die parlamentarische Vertretung",
+        titleUz: "Nominalisatsiya (Nominalstil)",
+        explanationUz:
+          "Fe’llardan yasalgan otlar («vertreten» → «die Vertretung») orqali gap ixchamlashtiriladi — bu rasmiy/siyosiy matnlarning o‘ziga xos xususiyati.",
+      },
+    ],
+    lines: [
+      {
+        de: "Das politische System Deutschlands beruht auf dem Prinzip der Gewaltenteilung, wobei Legislative, Exekutive und Judikative einander wechselseitig kontrollieren.",
+        uz: "Germaniyaning siyosiy tizimi hokimiyatlar taqsimoti tamoyiliga asoslanadi: qonun chiqaruvchi, ijro etuvchi va sud hokimiyati bir-birini o‘zaro nazorat qiladi.",
+      },
+      {
+        de: "Bei der Bundestagswahl entscheiden sich die Wählerinnen und Wähler nicht nur für eine Partei, sondern zugleich über die Zusammensetzung der künftigen Regierungskoalition.",
+        uz: "Bundestag saylovlarida saylovchilar nafaqat bitta partiyani, balki bir vaqtning o‘zida bo‘lajak hukumat koalitsiyasining tarkibini ham belgilaydi.",
+      },
+      {
+        de: "Gerade das Prinzip der Verhältniswahl sorgt dafür, dass auch kleinere Parteien parlamentarisch vertreten sein können, sofern sie die Fünf-Prozent-Hürde überwinden.",
+        uz: "Aynan proporsional saylov tizimi tamoyili, agar besh foizlik to‘siqni yengib o‘tsa, kichikroq partiyalarning ham parlamentda vakil bo‘lishini ta’minlaydi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c1-pol-q1",
+        prompt_uz:
+          "Germaniyaning siyosiy tizimi qaysi asosiy tamoyilga asoslanadi?",
+        options: [
+          "Markazlashgan yagona hokimiyat",
+          "Hokimiyatlar taqsimoti (Gewaltenteilung)",
+          "Monarxiya tamoyili",
+          "Harbiy boshqaruv",
+        ],
+        correct_answer: "Hokimiyatlar taqsimoti (Gewaltenteilung)",
+        explanation_uz:
+          "«Das politische System Deutschlands beruht auf dem Prinzip der Gewaltenteilung...»",
+      },
+      {
+        id: "c1-pol-q2",
+        prompt_uz: "Bundestag saylovida saylovchilar nimani hal qiladi?",
+        options: [
+          "Faqat bitta nomzodni",
+          "Partiya va bo‘lajak hukumat koalitsiyasi tarkibini",
+          "Faqat mahalliy hokimni",
+          "Prezidentni to‘g‘ridan-to‘g‘ri",
+        ],
+        correct_answer: "Partiya va bo‘lajak hukumat koalitsiyasi tarkibini",
+        explanation_uz:
+          "«entscheiden sich ... nicht nur für eine Partei, sondern zugleich über die Zusammensetzung der künftigen Regierungskoalition».",
+      },
+      {
+        id: "c1-pol-q3",
+        prompt_uz:
+          "Kichik partiyalar parlamentda vakil bo‘lishi uchun nima talab qilinadi?",
+        options: [
+          "Hech qanday shart yo‘q",
+          "Besh foizlik to‘siqni yengib o‘tish",
+          "Faqat poytaxtda faoliyat yuritish",
+          "Prezident ruxsati",
+        ],
+        correct_answer: "Besh foizlik to‘siqni yengib o‘tish",
+        explanation_uz: "«sofern sie die Fünf-Prozent-Hürde überwinden».",
+      },
+      {
+        id: "c1-pol-q4",
+        prompt_uz: "Matnda qaysi uchta hokimiyat tarmog‘i tilga olingan?",
+        options: [
+          "Qonun chiqaruvchi, ijro etuvchi, sud",
+          "Diniy, harbiy, fuqarolik",
+          "Mahalliy, mintaqaviy, milliy",
+          "Prezident, bosh vazir, parlament spikeri",
+        ],
+        correct_answer: "Qonun chiqaruvchi, ijro etuvchi, sud",
+        explanation_uz:
+          "«Legislative, Exekutive und Judikative einander wechselseitig kontrollieren».",
+      },
+    ],
+  },
+  {
+    id: "hoeren-c2-buerokratie",
+    level: "C2",
+    title_uz: "22. Byurokratiya tanqidi: Davlat tizimining murakkabligi",
+    subtitle_uz: "C2 ekspert tahlil · Institutsional tanqid va Konjunktiv II",
+    duration_label: "1:10",
+    videos: [
+      {
+        youtubeId: "B9EJ_x-RSuY",
+        title_de:
+          "Why Is German Bureaucracy So Inefficient? (with Ulf Buermeyer) | Easy German Podcast 481",
+        source_label_uz: "Manba: Easy German Podcast — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org/podcast",
+        link_label_uz: "Easy German podkastlar →",
+      },
+    ],
+    transcript_de:
+      "Würde man die deutsche Verwaltung allein an der schieren Anzahl ihrer Formulare bemessen, entstünde rasch der Eindruck hoffnungsloser Überregulierung. Tatsächlich jedoch liegt die eigentliche Ursache der Ineffizienz weniger in der Regelungsdichte selbst als vielmehr in der mangelnden Digitalisierung und der daraus resultierenden Zuständigkeitszersplitterung zwischen Bund, Ländern und Kommunen. Ließe sich diese Zersplitterung überwinden, könnten Verwaltungsvorgänge, die bislang Wochen in Anspruch nehmen, binnen weniger Tage erledigt werden.",
+    transcript_uz:
+      "Agar germaniya davlat boshqaruvini faqat uning blankalari sonining ko‘pligi bilan o‘lchasak, umidsiz darajadagi haddan tashqari tartibga solish taassuroti tezda paydo bo‘lardi. Biroq aslida samarasizlikning haqiqiy sababi tartibga solish zichligining o‘zida emas, balki ko‘proq raqamlashtirishning yetishmasligida va shundan kelib chiquvchi federatsiya, yerlar va munitsipalitetlar o‘rtasidagi vakolatlarning bo‘linib ketganligida. Agar ushbu bo‘linishni yengib o‘tish imkoni bo‘lsa, hozirgacha haftalab vaqt talab qiladigan boshqaruv jarayonlari bir necha kun ichida bajarilishi mumkin bo‘lar edi.",
+    vocab: [
+      { de: "bemessen an + Dat.", uz: "...bo‘yicha baholamoq / o‘lchamoq" },
+      { de: "die Überregulierung", uz: "ortiqcha tartibga solish" },
+      { de: "die Regelungsdichte", uz: "qoidalar zichligi" },
+      {
+        de: "die Zuständigkeitszersplitterung",
+        uz: "vakolatlarning bo‘linib ketishi",
+      },
+      { de: "binnen + Gen./Dat.", uz: "...ichida (rasmiy vaqt predlogi)" },
+      { de: "in Anspruch nehmen", uz: "(vaqt/resurs) talab qilmoq" },
+    ],
+    pronunciationTipUz:
+      "«Zuständigkeitszersplitterung» kabi uzun qo‘shma so‘zlarni bo‘g‘inlab o‘qing: «tsu-shtan-dig-kaits-tser-shplit-te-rung» — har bir qismni alohida urg‘u bilan ajrating.",
+    grammarNotes: [
+      {
+        patternDe: "Würde man ... bemessen, entstünde ...",
+        titleUz: "Irreal shart gap — Konjunktiv II",
+        explanationUz:
+          "C2 darajadagi rasmiy uslubda shart va natija ikkalasi ham «würde» yoki sintetik Konjunktiv II shakli bilan beriladi («entstünde», «könnten», «ließe»).",
+      },
+      {
+        patternDe: "weniger in ..., als vielmehr in ...",
+        titleUz: "Qiyosiy inkor tuzilmasi",
+        explanationUz:
+          "«weniger ... als vielmehr» ikki sababni solishtirib, ikkinchisini asosiy sabab sifatida ajratib ko‘rsatish uchun ishlatiladi — yuqori akademik uslub belgisi.",
+      },
+      {
+        patternDe: "die Zuständigkeitszersplitterung / die Regelungsdichte",
+        titleUz: "Murakkab qo‘shma otlar (Komposita)",
+        explanationUz:
+          "Nemis tilida bir nechta tushunchani bitta uzun qo‘shma otga birlashtirish C2 matnlarining o‘ziga xos ixcham ifoda usulidir.",
+      },
+    ],
+    lines: [
+      {
+        de: "Würde man die deutsche Verwaltung allein an der schieren Anzahl ihrer Formulare bemessen, entstünde rasch der Eindruck hoffnungsloser Überregulierung.",
+        uz: "Agar germaniya davlat boshqaruvini faqat uning blankalari sonining ko‘pligi bilan o‘lchasak, umidsiz darajadagi haddan tashqari tartibga solish taassuroti tezda paydo bo‘lardi.",
+      },
+      {
+        de: "Tatsächlich jedoch liegt die eigentliche Ursache der Ineffizienz weniger in der Regelungsdichte selbst als vielmehr in der mangelnden Digitalisierung und der daraus resultierenden Zuständigkeitszersplitterung zwischen Bund, Ländern und Kommunen.",
+        uz: "Biroq aslida samarasizlikning haqiqiy sababi tartibga solish zichligining o‘zida emas, balki ko‘proq raqamlashtirishning yetishmasligida va shundan kelib chiquvchi federatsiya, yerlar va munitsipalitetlar o‘rtasidagi vakolatlarning bo‘linib ketganligida.",
+      },
+      {
+        de: "Ließe sich diese Zersplitterung überwinden, könnten Verwaltungsvorgänge, die bislang Wochen in Anspruch nehmen, binnen weniger Tage erledigt werden.",
+        uz: "Agar ushbu bo‘linishni yengib o‘tish imkoni bo‘lsa, hozirgacha haftalab vaqt talab qiladigan boshqaruv jarayonlari bir necha kun ichida bajarilishi mumkin bo‘lar edi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c2-bur-q1",
+        prompt_uz:
+          "Matn muallifi byurokratiyaning asosiy muammosi sifatida nimani ko‘rsatadi?",
+        options: [
+          "Blankalar sonining ko‘pligini",
+          "Raqamlashtirish yetishmasligi va vakolatlar bo‘linishini",
+          "Amaldorlarning yetishmasligini",
+          "Qonunlarning yo‘qligini",
+        ],
+        correct_answer:
+          "Raqamlashtirish yetishmasligi va vakolatlar bo‘linishini",
+        explanation_uz:
+          "«die eigentliche Ursache der Ineffizienz ... in der mangelnden Digitalisierung und der daraus resultierenden Zuständigkeitszersplitterung».",
+      },
+      {
+        id: "c2-bur-q2",
+        prompt_uz:
+          "Vakolatlar bo‘linishi qaysi uchta daraja o‘rtasida yuz beradi?",
+        options: [
+          "Federatsiya, yerlar, munitsipalitetlar",
+          "Prezident, hukumat, parlament",
+          "Shimol, janub, markaz",
+          "Davlat, xususiy, nodavlat sektor",
+        ],
+        correct_answer: "Federatsiya, yerlar, munitsipalitetlar",
+        explanation_uz: "«zwischen Bund, Ländern und Kommunen».",
+      },
+      {
+        id: "c2-bur-q3",
+        prompt_uz:
+          "Agar bo‘linish yengib o‘tilsa, jarayonlar qancha vaqtda bajarilishi mumkin bo‘lar edi?",
+        options: [
+          "Bir necha oyda",
+          "Bir necha kunda",
+          "Bir necha yilda",
+          "Darhol, bir soniyada",
+        ],
+        correct_answer: "Bir necha kunda",
+        explanation_uz: "«könnten ... binnen weniger Tage erledigt werden».",
+      },
+      {
+        id: "c2-bur-q4",
+        prompt_uz:
+          "«Würde man ... bemessen, entstünde ...» jumlasi qanday gap turiga misol bo‘ladi?",
+        options: [
+          "Haqiqiy shart gap (Real Konditionalsatz)",
+          "Irreal shart gap (Konjunktiv II)",
+          "Buyruq gap",
+          "Savol gap",
+        ],
+        correct_answer: "Irreal shart gap (Konjunktiv II)",
+        explanation_uz:
+          "«Würde» + Infinitiv va «entstünde» sintetik Konjunktiv II shakllari — bu haqiqatga mos kelmaydigan, faraziy vaziyatni bildiradi.",
       },
     ],
   },
