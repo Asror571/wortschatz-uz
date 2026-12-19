@@ -2924,4 +2924,269 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
     ],
   },
+  {
+    id: "hoeren-c1-avlodlar",
+    level: "C1",
+    title_uz:
+      "23. Avlodlar o‘rtasidagi nizo: Germaniyada qadriyatlar to‘qnashuvi",
+    subtitle_uz: "C1 bahs uslubi · Qarama-qarshi fikrlarni asoslash",
+    duration_label: "0:58",
+    videos: [
+      {
+        youtubeId: "uudiZBTvvQ0",
+        title_de:
+          "Young Germans vs. Old Germans - What Do They Fight About? | Easy German 619",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Zwischen den Generationen in Deutschland zeichnet sich zunehmend ein Konflikt ab, der weit über bloße Geschmacksfragen hinausgeht. Während die ältere Generation den jüngeren vorwirft, es an Durchhaltevermögen und Pflichtbewusstsein fehlen zu lassen, werfen Jüngere den Älteren vor, an überholten Rollenbildern festzuhalten und den gesellschaftlichen Wandel zu verschlafen. So berechtigt beide Standpunkte im Einzelnen erscheinen mögen, so sehr verkennen sie, dass sich die wirtschaftlichen Rahmenbedingungen von Generation zu Generation grundlegend verändert haben.",
+    transcript_uz:
+      "Germaniyada avlodlar o‘rtasida, oddiy didiy farqlardan ancha uzoqqa boradigan nizo tobora yaqqolroq ko‘rinmoqda. Katta avlod yoshlarni chidamlilik va mas’uliyat tuyg‘usi yetishmasligida ayblasa, yoshlar kattalarni eskirgan rol qoliplariga yopishib olganlikda va ijtimoiy o‘zgarishlarni payqamay qolganlikda ayblaydi. Ikkala nuqtai nazar ham alohida olinganda qanchalik asosli ko‘rinmasin, ular iqtisodiy sharoitlarning har bir avlodda tubdan o‘zgarganligini e’tiborsiz qoldiradi.",
+    vocab: [
+      { de: "der Konflikt", uz: "nizo / ziddiyat" },
+      {
+        de: "das Durchhaltevermögen",
+        uz: "chidamlilik / bardoshlilik qobiliyati",
+      },
+      { de: "das Pflichtbewusstsein", uz: "mas’uliyat (burch) tuyg‘usi" },
+      {
+        de: "an etwas festhalten",
+        uz: "biror narsaga yopishib olmoq (fikr/odatga)",
+      },
+      { de: "überholt", uz: "eskirgan / zamonga mos kelmaydigan" },
+      {
+        de: "die Rahmenbedingungen",
+        uz: "sharoitlar / asosiy shart-sharoitlar",
+      },
+    ],
+    pronunciationTipUz:
+      "«Durchhaltevermögen» uzun qo‘shma so‘zini bo‘g‘inlarga bo‘lib talaffuz qiling: «durch-hal-te-fer-mö-gen»; «ö» tovushida lablarni yumaloq tuting.",
+    grammarNotes: [
+      {
+        patternDe: "So ... wie sehr ...",
+        titleUz: "Qiyosiy ustunlik konstruksiyasi (C1 uslubi)",
+        explanationUz:
+          "«So berechtigt ... erscheinen mögen, so sehr verkennen sie ...» — ikki qarama-qarshi fikrni bir xil darajada kuchli deb tan olib, so‘ng ularning kamchiligini ko‘rsatuvchi rasmiy uslub.",
+      },
+      {
+        patternDe: "den jüngeren vorwerfen, es an ... fehlen zu lassen",
+        titleUz: "«vorwerfen» + zu-Infinitiv konstruksiyasi",
+        explanationUz:
+          "«jemandem vorwerfen, etwas zu tun» — kimnidir biror narsada ayblash, rasmiy nutqda keng qo‘llanadigan fe’l+zu-Infinitiv birikmasi.",
+      },
+      {
+        patternDe: "den gesellschaftlichen Wandel verschlafen",
+        titleUz: "Metaforik fe’l qo‘llanishi",
+        explanationUz:
+          "«verschlafen» (uxlab qolib o‘tkazib yubormoq) bu yerda real ma’noda emas, balki «o‘zgarishga ulgurmaslik» metaforasi sifatida ishlatilgan.",
+      },
+    ],
+    lines: [
+      {
+        de: "Zwischen den Generationen in Deutschland zeichnet sich zunehmend ein Konflikt ab, der weit über bloße Geschmacksfragen hinausgeht.",
+        uz: "Germaniyada avlodlar o‘rtasida, oddiy didiy farqlardan ancha uzoqqa boradigan nizo tobora yaqqolroq ko‘rinmoqda.",
+      },
+      {
+        de: "Während die ältere Generation den jüngeren vorwirft, es an Durchhaltevermögen und Pflichtbewusstsein fehlen zu lassen, werfen Jüngere den Älteren vor, an überholten Rollenbildern festzuhalten.",
+        uz: "Katta avlod yoshlarni chidamlilik va mas’uliyat tuyg‘usi yetishmasligida ayblasa, yoshlar kattalarni eskirgan rol qoliplariga yopishib olganlikda ayblaydi.",
+      },
+      {
+        de: "So berechtigt beide Standpunkte im Einzelnen erscheinen mögen, so sehr verkennen sie, dass sich die wirtschaftlichen Rahmenbedingungen von Generation zu Generation grundlegend verändert haben.",
+        uz: "Ikkala nuqtai nazar ham alohida olinganda qanchalik asosli ko‘rinmasin, ular iqtisodiy sharoitlarning har bir avlodda tubdan o‘zgarganligini e’tiborsiz qoldiradi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c1-avl-q1",
+        prompt_uz: "Katta avlod yoshlarni nimada ayblaydi?",
+        options: [
+          "Chidamlilik va mas’uliyat tuyg‘usi yetishmasligida",
+          "Haddan tashqari mehnatsevarlikda",
+          "Siyosatga qiziqmaslikda",
+          "Juda ko‘p pul sarflashda",
+        ],
+        correct_answer: "Chidamlilik va mas’uliyat tuyg‘usi yetishmasligida",
+        explanation_uz:
+          "«den jüngeren vorwirft, es an Durchhaltevermögen und Pflichtbewusstsein fehlen zu lassen».",
+      },
+      {
+        id: "c1-avl-q2",
+        prompt_uz: "Yoshlar kattalarni nimada ayblaydi?",
+        options: [
+          "Eskirgan rol qoliplariga yopishib olganlikda",
+          "Juda zamonaviy bo‘lishda",
+          "Pul ishlamaslikda",
+          "Ta’lim olmaslikda",
+        ],
+        correct_answer: "Eskirgan rol qoliplariga yopishib olganlikda",
+        explanation_uz:
+          "«werfen Jüngere den Älteren vor, an überholten Rollenbildern festzuhalten».",
+      },
+      {
+        id: "c1-avl-q3",
+        prompt_uz:
+          "Muallifning fikricha, ikkala tomon ham nimani e’tiborsiz qoldiradi?",
+        options: [
+          "Iqtisodiy sharoitlarning avlodlar bo‘yicha tubdan o‘zgarganini",
+          "Tilning o‘zgarishini",
+          "Ob-havo o‘zgarishini",
+          "Diniy farqlarni",
+        ],
+        correct_answer:
+          "Iqtisodiy sharoitlarning avlodlar bo‘yicha tubdan o‘zgarganini",
+        explanation_uz:
+          "«verkennen sie, dass sich die wirtschaftlichen Rahmenbedingungen von Generation zu Generation grundlegend verändert haben».",
+      },
+      {
+        id: "c1-avl-q4",
+        prompt_uz:
+          "«So berechtigt ... so sehr verkennen sie ...» konstruksiyasi nimani bildiradi?",
+        options: [
+          "Ikki fikrni teng kuchli deb tan olib, so‘ng kamchiligini ko‘rsatish",
+          "Oddiy sanab o‘tish",
+          "Savol berish",
+          "Buyruq berish",
+        ],
+        correct_answer:
+          "Ikki fikrni teng kuchli deb tan olib, so‘ng kamchiligini ko‘rsatish",
+        explanation_uz:
+          "Bu qiyosiy-ustunlik (Konzessiv) konstruksiyasi: fikrning kuchini tan olib, keyin uni rad etish.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-c2-kelajak",
+    level: "C2",
+    title_uz: "24. 2050-yilga nazar: shahar kelajagi haqida spekulyativ bahs",
+    subtitle_uz: "C2 futurologik mulohaza · Faraziy konstruksiyalar",
+    duration_label: "1:05",
+    videos: [
+      {
+        youtubeId: "IJZRtbWoa60",
+        title_de: "What Berliners Think 2050 Will Look Like | Easy German 448",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "Easy German haqida →",
+      },
+    ],
+    transcript_de:
+      "Stellte man Berlinerinnen und Berlinern die Frage, wie sich ihre Stadt bis zum Jahr 2050 entwickeln werde, so fielen die Antworten überraschend unterschiedlich aus. Während die einen auf eine Stadt hofften, in der autonome Fahrzeuge den motorisierten Individualverkehr nahezu vollständig verdrängt hätten, befürchteten andere, dass die fortschreitende Gentrifizierung ganze Kieze ihres ursprünglichen Charakters berauben würde. Interessanterweise waren sich jedoch nahezu alle Befragten darin einig, dass ohne einschneidende politische Weichenstellungen eine lebenswerte Stadt kaum zu verwirklichen sei.",
+    transcript_uz:
+      "Agar Berlin aholisidan shahar 2050-yilgacha qanday rivojlanishi haqida so‘ralsa, javoblar kutilmaganda xilma-xil bo‘lar edi. Ba’zilar avtonom transport vositalari shaxsiy avtomobil transportini deyarli to‘liq siqib chiqargan shaharga umid bog‘lasa, boshqalari jadal gentrifikatsiya butun mahallalarni o‘zining asl xususiyatidan mahrum qilishidan xavotirda edi. Qiziqarlisi shundaki, deyarli barcha so‘ralganlar keskin siyosiy qarorlarsiz yashash uchun qulay shaharni amalga oshirish qiyinligi haqida bir fikrda edi.",
+    vocab: [
+      {
+        de: "der motorisierte Individualverkehr",
+        uz: "shaxsiy avtomobil transporti (rasmiy atama)",
+      },
+      { de: "verdrängen", uz: "siqib chiqarmoq / o‘rnini egallamoq" },
+      {
+        de: "die Gentrifizierung",
+        uz: "gentrifikatsiya (mahalla qimmatlashuvi)",
+      },
+      { de: "der Kiez", uz: "shahar mahallasi (Berlin shevasida)" },
+      {
+        de: "die Weichenstellung",
+        uz: "yo‘nalish belgilovchi qaror (metaforik)",
+      },
+      { de: "lebenswert", uz: "yashash uchun qulay / munosib" },
+    ],
+    pronunciationTipUz:
+      "«Gentrifizierung» so‘zida urg‘u uchinchi bo‘g‘inga tushadi: «gen-tri-fi-TSI-rung»; «Weichenstellung»da «ei» diftongini aniq «ay» deb talaffuz qiling.",
+    grammarNotes: [
+      {
+        patternDe:
+          "Stellte man ... die Frage, ..., so fielen die Antworten ...",
+        titleUz: "Konjunktiv II — inversiya bilan shart gap (C2 uslubi)",
+        explanationUz:
+          "«wenn»siz, faqat fe’l inversiyasi orqali yasalgan shart gap («Stellte man» = «Wenn man stellte») — yuqori akademik/adabiy uslubga xos.",
+      },
+      {
+        patternDe:
+          "dass die fortschreitende Gentrifizierung ... berauben würde",
+        titleUz: "«berauben» + Genitiv boshqaruvi",
+        explanationUz:
+          "«jemanden/etwas einer Sache berauben» — biror narsani mahrum qilish, Genitiv talab qiluvchi rasmiy fe’l (kundalik nutqda kamdan-kam ishlatiladi).",
+      },
+      {
+        patternDe: "ohne einschneidende politische Weichenstellungen",
+        titleUz: "«ohne» + nominalizatsiya (predlogli ixcham ifoda)",
+        explanationUz:
+          "«ohne» predlogi otlashgan fe’l (Weichenstellung) bilan birga ergash gapni bir so‘z birikmasiga ixchamlashtiradi — C2 matnlarining tipik xususiyati.",
+      },
+    ],
+    lines: [
+      {
+        de: "Stellte man Berlinerinnen und Berlinern die Frage, wie sich ihre Stadt bis zum Jahr 2050 entwickeln werde, so fielen die Antworten überraschend unterschiedlich aus.",
+        uz: "Agar Berlin aholisidan shahar 2050-yilgacha qanday rivojlanishi haqida so‘ralsa, javoblar kutilmaganda xilma-xil bo‘lar edi.",
+      },
+      {
+        de: "Während die einen auf eine Stadt hofften, in der autonome Fahrzeuge den motorisierten Individualverkehr nahezu vollständig verdrängt hätten, befürchteten andere eine fortschreitende Gentrifizierung.",
+        uz: "Ba’zilar avtonom transport vositalari shaxsiy avtomobil transportini deyarli to‘liq siqib chiqargan shaharga umid bog‘lasa, boshqalari jadal gentrifikatsiyadan xavotirda edi.",
+      },
+      {
+        de: "Interessanterweise waren sich jedoch nahezu alle Befragten darin einig, dass ohne einschneidende politische Weichenstellungen eine lebenswerte Stadt kaum zu verwirklichen sei.",
+        uz: "Qiziqarlisi shundaki, deyarli barcha so‘ralganlar keskin siyosiy qarorlarsiz yashash uchun qulay shaharni amalga oshirish qiyinligi haqida bir fikrda edi.",
+      },
+    ],
+    questions: [
+      {
+        id: "c2-kel-q1",
+        prompt_uz: "Ba’zi so‘ralganlar qanday shaharga umid bog‘laydi?",
+        options: [
+          "Avtonom transport shaxsiy avtomobillarni siqib chiqargan shahar",
+          "Hech qanday transport bo‘lmagan shahar",
+          "Faqat velosiped ishlaydigan shahar",
+          "Transport umuman yo‘q qishloq",
+        ],
+        correct_answer:
+          "Avtonom transport shaxsiy avtomobillarni siqib chiqargan shahar",
+        explanation_uz:
+          "«autonome Fahrzeuge den motorisierten Individualverkehr nahezu vollständig verdrängt hätten».",
+      },
+      {
+        id: "c2-kel-q2",
+        prompt_uz: "Boshqalar nimadan xavotirda edi?",
+        options: [
+          "Gentrifikatsiya mahallalarning asl xususiyatini yo‘qotishidan",
+          "Shahar aholisi kamayishidan",
+          "Iqlim issishidan",
+          "Yangi uylar qurilmasligidan",
+        ],
+        correct_answer:
+          "Gentrifikatsiya mahallalarning asl xususiyatini yo‘qotishidan",
+        explanation_uz:
+          "«befürchteten andere, dass die fortschreitende Gentrifizierung ganze Kieze ihres ursprünglichen Charakters berauben würde».",
+      },
+      {
+        id: "c2-kel-q3",
+        prompt_uz: "Deyarli barcha so‘ralganlar nimada bir fikrda edi?",
+        options: [
+          "Siyosiy qarorlarsiz qulay shaharni qurish qiyinligida",
+          "Shahar hech qachon o‘zgarmasligida",
+          "Faqat yoshlar fikri muhimligida",
+          "Hukumat kerak emasligida",
+        ],
+        correct_answer: "Siyosiy qarorlarsiz qulay shaharni qurish qiyinligida",
+        explanation_uz:
+          "«ohne einschneidende politische Weichenstellungen eine lebenswerte Stadt kaum zu verwirklichen sei».",
+      },
+      {
+        id: "c2-kel-q4",
+        prompt_uz:
+          "«Stellte man ... die Frage» konstruksiyasi qanday gap turi?",
+        options: [
+          "«wenn»siz inversiya orqali yasalgan shart gap",
+          "Oddiy o‘tgan zamon hikoyasi",
+          "Buyruq mayli",
+          "To‘g‘ridan-to‘g‘ri savol",
+        ],
+        correct_answer: "«wenn»siz inversiya orqali yasalgan shart gap",
+        explanation_uz:
+          "Fe’l egadan oldin kelishi (inversiya) «wenn» bog‘lovchisisiz shart ma’nosini beradi — yuqori rasmiy/adabiy uslub belgisi.",
+      },
+    ],
+  },
 ];
