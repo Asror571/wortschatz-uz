@@ -524,7 +524,7 @@ export function RoadmapPath() {
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <h3 className="truncate font-display text-sm sm:text-base font-bold text-[var(--lm-ink)]">
+                              <h3 className="line-clamp-2 break-words font-display text-sm sm:text-base font-bold text-[var(--lm-ink)]">
                                 {unit.titleUz}
                               </h3>
                               {unitHasCurrent && (
@@ -674,7 +674,7 @@ export function RoadmapPath() {
                                       onClick={() =>
                                         openLessonPage(lesson.id, row.cardKey)
                                       }
-                                      className={`flex min-h-[50px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer touch-manipulation ${
+                                      className={`flex min-h-[50px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer touch-manipulation ${
                                         locked
                                           ? "border-[var(--lm-border)] bg-[var(--lm-surface)]/70 opacity-75"
                                           : row.done
@@ -698,7 +698,7 @@ export function RoadmapPath() {
                                           />
                                         </span>
                                         <div className="min-w-0">
-                                          <p className="truncate text-xs font-extrabold text-[var(--lm-ink)]">
+                                          <p className="line-clamp-2 break-words text-xs font-extrabold text-[var(--lm-ink)]">
                                             {row.label}
                                           </p>
                                           <p className="truncate text-[11px] font-medium text-[var(--lm-ink-muted)]">
@@ -707,7 +707,7 @@ export function RoadmapPath() {
                                         </div>
                                       </div>
                                       <span
-                                        className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-extrabold ${
+                                        className={`shrink-0 self-start rounded-lg px-2.5 py-1 text-[11px] font-extrabold ${
                                           locked
                                             ? "bg-[var(--lm-surface-muted)] text-[var(--lm-ink-muted)]"
                                             : row.done
