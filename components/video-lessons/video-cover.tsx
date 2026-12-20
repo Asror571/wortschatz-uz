@@ -269,7 +269,7 @@ export function VideoCover({
       {/* Editorial Gradient Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#0D0A24]/92 via-[#0D0A24]/25 to-[#0D0A24]/35 transition-opacity duration-300 group-hover:via-[#0D0A24]/40"
+        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#0D0A24]/92 via-[#0D0A24]/48 to-[#0D0A24]/55 transition-opacity duration-300 group-hover:via-[#0D0A24]/58"
       />
 
       {/* Top Row: Level + Video Count + Duration */}

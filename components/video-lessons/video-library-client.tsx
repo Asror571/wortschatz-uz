@@ -175,7 +175,9 @@ export function VideoLibraryClient() {
                   <VideoCover
                     trackId={nextTrack.id}
                     level={nextTrack.level}
-                    titleDe={nextTrack.videos?.[0]?.title_de ?? nextTrack.title_uz}
+                    titleDe={
+                      nextTrack.videos?.[0]?.title_de ?? nextTrack.title_uz
+                    }
                     durationLabel={nextTrack.duration_label}
                     youtubeId={nextTrack.videos?.[0]?.youtubeId}
                     videoCount={nextTrack.videos?.length ?? 0}
@@ -317,15 +319,16 @@ export function VideoLibraryClient() {
                       {/* Vocab preview chips */}
                       <div className="flex flex-wrap gap-1.5">
                         {track.vocab.slice(0, 3).map((v) => (
-                          <span
+                          <Badge
                             key={v.de}
-                            className="inline-flex items-center rounded-lg border border-[var(--lm-border)] bg-[var(--lm-surface-muted)] px-2 py-0.5 text-[11px] font-bold text-[var(--lm-ink)]"
+                            tone="neutral"
+                            className="text-[var(--lm-ink)]"
                           >
                             {v.de}
-                          </span>
+                          </Badge>
                         ))}
-                        <Badge tone="neutral">{totalLines} gap</Badge>
-                        <Badge tone="neutral">
+                        <Badge tone="indigo">{totalLines} gap</Badge>
+                        <Badge tone="indigo">
                           {track.questions.length} test
                         </Badge>
                       </div>
