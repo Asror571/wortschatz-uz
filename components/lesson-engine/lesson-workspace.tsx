@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Shell } from "@/components/learning/shell";
@@ -53,6 +53,8 @@ export function LessonWorkspace({
   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<LessonWorkspaceTab>(initialTab);
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const [tabsOverflowRight, setTabsOverflowRight] = useState(false);
   const [progressMap, setProgressMap] = useState<
     Record<string, LessonProgressRecord>
   >({});
@@ -87,6 +89,22 @@ export function LessonWorkspace({
       setShowHomeworkSample(false);
     });
   }, [lesson.id, initialTab]);
+
+  useEffect(() => {
+    const el = tabListRef.current;
+    if (!el) return;
+    function checkOverflow() {
+      if (!el) return;
+      setTabsOverflowRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+    }
+    checkOverflow();
+    el.addEventListener("scroll", checkOverflow, { passive: true });
+    window.addEventListener("resize", checkOverflow);
+    return () => {
+      el.removeEventListener("scroll", checkOverflow);
+      window.removeEventListener("resize", checkOverflow);
+    };
+  }, [lesson.id]);
 
   const cardsBundle = useMemo(() => getLessonModuleCards(lesson), [lesson]);
   const unit = useMemo(
@@ -289,11 +307,19 @@ export function LessonWorkspace({
 
               {/* 2. CLEAN COMPACT TABS RIGHT BELOW VIDEO */}
               <div className="relative">
+                {tabsOverflowRight && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-12 items-center justify-end rounded-r-2xl bg-gradient-to-l from-[var(--lm-surface)] via-[var(--lm-surface)]/90 to-transparent pr-1 sm:hidden"
+                  >
+                    <LummeoIcon
+                      name="chevronRight"
+                      className="size-4 shrink-0 animate-pulse text-[var(--lm-ink-muted)]"
+                    />
+                  </div>
+                )}
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 rounded-r-2xl bg-gradient-to-l from-[var(--lm-surface)] to-transparent sm:hidden"
-                />
-                <div
+                  ref={tabListRef}
                   role="tablist"
                   aria-label="Dars qismlari"
                   className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface)] p-1.5 shadow-[var(--lm-shadow-card)] sm:grid sm:grid-cols-5 sm:overflow-visible"
@@ -600,10 +626,10 @@ export function LessonWorkspace({
                         })}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4">
+                      <div className="flex flex-wrap items-start gap-3 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-bg)] p-4">
                         <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span className="font-display text-2xl font-extrabold text-[var(--lm-primary)]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-2xl font-extrabold whitespace-nowrap text-[var(--lm-primary)]">
                               {activeLetter.letter}
                             </span>
                             <span className="font-mono text-xs text-[var(--lm-ink-muted)]">
@@ -621,6 +647,7 @@ export function LessonWorkspace({
                         <LummeoButton
                           size="sm"
                           variant="secondary"
+                          className="w-full sm:w-auto"
                           onClick={() =>
                             playGermanAudio(activeLetter.exampleDe, "slow")
                           }
