@@ -20,6 +20,7 @@ import {
   type PracticeMode,
   type PairCard,
 } from "@/lib/games/core";
+import { lessonMistakeWords } from "@/lib/games/mistake-words";
 import { german, shuffled } from "@/lib/learning/exercises";
 import { checkTyping } from "@/lib/typing/check";
 import type { Word } from "@/lib/learning/schema";
@@ -32,12 +33,18 @@ export function PracticeHub() {
   const [seed, setSeed] = useState(0);
   const words = catalog?.words ?? [];
   function start(value: PracticeMode) {
+    // Roadmap-lesson mistakes live in the "My Words" store, not the dictionary
+    // catalog above, so mistake_recall would otherwise always be empty for a
+    // learner who only does roadmap lessons. Fold them in for this mode only.
+    const pool = value === "mistake_recall" ? lessonMistakeWords() : null;
+    const poolWords = pool ? [...words, ...pool.words] : words;
+    const poolLapses = pool ? { ...states, ...pool.lapses } : states;
     setDeck(
       shuffled(
         practiceWords(
           value,
-          shuffled(words),
-          states,
+          shuffled(poolWords),
+          poolLapses,
           value === "memory_pairs" ? 4 : value === "car_race" ? 8 : 5,
         ),
       ),
