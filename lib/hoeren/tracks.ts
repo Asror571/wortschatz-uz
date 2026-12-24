@@ -2049,6 +2049,122 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a1-transport",
+    level: "A1",
+    title_uz: "25. Shaharda yo‘l so‘rash va jamoat transporti",
+    subtitle_uz: "A1 asos · Bekat, yo‘nalish va chiptaga oid so‘zlar",
+    duration_label: "1:12",
+    videos: [
+      {
+        youtubeId: "4us1ZoH9K04",
+        title_de:
+          "Deutsch lernen (A1) | Nicos Weg | Folge 43: Mit Bus und Bahn",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Entschuldigung, wo ist die Bushaltestelle? Die Bushaltestelle ist dort links, neben der Apotheke. Fährt der Bus zum Hauptbahnhof? Ja, nehmen Sie die Linie 12, sie fährt direkt dorthin. Wie oft fährt die U-Bahn? Die U-Bahn fährt alle zehn Minuten.",
+    transcript_uz:
+      "Kechirasiz, avtobus bekati qayerda? Avtobus bekati o‘sha yerda, chapda, dorixona yonida. Avtobus markaziy vokzalga boradimi? Ha, 12-marshrutni oling, u to‘g‘ridan-to‘g‘ri o‘sha yerga boradi. Metro qanchalik tez-tez qatnaydi? Metro har o‘n daqiqada qatnaydi.",
+    vocab: [
+      { de: "die Bushaltestelle", uz: "avtobus bekati" },
+      { de: "der Hauptbahnhof", uz: "markaziy vokzal" },
+      { de: "die U-Bahn", uz: "metro" },
+      { de: "die Linie", uz: "marshrut (raqami)" },
+      { de: "links / rechts", uz: "chapda / o‘ngda" },
+      { de: "einsteigen", uz: "(transportga) chiqmoq, kirmoq" },
+    ],
+    pronunciationTipUz:
+      "«Bushaltestelle» uzun qo‘shma so‘z — uni «Bus-halte-stelle» deb bo‘g‘inlarga bo‘lib talaffuz qilish osonroq. «U-Bahn»dagi «U» cho‘ziq «u» tovushi, «Bahn»dagi «ah» ham cho‘ziq aytiladi.",
+    grammarNotes: [
+      {
+        patternDe: "Nehmen Sie die Linie 12.",
+        titleUz: "Rasmiy buyruq gap (Sie bilan imperativ)",
+        explanationUz:
+          "Notanish odamga yoki rasmiy vaziyatda buyruq/tavsiya berishda fe’l birinchi o‘rinda, so‘ng «Sie» keladi: «Nehmen Sie...», «Steigen Sie...».",
+      },
+      {
+        patternDe: "Wie oft fährt die U-Bahn?",
+        titleUz: "«Wie oft» — tezlik/takrorlanish haqida savol",
+        explanationUz:
+          "«Wie oft» («qancha-qancha marta», «qanchalik tez-tez») biror harakatning necha marta takrorlanishini so‘rashda ishlatiladi, javobida «alle X Minuten» kabi shakl keladi.",
+      },
+      {
+        patternDe: "links neben der Apotheke",
+        titleUz: "Joy ko‘rsatish: neben + Dativ",
+        explanationUz:
+          "«neben» (yonida) predlogi joy ko‘rsatganda Dativ bilan keladi: «neben der Apotheke» (dorixona yonida), «neben dem Bahnhof» (vokzal yonida).",
+      },
+    ],
+    lines: [
+      {
+        de: "Entschuldigung, wo ist die Bushaltestelle?",
+        uz: "Kechirasiz, avtobus bekati qayerda?",
+      },
+      {
+        de: "Die Bushaltestelle ist dort links, neben der Apotheke.",
+        uz: "Avtobus bekati o‘sha yerda, chapda, dorixona yonida.",
+      },
+      {
+        de: "Fährt der Bus zum Hauptbahnhof? Ja, nehmen Sie die Linie 12.",
+        uz: "Avtobus markaziy vokzalga boradimi? Ha, 12-marshrutni oling.",
+      },
+      {
+        de: "Wie oft fährt die U-Bahn? Alle zehn Minuten.",
+        uz: "Metro qanchalik tez-tez qatnaydi? Har o‘n daqiqada.",
+      },
+    ],
+    questions: [
+      {
+        id: "a1-transport-q1",
+        prompt_uz: "Avtobus bekati qayerda joylashgan?",
+        options: [
+          "O‘ngda, do‘kon yonida",
+          "Chapda, dorixona yonida",
+          "Vokzal ichida",
+          "Metro bekatida",
+        ],
+        correct_answer: "Chapda, dorixona yonida",
+        explanation_uz:
+          "«Die Bushaltestelle ist dort links, neben der Apotheke.»",
+      },
+      {
+        id: "a1-transport-q2",
+        prompt_uz: "Qaysi marshrut (Linie) markaziy vokzalga boradi?",
+        options: ["Linie 2", "Linie 10", "Linie 12", "Linie 20"],
+        correct_answer: "Linie 12",
+        explanation_uz: "«nehmen Sie die Linie 12, sie fährt direkt dorthin.»",
+      },
+      {
+        id: "a1-transport-q3",
+        prompt_uz: "Metro necha daqiqada bir marta qatnaydi?",
+        options: [
+          "Besh daqiqada",
+          "O‘n daqiqada",
+          "Yigirma daqiqada",
+          "Yarim soatda",
+        ],
+        correct_answer: "O‘n daqiqada",
+        explanation_uz: "«Die U-Bahn fährt alle zehn Minuten.»",
+      },
+      {
+        id: "a1-transport-q4",
+        prompt_uz: "«Nehmen Sie die Linie 12» gapi qanday shakl?",
+        options: [
+          "Savol gap",
+          "Rasmiy buyruq (Sie bilan imperativ)",
+          "O‘tgan zamon",
+          "Shart mayli",
+        ],
+        correct_answer: "Rasmiy buyruq (Sie bilan imperativ)",
+        explanation_uz:
+          "Fe’l birinchi o‘rinda, so‘ng «Sie» kelishi notanish/rasmiy odamga qaratilgan buyruq-tavsiya shaklidir.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a2-reisen",
     level: "A2",
     title_uz: "13. Sayohat va mehmonxonada xona band qilish",
@@ -2301,6 +2417,122 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         correct_answer: "Bir razmer kattaroq variantini",
         explanation_uz:
           "«Haben Sie diese Jacke auch eine Nummer größer?» — bir razmer kattarog‘ini so‘radi.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a2-kundalik-tartib",
+    level: "A2",
+    title_uz: "26. Kundalik tartib va bo‘sh vaqt",
+    subtitle_uz: "A2 · Qo‘shma fe’llar, refleksiv fe’llar va vaqt zarflari",
+    duration_label: "1:31",
+    videos: [
+      {
+        youtubeId: "oEWakpD2JaQ",
+        title_de:
+          "Deutsch lernen (A2) | Nicos Weg | Folge 21: Alltag und Freizeit",
+        source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
+        course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
+        link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+    ],
+    transcript_de:
+      "Jeden Morgen stehe ich um sieben Uhr auf. Ich dusche mich schnell und ziehe mich an. Nach der Arbeit treffe ich mich oft mit Freunden im Park. Am Wochenende gehe ich gern joggen oder lese ein Buch zu Hause. Manchmal habe ich wirklich keine Zeit für meine Hobbys.",
+    transcript_uz:
+      "Har kuni ertalab soat yettida turaman. Men tezda dush qabul qilaman va kiyinaman. Ishdan keyin ko‘pincha parkda do‘stlarim bilan uchrashaman. Dam olish kunlari yugurishni yoki uyda kitob o‘qishni yaxshi ko‘raman. Ba’zan sevimli mashg‘ulotlarim uchun haqiqatan ham vaqtim yo‘q.",
+    vocab: [
+      { de: "aufstehen", uz: "turmoq (uyqudan)" },
+      { de: "sich duschen", uz: "dush qabul qilmoq" },
+      { de: "sich anziehen", uz: "kiyinmoq" },
+      { de: "sich treffen (mit)", uz: "(biror kishi bilan) uchrashmoq" },
+      { de: "das Hobby", uz: "sevimli mashg‘ulot" },
+      { de: "das Wochenende", uz: "dam olish kuni (shanba-yakshanba)" },
+    ],
+    pronunciationTipUz:
+      "«aufstehen»da urg‘u old qo‘shimcha «auf»ga tushadi: «AUF-stehen». «sich duschen»dagi «sch» o‘zbekcha «sh» tovushiga yaqin, lekin lablar yumaloqroq bo‘ladi.",
+    grammarNotes: [
+      {
+        patternDe: "Ich stehe ... auf. (aufstehen)",
+        titleUz: "Ajraladigan fe’llar (trennbare Verben)",
+        explanationUz:
+          "«aufstehen» kabi ajraladigan fe’llarda old qo‘shimcha («auf») gap oxiriga ko‘chadi: «Ich stehe um sieben Uhr auf.»",
+      },
+      {
+        patternDe: "Ich dusche mich. / Ich ziehe mich an.",
+        titleUz: "Refleksiv fe’llar (sich bilan)",
+        explanationUz:
+          "Harakat bajaruvchiga qaytganda refleksiv olmosh «sich» ishlatiladi; olmosh shaxs-songa qarab o‘zgaradi: mich, dich, sich, uns, euch, sich.",
+      },
+      {
+        patternDe: "jeden Morgen, am Wochenende, manchmal",
+        titleUz: "Vaqt zarflari gapning boshida yoki o‘rtasida",
+        explanationUz:
+          "«jeden Morgen» (har tong), «am Wochenende» (dam olish kunlari), «manchmal» (ba’zan) kabi vaqt zarflari gap boshida kelsa, fe’l darhol undan keyin, 2-o‘rinda turadi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Jeden Morgen stehe ich um sieben Uhr auf.",
+        uz: "Har kuni ertalab soat yettida turaman.",
+      },
+      {
+        de: "Ich dusche mich schnell und ziehe mich an.",
+        uz: "Men tezda dush qabul qilaman va kiyinaman.",
+      },
+      {
+        de: "Nach der Arbeit treffe ich mich oft mit Freunden im Park.",
+        uz: "Ishdan keyin ko‘pincha parkda do‘stlarim bilan uchrashaman.",
+      },
+      {
+        de: "Manchmal habe ich wirklich keine Zeit für meine Hobbys.",
+        uz: "Ba’zan sevimli mashg‘ulotlarim uchun haqiqatan ham vaqtim yo‘q.",
+      },
+    ],
+    questions: [
+      {
+        id: "a2-kundalik-q1",
+        prompt_uz: "Ertalab soat nechada turadi?",
+        options: ["Oltida", "Yettida", "Sakkizda", "To‘qqizda"],
+        correct_answer: "Yettida",
+        explanation_uz: "«Jeden Morgen stehe ich um sieben Uhr auf.»",
+      },
+      {
+        id: "a2-kundalik-q2",
+        prompt_uz: "Ishdan keyin ko‘pincha nima qiladi?",
+        options: [
+          "Kutubxonaga boradi",
+          "Parkda do‘stlar bilan uchrashadi",
+          "Uxlab qoladi",
+          "Darhol uyga qaytadi",
+        ],
+        correct_answer: "Parkda do‘stlar bilan uchrashadi",
+        explanation_uz: "«treffe ich mich oft mit Freunden im Park.»",
+      },
+      {
+        id: "a2-kundalik-q3",
+        prompt_uz: "«Ich stehe auf» gapida «auf» nima uchun oxirida?",
+        options: [
+          "Xato yozilgan",
+          "«aufstehen» ajraladigan fe’l bo‘lgani uchun",
+          "Savol gap bo‘lgani uchun",
+          "O‘tgan zamon bo‘lgani uchun",
+        ],
+        correct_answer: "«aufstehen» ajraladigan fe’l bo‘lgani uchun",
+        explanation_uz:
+          "Ajraladigan fe’llarning old qo‘shimchasi darak gapda fe’ldan ajralib, gap oxiriga ko‘chadi.",
+      },
+      {
+        id: "a2-kundalik-q4",
+        prompt_uz: "Ba’zan nima uchun yetarli vaqt bo‘lmaydi?",
+        options: [
+          "Ish uchun",
+          "Uyqu uchun",
+          "Sevimli mashg‘ulotlar uchun",
+          "Ovqat uchun",
+        ],
+        correct_answer: "Sevimli mashg‘ulotlar uchun",
+        explanation_uz:
+          "«Manchmal habe ich wirklich keine Zeit für meine Hobbys.»",
       },
     ],
   },
@@ -2573,6 +2805,128 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         correct_answer: "Kundalik kichik odatlar ham sezilarli hissa qo‘shadi",
         explanation_uz:
           "«Kleine Schritte im Alltag leisten bereits einen spürbaren Beitrag zum Umweltschutz.»",
+      },
+    ],
+  },
+  {
+    id: "hoeren-b1-anmeldung",
+    level: "B1",
+    title_uz: "27. Bürgeramtda ro‘yxatdan o‘tish (Anmeldung)",
+    subtitle_uz: "B1 · Uy-joy va rasmiy ishlar bo‘yicha lug‘at",
+    duration_label: "17:22",
+    videos: [
+      {
+        youtubeId: "aZTbnXzTsV4",
+        title_de:
+          "At the Bürgeramt: Anmeldung, Personalausweis, Int. Führerschein | Super Easy German 291",
+        source_label_uz: "Manba: Easy German — rasmiy YouTube kanali",
+        course_url: "https://www.easygerman.org",
+        link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "Wenn man nach Deutschland zieht, muss man sich innerhalb von zwei Wochen beim Bürgeramt anmelden. Dafür braucht man den Personalausweis oder Reisepass und die Wohnungsgeberbestätigung vom Vermieter. Am besten vereinbart man vorher online einen Termin. Nach der Anmeldung bekommt man eine Meldebescheinigung, die man für viele andere Behördengänge braucht.",
+    transcript_uz:
+      "Agar kimdir Germaniyaga ko‘chib o‘tsa, ikki hafta ichida Bürgeramtda ro‘yxatdan o‘tishi kerak. Buning uchun shaxsini tasdiqlovchi hujjat yoki pasport va uy egasidan olingan tasdiqnoma (Wohnungsgeberbestätigung) kerak bo‘ladi. Eng yaxshisi, oldindan onlayn navbat (Termin) olib qo‘yish. Ro‘yxatdan o‘tgandan so‘ng, boshqa ko‘plab rasmiy ishlar uchun kerak bo‘ladigan ro‘yxatga olinganlik haqida ma’lumotnoma (Meldebescheinigung) beriladi.",
+    vocab: [
+      { de: "das Bürgeramt", uz: "fuqarolar xizmati boshqarmasi" },
+      { de: "die Anmeldung", uz: "(manzil bo‘yicha) ro‘yxatdan o‘tish" },
+      { de: "der Vermieter", uz: "uy egasi, ijaraga beruvchi" },
+      { de: "die Wohnungsgeberbestätigung", uz: "uy egasining tasdiqnomasi" },
+      { de: "der Termin", uz: "uchrashuv/navbat vaqti" },
+      {
+        de: "die Meldebescheinigung",
+        uz: "ro‘yxatga olinganlik haqida ma’lumotnoma",
+      },
+    ],
+    pronunciationTipUz:
+      "«Bürgeramt»dagi «ü» lablarni yumaloqlab «i» aytilganda chiqadigan tovush. Uzun qo‘shma so‘zlarni («Wohnungsgeberbestätigung» kabi) bo‘g‘inlarga bo‘lib o‘qish ancha osonlashtiradi: Wohnungs-geber-bestätigung.",
+    grammarNotes: [
+      {
+        patternDe: "muss man sich ... anmelden",
+        titleUz: "Modal fe’l + refleksiv + ajraladigan fe’l birgalikda",
+        explanationUz:
+          "«sich anmelden» refleksiv va ajraladigan fe’l; modal fe’l («muss») bilan ishlatilganda fe’l infinitiv holida gap oxiriga, refleksiv olmosh esa modal fe’ldan keyin keladi: «man muss sich ... anmelden».",
+      },
+      {
+        patternDe: "innerhalb von zwei Wochen",
+        titleUz: "«innerhalb von» — muddat ichida",
+        explanationUz:
+          "«innerhalb von» + Dativ birikmasi «...ichida, ...muddatda» ma’nosini beradi va rasmiy hujjatlarda muddat ko‘rsatishda tez-tez uchraydi.",
+      },
+      {
+        patternDe: "man muss ..., man braucht ..., man bekommt ...",
+        titleUz: "Rasmiy ko‘rsatma berishda «man»",
+        explanationUz:
+          "Umumiy qoida yoki yo‘riqnoma aytilganda, aniq shaxs ko‘rsatilmay, «man» (har kim, inson) olmoshi ishlatiladi — rasmiy matnlar va yo‘riqnomalarda keng tarqalgan uslub.",
+      },
+    ],
+    lines: [
+      {
+        de: "Man muss sich innerhalb von zwei Wochen beim Bürgeramt anmelden.",
+        uz: "Ikki hafta ichida Bürgeramtda ro‘yxatdan o‘tish kerak.",
+      },
+      {
+        de: "Dafür braucht man den Personalausweis und die Wohnungsgeberbestätigung.",
+        uz: "Buning uchun shaxsni tasdiqlovchi hujjat va uy egasining tasdiqnomasi kerak.",
+      },
+      {
+        de: "Am besten vereinbart man vorher online einen Termin.",
+        uz: "Eng yaxshisi, oldindan onlayn navbat olib qo‘yish.",
+      },
+      {
+        de: "Nach der Anmeldung bekommt man eine Meldebescheinigung.",
+        uz: "Ro‘yxatdan o‘tgandan so‘ng ro‘yxatga olinganlik haqida ma’lumotnoma beriladi.",
+      },
+    ],
+    questions: [
+      {
+        id: "b1-anmeldung-q1",
+        prompt_uz:
+          "Germaniyaga ko‘chib o‘tgan odam necha hafta ichida ro‘yxatdan o‘tishi kerak?",
+        options: ["Bir hafta", "Ikki hafta", "Bir oy", "Uch oy"],
+        correct_answer: "Ikki hafta",
+        explanation_uz:
+          "«muss man sich innerhalb von zwei Wochen beim Bürgeramt anmelden.»",
+      },
+      {
+        id: "b1-anmeldung-q2",
+        prompt_uz: "Anmeldung uchun uy egasidan qanday hujjat kerak?",
+        options: [
+          "Bank hisobvarag‘i",
+          "Wohnungsgeberbestätigung",
+          "Mehnat shartnomasi",
+          "Sug‘urta polisi",
+        ],
+        correct_answer: "Wohnungsgeberbestätigung",
+        explanation_uz:
+          "«braucht man den Personalausweis oder Reisepass und die Wohnungsgeberbestätigung vom Vermieter.»",
+      },
+      {
+        id: "b1-anmeldung-q3",
+        prompt_uz: "Bürgeramtga borishdan oldin nima qilish tavsiya etiladi?",
+        options: [
+          "Darhol, navbatsiz borish",
+          "Oldindan onlayn Termin olish",
+          "Faqat telefon qilish",
+          "Hech narsa kerak emas",
+        ],
+        correct_answer: "Oldindan onlayn Termin olish",
+        explanation_uz:
+          "«Am besten vereinbart man vorher online einen Termin.»",
+      },
+      {
+        id: "b1-anmeldung-q4",
+        prompt_uz: "Ro‘yxatdan o‘tgandan so‘ng nima beriladi?",
+        options: [
+          "Pasport",
+          "Meldebescheinigung",
+          "Ish ruxsatnomasi",
+          "Haydovchilik guvohnomasi",
+        ],
+        correct_answer: "Meldebescheinigung",
+        explanation_uz:
+          "«Nach der Anmeldung bekommt man eine Meldebescheinigung, die man für viele andere Behördengänge braucht.»",
       },
     ],
   },
