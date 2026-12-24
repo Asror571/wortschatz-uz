@@ -14,6 +14,7 @@ type Preferences = {
   setProfile: (profile: OnboardingInput) => void;
   completeLesson: () => void;
   markHydrated: () => void;
+  resetProfile: () => void;
 };
 export const useOnboarding = create<Preferences>()(
   persist(
@@ -24,6 +25,7 @@ export const useOnboarding = create<Preferences>()(
       setProfile: (profile) =>
         set({ profile: onboardingInputSchema.parse(profile) }),
       completeLesson: () => set({ firstLessonCompleted: true }),
+      resetProfile: () => set({ profile: null }),
       markHydrated: () => set({ hydrated: true }),
     }),
     {

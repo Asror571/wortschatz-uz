@@ -33,7 +33,8 @@ export function EmailAuth({
 
   const valid =
     intent === "forgot"
-      ? emailForgotSchema.safeParse({ intent: "forgot", email: email.trim() }).success
+      ? emailForgotSchema.safeParse({ intent: "forgot", email: email.trim() })
+          .success
       : emailCredentials.safeParse({
           intent,
           email: email.trim(),
@@ -55,8 +56,11 @@ export function EmailAuth({
         body: JSON.stringify(payload),
       });
       if (!response.ok) {
+        const errorBody = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
         setMessage(
-          response.status === 403
+          response.status === 403 && errorBody.error === "blocked"
             ? "emailBlocked"
             : response.status === 429
               ? "emailRate"
