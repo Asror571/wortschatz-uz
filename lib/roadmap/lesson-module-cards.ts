@@ -1,4 +1,4 @@
-import type { RoadmapLesson } from "./curriculum";
+import { ALL_ROADMAP_LESSONS, type RoadmapLesson } from "./curriculum";
 import { A0_ALPHABET } from "@/lib/a0/phase6-curriculum";
 import { A0_PHONETIC_COMBINATIONS } from "@/lib/a0/pedagogy-studio-data";
 import {
@@ -561,9 +561,44 @@ function resolveCefrGuide(
         }
         return best;
       }, undefined);
+  // When a lesson shares no vocabulary with any module (e.g. furniture or
+  // weather words that don't appear in any of the 13 CEFR grammar
+  // waypoints), reuse whichever module a sibling lesson in the same
+  // roadmap unit already resolved to — this keeps the grammar content at
+  // least consistent across a unit instead of landing on an arbitrary,
+  // unrelated module purely by lesson-number position.
+  const unitSiblingMatch =
+    explicitMatch || bestKeywordMatch
+      ? undefined
+      : ALL_ROADMAP_LESSONS.filter(
+          (sibling) =>
+            sibling.unitId === lesson.unitId && sibling.id !== lesson.id,
+        )
+          .map((sibling) => {
+            const siblingExplicit = details.find(
+              (d) => d.linkedLessonId === sibling.id,
+            );
+            if (siblingExplicit) return siblingExplicit;
+            const siblingLemmas = sibling.words.map((w) => w.lemma);
+            const siblingBest = details.reduce<
+              { detail: (typeof details)[number]; score: number } | undefined
+            >((best, detail) => {
+              const score = countKeywordOverlap(
+                siblingLemmas,
+                detail.leksikaKeywords,
+              );
+              if (score > 0 && (!best || score > best.score)) {
+                return { detail, score };
+              }
+              return best;
+            }, undefined);
+            return siblingBest?.detail;
+          })
+          .find((detail): detail is NonNullable<typeof detail> => !!detail);
   const matched =
     explicitMatch ??
     bestKeywordMatch?.detail ??
+    unitSiblingMatch ??
     details[Math.max(0, lesson.number - 1) % details.length];
   const drill = A1_A2_MODULE_MINI_DRILLS[matched.code];
   const fehlerList = CEFR_FEHLERANALYSE_ITEMS.filter((f) => f.level === level);

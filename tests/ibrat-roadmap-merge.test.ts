@@ -208,4 +208,25 @@ describe("Unified Roadmap + Ibrat 4-Card Module Flow + 90% Pass Gate", () => {
       }
     }
   });
+
+  it("reuses a unit sibling's grammar module instead of an unrelated positional pick when a lesson shares no vocabulary with any module", () => {
+    // Regression guard: these lessons' own vocabulary (furniture,
+    // weather, housework, hobbies...) overlaps none of the 13 A1/A2
+    // grammar-waypoint modules' keyword lists, so resolveCefrGuide used
+    // to fall back to a purely positional lesson-number%13 pick that had
+    // nothing to do with the lesson's content. It now reuses the module
+    // a sibling lesson in the same roadmap unit already resolved to.
+    const codeOf = (id: string) =>
+      getLessonModuleCards(findRoadmapLessonById(id)!).grammar.titleUz.split(
+        " · ",
+      )[0];
+
+    expect(codeOf("a1-u5-l2")).toBe(codeOf("a1-u5-l1"));
+    expect(codeOf("a1-u5-l3")).toBe(codeOf("a1-u5-l1"));
+    expect(codeOf("a1-u5-l5")).toBe(codeOf("a1-u5-l1"));
+    expect(codeOf("a1-u8-l3")).toBe(codeOf("a1-u8-l1"));
+    expect(codeOf("a1-u8-l4")).toBe(codeOf("a1-u8-l1"));
+    expect(codeOf("a1-u8-l5")).toBe(codeOf("a1-u8-l1"));
+    expect(codeOf("a2-u2-cp")).toBe(codeOf("a2-u2-l1"));
+  });
 });
