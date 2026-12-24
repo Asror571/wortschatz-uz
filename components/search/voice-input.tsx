@@ -41,11 +41,14 @@ export function VoiceInputButton({
   onTranscript,
   onUnsupported,
   className,
+  label,
 }: {
   locale?: "de-DE" | "uz-UZ";
   onTranscript: (text: string) => void;
   onUnsupported?: (message: string) => void;
   className?: string;
+  /** When set, renders as a labeled pill (icon + text) instead of an icon-only square — use next to another labeled pill button so the two don't look mismatched. */
+  label?: string;
 }) {
   const [listening, setListening] = useState(false);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
@@ -100,14 +103,17 @@ export function VoiceInputButton({
       }
       aria-pressed={listening}
       className={cn(
-        "grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-[14px] border transition-all cursor-pointer",
+        label
+          ? "inline-flex min-h-11 w-auto items-center gap-2 rounded-[14px] border px-3.5 text-xs font-bold transition-all cursor-pointer"
+          : "grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-[14px] border transition-all cursor-pointer",
         listening
           ? "border-[var(--lm-danger)] bg-[var(--lm-danger-soft)] text-[var(--lm-danger)] animate-pulse"
           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] text-[var(--lm-primary)] hover:bg-[var(--lm-primary-soft)]",
         className,
       )}
     >
-      <LummeoIcon name="mic" className="size-5" />
+      <LummeoIcon name="mic" className="size-5 shrink-0" />
+      {label ? <span>{listening ? "Tinglayapman..." : label}</span> : null}
     </button>
   );
 }
