@@ -456,7 +456,7 @@ export function OnboardingFlow({
                           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)] hover:bg-[var(--lm-surface-muted)]"
                       }`}
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--lm-surface-muted)] font-mono text-xs font-bold text-[var(--lm-primary)]">
+                      <span className="flex h-10 min-w-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[var(--lm-surface-muted)] px-1.5 font-mono text-xs font-bold text-[var(--lm-primary)]">
                         {lv.badge}
                       </span>
                       <div className="flex-1">
