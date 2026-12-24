@@ -306,6 +306,225 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-olmoshlar",
+    level: "A0",
+    title_uz: "3. Kishilik olmoshlari (ich, du, er/sie/es)",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Kishilik olmoshlari va fe’l tuslanishi",
+    duration_label: "7:04",
+    videos: [
+      {
+        youtubeId: "0AISCWEcM-c",
+        title_de: "2. Ikkinchi dars | Nemis tilida kishilik olmoshlari",
+        source_label_uz:
+          "Manba: «Blitz nemis tili markazi» — o‘zbek tilida izohlangan dars",
+        course_url: "https://www.youtube.com/watch?v=0AISCWEcM-c",
+        link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "Ich heiße Lola. Du heißt Jahongir. Er heißt Aziz, sie heißt Dilnoza, es heißt Kind. Wir lernen Deutsch, ihr lernt auch Deutsch, sie lernen Deutsch zusammen. Das Verb steht immer an zweiter Stelle im Satz.",
+    transcript_uz:
+      "Mening ismim Lola. Sening isming Jahongir. Uning ismi (u-erkak) Aziz, uning ismi (u-ayol) Dilnoza, uning nomi (u-bola) Kind. Biz nemis tilini o‘rganamiz, siz ham nemis tilini o‘rganasiz, ular birgalikda nemis tilini o‘rganishadi. Fe’l gapda doim ikkinchi o‘rinda turadi.",
+    vocab: [
+      { de: "ich", uz: "men" },
+      { de: "du", uz: "sen" },
+      { de: "er / sie / es", uz: "u (erkak/ayol/narsa-bola)" },
+      { de: "wir", uz: "biz" },
+      { de: "ihr", uz: "siz (ko‘plik, yaqin)" },
+      { de: "sie / Sie", uz: "ular / Siz (hurmat)" },
+    ],
+    pronunciationTipUz:
+      "«sie» (ular) va «Sie» (hurmat bilan «Siz») bir xil yoziladi va talaffuz qilinadi — faqat katta harf bilan farqlanadi, shuning uchun gap mazmunidan kelib chiqib tushuniladi. «er» so‘zidagi «r» tilning orqasida yumshoq talaffuz qilinadi, o‘zbekcha qattiq «r» emas.",
+    grammarNotes: [
+      {
+        patternDe: "ich heiße, du heißt, er/sie/es heißt",
+        titleUz: "Fe’l har bir olmoshga qarab tuslanadi",
+        explanationUz:
+          "Nemis fe’llari kishilik olmoshiga qarab oxiri o‘zgaradi: ich heiße (-e), du heißt (-st), er/sie/es heißt (-t) — bu «heißen» (nomlanmoq) fe’lining hozirgi zamon tuslanishi.",
+      },
+      {
+        patternDe: "Ich lerne Deutsch. (Fe’l 2-o‘rinda)",
+        titleUz: "Darak gapda fe’l doim ikkinchi o‘rinda",
+        explanationUz:
+          "Nemis tilida darak gapning tartibi qanday bo‘lmasin (ega birinchi yoki boshqa bo‘lak birinchi bo‘lsa ham), tuslangan fe’l har doim gapning ikkinchi o‘rnida turadi.",
+      },
+      {
+        patternDe: "sie (ular) vs. Sie (Siz — hurmat)",
+        titleUz: "Kichik «sie» va katta «Sie» farqi",
+        explanationUz:
+          "«sie» kichik harf bilan «ular» yoki «u (ayol)» degani, «Sie» katta harf bilan — notanish yoki katta yoshdagi odamga hurmat bilan murojaat qilishda ishlatiladigan «Siz» olmoshi.",
+      },
+    ],
+    lines: [
+      { de: "Ich heiße Lola.", uz: "Mening ismim Lola." },
+      { de: "Du heißt Jahongir.", uz: "Sening isming Jahongir." },
+      {
+        de: "Er heißt Aziz, sie heißt Dilnoza, es heißt Kind.",
+        uz: "Uning ismi (u-erkak) Aziz, uning ismi (u-ayol) Dilnoza, uning nomi (u-bola) Kind.",
+      },
+      {
+        de: "Wir lernen Deutsch, ihr lernt auch Deutsch, sie lernen Deutsch zusammen.",
+        uz: "Biz nemis tilini o‘rganamiz, siz ham nemis tilini o‘rganasiz, ular birgalikda nemis tilini o‘rganishadi.",
+      },
+      {
+        de: "Das Verb steht immer an zweiter Stelle im Satz.",
+        uz: "Fe’l gapda doim ikkinchi o‘rinda turadi.",
+      },
+    ],
+    questions: [
+      {
+        id: "a0-olmoshlar-q1",
+        prompt_uz: "«du» olmoshi nimani anglatadi?",
+        options: ["Men", "Sen", "U", "Biz"],
+        correct_answer: "Sen",
+        explanation_uz: "«du» — yaqin, bitta kishiga murojaat qilishda «sen».",
+      },
+      {
+        id: "a0-olmoshlar-q2",
+        prompt_uz: "«heißen» fe’li «du» bilan qanday tuslanadi?",
+        options: ["du heiße", "du heißt", "du heißen", "du heißest"],
+        correct_answer: "du heißt",
+        explanation_uz:
+          "«du»ga mos tuslanish qo‘shimchasi «-st»: du heißt (sening isming ... ekan).",
+      },
+      {
+        id: "a0-olmoshlar-q3",
+        prompt_uz: "Darak gapda tuslangan fe’l qaysi o‘rinda turadi?",
+        options: [
+          "Birinchi o‘rinda",
+          "Ikkinchi o‘rinda",
+          "Oxirida",
+          "Istalgan joyda",
+        ],
+        correct_answer: "Ikkinchi o‘rinda",
+        explanation_uz:
+          "«Das Verb steht immer an zweiter Stelle im Satz» — nemis darak gapida fe’l doim ikkinchi o‘rinda.",
+      },
+      {
+        id: "a0-olmoshlar-q4",
+        prompt_uz: "Katta harf bilan yozilgan «Sie» nimani anglatadi?",
+        options: ["Ular", "U (ayol)", "Hurmat bilan «Siz»", "Biz"],
+        correct_answer: "Hurmat bilan «Siz»",
+        explanation_uz:
+          "Katta harfli «Sie» notanish yoki katta yoshdagi kishiga hurmat bilan murojaat qilishda ishlatiladigan «Siz» olmoshi, kichik «sie» esa «ular»/«u (ayol)» degani.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a0-artikllar",
+    level: "A0",
+    title_uz: "4. Aniq artikllar: der, die, das",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Artikllar asoslari",
+    duration_label: "4:30",
+    videos: [
+      {
+        youtubeId: "CU6uAijdswg",
+        title_de: "7-dars. Bestimmte Artikel (aniq artikl)",
+        source_label_uz:
+          "Manba: «Blitz nemis tili markazi» — o‘zbek tilida izohlangan dars",
+        course_url: "https://www.youtube.com/watch?v=CU6uAijdswg",
+        link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "Jedes Nomen im Deutschen hat einen Artikel: der, die oder das. Der Mann, der Tisch — maskulin. Die Frau, die Tür — feminin. Das Kind, das Buch — neutral. Man muss den Artikel immer mit dem Wort zusammen lernen.",
+    transcript_uz:
+      "Nemis tilidagi har bir ot o‘z artikliga ega: der, die yoki das. Der Mann, der Tisch — erkak jinsi (maskulin). Die Frau, die Tür — ayol jinsi (feminin). Das Kind, das Buch — neytral. Artiklni har doim so‘z bilan birga yodlash kerak.",
+    vocab: [
+      { de: "der Artikel", uz: "artikl" },
+      { de: "der Mann", uz: "erkak" },
+      { de: "die Frau", uz: "ayol" },
+      { de: "das Kind", uz: "bola" },
+      { de: "das Geschlecht", uz: "jins (grammatik)" },
+      { de: "auswendig lernen", uz: "yoddan o‘rganmoq" },
+    ],
+    pronunciationTipUz:
+      "«der» va «die» talaffuzda farq qiladi: «der»dagi «r» yumshoq, «die»dagi «ie» cho‘ziq «i» tovushi («di:»). «das»dagi «a» qisqa va ochiq tovush, o‘zbekcha «a» ga yaqin.",
+    grammarNotes: [
+      {
+        patternDe: "der Mann, die Frau, das Kind",
+        titleUz: "Har bir ot uchta jinsdan biriga tegishli",
+        explanationUz:
+          "O‘zbek tilidan farqli o‘laroq, nemis tilida har bir ot grammatik jinsga ega — maskulin (der), feminin (die) yoki neytral (das). Ko‘pincha jinsni so‘zning ma’nosidan taxmin qilib bo‘lmaydi, shuning uchun yoddan o‘rganish kerak.",
+      },
+      {
+        patternDe: "Nomen + Artikel zusammen lernen",
+        titleUz: "Yangi so‘zni artikl bilan birga yodlash",
+        explanationUz:
+          "Har safar yangi ot o‘rganganda, uni alohida emas, balki artikli bilan birga («der Tisch», «die Tür» kabi) yodlash tavsiya qilinadi — aks holda keyinchalik artiklni to‘g‘ri eslab qolish qiyin bo‘ladi.",
+      },
+      {
+        patternDe: "das Mädchen (qiz) — das, nicht die!",
+        titleUz: "Istisno: «-chen» bilan tugagan so‘zlar har doim «das»",
+        explanationUz:
+          "Qoidaga ko‘ra «qiz» ma’nosiga ko‘ra «die» bo‘lishi kerakdek tuyuladi, lekin «-chen» kichraytirish qo‘shimchasi bilan tugagan har qanday ot (das Mädchen, das Brötchen) har doim «das» oladi.",
+      },
+    ],
+    lines: [
+      {
+        de: "Jedes Nomen im Deutschen hat einen Artikel: der, die oder das.",
+        uz: "Nemis tilidagi har bir ot o‘z artikliga ega: der, die yoki das.",
+      },
+      {
+        de: "Der Mann, der Tisch — maskulin.",
+        uz: "Der Mann, der Tisch — erkak jinsi (maskulin).",
+      },
+      {
+        de: "Die Frau, die Tür — feminin.",
+        uz: "Die Frau, die Tür — ayol jinsi (feminin).",
+      },
+      {
+        de: "Das Kind, das Buch — neutral.",
+        uz: "Das Kind, das Buch — neytral.",
+      },
+      {
+        de: "Man muss den Artikel immer mit dem Wort zusammen lernen.",
+        uz: "Artiklni har doim so‘z bilan birga yodlash kerak.",
+      },
+    ],
+    questions: [
+      {
+        id: "a0-artikllar-q1",
+        prompt_uz: "«der Mann» so‘zidagi artikl qaysi jinsni bildiradi?",
+        options: ["Feminin", "Maskulin", "Neytral", "Ko‘plik"],
+        correct_answer: "Maskulin",
+        explanation_uz: "«der» — maskulin (erkak jinsi) artikli.",
+      },
+      {
+        id: "a0-artikllar-q2",
+        prompt_uz: "«das Kind» so‘zidagi artikl qaysi jinsni bildiradi?",
+        options: ["Maskulin", "Feminin", "Neytral", "Hurmat shakli"],
+        correct_answer: "Neytral",
+        explanation_uz:
+          "«das» — neytral artikl, masalan «das Kind», «das Buch».",
+      },
+      {
+        id: "a0-artikllar-q3",
+        prompt_uz:
+          "Yangi otni o‘rganayotganda nima bilan birga yodlash tavsiya qilinadi?",
+        options: [
+          "Faqat ko‘plik shakli bilan",
+          "Faqat tarjimasi bilan",
+          "Artikli bilan birga",
+          "Faqat talaffuzi bilan",
+        ],
+        correct_answer: "Artikli bilan birga",
+        explanation_uz:
+          "«Man muss den Artikel immer mit dem Wort zusammen lernen» — har bir otni artikli bilan birga yodlash kerak.",
+      },
+      {
+        id: "a0-artikllar-q4",
+        prompt_uz:
+          "«-chen» bilan tugagan otlar (das Mädchen kabi) qaysi artiklni oladi?",
+        options: ["der", "die", "das", "Jinsga qarab o‘zgaradi"],
+        correct_answer: "das",
+        explanation_uz:
+          "«-chen» kichraytirish qo‘shimchasi bilan tugagan har qanday ot — ma’nosidan qat’i nazar — har doim «das» artiklini oladi.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
