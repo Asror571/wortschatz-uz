@@ -5,13 +5,8 @@ import Link from "next/link";
 import { Shell } from "@/components/learning/shell";
 import { BrandMark } from "@/components/design/brand";
 import {
-  createPlacementSession,
-  finalizePlacement,
   generateCertificateCode,
-  nextDifficultyLevel,
-  recordPlacementAnswer,
   type PlacementCefrLevel,
-  type PlacementResult,
 } from "@/packages/cefr";
 import { evaluateEssayHeuristic } from "@/lib/essay/evaluator";
 import { evaluateSpeakingTranscript } from "@/lib/speaking/evaluator";
@@ -36,7 +31,6 @@ import {
   Badge,
   Chip,
   Input,
-  LumiMascot,
   LummeoButton,
   LummeoCard,
   LummeoIcon,
@@ -47,180 +41,13 @@ import {
 import { VoiceInputButton } from "@/components/search/voice-input";
 import { playGermanAudio } from "@/components/search/word-detail-sheet";
 
-type RunnerMode = "home" | "skill_test" | "placement" | "result";
+type RunnerMode = "home" | "skill_test" | "result";
 
 const SKILL_LABELS: Record<MockSkillKind, string> = {
   hoeren: "Hören (Tinglash)",
   lesen: "Lesen (O‘qish)",
   schreiben: "Schreiben (Yozish)",
   sprechen: "Sprechen (Gapirish)",
-};
-
-export const PLACEMENT_BANK: Record<
-  PlacementCefrLevel,
-  Array<{ promptDe: string; options: string[]; correct: number }>
-> = {
-  A0: [
-    {
-      promptDe: "Was bedeutet 'Hallo'?",
-      options: ["Salom", "Xayr", "Rahmat", "Uy"],
-      correct: 0,
-    },
-    {
-      promptDe: "Was bedeutet 'Danke'?",
-      options: ["Kitob", "Rahmat", "Suv", "Olma"],
-      correct: 1,
-    },
-    {
-      promptDe: "Was bedeutet 'Tschüss'?",
-      options: ["Xayr", "Salom", "Ha", "Yo‘q"],
-      correct: 0,
-    },
-    {
-      promptDe: "Was bedeutet 'Bitte'?",
-      options: ["Kechirasiz", "Marhamat", "Xayr", "Salom"],
-      correct: 1,
-    },
-    {
-      promptDe: "Wie sagt man 'Ha' auf Usbekisch?",
-      options: ["Yo‘q", "Ha", "Balki", "Yaxshi"],
-      correct: 1,
-    },
-    {
-      promptDe: "Was bedeutet 'Wasser'?",
-      options: ["Non", "Sut", "Suv", "Choy"],
-      correct: 2,
-    },
-  ],
-  A1: [
-    {
-      promptDe: "Ich ___ aus Usbekistan.",
-      options: ["komme", "kommst", "kommt", "kommen"],
-      correct: 0,
-    },
-    {
-      promptDe: "Welcher Artikel passt? ___ Apfel",
-      options: ["die", "das", "der", "den"],
-      correct: 2,
-    },
-    {
-      promptDe: "Meine Mutter ___ Lehrerin.",
-      options: ["bin", "ist", "sind", "bist"],
-      correct: 1,
-    },
-    {
-      promptDe: "___ Buch ist neu.",
-      options: ["Der", "Die", "Das", "Den"],
-      correct: 2,
-    },
-    {
-      promptDe: "Wir ___ heute ins Kino.",
-      options: ["gehe", "gehst", "gehen", "geht"],
-      correct: 2,
-    },
-    {
-      promptDe: "Hast du ___ Bruder?",
-      options: ["ein", "eine", "einen", "eins"],
-      correct: 2,
-    },
-  ],
-  A2: [
-    {
-      promptDe: "Gestern ___ ich ein interessantes Buch gelesen.",
-      options: ["bin", "habe", "hatte", "werde"],
-      correct: 1,
-    },
-    {
-      promptDe: "Ich komme nicht, ___ ich krank bin.",
-      options: ["denn", "aber", "weil", "oder"],
-      correct: 2,
-    },
-    {
-      promptDe: "Er ist müde, ___ er hat lange gearbeitet.",
-      options: ["obwohl", "weil", "denn", "aber"],
-      correct: 2,
-    },
-    {
-      promptDe: "Ich möchte ___ Hund kaufen.",
-      options: ["ein", "eine", "einen", "einem"],
-      correct: 2,
-    },
-    {
-      promptDe: "Wenn es regnet, ___ wir zu Hause.",
-      options: ["bleiben", "blieben", "geblieben", "bleibt"],
-      correct: 0,
-    },
-    {
-      promptDe: "Letztes Jahr ___ wir nach Deutschland gereist.",
-      options: ["sind", "haben", "sein", "war"],
-      correct: 0,
-    },
-  ],
-  B1: [
-    {
-      promptDe: "___ es stark regnete, gingen wir spazieren.",
-      options: ["Obwohl", "Weil", "Deshalb", "Trotz"],
-      correct: 0,
-    },
-    {
-      promptDe: "Das Projekt muss bis Freitag ___ werden.",
-      options: ["abschließen", "abgeschlossen", "abgeschloss", "schließt"],
-      correct: 1,
-    },
-    {
-      promptDe: "Ich weiß nicht, ___ er kommt.",
-      options: ["dass", "ob", "wenn", "als"],
-      correct: 1,
-    },
-    {
-      promptDe: "Die E-Mail wurde gestern ___.",
-      options: ["schicken", "geschickt", "schickte", "schickst"],
-      correct: 1,
-    },
-    {
-      promptDe: "Nachdem er gegessen hatte, ___ er spazieren.",
-      options: ["ging", "geht", "gegangen", "gehen"],
-      correct: 0,
-    },
-    {
-      promptDe: "Das Auto, ___ ich gekauft habe, ist sehr schnell.",
-      options: ["das", "der", "die", "dem"],
-      correct: 0,
-    },
-  ],
-  B2: [
-    {
-      promptDe: "Je mehr man übt, ___ sicherer spricht man.",
-      options: ["so", "als", "desto", "wie"],
-      correct: 2,
-    },
-    {
-      promptDe: "Er tat so, als ___ er nichts gehört.",
-      options: ["hat", "hätte", "habe", "würde"],
-      correct: 1,
-    },
-    {
-      promptDe: "___ ich mehr Zeit hätte, würde ich mehr lesen.",
-      options: ["Wenn", "Als", "Ob", "Dass"],
-      correct: 0,
-    },
-    {
-      promptDe: "Er spricht, ___ er alles wüsste.",
-      options: ["als ob", "weil", "obwohl", "damit"],
-      correct: 0,
-    },
-    {
-      promptDe: "Kaum hatte er das Haus verlassen, ___ es zu regnen.",
-      options: ["begann", "beginnt", "begonnen", "begänne"],
-      correct: 0,
-    },
-    {
-      promptDe:
-        "Kein Schüler hätte die Prüfung bestanden, wenn er nicht gelernt ___.",
-      options: ["hat", "hätte", "habe", "würde"],
-      correct: 1,
-    },
-  ],
 };
 
 const AUTOSAVE_TEST_KEY = "lummeo_level_test_autosave_v2";
@@ -292,13 +119,6 @@ export function LevelTestsHub() {
   const [learnerName, setLearnerName] = useState("Lummeo O‘quvchisi");
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [finishing, setFinishing] = useState(false);
-
-  // Placement state
-  const [placementState, setPlacementState] = useState(() =>
-    createPlacementSession(12, 20),
-  );
-  const [placementResult, setPlacementResult] =
-    useState<PlacementResult | null>(null);
 
   // Final result state
   const [finalResult, setFinalResult] = useState<{
@@ -609,19 +429,6 @@ export function LevelTestsHub() {
     }
   }
 
-  function answerPlacement(isCorrect: boolean) {
-    const next = recordPlacementAnswer(placementState, isCorrect);
-    setPlacementState(next);
-    if (next.converged) {
-      setPlacementResult(finalizePlacement(next));
-    }
-  }
-
-  const currentPlacementLevel = nextDifficultyLevel(placementState);
-  const placementList = PLACEMENT_BANK[currentPlacementLevel];
-  const currentPlacementQ =
-    placementList[placementState.answeredCount % placementList.length];
-
   return (
     <Shell>
       <div className="mx-auto max-w-5xl space-y-6 pb-28">
@@ -654,21 +461,16 @@ export function LevelTestsHub() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPlacementState(createPlacementSession(12, 20));
-                      setPlacementResult(null);
-                      setMode("placement");
-                    }}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                  <Link
+                    href="/tests/placement"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
                   >
                     <LummeoIcon
                       name="compass"
                       className="size-4 text-[#FFE29A]"
                     />
                     Daraja testi
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     onClick={() =>
@@ -806,88 +608,6 @@ export function LevelTestsHub() {
               ))}
             </div>
           </>
-        )}
-
-        {/* 2. ADAPTIVE PLACEMENT TEST */}
-        {mode === "placement" && (
-          <div className="mx-auto max-w-xl space-y-5">
-            <div className="flex items-center justify-between">
-              <Badge tone="amber">
-                Daraja aniqlash · Hozirgi qiyinlik: {currentPlacementLevel}
-              </Badge>
-              <button
-                type="button"
-                onClick={() => setMode("home")}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--lm-ink-muted)] cursor-pointer"
-              >
-                Chiqish
-                <LummeoIcon name="x" className="size-3.5" />
-              </button>
-            </div>
-
-            {!placementResult ? (
-              <>
-                <ProgressBar
-                  value={
-                    (placementState.answeredCount / placementState.maxItems) *
-                    100
-                  }
-                />
-                <LummeoCard padding="lg" className="space-y-4">
-                  <p className="font-mono text-xs text-[var(--lm-ink-muted)]">
-                    Savol {placementState.answeredCount + 1} / ~
-                    {placementState.maxItems}
-                  </p>
-                  <h2 className="font-display text-xl font-bold text-[var(--lm-ink)]">
-                    {currentPlacementQ.promptDe}
-                  </h2>
-                  <div className="grid gap-2.5">
-                    {currentPlacementQ.options.map((opt, idx) => (
-                      <AnswerOption
-                        key={opt}
-                        indexLabel={String.fromCharCode(65 + idx)}
-                        title={opt}
-                        onClick={() =>
-                          answerPlacement(idx === currentPlacementQ.correct)
-                        }
-                      />
-                    ))}
-                  </div>
-                </LummeoCard>
-              </>
-            ) : (
-              <LummeoCard
-                padding="lg"
-                className="flex flex-col items-center space-y-4 text-center"
-              >
-                <LumiMascot pose="trophy" size={112} />
-                <Badge tone="indigo">
-                  Taxminiy daraja: {placementResult.estimatedLevel}
-                </Badge>
-                <h2 className="font-display text-2xl font-bold text-[var(--lm-ink)]">
-                  Sizning taxminiy darajangiz: {placementResult.estimatedLevel}
-                </h2>
-                <p className="text-xs text-[var(--lm-ink-secondary)]">
-                  {placementResult.disclaimerUz} ({placementResult.itemCount} ta
-                  savol, {placementResult.confidence}% ishonchlilik)
-                </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Link href={placementResult.recommendedPath}>
-                    <LummeoButton>
-                      Tavsiya etilgan yo‘lga o‘tish
-                      <LummeoIcon name="arrowRight" className="size-4" />
-                    </LummeoButton>
-                  </Link>
-                  <LummeoButton
-                    variant="secondary"
-                    onClick={() => setMode("home")}
-                  >
-                    Testlarga qaytish
-                  </LummeoButton>
-                </div>
-              </LummeoCard>
-            )}
-          </div>
         )}
 
         {/* 3. UNIFIED 4-SKILL MOCK TEST RUNNER */}
