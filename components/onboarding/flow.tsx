@@ -131,10 +131,15 @@ const LEVELS: Array<{
   },
 ];
 
-const DAILY_TIMES: Array<{ min: 5 | 10 | 20; label: string; sub: string }> = [
-  { min: 5, label: "5 daqiqa / kun", sub: "Yengil start" },
-  { min: 10, label: "10 daqiqa / kun", sub: "Tavsiya etiladi" },
-  { min: 20, label: "20 daqiqa / kun", sub: "Tez natija" },
+const DAILY_TIMES: Array<{
+  min: 5 | 10 | 20;
+  label: string;
+  sub: string;
+  emoji: string;
+}> = [
+  { min: 5, label: "5 daqiqa / kun", sub: "Yengil start", emoji: "🌱" },
+  { min: 10, label: "10 daqiqa / kun", sub: "Tavsiya etiladi", emoji: "⭐" },
+  { min: 20, label: "20 daqiqa / kun", sub: "Tez natija", emoji: "🚀" },
 ];
 
 const REMINDER_TIMES = ["08:00", "13:00", "19:00", "21:00", "O‘chirish"];
@@ -205,6 +210,11 @@ export function OnboardingFlow({
     const clamped = Math.min(TOTAL_STEPS - 1, Math.max(0, nextStep));
     setStep(clamped);
     void saveStepProgress(clamped);
+    // Step cards vary a lot in height; without this the header/progress bar
+    // visibly jump position as the page's scroll height changes under them.
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
   }
 
   async function connectTelegramBot() {
@@ -511,18 +521,28 @@ export function OnboardingFlow({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setDailyMin(item.min)}
-                      className={`flex min-h-[58px] items-center justify-between rounded-[16px] border px-4 py-3 text-left transition-all cursor-pointer ${
+                      className={`flex min-h-[58px] items-center gap-3.5 rounded-[16px] border px-4 py-3 text-left transition-all cursor-pointer ${
                         selected
                           ? "border-[var(--lm-primary)] border-b-4 bg-[var(--lm-primary-soft)]"
                           : "border-[var(--lm-border-strong)] bg-[var(--lm-surface)]"
                       }`}
                     >
-                      <span className="text-sm font-bold text-[var(--lm-ink)]">
-                        {item.label}
+                      <span className="text-2xl" aria-hidden="true">
+                        {item.emoji}
                       </span>
-                      <span className="text-xs font-semibold text-[var(--lm-ink-muted)]">
-                        {item.sub}
-                      </span>
+                      <div className="flex-1">
+                        <p className="text-sm font-bold text-[var(--lm-ink)]">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-[var(--lm-ink-muted)]">
+                          {item.sub}
+                        </p>
+                      </div>
+                      {selected && (
+                        <span className="font-bold text-[var(--lm-primary)]">
+                          ✓
+                        </span>
+                      )}
                     </button>
                   );
                 })}

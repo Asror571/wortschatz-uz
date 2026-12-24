@@ -689,7 +689,7 @@ export function VideoLessonClient({
                 </div>
 
                 {activeLine ? (
-                  <div className="flex items-center gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 px-3 py-2">
+                  <div className="flex w-full items-center justify-between gap-2 rounded-2xl border border-[var(--lm-border)] bg-[var(--lm-surface-muted)]/60 px-3 py-2 sm:w-auto sm:justify-start">
                     <div className="text-right">
                       <p className="text-[10px] font-black uppercase tracking-wider text-[var(--lm-ink-muted)]">
                         Butun matn
@@ -753,7 +753,7 @@ export function VideoLessonClient({
           {/* RIGHT: STICKY INTERACTIVE SIDE PANEL (Subtitr / So‘zlar / Qoida / Gapirish) */}
           <aside
             aria-label="Video dars paneli"
-            className="flex w-full shrink-0 flex-col overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)] lg:sticky lg:top-20 lg:h-[min(740px,calc(100dvh-110px))] lg:w-[430px]"
+            className="flex w-full shrink-0 flex-col overflow-hidden rounded-[24px] border border-[var(--lm-border)] bg-[var(--lm-surface)] shadow-[var(--lm-shadow-card)] lg:sticky lg:top-20 lg:max-h-[min(740px,calc(100dvh-110px))] lg:w-[430px]"
           >
             {/* Tabs */}
             <div
@@ -1041,22 +1041,27 @@ function VideoSection({
   return (
     <div className="space-y-2.5">
       {videos.length > 1 && (
-        <div className="flex flex-wrap gap-2">
-          {videos.map((v, i) => (
-            <button
-              key={v.youtubeId}
-              type="button"
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-              className={`min-h-10 rounded-xl border px-3 text-xs font-extrabold transition cursor-pointer ${
-                i === index
-                  ? "border-[var(--lm-primary)] bg-[var(--lm-primary)] text-white shadow-xs"
-                  : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]"
-              }`}
-            >
-              {i === 0 ? "1. Qisqa qism" : "2. To‘liq video"}
-            </button>
-          ))}
+        <div className="space-y-1">
+          <span className="px-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--lm-ink-muted)]">
+            Video qismi
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {videos.map((v, i) => (
+              <button
+                key={v.youtubeId}
+                type="button"
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+                className={`min-h-9 rounded-lg border px-2.5 text-[11px] font-bold transition cursor-pointer ${
+                  i === index
+                    ? "border-[var(--lm-primary)]/40 bg-[var(--lm-primary-soft)] text-[var(--lm-primary)]"
+                    : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]"
+                }`}
+              >
+                {i === 0 ? "1. Qisqa qism" : "2. To‘liq video"}
+              </button>
+            ))}
+          </div>
         </div>
       )}
       <VideoEmbed
@@ -1844,6 +1849,7 @@ function GapirishTab({
       <div className="flex flex-wrap items-center gap-2">
         <VoiceInputButton
           locale="de-DE"
+          label="Ovozli kiritish"
           onTranscript={(spoken) => {
             setTranscript(spoken);
             setInputChannel("stt");
