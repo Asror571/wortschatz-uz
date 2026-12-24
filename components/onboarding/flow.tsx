@@ -552,7 +552,9 @@ export function OnboardingFlow({
             <LummeoCard padding="lg" className="space-y-5">
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--lm-ink)] sm:text-2xl">
-                  Eslatma va Telegram bildirishnomalari
+                  {initial?.canLinkTelegram
+                    ? "Eslatma va Telegram bildirishnomalari"
+                    : "Kunlik eslatma vaqti"}
                 </h2>
                 <p className="mt-1 text-xs text-[var(--lm-ink-secondary)] sm:text-sm">
                   Tinch soatlarda (22:00–08:00) hech qanday xabar yuborilmaydi.

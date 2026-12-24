@@ -157,7 +157,11 @@ export function Login({
           aria-label="Kirish yoki ro‘yxatdan o‘tish"
         >
           <Link
-            href={nextPath ? `/login?next=${encodeURIComponent(resolvedNext)}` : "/login"}
+            href={
+              nextPath
+                ? `/login?next=${encodeURIComponent(resolvedNext)}`
+                : "/login"
+            }
             role="tab"
             aria-selected={mode === "login"}
             className={`flex min-h-10 items-center justify-center rounded-xl text-xs font-extrabold transition-all ${
@@ -169,7 +173,11 @@ export function Login({
             Kirish
           </Link>
           <Link
-            href={nextPath ? `/register?next=${encodeURIComponent(resolvedNext)}` : "/register"}
+            href={
+              nextPath
+                ? `/register?next=${encodeURIComponent(resolvedNext)}`
+                : "/register"
+            }
             role="tab"
             aria-selected={mode === "register"}
             className={`flex min-h-10 items-center justify-center rounded-xl text-xs font-extrabold transition-all ${
@@ -227,9 +235,14 @@ export function Login({
               className="flex min-h-13 w-full items-center gap-3 rounded-2xl border border-[#D8D6CE] bg-[#FAF9F6] px-4 text-sm font-bold text-[#141328] transition-colors hover:bg-[#EFECE6] disabled:opacity-60 cursor-pointer dark:border-white/15 dark:bg-[#1C1A3B] dark:text-white"
             >
               <GoogleMark />
-              <span>{t(connected.google ? "googleConnected" : "linkGoogle")}</span>
+              <span>
+                {t(connected.google ? "googleConnected" : "linkGoogle")}
+              </span>
               {connected.google ? (
-                <Icon name="check" className="ml-auto size-5 text-emerald-600 dark:text-emerald-400" />
+                <Icon
+                  name="check"
+                  className="ml-auto size-5 text-emerald-600 dark:text-emerald-400"
+                />
               ) : null}
             </button>
 
@@ -242,9 +255,14 @@ export function Login({
               <span className="text-[#229ED9]">
                 <TelegramMark />
               </span>
-              <span>{t(connected.telegram ? "telegramConnected" : "linkTelegram")}</span>
+              <span>
+                {t(connected.telegram ? "telegramConnected" : "linkTelegram")}
+              </span>
               {connected.telegram ? (
-                <Icon name="check" className="ml-auto size-5 text-emerald-600 dark:text-emerald-400" />
+                <Icon
+                  name="check"
+                  className="ml-auto size-5 text-emerald-600 dark:text-emerald-400"
+                />
               ) : null}
             </button>
 
@@ -403,7 +421,12 @@ export function AuthComplete() {
     try {
       const complete = await merge();
       const profile = useOnboarding.getState().profile;
-      if (complete && profile) await saveLearningProfile(profile);
+      if (complete && profile) {
+        await saveLearningProfile(profile);
+        // Clear it so a stale profile from this browser's last guest/account
+        // session can never be silently reused for the next signup here.
+        useOnboarding.getState().resetProfile();
+      }
       const guestPreferences = usePreferences.getState().guest;
       if (complete && guestPreferences) {
         const response = await fetch("/api/learn/settings", {
@@ -435,7 +458,11 @@ export function AuthComplete() {
         const urlNext = new URLSearchParams(window.location.search).get("next");
         const storedNext = window.sessionStorage.getItem(AUTH_NEXT_STORAGE_KEY);
         const candidate = urlNext || storedNext;
-        if (candidate && candidate.startsWith("/") && !candidate.startsWith("//")) {
+        if (
+          candidate &&
+          candidate.startsWith("/") &&
+          !candidate.startsWith("//")
+        ) {
           resolvedDest = candidate;
         }
       } catch {
@@ -443,9 +470,13 @@ export function AuthComplete() {
       }
 
       try {
-        const onbRes = await fetch("/api/profile/onboarding", { cache: "no-store" });
+        const onbRes = await fetch("/api/profile/onboarding", {
+          cache: "no-store",
+        });
         if (onbRes.ok) {
-          const onb = (await onbRes.json()) as { onboardingCompleted?: boolean };
+          const onb = (await onbRes.json()) as {
+            onboardingCompleted?: boolean;
+          };
           if (onb.onboardingCompleted === false) {
             resolvedDest = "/onboarding";
           }
@@ -464,7 +495,9 @@ export function AuthComplete() {
           // ignore
         }
         setTimeout(() => {
-          window.location.assign(new URL(resolvedDest, window.location.origin).href);
+          window.location.assign(
+            new URL(resolvedDest, window.location.origin).href,
+          );
         }, 350);
       }
     } catch {
@@ -481,12 +514,22 @@ export function AuthComplete() {
     } else if (status === "unavailable" && !started.current) {
       started.current = true;
       void fetch("/api/profile/onboarding", { cache: "no-store" })
-        .then((r) => (r.ok ? (r.json() as Promise<{ authenticated?: boolean; onboardingCompleted?: boolean }>) : null))
+        .then((r) =>
+          r.ok
+            ? (r.json() as Promise<{
+                authenticated?: boolean;
+                onboardingCompleted?: boolean;
+              }>)
+            : null,
+        )
         .then((d) => {
           if (d?.authenticated) {
             markPanelEntered();
-            const fallbackDest = d.onboardingCompleted === false ? "/onboarding" : nextTarget;
-            window.location.assign(new URL(fallbackDest, window.location.origin).href);
+            const fallbackDest =
+              d.onboardingCompleted === false ? "/onboarding" : nextTarget;
+            window.location.assign(
+              new URL(fallbackDest, window.location.origin).href,
+            );
           }
         })
         .catch(() => undefined);
