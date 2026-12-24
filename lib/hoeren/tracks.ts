@@ -186,6 +186,126 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-sonlar",
+    level: "A0",
+    title_uz: "2. Nemis tilida sonlar (0–100)",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Sanoq va tartib sonlar",
+    duration_label: "9:12",
+    videos: [
+      {
+        youtubeId: "Fm9xenYhmRs",
+        title_de:
+          "17-dars. Sanoq va tartib sonlar | die nummerale und ordinale Zahlen",
+        source_label_uz:
+          "Manba: «Blitz nemis tili markazi» — o‘zbek tilida izohlangan dars",
+        course_url: "https://www.youtube.com/watch?v=Fm9xenYhmRs",
+        link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
+      },
+    ],
+    transcript_de:
+      "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn. Nach zwanzig zählen wir die Einer vor den Zehnern: einundzwanzig, zweiundzwanzig. Hundert schreibt man als ein Wort: einhundert. Der erste Tag, die zweite Woche, das dritte Jahr — das sind Ordnungszahlen.",
+    transcript_uz:
+      "Nol, bir, ikki, uch, to‘rt, besh, olti, yetti, sakkiz, to‘qqiz, o‘n. Yigirmadan keyin birlik son o‘nlikdan oldin aytiladi: yigirma bir, yigirma ikki. Yuz bitta so‘z sifatida yoziladi: einhundert. Birinchi kun, ikkinchi hafta, uchinchi yil — bular tartib sonlar.",
+    vocab: [
+      { de: "null", uz: "nol" },
+      { de: "zehn", uz: "o‘n" },
+      { de: "einundzwanzig", uz: "yigirma bir" },
+      { de: "hundert", uz: "yuz" },
+      { de: "die Zahl", uz: "son, raqam" },
+      { de: "der/die/das erste", uz: "birinchi" },
+    ],
+    pronunciationTipUz:
+      "«zwei» so‘zini telefon raqamlarida chalkashlik bo‘lmasligi uchun ko‘pincha «zwo» deb ham aytishadi. «-zig» qo‘shimchasi (zwanzig, dreißig) «-sikh» kabi yumshoq talaffuz qilinadi, «-tsig» emas. «ß» (dreißig so‘zida) qattiq «s» kabi o‘qiladi.",
+    grammarNotes: [
+      {
+        patternDe: "einundzwanzig = eins + und + zwanzig",
+        titleUz: "21–99 oralig‘ida birlik o‘nlikdan oldin aytiladi",
+        explanationUz:
+          "Nemis tilida 21 dan boshlab son teskari tuziladi: avval birlik, keyin «und», keyin o‘nlik — masalan «fünfundvierzig» (45) so‘zma-so‘z «besh-va-qirq» degani, lekin «qirq besh» deb tushuniladi.",
+      },
+      {
+        patternDe: "hundert, tausend — artikelsiz",
+        titleUz: "Hundert va tausend old qo‘shimchasiz ishlatiladi",
+        explanationUz:
+          "«Yuz» va «ming» so‘zlari oldidan «ein» odatda tushirib qoldiriladi: «hundert Euro» (yuz yevro), faqat katta sonlar ichida aniqlik uchun «einhundert» yoziladi.",
+      },
+      {
+        patternDe: "der erste, die zweite, das dritte",
+        titleUz: "Tartib sonlar sifatdoshdek turlanadi",
+        explanationUz:
+          "Tartib sonlar (birinchi, ikkinchi...) otning jinsiga qarab der/die/das bilan keladi va sifat kabi oxiri o‘zgaradi: «der erste Tag», «die zweite Woche», «das dritte Jahr».",
+      },
+    ],
+    lines: [
+      {
+        de: "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+        uz: "Nol, bir, ikki, uch, to‘rt, besh, olti, yetti, sakkiz, to‘qqiz, o‘n.",
+      },
+      {
+        de: "Nach zwanzig zählen wir die Einer vor den Zehnern: einundzwanzig, zweiundzwanzig.",
+        uz: "Yigirmadan keyin birlik son o‘nlikdan oldin aytiladi: yigirma bir, yigirma ikki.",
+      },
+      {
+        de: "Hundert schreibt man als ein Wort: einhundert.",
+        uz: "Yuz bitta so‘z sifatida yoziladi: einhundert.",
+      },
+      {
+        de: "Der erste Tag, die zweite Woche, das dritte Jahr — das sind Ordnungszahlen.",
+        uz: "Birinchi kun, ikkinchi hafta, uchinchi yil — bular tartib sonlar.",
+      },
+    ],
+    questions: [
+      {
+        id: "a0-sonlar-q1",
+        prompt_uz: "21 (yigirma bir) nemis tilida qanday yoziladi?",
+        options: [
+          "zwanzigeins",
+          "einundzwanzig",
+          "eins-zwanzig",
+          "zwanzig-eins",
+        ],
+        correct_answer: "einundzwanzig",
+        explanation_uz:
+          "«einundzwanzig» = eins + und + zwanzig — birlik son avval, keyin «und», keyin o‘nlik aytiladi.",
+      },
+      {
+        id: "a0-sonlar-q2",
+        prompt_uz: "«Hundert» so‘zi nimani anglatadi?",
+        options: ["O‘n", "Yuz", "Ming", "Million"],
+        correct_answer: "Yuz",
+        explanation_uz: "«Hundert schreibt man als ein Wort» — hundert = yuz.",
+      },
+      {
+        id: "a0-sonlar-q3",
+        prompt_uz: "«die zweite Woche» so‘zma-so‘z nimani bildiradi?",
+        options: [
+          "Ikkinchi hafta",
+          "Ikkita hafta",
+          "O‘tgan hafta",
+          "Har hafta",
+        ],
+        correct_answer: "Ikkinchi hafta",
+        explanation_uz:
+          "«zweite» — «ikkinchi» tartib soni, «Woche» — hafta, shuning uchun «die zweite Woche» = ikkinchi hafta.",
+      },
+      {
+        id: "a0-sonlar-q4",
+        prompt_uz:
+          "Tartib sonlar (erste, zweite, dritte) oldidan nima qo‘yiladi?",
+        options: [
+          "Hech narsa qo‘yilmaydi",
+          "Har doim «ein»",
+          "Otning jinsiga mos der/die/das",
+          "Har doim «die»",
+        ],
+        correct_answer: "Otning jinsiga mos der/die/das",
+        explanation_uz:
+          "Tartib sonlar sifatdoshdek turlanadi, shu sababli otning jinsiga qarab der/die/das bilan keladi: der erste, die zweite, das dritte.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
