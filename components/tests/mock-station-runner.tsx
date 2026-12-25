@@ -708,51 +708,73 @@ export function MockStationRunner({
                 </div>
 
                 <h2 className="font-display text-lg font-extrabold text-[var(--lm-ink)]">
-                  {currentObjQ.promptUz}
+                  {currentObjQ.promptDe ?? currentObjQ.promptUz}
                 </h2>
 
                 <div className="grid gap-2.5">
-                  {currentObjQ.options.map((opt, optIdx) => {
-                    const selected = answers[currentObjQ.id] === optIdx;
-                    const showPracticeFeedback =
-                      target.mode === "PRACTICE" &&
-                      revealedIds.includes(currentObjQ.id);
-                    const isCorrect = optIdx === currentObjQ.correctIndex;
+                  {(currentObjQ.optionsDe ?? currentObjQ.options).map(
+                    (opt, optIdx) => {
+                      const selected = answers[currentObjQ.id] === optIdx;
+                      const showPracticeFeedback =
+                        target.mode === "PRACTICE" &&
+                        revealedIds.includes(currentObjQ.id);
+                      const isCorrect = optIdx === currentObjQ.correctIndex;
 
-                    let ringStyle =
-                      "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--lm-primary)]/40";
-                    if (showPracticeFeedback && isCorrect) {
-                      ringStyle =
-                        "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-                    } else if (showPracticeFeedback && selected && !isCorrect) {
-                      ringStyle =
-                        "border-rose-500 bg-rose-500/10 text-rose-600 dark:text-rose-300";
-                    } else if (selected) {
-                      ringStyle =
-                        "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-ink)]";
-                    }
+                      let ringStyle =
+                        "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--lm-primary)]/40";
+                      if (showPracticeFeedback && isCorrect) {
+                        ringStyle =
+                          "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+                      } else if (
+                        showPracticeFeedback &&
+                        selected &&
+                        !isCorrect
+                      ) {
+                        ringStyle =
+                          "border-rose-500 bg-rose-500/10 text-rose-600 dark:text-rose-300";
+                      } else if (selected) {
+                        ringStyle =
+                          "border-[var(--lm-primary)] bg-[var(--lm-primary-soft)] text-[var(--lm-ink)]";
+                      }
 
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => selectOption(currentObjQ.id, optIdx)}
-                        className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3.5 text-left text-sm font-semibold transition-all cursor-pointer ${ringStyle}`}
-                      >
-                        <span
-                          className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${
-                            selected
-                              ? "bg-[var(--lm-primary)] text-white"
-                              : "bg-[var(--card)] text-[var(--lm-ink-muted)]"
-                          }`}
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => selectOption(currentObjQ.id, optIdx)}
+                          className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3.5 text-left text-sm font-semibold transition-all cursor-pointer ${ringStyle}`}
                         >
-                          {String.fromCharCode(65 + optIdx)}
-                        </span>
-                        <span>{opt}</span>
-                      </button>
-                    );
-                  })}
+                          <span
+                            className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-extrabold ${
+                              selected
+                                ? "bg-[var(--lm-primary)] text-white"
+                                : "bg-[var(--card)] text-[var(--lm-ink-muted)]"
+                            }`}
+                          >
+                            {String.fromCharCode(65 + optIdx)}
+                          </span>
+                          <span>{opt}</span>
+                        </button>
+                      );
+                    },
+                  )}
                 </div>
+
+                {target.mode === "PRACTICE" && currentObjQ.promptDe ? (
+                  <details className="text-xs text-[var(--lm-ink-secondary)]">
+                    <summary className="cursor-pointer font-bold text-[var(--lm-primary)]">
+                      Mashq rejimi: O‘zbekcha yordam
+                    </summary>
+                    <div className="mt-2 space-y-2 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3 leading-6">
+                      <p className="font-semibold">{currentObjQ.promptUz}</p>
+                      <ul className="list-inside list-disc space-y-1">
+                        {currentObjQ.options.map((opt) => (
+                          <li key={opt}>{opt}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </details>
+                ) : null}
 
                 {target.mode === "PRACTICE" &&
                   revealedIds.includes(currentObjQ.id) && (
