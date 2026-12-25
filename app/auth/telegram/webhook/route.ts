@@ -1,4 +1,10 @@
-import { botUpdateSchema, codeDigest, constantEqual, deliveryCode, opaqueSchema } from "@/lib/auth/bot-code";
+import {
+  botUpdateSchema,
+  codeDigest,
+  constantEqual,
+  deliveryCode,
+  opaqueSchema,
+} from "@/lib/auth/bot-code";
 import { consumeTelegramLinkToken } from "@/lib/auth/bot-deep-link";
 import { botConfig, limitedBody, noStore } from "@/lib/auth/bot-server";
 import { createAdmin } from "@/lib/supabase/admin";
@@ -47,7 +53,12 @@ async function sendDailyWord(token: string, chatId: number, origin: string) {
     w.example_uz ? `(${w.example_uz})` : null,
   ].filter(Boolean);
   return sendBotMessage(token, chatId, lines.join("\n"), [
-    [{ text: "🚀 Mini App’da mashq qilish", web_app: { url: `${origin}/words` } }],
+    [
+      {
+        text: "🚀 Mini App’da mashq qilish",
+        web_app: { url: `${origin}/words` },
+      },
+    ],
     [{ text: "🔄 Boshqa so‘z", callback_data: "word:next" }],
   ]);
 }
@@ -72,7 +83,9 @@ async function sendMiniQuiz(token: string, chatId: number, origin: string) {
   const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
   const target = shuffled[0];
   const options = [...shuffled].sort(() => Math.random() - 0.5);
-  const head = target.article ? `${target.article} ${target.lemma}` : target.lemma;
+  const head = target.article
+    ? `${target.article} ${target.lemma}`
+    : target.lemma;
   const keyboard = options.map((opt) => {
     const isCorrect = opt.id === target.id ? "1" : "0";
     const ans = target.translation_uz.slice(0, 40);
@@ -94,22 +107,32 @@ async function sendMiniQuiz(token: string, chatId: number, origin: string) {
 export async function POST(request: Request) {
   try {
     const cfg = botConfig();
-    if (!constantEqual(request.headers.get("x-telegram-bot-api-secret-token") ?? "", cfg.webhook)) return new Response(null, { status: 401 });
+    if (
+      !constantEqual(
+        request.headers.get("x-telegram-bot-api-secret-token") ?? "",
+        cfg.webhook,
+      )
+    )
+      return new Response(null, { status: 401 });
     const raw = await limitedBody(request, 16384);
     const parsed = botUpdateSchema.safeParse(JSON.parse(raw));
-    if (!parsed.success) return Response.json({ ok: true }, { headers: noStore });
+    if (!parsed.success)
+      return Response.json({ ok: true }, { headers: noStore });
 
     if (parsed.data.callback_query) {
       const cq = parsed.data.callback_query;
       const chatId = cq.message?.chat.id;
       const data = cq.data ?? "";
       const origin = appOrigin();
-      await fetch(`https://api.telegram.org/bot${cfg.token}/answerCallbackQuery`, {
-        method: "POST",
-        signal: AbortSignal.timeout(10000),
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ callback_query_id: cq.id }),
-      }).catch(() => undefined);
+      await fetch(
+        `https://api.telegram.org/bot${cfg.token}/answerCallbackQuery`,
+        {
+          method: "POST",
+          signal: AbortSignal.timeout(10000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ callback_query_id: cq.id }),
+        },
+      ).catch(() => undefined);
       if (chatId) {
         if (data === "word:next") {
           await sendDailyWord(cfg.token, chatId, origin);
@@ -124,33 +147,73 @@ export async function POST(request: Request) {
               : `❌ Xato! To‘g‘ri javob: ${correct}`;
           await sendBotMessage(cfg.token, chatId, replyText, [
             [{ text: "🎯 Yana savol", callback_data: "quiz:next" }],
-            [{ text: "📝 To‘liq testlar", web_app: { url: `${origin}/tests` } }],
+            [
+              {
+                text: "📝 To‘liq testlar",
+                web_app: { url: `${origin}/tests` },
+              },
+            ],
           ]);
         }
       }
       return Response.json({ ok: true }, { headers: noStore });
     }
 
-    if (!parsed.data.message) return Response.json({ ok: true }, { headers: noStore });
+    if (!parsed.data.message)
+      return Response.json({ ok: true }, { headers: noStore });
     const { update_id, message } = parsed.data;
     if (message.chat.id !== message.from.id) return Response.json({ ok: true });
     const text = (message.text ?? "").trim();
     const match = /^\/start(?:@[A-Za-z0-9_]+)? ([A-Za-z0-9_-]{43})$/.exec(text);
-    const linkMatch = /^\/start(?:@[A-Za-z0-9_]+)? link_([A-Za-z0-9_-]{16,64})$/.exec(text);
-    const cmdMatch = /^\/(start|help|words|tests|profile|word|quiz|stop|mute)(?:@[A-Za-z0-9_]+)?$/.exec(text);
+    const linkMatch =
+      /^\/start(?:@[A-Za-z0-9_]+)? link_([A-Za-z0-9_-]{16,64})$/.exec(text);
+    const sourceMatch =
+      /^\/start(?:@[A-Za-z0-9_]+)? src_([A-Za-z0-9_-]{1,64})$/.exec(text);
+    const cmdMatch =
+      /^\/(start|help|words|tests|profile|word|quiz|stop|mute)(?:@[A-Za-z0-9_]+)?$/.exec(
+        text,
+      );
     const hasOwnContact = Boolean(
       message.contact?.phone_number &&
-        (!message.contact.user_id ||
-          message.contact.user_id === message.from.id),
+      (!message.contact.user_id || message.contact.user_id === message.from.id),
     );
-    if (!hasOwnContact && !cmdMatch && !linkMatch && (!match || !opaqueSchema.safeParse(match[1]).success)) return Response.json({ ok: true });
-    const user = String(message.from.id), admin = createAdmin();
-    const limited = await admin.rpc("consume_rate_limit", { p_key: `bot-login:${user}`, p_limit: 8, p_seconds: 60 });
-    if (limited.error || limited.data !== true) return Response.json({ ok: true });
+    if (
+      !hasOwnContact &&
+      !cmdMatch &&
+      !linkMatch &&
+      !sourceMatch &&
+      (!match || !opaqueSchema.safeParse(match[1]).success)
+    )
+      return Response.json({ ok: true });
+    const user = String(message.from.id),
+      admin = createAdmin();
+    const limited = await admin.rpc("consume_rate_limit", {
+      p_key: `bot-login:${user}`,
+      p_limit: 8,
+      p_seconds: 60,
+    });
+    if (limited.error || limited.data !== true)
+      return Response.json({ ok: true });
 
     const rawUsername = message.from.username
       ? message.from.username.replace(/^@+/, "").trim()
       : null;
+    const source = sourceMatch
+      ? sourceMatch[1].toLowerCase().slice(0, 64)
+      : null;
+    const trackBotUser = async (command: string) => {
+      try {
+        await admin.rpc("track_bot_start", {
+          p_telegram_id: message.from.id,
+          p_username: rawUsername,
+          p_first_name: message.from.first_name ?? null,
+          p_source: source,
+          p_command: command,
+        });
+      } catch {
+        // Best-effort analytics tracking; never block the bot reply on it.
+      }
+    };
     const sharedPhone =
       hasOwnContact && message.contact?.phone_number
         ? message.contact.phone_number.startsWith("+")
@@ -158,7 +221,10 @@ export async function POST(request: Request) {
           : `+${message.contact.phone_number.replace(/\D/g, "")}`
         : null;
 
-    if ((rawUsername || sharedPhone) && typeof (admin as { from?: unknown }).from === "function") {
+    if (
+      (rawUsername || sharedPhone) &&
+      typeof (admin as { from?: unknown }).from === "function"
+    ) {
       try {
         const { data: existingUser } = await admin
           .from("users")
@@ -201,6 +267,7 @@ export async function POST(request: Request) {
     }
 
     if (sharedPhone) {
+      await trackBotUser("contact");
       await sendBotMessage(
         cfg.token,
         message.chat.id,
@@ -210,6 +277,7 @@ export async function POST(request: Request) {
     }
 
     if (linkMatch) {
+      await trackBotUser("link");
       const origin = appOrigin();
       const linkResult = await consumeTelegramLinkToken({
         rawToken: linkMatch[1],
@@ -222,19 +290,20 @@ export async function POST(request: Request) {
         : linkResult.reason === "already_bound"
           ? "⚠️ Ushbu Telegram akkaunti allaqachon boshqa Lummeo hisobiga ulangan. Takroriy hisob yaratish cheklangan."
           : "⏳ Bog‘lash havolasi eskirgan yoki ishlatilgan. Saytdagi profil yoki sozlash sahifasidan yangi havola oling.";
-      const sent = await sendBotMessage(
-        cfg.token,
-        message.chat.id,
-        linkText,
-        [[{ text: "🚀 Ilovani ochish", web_app: { url: origin } }]],
-      );
-      return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+      const sent = await sendBotMessage(cfg.token, message.chat.id, linkText, [
+        [{ text: "🚀 Ilovani ochish", web_app: { url: origin } }],
+      ]);
+      return sent.ok
+        ? Response.json({ ok: true }, { headers: noStore })
+        : new Response(null, { status: 503 });
     }
 
     if (!match) {
       const origin = appOrigin();
       const cmd = cmdMatch?.[1] ?? "start";
-      const canQueryUsers = typeof (admin as { from?: unknown }).from === "function";
+      await trackBotUser(cmd);
+      const canQueryUsers =
+        typeof (admin as { from?: unknown }).from === "function";
       if (cmd === "stop" || cmd === "mute") {
         if (canQueryUsers) {
           try {
@@ -251,7 +320,9 @@ export async function POST(request: Request) {
           message.chat.id,
           "🔕 Eslatma xabarlari to‘xtatildi. Xohlagan paytingizda /start bosib qayta yoqishingiz mumkin.",
         );
-        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+        return sent.ok
+          ? Response.json({ ok: true }, { headers: noStore })
+          : new Response(null, { status: 503 });
       }
       if (cmd === "start" && canQueryUsers) {
         try {
@@ -269,11 +340,15 @@ export async function POST(request: Request) {
       }
       if (cmd === "word") {
         const sent = await sendDailyWord(cfg.token, message.chat.id, origin);
-        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+        return sent.ok
+          ? Response.json({ ok: true }, { headers: noStore })
+          : new Response(null, { status: 503 });
       }
       if (cmd === "quiz") {
         const sent = await sendMiniQuiz(cfg.token, message.chat.id, origin);
-        return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
+        return sent.ok
+          ? Response.json({ ok: true }, { headers: noStore })
+          : new Response(null, { status: 503 });
       }
       const copy: Record<string, { text: string; keyboard: unknown[][] }> = {
         start: {
@@ -283,7 +358,12 @@ export async function POST(request: Request) {
             "Pastdagi tugmalar orqali ilovani oching yoki tezkor mashq qiling:",
           keyboard: [
             [{ text: "🌐 Saytga kirish", url: `${origin}/login` }],
-            [{ text: "🚀 Ilovani ochish (Mini App)", web_app: { url: origin } }],
+            [
+              {
+                text: "🚀 Ilovani ochish (Mini App)",
+                web_app: { url: origin },
+              },
+            ],
             [
               { text: "📖 Kun so‘zi", callback_data: "word:next" },
               { text: "🎯 Tezkor savol", callback_data: "quiz:next" },
@@ -308,41 +388,101 @@ export async function POST(request: Request) {
         },
         words: {
           text: "📚 Nemis tili so‘zlari va talaffuz mashqlarini ochish:",
-          keyboard: [[{ text: "📚 So‘zlar bo‘limini ochish", web_app: { url: `${origin}/words` } }]],
+          keyboard: [
+            [
+              {
+                text: "📚 So‘zlar bo‘limini ochish",
+                web_app: { url: `${origin}/words` },
+              },
+            ],
+          ],
         },
         tests: {
           text: "📝 Interaktiv testlar bilan bilimingizni sinab ko‘ring:",
-          keyboard: [[{ text: "📝 Testlarni boshlash", web_app: { url: `${origin}/tests` } }]],
+          keyboard: [
+            [
+              {
+                text: "📝 Testlarni boshlash",
+                web_app: { url: `${origin}/tests` },
+              },
+            ],
+          ],
         },
         profile: {
           text: "👤 Profilingiz, kunlik maqsad va XP darajangiz:",
-          keyboard: [[{ text: "👤 Profilni ochish", web_app: { url: `${origin}/profile` } }]],
+          keyboard: [
+            [
+              {
+                text: "👤 Profilni ochish",
+                web_app: { url: `${origin}/profile` },
+              },
+            ],
+          ],
         },
       };
       const reply = copy[cmd] ?? copy.start;
-      const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+      const sent = await fetch(
+        `https://api.telegram.org/bot${cfg.token}/sendMessage`,
+        {
+          method: "POST",
+          signal: AbortSignal.timeout(10000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: message.chat.id,
+            text: reply.text,
+            protect_content: true,
+            reply_markup: { inline_keyboard: reply.keyboard },
+          }),
+        },
+      );
+      return sent.ok
+        ? Response.json({ ok: true }, { headers: noStore })
+        : new Response(null, { status: 503 });
+    }
+    const id = match[1];
+    const code = deliveryCode(cfg.pepper, id, user, update_id);
+    const issued = await admin.rpc("issue_telegram_login_code", {
+      p_id: id,
+      p_telegram_id: user,
+      p_name: message.from.first_name,
+      p_update: update_id,
+      p_hash: codeDigest(cfg.pepper, id, code),
+    });
+    if (issued.error) return new Response(null, { status: 503 });
+    if (issued.data !== true) {
+      const sent = await fetch(
+        `https://api.telegram.org/bot${cfg.token}/sendMessage`,
+        {
+          method: "POST",
+          signal: AbortSignal.timeout(10000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: message.chat.id,
+            text: "Yangi kod hozir berilmadi. Kirish oynasiga qayting va oxirgi kodingizni tekshiring. So‘rov eskirgan yoki urinishlar tugagan bo‘lsa, kirishni qaytadan boshlang.",
+            protect_content: true,
+          }),
+        },
+      );
+      return sent.ok
+        ? Response.json({ ok: true }, { headers: noStore })
+        : new Response(null, { status: 503 });
+    }
+    const sent = await fetch(
+      `https://api.telegram.org/bot${cfg.token}/sendMessage`,
+      {
         method: "POST",
         signal: AbortSignal.timeout(10000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: message.chat.id,
-          text: reply.text,
+          text: `✅ Tasdiqlandi! Saytga qayting — avtomatik tizimga kirasiz.\n\n(Agar avtomatik kirmasa, Lummeo kirish kodi: ${code})`,
           protect_content: true,
-          reply_markup: { inline_keyboard: reply.keyboard },
         }),
-      });
-      return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
-    }
-    const id = match[1];
-    const code = deliveryCode(cfg.pepper, id, user, update_id);
-    const issued = await admin.rpc("issue_telegram_login_code", { p_id: id, p_telegram_id: user, p_name: message.from.first_name, p_update: update_id, p_hash: codeDigest(cfg.pepper, id, code) });
-    if (issued.error) return new Response(null, { status: 503 });
-    if (issued.data !== true) {
-      const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: "Yangi kod hozir berilmadi. Kirish oynasiga qayting va oxirgi kodingizni tekshiring. So‘rov eskirgan yoki urinishlar tugagan bo‘lsa, kirishni qaytadan boshlang.", protect_content: true }) });
-      return sent.ok ? Response.json({ ok: true }, { headers: noStore }) : new Response(null, { status: 503 });
-    }
-    const sent = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: message.chat.id, text: `✅ Tasdiqlandi! Saytga qayting — avtomatik tizimga kirasiz.\n\n(Agar avtomatik kirmasa, Lummeo kirish kodi: ${code})`, protect_content: true }) });
+      },
+    );
     if (!sent.ok) return new Response(null, { status: 503 });
     return Response.json({ ok: true }, { headers: noStore });
-  } catch { return new Response(null, { status: 503 }); }
+  } catch {
+    return new Response(null, { status: 503 });
+  }
 }
