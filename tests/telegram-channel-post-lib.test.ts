@@ -6,25 +6,51 @@ const f = vi.hoisted(() => ({
   fetch: vi.fn(),
   rows: new Map<
     string,
-    { item_id: string; channel: string; message_id: number | null }
+    {
+      item_id: string;
+      channel: string;
+      message_id: number | null;
+      posted_at?: string;
+    }
   >(),
 }));
 
 function tableApi() {
   return {
-    select: () => ({
-      eq: (col: string, value: string) => ({
-        maybeSingle: async () => ({
-          data: col === "item_id" ? (f.rows.get(value) ?? null) : null,
+    select: () => {
+      const list = () =>
+        Promise.resolve({
+          data: Array.from(f.rows.values()).map((r) => ({
+            item_id: r.item_id,
+          })),
           error: null,
+        });
+      return Object.assign(list(), {
+        eq: (col: string, value: string) => ({
+          maybeSingle: async () => ({
+            data: col === "item_id" ? (f.rows.get(value) ?? null) : null,
+            error: null,
+          }),
         }),
-      }),
-    }),
+        gte: (_col: string, since: string) => ({
+          limit: async () => ({
+            data: Array.from(f.rows.values())
+              .filter((r) => (r.posted_at ?? "") >= since)
+              .map((r) => ({ item_id: r.item_id })),
+            error: null,
+          }),
+        }),
+      });
+    },
     insert: (row: { item_id: string; channel: string }) => {
       if (f.rows.has(row.item_id)) {
         return Promise.resolve({ error: { message: "duplicate key" } });
       }
-      f.rows.set(row.item_id, { ...row, message_id: null });
+      f.rows.set(row.item_id, {
+        ...row,
+        message_id: null,
+        posted_at: new Date().toISOString(),
+      });
       return Promise.resolve({ error: null });
     },
     update: (patch: { message_id: number }) => ({
@@ -50,8 +76,12 @@ vi.mock("../lib/supabase/admin", () => ({
 import {
   channelId,
   checkChannelPostAccess,
+  getChannelPostQueueStatus,
+  hasPostedWithinHours,
+  postNextQueuedVideo,
   postVideoToChannel,
 } from "../lib/telegram/channel-post";
+import { CHANNEL_POST_QUEUE } from "../lib/telegram/channel-post-queue";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -162,4 +192,50 @@ it("releases the claim so a genuinely failed send can be retried", async () => {
     caption: "x",
   });
   expect(retry).toEqual({ posted: true, duplicate: false, messageId: 9 });
+});
+
+it("reports the queue as fully unposted when the table is empty", async () => {
+  const status = await getChannelPostQueueStatus();
+  expect(status).toEqual({
+    total: CHANNEL_POST_QUEUE.length,
+    posted: 0,
+    nextItemId: CHANNEL_POST_QUEUE[0].itemId,
+  });
+});
+
+it("posts the next queued video and advances the queue", async () => {
+  f.fetch.mockResolvedValueOnce(
+    new Response(JSON.stringify({ ok: true, result: { message_id: 1 } })),
+  );
+  const first = await postNextQueuedVideo("tok");
+  expect(first).toEqual({ posted: true, duplicate: false, messageId: 1 });
+
+  const status = await getChannelPostQueueStatus();
+  expect(status.posted).toBe(1);
+  expect(status.nextItemId).toBe(CHANNEL_POST_QUEUE[1].itemId);
+});
+
+it("reports queue_empty once every queue entry has been posted", async () => {
+  for (let i = 0; i < CHANNEL_POST_QUEUE.length; i++) {
+    f.fetch.mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: true, result: { message_id: i + 1 } })),
+    );
+    await postNextQueuedVideo("tok");
+  }
+  const result = await postNextQueuedVideo("tok");
+  expect(result).toEqual({
+    posted: false,
+    duplicate: false,
+    error: "queue_empty",
+  });
+});
+
+it("knows whether anything posted within the last N hours", async () => {
+  expect(await hasPostedWithinHours(24)).toBe(false);
+  f.fetch.mockResolvedValueOnce(
+    new Response(JSON.stringify({ ok: true, result: { message_id: 1 } })),
+  );
+  await postNextQueuedVideo("tok");
+  expect(await hasPostedWithinHours(24)).toBe(true);
+  expect(await hasPostedWithinHours(-1)).toBe(false);
 });

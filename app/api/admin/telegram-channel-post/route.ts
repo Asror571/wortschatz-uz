@@ -6,6 +6,7 @@ import { constantTimeSecretMatch } from "@/lib/security/request";
 import {
   channelId,
   checkChannelPostAccess,
+  getChannelPostQueueStatus,
   postVideoToChannel,
 } from "@/lib/telegram/channel-post";
 
@@ -37,9 +38,12 @@ export async function GET(request: NextRequest) {
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }
-  const access = await checkChannelPostAccess(token);
+  const [access, queue] = await Promise.all([
+    checkChannelPostAccess(token),
+    getChannelPostQueueStatus(),
+  ]);
   return NextResponse.json(
-    { channel: channelId(), ...access },
+    { channel: channelId(), ...access, queue },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

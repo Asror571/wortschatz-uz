@@ -8,6 +8,7 @@ const f = vi.hoisted(() => ({
   sameOrigin: vi.fn(),
   checkChannelPostAccess: vi.fn(),
   postVideoToChannel: vi.fn(),
+  getChannelPostQueueStatus: vi.fn(),
 }));
 
 vi.mock("../lib/admin/access", () => ({ staffIdentity: f.staffIdentity }));
@@ -16,6 +17,7 @@ vi.mock("../lib/telegram/channel-post", () => ({
   channelId: () => "@lummeoo",
   checkChannelPostAccess: f.checkChannelPostAccess,
   postVideoToChannel: f.postVideoToChannel,
+  getChannelPostQueueStatus: f.getChannelPostQueueStatus,
 }));
 
 import { GET, POST } from "../app/api/admin/telegram-channel-post/route";
@@ -41,6 +43,11 @@ beforeEach(() => {
   process.env.CRON_SECRET = "test-cron-secret";
   f.staffIdentity.mockResolvedValue(null);
   f.sameOrigin.mockReturnValue(true);
+  f.getChannelPostQueueStatus.mockResolvedValue({
+    total: 3,
+    posted: 0,
+    nextItemId: "hoeren-a1-transport",
+  });
 });
 
 it("rejects a caller with neither admin cookie nor cron secret", async () => {
@@ -62,6 +69,7 @@ it("accepts the cron secret and reports channel access", async () => {
     channel: "@lummeoo",
     canPost: true,
     status: "administrator",
+    queue: { total: 3, posted: 0, nextItemId: "hoeren-a1-transport" },
   });
 });
 
