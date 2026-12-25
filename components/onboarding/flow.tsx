@@ -16,6 +16,7 @@ import { useOnboarding } from "@/lib/onboarding/store";
 import { defaults, type OnboardingInput } from "@/lib/onboarding/schema";
 import { saveLearningProfile } from "@/lib/onboarding/client";
 import { loadA0Progress, saveA0Progress } from "@/lib/a0/srs-queue";
+import { firstLessonIdForLevel } from "@/lib/roadmap/first-lesson";
 import { loadGuestSnapshot, saveGuestSnapshot } from "@/lib/auth/guest-merge";
 import { markPanelEntered } from "@/lib/auth/panel-gate";
 import { trackEvent } from "@/lib/analytics/events";
@@ -318,13 +319,16 @@ export function OnboardingFlow({
     markPanelEntered();
     await persistAnswers();
 
+    const firstLessonId =
+      level === "placement" ? null : firstLessonIdForLevel(level);
+
     const dest = overrideRoute
       ? overrideRoute
-      : level === "A0"
-        ? "/a0"
-        : level === "placement"
-          ? "/tests/placement"
-          : "/roadmap";
+      : level === "placement"
+        ? "/tests/placement"
+        : firstLessonId
+          ? `/lesson/${firstLessonId}`
+          : `/roadmap?level=${level}`;
 
     if (typeof window !== "undefined") {
       window.location.assign(new URL(dest, window.location.origin).href);

@@ -1128,7 +1128,7 @@ export function LevelTestsHub() {
                         className="size-4"
                       />
                     </LummeoButton>
-                    <Link href="/roadmap">
+                    <Link href={`/roadmap?level=${finalResult.estimatedLevel}`}>
                       <LummeoButton size="sm" variant="primary">
                         Tavsiya etilgan darslarga o‘tish
                         <LummeoIcon name="arrowRight" className="size-4" />
