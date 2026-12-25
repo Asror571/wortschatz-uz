@@ -9,6 +9,7 @@ import { useThemeMode } from "@/lib/preferences/use-theme-mode";
 import { UserDetailDrawer } from "./user-detail-drawer";
 import { ContentWorkbench } from "./workbench";
 import { BotUsersPanel } from "./bot-users-panel";
+import { TelegramChannelPanel } from "./telegram-channel-panel";
 
 export interface AdminUserRow {
   id: string;
@@ -1408,6 +1409,8 @@ export function PlatformAdmin() {
                 </section>
 
                 <BotUsersPanel />
+
+                <TelegramChannelPanel />
 
                 <section className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 space-y-4">
                   <h2 className="text-lg font-bold text-[var(--text)]">

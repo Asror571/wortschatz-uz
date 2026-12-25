@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdmin } from "@/lib/supabase/admin";
+import { CHANNEL_POST_QUEUE } from "./channel-post-queue";
 
 export function channelId(): string {
   return process.env.TELEGRAM_CHANNEL_ID || "@lummeoo";
@@ -141,4 +142,58 @@ export async function postVideoToChannel(
     .update({ message_id: messageId })
     .eq("item_id", post.itemId);
   return { posted: true, duplicate: false, messageId };
+}
+
+export interface ChannelPostQueueStatus {
+  total: number;
+  posted: number;
+  nextItemId: string | null;
+}
+
+/**
+ * Which repo-committed queue entries have already gone out, and which one
+ * is up next — used by the daily cron and the admin panel's status view.
+ */
+export async function getChannelPostQueueStatus(): Promise<ChannelPostQueueStatus> {
+  const admin = createAdmin();
+  const { data } = await admin.from("telegram_channel_posts").select("item_id");
+  const postedIds = new Set(
+    (data ?? []).map((row: { item_id: string }) => row.item_id),
+  );
+  const next = CHANNEL_POST_QUEUE.find((item) => !postedIds.has(item.itemId));
+  return {
+    total: CHANNEL_POST_QUEUE.length,
+    posted: postedIds.size,
+    nextItemId: next?.itemId ?? null,
+  };
+}
+
+/** True if any channel post has gone out within the last `hours` hours. */
+export async function hasPostedWithinHours(hours: number): Promise<boolean> {
+  const admin = createAdmin();
+  const since = new Date(Date.now() - hours * 3600_000).toISOString();
+  const { data } = await admin
+    .from("telegram_channel_posts")
+    .select("item_id")
+    .gte("posted_at", since)
+    .limit(1);
+  return Boolean(data && data.length > 0);
+}
+
+export type PostNextQueuedResult =
+  ChannelPostResult | { posted: false; duplicate: false; error: "queue_empty" };
+
+/** Posts the next not-yet-posted queue entry, if any remain. */
+export async function postNextQueuedVideo(
+  token: string,
+): Promise<PostNextQueuedResult> {
+  const status = await getChannelPostQueueStatus();
+  if (!status.nextItemId) {
+    return { posted: false, duplicate: false, error: "queue_empty" };
+  }
+  const item = CHANNEL_POST_QUEUE.find((i) => i.itemId === status.nextItemId);
+  if (!item) {
+    return { posted: false, duplicate: false, error: "queue_empty" };
+  }
+  return postVideoToChannel(token, item);
 }

@@ -13,6 +13,10 @@
     {
       "path": "/api/cron/telegram-reengagement",
       "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/telegram-channel-post",
+      "schedule": "30 6 * * *"
     }
   ]
 }
