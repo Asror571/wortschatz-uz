@@ -75,15 +75,28 @@ export default async function VideoLessonPage({
     }));
 
   const videos = track.videos ?? [];
-  const jsonLdList = videos.map((video) => ({
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: video.title_de,
-    description: track.subtitle_uz,
-    thumbnailUrl: `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
-  }));
+  const jsonLdList = videos.map((video) =>
+    video.videoUrl
+      ? {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: video.title_de,
+          description: track.subtitle_uz,
+          thumbnailUrl: video.posterUrl
+            ? `https://lummeo.vercel.app${video.posterUrl}`
+            : undefined,
+          contentUrl: `https://lummeo.vercel.app${video.videoUrl}`,
+        }
+      : {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: video.title_de,
+          description: track.subtitle_uz,
+          thumbnailUrl: `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+          contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+        },
+  );
 
   return (
     <>

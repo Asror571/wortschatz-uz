@@ -26,13 +26,19 @@ export type HoerenGrammarNote = {
 };
 
 /**
- * A real, officially published YouTube video (embedded via the standard
- * youtube.com/embed iframe — never downloaded or re-hosted) that matches
- * this track's level. Source: Deutsche Welle's free "Nicos Weg" course,
- * published on DW's own "Deutsch lernen" YouTube channel.
+ * Either a real, officially published YouTube video (embedded via the
+ * standard youtube.com/embed iframe — never downloaded or re-hosted), or a
+ * short Lummeo-produced clip hosted under /public/videos (videoUrl set
+ * instead of youtubeId) — e.g. a Uzbek-narrated explainer for a topic with
+ * no suitable existing Uzbek-language video. Exactly one of youtubeId /
+ * videoUrl must be set.
  */
 export type HoerenVideo = {
-  youtubeId: string;
+  youtubeId?: string;
+  /** Path to a self-hosted clip under /public (e.g. "/videos/foo.mp4"). */
+  videoUrl?: string;
+  /** Poster image for a self-hosted clip's <video> element. */
+  posterUrl?: string;
   title_de: string;
   source_label_uz: string;
   course_url: string;
@@ -2062,6 +2068,14 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         source_label_uz: "Manba: DW „Deutsch lernen“ — rasmiy YouTube kanali",
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519687",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
+      },
+      {
+        videoUrl: "/videos/hoeren-a1-transport-uz.mp4",
+        posterUrl: "/videos/hoeren-a1-transport-uz-poster.jpg",
+        title_de: "Nach dem Weg fragen (Uzbek izohli)",
+        source_label_uz: "Lummeo o‘zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a1-transport",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
       },
     ],
     transcript_de:
