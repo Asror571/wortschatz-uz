@@ -252,3 +252,83 @@ it("answers /help and /words commands with Mini App buttons", async () => {
     "https://app.example/words",
   );
 });
+it("appends a one-tap goal prompt to /start for a visitor with no goal yet", async () => {
+  f.rpc.mockImplementation((name: string) =>
+    Promise.resolve(
+      name === "track_bot_start" ? { data: { goal: null } } : { data: true },
+    ),
+  );
+  expect(
+    (
+      await webhook(
+        update("test-webhook-secret", "private", 123, 123, "/start"),
+      )
+    ).status,
+  ).toBe(200);
+  const payload = JSON.parse(f.fetch.mock.calls[0][1].body);
+  const lastRow =
+    payload.reply_markup.inline_keyboard[
+      payload.reply_markup.inline_keyboard.length - 1
+    ];
+  expect(
+    lastRow.map((b: { callback_data: string }) => b.callback_data),
+  ).toEqual(["goal:ausbildung", "goal:viza", "goal:imtihon"]);
+});
+it("skips the goal prompt once a goal is already recorded", async () => {
+  f.rpc.mockImplementation((name: string) =>
+    Promise.resolve(
+      name === "track_bot_start" ? { data: { goal: "viza" } } : { data: true },
+    ),
+  );
+  await webhook(update("test-webhook-secret", "private", 123, 123, "/start"));
+  const payload = JSON.parse(f.fetch.mock.calls[0][1].body);
+  expect(JSON.stringify(payload.reply_markup.inline_keyboard)).not.toContain(
+    "goal:",
+  );
+});
+it("still greets a visitor normally when bot_users tracking is unavailable", async () => {
+  f.rpc.mockImplementation((name: string) =>
+    name === "track_bot_start"
+      ? Promise.reject(new Error('relation "bot_users" does not exist'))
+      : Promise.resolve({ data: true }),
+  );
+  expect(
+    (
+      await webhook(
+        update("test-webhook-secret", "private", 123, 123, "/start"),
+      )
+    ).status,
+  ).toBe(200);
+  const payload = JSON.parse(f.fetch.mock.calls[0][1].body);
+  expect(payload.reply_markup.inline_keyboard[0][0].url).toBe(
+    "https://app.example/login",
+  );
+  expect(JSON.stringify(payload.reply_markup.inline_keyboard)).not.toContain(
+    "goal:",
+  );
+});
+function callbackUpdate(data: string, chat = 123, from = 123) {
+  return new Request("https://app.example/auth/telegram/webhook", {
+    method: "POST",
+    headers: { "x-telegram-bot-api-secret-token": "test-webhook-secret" },
+    body: JSON.stringify({
+      update_id: 1,
+      callback_query: {
+        id: "cq1",
+        data,
+        from: { id: from, is_bot: false, first_name: "Fixture" },
+        message: { chat: { id: chat, type: "private" } },
+      },
+    }),
+  });
+}
+it("records the tapped goal and confirms it to the visitor", async () => {
+  f.rpc.mockResolvedValue({ data: null });
+  expect((await webhook(callbackUpdate("goal:viza"))).status).toBe(200);
+  const goalCall = f.rpc.mock.calls.find((c) => c[0] === "set_bot_user_goal");
+  expect(goalCall?.[1]).toEqual({ p_telegram_id: 123, p_goal: "viza" });
+  const sendCall = f.fetch.mock.calls.find((c) =>
+    String(c[0]).endsWith("/sendMessage"),
+  );
+  expect(JSON.parse(sendCall?.[1].body).text).toContain("Viza");
+});

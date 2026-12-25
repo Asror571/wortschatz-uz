@@ -154,6 +154,32 @@ export async function POST(request: Request) {
               },
             ],
           ]);
+        } else if (data.startsWith("goal:")) {
+          const slug = data.slice("goal:".length);
+          const goalLabels: Record<string, string> = {
+            ausbildung: "Ausbildung / kasb-hunar",
+            viza: "Viza / Germaniyaga ko‘chish",
+            imtihon: "Goethe / TestDaF imtihoni",
+            boshqa: "Boshqa maqsad",
+          };
+          const label = goalLabels[slug];
+          if (label) {
+            const admin = createAdmin();
+            try {
+              await admin.rpc("set_bot_user_goal", {
+                p_telegram_id: cq.from.id,
+                p_goal: slug,
+              });
+            } catch {
+              // Best-effort; still greet the user below even if this failed.
+            }
+            await sendBotMessage(
+              cfg.token,
+              chatId,
+              `✅ Rahmat! Maqsadingiz: ${label}.\n\nEndi shu maqsadga mos darslarni boshlaymiz:`,
+              [[{ text: "🚀 Ilovani ochish", web_app: { url: origin } }]],
+            );
+          }
         }
       }
       return Response.json({ ok: true }, { headers: noStore });
@@ -203,15 +229,17 @@ export async function POST(request: Request) {
       : null;
     const trackBotUser = async (command: string) => {
       try {
-        await admin.rpc("track_bot_start", {
+        const res = await admin.rpc("track_bot_start", {
           p_telegram_id: message.from.id,
           p_username: rawUsername,
           p_first_name: message.from.first_name ?? null,
           p_source: source,
           p_command: command,
         });
+        return (res.data ?? null) as { goal: string | null } | null;
       } catch {
         // Best-effort analytics tracking; never block the bot reply on it.
+        return null;
       }
     };
     const sharedPhone =
@@ -301,7 +329,9 @@ export async function POST(request: Request) {
     if (!match) {
       const origin = appOrigin();
       const cmd = cmdMatch?.[1] ?? "start";
-      await trackBotUser(cmd);
+      const tracked = await trackBotUser(cmd);
+      const showGoalPrompt =
+        cmd === "start" && Boolean(tracked) && !tracked?.goal;
       const canQueryUsers =
         typeof (admin as { from?: unknown }).from === "function";
       if (cmd === "stop" || cmd === "mute") {
@@ -421,6 +451,17 @@ export async function POST(request: Request) {
         },
       };
       const reply = copy[cmd] ?? copy.start;
+      const goalRow = [
+        { text: "🎓 Ausbildung", callback_data: "goal:ausbildung" },
+        { text: "✈️ Viza", callback_data: "goal:viza" },
+        { text: "📝 Imtihon", callback_data: "goal:imtihon" },
+      ];
+      const keyboard = showGoalPrompt
+        ? [...reply.keyboard, goalRow]
+        : reply.keyboard;
+      const text = showGoalPrompt
+        ? `${reply.text}\n\nMaqsadingizni tanlang, shunga mos darslarni tavsiya qilamiz:`
+        : reply.text;
       const sent = await fetch(
         `https://api.telegram.org/bot${cfg.token}/sendMessage`,
         {
@@ -429,9 +470,9 @@ export async function POST(request: Request) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: message.chat.id,
-            text: reply.text,
+            text,
             protect_content: true,
-            reply_markup: { inline_keyboard: reply.keyboard },
+            reply_markup: { inline_keyboard: keyboard },
           }),
         },
       );

@@ -28,15 +28,17 @@ interface BotUsersResponse {
   };
   bySource: Record<string, number>;
   byLevel: Record<string, number>;
+  byGoal: Record<string, number>;
   rows: BotUserRow[];
 }
 
-const GOAL_LABELS: Record<string, string> = {
+// Bot-reported goals (one-tap /start prompt) use their own small set, distinct
+// from the site onboarding's free-form `profiles.goal`.
+const BOT_GOAL_LABELS: Record<string, string> = {
   ausbildung: "Ausbildung / Kasb",
-  studium: "Universitet (Studium)",
-  arbeit: "Germaniyada ish",
-  alltag: "Kundalik hayot",
-  goethe: "Goethe / TestDaF imtihoni",
+  viza: "Viza / Ko‘chish",
+  imtihon: "Goethe / TestDaF imtihoni",
+  boshqa: "Boshqa maqsad",
   Belgilanmagan: "Belgilanmagan",
 };
 
@@ -136,6 +138,24 @@ export function BotUsersPanel() {
 
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+              Maqsad bo‘yicha (botda tanlangan yoki saytdagi)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(data.byGoal)
+                .sort((a, b) => b[1] - a[1])
+                .map(([goal, count]) => (
+                  <span
+                    key={goal}
+                    className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--text)]"
+                  >
+                    {BOT_GOAL_LABELS[goal] ?? goal}: {count}
+                  </span>
+                ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
               Daraja bo‘yicha (bog‘langanlar)
             </p>
             <div className="flex flex-wrap gap-2">
@@ -146,7 +166,7 @@ export function BotUsersPanel() {
                     key={level}
                     className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--text)]"
                   >
-                    {GOAL_LABELS[level] ?? level}: {count}
+                    {level}: {count}
                   </span>
                 ))}
             </div>
@@ -158,7 +178,7 @@ export function BotUsersPanel() {
                 <tr className="text-[11px] font-bold uppercase tracking-wide text-[var(--muted)]">
                   <th className="py-1.5">Foydalanuvchi</th>
                   <th className="py-1.5">Manba</th>
-                  <th className="py-1.5">Daraja</th>
+                  <th className="py-1.5">Maqsad</th>
                   <th className="py-1.5">Holat</th>
                   <th className="py-1.5">Oxirgi faollik</th>
                 </tr>
@@ -173,7 +193,7 @@ export function BotUsersPanel() {
                     </td>
                     <td className="py-1.5 text-[var(--muted)]">{row.source}</td>
                     <td className="py-1.5 text-[var(--muted)]">
-                      {row.cefrLevel ?? "—"}
+                      {row.goal ? (BOT_GOAL_LABELS[row.goal] ?? row.goal) : "—"}
                     </td>
                     <td className="py-1.5">
                       {row.linked ? (

@@ -24,7 +24,7 @@ export async function GET(request: Request) {
       admin
         .from("bot_users")
         .select(
-          "telegram_id,username,first_name,source,first_command,last_command,start_count,first_seen_at,last_seen_at",
+          "telegram_id,username,first_name,source,goal,first_command,last_command,start_count,first_seen_at,last_seen_at",
         )
         .order("first_seen_at", { ascending: false })
         .limit(2000),
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
         firstSeenAt: b.first_seen_at,
         lastSeenAt: b.last_seen_at,
         linked: Boolean(linkedUser),
-        goal: profile?.goal ?? null,
+        goal: b.goal ?? profile?.goal ?? null,
         cefrLevel: profile?.cefr_level ?? null,
         activeToday: inactiveDays <= 0,
         active7d: inactiveDays <= 7,
