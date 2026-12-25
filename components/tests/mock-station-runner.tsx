@@ -201,6 +201,8 @@ export function MockStationRunner({
       submitObjectiveSet();
     } else if (target.kind === "writing") {
       void submitWritingSet();
+    } else if (target.kind === "speaking") {
+      submitSpeakingSet();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDone, secondsLeft, target.mode, target.kind]);
