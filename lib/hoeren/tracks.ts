@@ -2845,6 +2845,14 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         course_url: "https://www.easygerman.org",
         link_label_uz: "To‘liq videoni YouTube’da ko‘rish →",
       },
+      {
+        videoUrl: "/videos/hoeren-b1-anmeldung-uz.mp4",
+        posterUrl: "/videos/hoeren-b1-anmeldung-uz-poster.jpg",
+        title_de: "Beim Bürgeramt: die Anmeldung (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o‘zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-b1-anmeldung",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
     ],
     transcript_de:
       "Wenn man nach Deutschland zieht, muss man sich innerhalb von zwei Wochen beim Bürgeramt anmelden. Dafür braucht man den Personalausweis oder Reisepass und die Wohnungsgeberbestätigung vom Vermieter. Am besten vereinbart man vorher online einen Termin. Nach der Anmeldung bekommt man eine Meldebescheinigung, die man für viele andere Behördengänge braucht.",
