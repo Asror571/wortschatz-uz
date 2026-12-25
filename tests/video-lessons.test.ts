@@ -129,7 +129,13 @@ describe("Video darslar (/video & /video/[id])", () => {
         expect(q.options).toContain(q.correct_answer);
       }
       for (const v of track.videos ?? []) {
-        expect(v.youtubeId).toMatch(/^[A-Za-z0-9_-]{6,20}$/);
+        expect(Boolean(v.youtubeId) !== Boolean(v.videoUrl)).toBe(true);
+        if (v.youtubeId) {
+          expect(v.youtubeId).toMatch(/^[A-Za-z0-9_-]{6,20}$/);
+        }
+        if (v.videoUrl) {
+          expect(v.videoUrl.startsWith("/videos/")).toBe(true);
+        }
         expect(v.course_url.startsWith("https://")).toBe(true);
       }
     }
@@ -171,7 +177,7 @@ describe("Video darslar (/video & /video/[id])", () => {
     }
 
     expect(librarySrc).toContain("VideoCover");
-    expect(lessonSrc).toContain("key={active.youtubeId}");
+    expect(lessonSrc).toContain("key={active.youtubeId ?? active.videoUrl}");
     expect(lessonSrc).toContain("levelTracks");
     expect(lessonSrc).toContain("darajasidagi boshqa video darslar");
     expect(lessonSrc).toContain("toggleSavedSearchWord");

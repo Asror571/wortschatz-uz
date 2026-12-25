@@ -1048,7 +1048,7 @@ function VideoSection({
           <div className="flex flex-wrap gap-1.5">
             {videos.map((v, i) => (
               <button
-                key={v.youtubeId}
+                key={v.youtubeId ?? v.videoUrl ?? i}
                 type="button"
                 aria-pressed={i === index}
                 onClick={() => setIndex(i)}
@@ -1058,14 +1058,14 @@ function VideoSection({
                     : "border-[var(--lm-border)] bg-[var(--lm-surface)] text-[var(--lm-ink-secondary)] hover:border-[var(--lm-primary)]"
                 }`}
               >
-                {i === 0 ? "1. Qisqa qism" : "2. To‘liq video"}
+                {v.videoUrl ? "O‘zbekcha video" : i === 0 ? "1. Qisqa qism" : "2. To‘liq video"}
               </button>
             ))}
           </div>
         </div>
       )}
       <VideoEmbed
-        key={active.youtubeId}
+        key={active.youtubeId ?? active.videoUrl}
         video={active}
         onStartPlay={onStartPlay}
       />
@@ -1095,6 +1095,24 @@ function VideoEmbed({
 }) {
   const [playing, setPlaying] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+
+  if (video.videoUrl) {
+    return (
+      <div className="overflow-hidden rounded-[22px] border border-[var(--lm-border)] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] shadow-md">
+        <div className="relative aspect-video w-full">
+          <video
+            controls
+            preload="metadata"
+            poster={video.posterUrl}
+            src={video.videoUrl}
+            title={video.title_de}
+            onPlay={onStartPlay}
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-[var(--lm-border)] bg-gradient-to-br from-[#171449] via-[#2A2490] to-[#4338CA] shadow-md">
