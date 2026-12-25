@@ -633,6 +633,95 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-ranglar-vaqt",
+    level: "A0",
+    title_uz: "6. Ranglar va vaqt so‘zlari",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Ranglar va bugun/ertaga",
+    duration_label: "0:53",
+    videos: [
+      {
+        videoUrl: "/videos/hoeren-a0-ranglar-vaqt-uz.mp4",
+        posterUrl: "/videos/hoeren-a0-ranglar-vaqt-uz-poster.jpg",
+        title_de: "Farben und Zeit (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o‘zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a0-ranglar-vaqt",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
+    ],
+    transcript_de:
+      "Ich habe einen roten Ballon, einen blauen Ballon und einen grünen Ballon. Feierst du heute? Ja, heute Abend! Bis morgen... äh, bis heute!",
+    transcript_uz:
+      "Mening qizil, ko‘k va yashil sharlarim bor. Bugun nishonlaysizmi? Ha, bugun kechqurun! Ertaga... voy, bugun ko‘rishguncha!",
+    vocab: [
+      { de: "rot", uz: "qizil" },
+      { de: "blau", uz: "ko‘k" },
+      { de: "grün", uz: "yashil" },
+      { de: "heute", uz: "bugun" },
+      { de: "morgen", uz: "ertaga" },
+      { de: "der Ballon", uz: "shar (o‘yinchoq)" },
+    ],
+    pronunciationTipUz:
+      "«grün»dagi «ü» — lablarni yumaloqlab «i» aytganda chiqadigan tovush. Kichik harf bilan «morgen» — «ertaga», katta harf bilan «Morgen» esa «tong» (ot) degani — nemis tilida bu farq muhim.",
+    grammarNotes: [
+      {
+        patternDe: "einen roten/blauen/grünen Ballon",
+        titleUz: "Sifatlarga oxirgi qo‘shimcha qo‘shiladi",
+        explanationUz:
+          "Ot oldidan kelgan sifatga (rot, blau, grün) artikl va otning holatiga qarab oxirgi qo‘shimcha qo‘shiladi — «einen roten Ballon» (erkak jins, tushum kelishigi).",
+      },
+      {
+        patternDe: "heute (kichik h) / Morgen (katta M)",
+        titleUz: "«morgen» va «Morgen» — ikki xil ma'no",
+        explanationUz:
+          "Kichik harf bilan yozilgan «morgen» — vaqt zarfi, «ertaga» degani. Katta harf bilan «Morgen» esa ot bo‘lib, «tong» degan ma'noni bildiradi.",
+      },
+      {
+        patternDe: "heute Abend",
+        titleUz: "Kun qismlarini vaqt bilan birga ishlatish",
+        explanationUz:
+          "«heute Abend» (bugun kechqurun), «heute Morgen» (bugun ertalab) kabi birikmalar kun qismini aniq vaqt bilan bog‘laydi.",
+      },
+    ],
+    lines: [
+      { de: "Ich habe einen roten Ballon.", uz: "Mening qizil sharim bor." },
+      { de: "Und einen blauen Ballon.", uz: "Va ko‘k sharim bor." },
+      { de: "Und einen grünen Ballon!", uz: "Va yashil sharim bor!" },
+      { de: "Feierst du heute?", uz: "Bugun nishonlaysizmi?" },
+      { de: "Ja, heute Abend!", uz: "Ha, bugun kechqurun!" },
+    ],
+    questions: [
+      {
+        id: "a0-ranglar-q1",
+        prompt_uz: "«grün» so‘zi qanday rangni bildiradi?",
+        options: ["Qizil", "Ko‘k", "Yashil", "Sariq"],
+        correct_answer: "Yashil",
+        explanation_uz: "«grün» — yashil rang.",
+      },
+      {
+        id: "a0-ranglar-q2",
+        prompt_uz: "«heute» so‘zi nimani anglatadi?",
+        options: ["Ertaga", "Bugun", "Kecha", "Hozir"],
+        correct_answer: "Bugun",
+        explanation_uz: "«heute» — «bugun» degani.",
+      },
+      {
+        id: "a0-ranglar-q3",
+        prompt_uz: "Kichik harf bilan «morgen» nimani bildiradi?",
+        options: ["Tong (ot)", "Ertaga (vaqt zarfi)", "Kecha", "Kun"],
+        correct_answer: "Ertaga (vaqt zarfi)",
+        explanation_uz:
+          "Kichik «morgen» — «ertaga» vaqt zarfi; katta «Morgen» esa «tong» degan ot.",
+      },
+      {
+        id: "a0-ranglar-q4",
+        prompt_uz: "«heute Abend» birikmasi nimani anglatadi?",
+        options: ["Ertaga ertalab", "Bugun kechqurun", "Kecha kechqurun", "Har kuni"],
+        correct_answer: "Bugun kechqurun",
+        explanation_uz: "«heute Abend» — «bugun kechqurun» degani.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
