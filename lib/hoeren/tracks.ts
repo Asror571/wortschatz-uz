@@ -2449,6 +2449,14 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         course_url: "https://learngerman.dw.com/en/nicos-weg/c-36519718",
         link_label_uz: "To‘liq kurs va rasmiy matn (DW) →",
       },
+      {
+        videoUrl: "/videos/hoeren-a2-kundalik-uz.mp4",
+        posterUrl: "/videos/hoeren-a2-kundalik-uz-poster.jpg",
+        title_de: "Alltag und Freizeit (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o‘zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a2-kundalik-tartib",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
     ],
     transcript_de:
       "Jeden Morgen stehe ich um sieben Uhr auf. Ich dusche mich schnell und ziehe mich an. Nach der Arbeit treffe ich mich oft mit Freunden im Park. Am Wochenende gehe ich gern joggen oder lese ein Buch zu Hause. Manchmal habe ich wirklich keine Zeit für meine Hobbys.",
