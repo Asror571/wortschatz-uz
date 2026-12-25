@@ -531,6 +531,108 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-salomlashish",
+    level: "A0",
+    title_uz: "5. Salomlashish va rahmat aytish",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Kundalik iboralar",
+    duration_label: "0:52",
+    videos: [
+      {
+        videoUrl: "/videos/hoeren-a0-salomlashish-uz.mp4",
+        posterUrl: "/videos/hoeren-a0-salomlashish-uz-poster.jpg",
+        title_de: "Hallo und Tschüss (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o‘zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a0-salomlashish",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
+    ],
+    transcript_de:
+      "Hallo! Ich heiße Aziz. Hallo Aziz, wie geht's? Danke, gut! Und dir? Auch gut, danke. Tschüss! Tschüss, bis bald!",
+    transcript_uz:
+      "Salom! Mening ismim Aziz. Salom Aziz, qalaysiz? Rahmat, yaxshi! Sizchi? Men ham yaxshiman, rahmat. Xayr! Xayr, ko‘rishguncha!",
+    vocab: [
+      { de: "Hallo", uz: "salom (norasmiy)" },
+      { de: "Guten Tag", uz: "xayrli kun (rasmiy salom)" },
+      { de: "Danke", uz: "rahmat" },
+      { de: "Bitte", uz: "iltimos / arzimaydi" },
+      { de: "Wie geht's?", uz: "qalaysiz?" },
+      { de: "Tschüss", uz: "xayr (norasmiy)" },
+    ],
+    pronunciationTipUz:
+      "«Tschüss»dagi «ü» — lablarni yumaloqlab «i» aytganda chiqadigan tovush. «Wie geht's?»dagi apostrof «geht es» qisqargan shaklini bildiradi, tez nutqda shunday aytiladi.",
+    grammarNotes: [
+      {
+        patternDe: "Hallo (norasmiy) / Guten Tag (rasmiy)",
+        titleUz: "Norasmiy va rasmiy salom farqi",
+        explanationUz:
+          "«Hallo» do‘stlar va tengdoshlar uchun, «Guten Tag» esa notanish yoki hurmatli odamlar bilan ishlatiladi — xuddi o‘zbekchada «salom» va «assalomu alaykum» farqiga o‘xshash.",
+      },
+      {
+        patternDe: "Bitte = iltimos VA arzimaydi",
+        titleUz: "«Bitte» so‘zining ikki ma'nosi",
+        explanationUz:
+          "«Bitte» gapni boshida ishlatilsa «iltimos», «Danke»ga javob sifatida ishlatilsa «arzimaydi» ma'nosini bildiradi — kontekstga qarab farqlanadi.",
+      },
+      {
+        patternDe: "Wie geht's? — Danke, gut!",
+        titleUz: "Hol-ahvol so'rashish qolipi",
+        explanationUz:
+          "«Wie geht's?» (qalaysiz?) savoliga odatda «Danke, gut!» (rahmat, yaxshi!) deb javob berib, keyin «Und dir?» (sizchi?) deb qaytarib so'raladi.",
+      },
+    ],
+    lines: [
+      { de: "Hallo! Ich heiße Aziz.", uz: "Salom! Mening ismim Aziz." },
+      { de: "Hallo Aziz, wie geht's?", uz: "Salom Aziz, qalaysiz?" },
+      { de: "Danke, gut! Und dir?", uz: "Rahmat, yaxshi! Sizchi?" },
+      { de: "Auch gut, danke.", uz: "Men ham yaxshiman, rahmat." },
+      { de: "Tschüss, bis bald!", uz: "Xayr, ko‘rishguncha!" },
+    ],
+    questions: [
+      {
+        id: "a0-salom-q1",
+        prompt_uz: "«Hallo» qanday vaziyatda ishlatiladi?",
+        options: [
+          "Faqat rasmiy uchrashuvlarda",
+          "Do‘stlar va tengdoshlar bilan norasmiy",
+          "Faqat telefon suhbatida",
+          "Faqat xayrlashganda",
+        ],
+        correct_answer: "Do‘stlar va tengdoshlar bilan norasmiy",
+        explanation_uz:
+          "«Hallo» — eng oddiy va norasmiy salom, do‘stlar va tengdoshlar uchun ishlatiladi.",
+      },
+      {
+        id: "a0-salom-q2",
+        prompt_uz: "«Bitte» so‘zi nechta asosiy ma'noni bildirishi mumkin?",
+        options: ["Faqat bitta", "Ikkita", "Uchta", "Ma'nosi yo‘q"],
+        correct_answer: "Ikkita",
+        explanation_uz:
+          "«Bitte» ham «iltimos», ham «Danke»ga javoban «arzimaydi» ma'nosida ishlatiladi.",
+      },
+      {
+        id: "a0-salom-q3",
+        prompt_uz: "«Wie geht's?» savoliga nima deb javob berish mumkin?",
+        options: [
+          "Tschüss!",
+          "Danke, gut!",
+          "Guten Tag!",
+          "Bitte schön!",
+        ],
+        correct_answer: "Danke, gut!",
+        explanation_uz:
+          "«Danke, gut!» (rahmat, yaxshi!) — «Wie geht's?» savoliga eng keng tarqalgan javob.",
+      },
+      {
+        id: "a0-salom-q4",
+        prompt_uz: "Notanish yoki hurmatli odam bilan qaysi salom ishlatiladi?",
+        options: ["Hallo", "Tschüss", "Guten Tag", "Bitte"],
+        correct_answer: "Guten Tag",
+        explanation_uz:
+          "«Guten Tag» — rasmiy va hurmatli salomlashish, notanish kattalar bilan ishlatiladi.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
