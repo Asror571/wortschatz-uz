@@ -58,6 +58,28 @@ export const ESSAY_TOPICS: EssayTopic[] = [
       "Liebe Anna, ich lade dich zu meiner Geburtstagsparty ein. Die Party ist am Samstag um 18 Uhr bei mir zu Hause. Kannst du bitte etwas Musik mitbringen? Ich freue mich auf dich!",
   },
   {
+    id: "a1-task1-familie",
+    level: "A1",
+    taskType: "Task 1",
+    titleUz: "Oilangiz haqida xat",
+    promptDe:
+      "Schreiben Sie eine kurze E-Mail über Ihre Familie: Wie viele Personen sind in Ihrer Familie, wie heißen sie und was machen sie gern?",
+    promptUz:
+      "Oilangiz haqida qisqa xat yozing: oilangizda nechta kishi bor, ularning ismlari va nimani yaxshi ko‘rishlari haqida yozing.",
+    minChars: 20,
+    targetMinWords: 30,
+    targetMaxWords: 50,
+    hintWords: [
+      "Meine Familie",
+      "Mein Vater heißt",
+      "Meine Mutter heißt",
+      "Wir sind",
+      "Wir mögen",
+    ],
+    sampleAnswerDe:
+      "Hallo! Meine Familie ist klein. Wir sind vier Personen: mein Vater, meine Mutter, meine Schwester und ich. Mein Vater heißt Bobur und arbeitet als Lehrer. Wir mögen zusammen Fußball spielen. Viele Grüße, Madina.",
+  },
+  {
     id: "a2-task1-urlaub",
     level: "A2",
     taskType: "Task 1",
@@ -102,6 +124,28 @@ export const ESSAY_TOPICS: EssayTopic[] = [
       "Sehr geehrte Frau Weber, leider kann ich morgen nicht zum Kurs kommen, weil ich einen wichtigen Arzttermin habe. Könnten Sie mir bitte die Hausaufgaben schicken? Vielen Dank und mit freundlichen Grüßen, Madina.",
   },
   {
+    id: "a2-task2-hobby",
+    level: "A2",
+    taskType: "Task 2",
+    titleUz: "Dam olish kuni rejasi — Hobbi",
+    promptDe:
+      "Ihr Freund fragt, was Sie am Wochenende gern machen. Schreiben Sie ihm eine Nachricht: Welches Hobby haben Sie, wie oft machen Sie es und mit wem?",
+    promptUz:
+      "Do‘stingiz dam olish kunlarida nima qilishni so‘rayapti. Unga xabar yozing: qanday hobbingiz bor, qancha tez-tez shug‘ullanasiz va kim bilan?",
+    minChars: 20,
+    targetMinWords: 50,
+    targetMaxWords: 80,
+    hintWords: [
+      "Mein Hobby ist",
+      "Ich spiele gern",
+      "einmal pro Woche",
+      "zusammen mit",
+      "Lust",
+    ],
+    sampleAnswerDe:
+      "Hallo Aziz, mein Hobby ist Fotografieren. Ich mache das zweimal pro Woche, meistens am Wochenende, und oft zusammen mit meiner Schwester. Letzten Samstag haben wir Fotos im Park gemacht. Hast du auch Lust, mal mitzukommen?",
+  },
+  {
     id: "b1-task1-homeoffice",
     level: "B1",
     taskType: "Task 1",
@@ -144,6 +188,28 @@ export const ESSAY_TOPICS: EssayTopic[] = [
     ],
     sampleAnswerDe:
       "Sehr geehrte Damen und Herren, ich fahre täglich mit dem Fahrrad zur Arbeit, aber leider gibt es in unserer Stadt zu wenige sichere Fahrradwege. Ich möchte vorschlagen, im Zentrum neue Radwege zu bauen. Außerdem wäre es sinnvoll, mehr Fahrradparkplätze am Bahnhof einzurichten. Mit freundlichen Grüßen, Jasur.",
+  },
+  {
+    id: "b1-task2-wohnungssuche",
+    level: "B1",
+    taskType: "Task 2",
+    titleUz: "Kvartira bo‘yicha so‘rov xati",
+    promptDe:
+      "Sie haben eine interessante Wohnungsanzeige im Internet gesehen. Schreiben Sie eine E-Mail an den Vermieter: Stellen Sie sich kurz vor und fragen Sie nach Besichtigungstermin, Miete und Nebenkosten.",
+    promptUz:
+      "Internetda qiziqarli uy-joy e'loni ko'rdingiz. Uy egasiga xat yozing: o'zingizni qisqa tanishtiring va ko'rish vaqti, ijara haqi va qo'shimcha xarajatlar haqida so'rang.",
+    minChars: 20,
+    targetMinWords: 80,
+    targetMaxWords: 120,
+    hintWords: [
+      "Sehr geehrte/r",
+      "ich interessiere mich für",
+      "Wäre es möglich",
+      "Nebenkosten",
+      "Ich freue mich auf Ihre Antwort",
+    ],
+    sampleAnswerDe:
+      "Sehr geehrte Frau Hoffmann, ich interessiere mich sehr für Ihre Wohnungsanzeige in der Marktstraße. Mein Name ist Aziz und ich suche seit zwei Monaten eine neue Wohnung für mich und meine Partnerin. Wäre es möglich, die Wohnung nächste Woche zu besichtigen? Außerdem würde ich gerne wissen, wie hoch die monatliche Miete inklusive Nebenkosten ist. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Aziz.",
   },
   {
     id: "b2-task1-ki-bildung",

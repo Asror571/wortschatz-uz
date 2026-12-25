@@ -42,8 +42,10 @@ export const SPEAKING_TASKS: SpeakingTask[] = [
     level: "A1",
     titleUz: "O‘zingizni tanishtiring",
     promptDe: "Stellen Sie sich kurz vor: Name, Herkunft und Wohnort.",
-    promptUz: "Ismingiz, qayerdan ekanligingiz va qayerda yashashingizni ayting.",
-    targetSentenceDe: "Hallo, ich heiße Timur. Ich komme aus Usbekistan und wohne in Taschkent.",
+    promptUz:
+      "Ismingiz, qayerdan ekanligingiz va qayerda yashashingizni ayting.",
+    targetSentenceDe:
+      "Hallo, ich heiße Timur. Ich komme aus Usbekistan und wohne in Taschkent.",
   },
   {
     id: "sp-bitten-1",
@@ -52,7 +54,8 @@ export const SPEAKING_TASKS: SpeakingTask[] = [
     titleUz: "Muloyim iltimos qilish",
     promptDe: "Bitten Sie jemanden höflich um Hilfe am Bahnhof.",
     promptUz: "Vokzalda biror kishidan muloyimlik bilan yordam so‘rang.",
-    targetSentenceDe: "Entschuldigung, können Sie mir bitte helfen? Wo fährt der Zug nach Berlin ab?",
+    targetSentenceDe:
+      "Entschuldigung, können Sie mir bitte helfen? Wo fährt der Zug nach Berlin ab?",
   },
   {
     id: "sp-planen-1",
@@ -61,7 +64,32 @@ export const SPEAKING_TASKS: SpeakingTask[] = [
     titleUz: "Dam olish kunini rejalashtirish",
     promptDe: "Machen Sie einen Vorschlag für das Wochenende.",
     promptUz: "Do‘stingizga dam olish kuni uchun reja taklif qiling.",
-    targetSentenceDe: "Hast du am Samstag Zeit? Wir könnten zusammen ins Kino gehen oder Kaffee trinken.",
+    targetSentenceDe:
+      "Hast du am Samstag Zeit? Wir könnten zusammen ins Kino gehen oder Kaffee trinken.",
+  },
+  {
+    id: "sp-bitten-2",
+    category: "Bitten",
+    level: "A2",
+    titleUz: "Restoranda buyurtma berish",
+    promptDe:
+      "Bitten Sie höflich um die Speisekarte und bestellen Sie ein Getränk.",
+    promptUz:
+      "Ofitsiantdan muloyimlik bilan menyu so‘rang va ichimlik buyurtma qiling.",
+    targetSentenceDe:
+      "Entschuldigung, können Sie mir bitte die Speisekarte bringen? Ich möchte gern einen Tee bestellen.",
+  },
+  {
+    id: "sp-planen-2",
+    category: "Planen",
+    level: "B1",
+    titleUz: "Sayohatni birgalikda rejalashtirish",
+    promptDe:
+      "Schlagen Sie einem Freund eine gemeinsame Reise vor und begründen Sie Ihre Wahl.",
+    promptUz:
+      "Do‘stingizga birgalikdagi sayohat taklif qiling va nega aynan shu joyni tanlaganingizni tushuntiring.",
+    targetSentenceDe:
+      "Ich schlage vor, dass wir nächsten Monat nach München fahren, weil ich schon lange das Oktoberfest sehen möchte. Was denkst du?",
   },
 ];
 
@@ -123,7 +151,8 @@ function evaluateFreeSpeakingResponse(
     if (hasName) taskChecksPassed++;
     else missingHints.push("Ismingizni qo‘shing (masalan: Ich heiße ...).");
     if (hasOrigin) taskChecksPassed++;
-    else missingHints.push("Qayerdan ekanligingizni ayting (Ich komme aus ...).");
+    else
+      missingHints.push("Qayerdan ekanligingizni ayting (Ich komme aus ...).");
     if (hasResidence) taskChecksPassed++;
     else missingHints.push("Yashash joyingizni ayting (Ich wohne in ...).");
   } else if (category === "Bitten") {
@@ -131,23 +160,26 @@ function evaluateFreeSpeakingResponse(
       /\b(bitte|entschuldigung|verzeihung|danke|können|könnten|darf)\b/i.test(
         lower,
       );
-    const hasRequest = /\b(helfen|hilfe|wo|wann|wie|zug|bahnhof|gleis)\b/i.test(
-      lower,
-    ) || transcriptDe.includes("?");
+    const hasRequest =
+      /\b(helfen|hilfe|wo|wann|wie|zug|bahnhof|gleis)\b/i.test(lower) ||
+      transcriptDe.includes("?");
     const hasVerbSubject = /\b(ich|sie|wir|der|die|das)\b/i.test(lower);
     if (hasPolite) taskChecksPassed++;
-    else missingHints.push("Muloyim so‘z (‘bitte’, ‘Entschuldigung’, ‘können Sie’) qo‘shing.");
+    else
+      missingHints.push(
+        "Muloyim so‘z (‘bitte’, ‘Entschuldigung’, ‘können Sie’) qo‘shing.",
+      );
     if (hasRequest) taskChecksPassed++;
     else missingHints.push("Yordam yoki yo‘l so‘rovini aniq ifodalang.");
     if (hasVerbSubject) taskChecksPassed++;
   } else {
     taskChecksTotal = 2;
     const hasTime =
-      /\b(samstag|sonntag|wochenende|morgen|abend|zeit|heute|uhr)\b/i.test(
+      /\b(samstag|sonntag|wochenende|morgen|abend|zeit|heute|uhr|monat|woche|nächste[rsn]?)\b/i.test(
         lower,
       );
     const hasProposal =
-      /\b(könnten|wollen|gehen|trinken|kino|kaffee|park|lust|treffen)\b/i.test(
+      /\b(könnten|wollen|gehen|trinken|kino|kaffee|park|lust|treffen|fahren|reise|schlage vor|vorschlagen)\b/i.test(
         lower,
       );
     if (hasTime) taskChecksPassed++;
@@ -162,7 +194,7 @@ function evaluateFreeSpeakingResponse(
     tokenList.length >= 6 ? 100 : Math.max(40, tokenList.length * 16);
   const grammarScore = Math.max(40, 100 - errorCount * 15);
   const overallScore = Math.round(
-    (taskScore * 0.45 + clarityScore * 0.2 + grammarScore * 0.35),
+    taskScore * 0.45 + clarityScore * 0.2 + grammarScore * 0.35,
   );
 
   const errorWords = new Set(
@@ -186,7 +218,9 @@ function evaluateFreeSpeakingResponse(
   } else {
     tipsUz.push(...missingHints);
     for (const issue of grammarIssues.slice(0, 2)) {
-      tipsUz.push(`${issue.original} → ${issue.suggestion}: ${issue.explanation_uz}`);
+      tipsUz.push(
+        `${issue.original} → ${issue.suggestion}: ${issue.explanation_uz}`,
+      );
     }
   }
 
@@ -199,7 +233,9 @@ function evaluateFreeSpeakingResponse(
       "Eslatma: ovozli transkript (STT) matn mazmunini tekshiradi, akustik fonetik talaffuzni emas.",
     );
   } else {
-    tipsUz.push("Audio yozuv muvaffaqiyatli qabul qilindi va eshitib tekshirish uchun tayyor.");
+    tipsUz.push(
+      "Audio yozuv muvaffaqiyatli qabul qilindi va eshitib tekshirish uchun tayyor.",
+    );
   }
 
   const pronunciationMeasured = inputChannel === "audio";
@@ -270,7 +306,9 @@ export function evaluateSpeakingTranscript(
 
   const overallScore =
     words.length > 0
-      ? Math.round(words.reduce((acc, w) => acc + w.confidence, 0) / words.length)
+      ? Math.round(
+          words.reduce((acc, w) => acc + w.confidence, 0) / words.length,
+        )
       : 0;
 
   const redWords = words.filter((w) => w.status === "red").map((w) => w.word);
@@ -281,32 +319,48 @@ export function evaluateSpeakingTranscript(
     if (overallScore >= 85) {
       tipsUz.push("Talaffuzingiz juda aniq va ravon! Ajoyib natija.");
     } else if (overallScore >= 60) {
-      tipsUz.push("Yaxshi urinish! Sariq va qizil so‘zlarni sekinroq qayta talaffuz qiling.");
+      tipsUz.push(
+        "Yaxshi urinish! Sariq va qizil so‘zlarni sekinroq qayta talaffuz qiling.",
+      );
     } else {
-      tipsUz.push("Jumla qismlarini sekinroq (0.75x) eshitib, qayta takrorlab ko‘ring.");
+      tipsUz.push(
+        "Jumla qismlarini sekinroq (0.75x) eshitib, qayta takrorlab ko‘ring.",
+      );
     }
 
     if (redWords.length > 0) {
-      tipsUz.push(`E’tibor bering: ${redWords.slice(0, 3).join(", ")} so‘zlarini aniqroq ayting.`);
+      tipsUz.push(
+        `E’tibor bering: ${redWords.slice(0, 3).join(", ")} so‘zlarini aniqroq ayting.`,
+      );
     }
     if (/[äöü]/i.test(targetSentenceDe)) {
-      tipsUz.push("Umlautlarni (ä, ö, ü) yumshoq va lablarni oldinga cho‘zib talaffuz qiling.");
+      tipsUz.push(
+        "Umlautlarni (ä, ö, ü) yumshoq va lablarni oldinga cho‘zib talaffuz qiling.",
+      );
     }
   } else {
     if (overallScore >= 85) {
       tipsUz.push("Namuna matniga moslik juda yuqori!");
     } else if (overallScore >= 60) {
-      tipsUz.push("Namuna gapidagi asosiy so‘zlar bor, qolgan qismlarni to‘ldiring.");
+      tipsUz.push(
+        "Namuna gapidagi asosiy so‘zlar bor, qolgan qismlarni to‘ldiring.",
+      );
     } else {
       tipsUz.push("Namuna gapini to‘liqroq yozib yoki ovozda aytib ko‘ring.");
     }
     if (redWords.length > 0) {
-      tipsUz.push(`Yetishmayotgan yoki farqli so‘zlar: ${redWords.slice(0, 3).join(", ")}.`);
+      tipsUz.push(
+        `Yetishmayotgan yoki farqli so‘zlar: ${redWords.slice(0, 3).join(", ")}.`,
+      );
     }
     if (inputChannel === "text") {
-      tipsUz.push("Matn rejimida fonetik talaffuz o‘lchanmaydi — talaffuz uchun mikrofon orqali yozing.");
+      tipsUz.push(
+        "Matn rejimida fonetik talaffuz o‘lchanmaydi — talaffuz uchun mikrofon orqali yozing.",
+      );
     } else {
-      tipsUz.push("STT transkripti faqat tanilgan matnni tekshiradi, akustik talaffuzni emas.");
+      tipsUz.push(
+        "STT transkripti faqat tanilgan matnni tekshiradi, akustik talaffuzni emas.",
+      );
     }
   }
 
