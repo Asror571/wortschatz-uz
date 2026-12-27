@@ -37,12 +37,17 @@ async function runChannelPost(force: boolean) {
     return { skippedReason: "posted_today" as const };
   }
   const result = await postNextQueuedVideo(token);
+  console.log("[telegram-channel-post]", JSON.stringify(result));
   return { result };
 }
 
 export async function GET(request: NextRequest) {
   const auth = await authorizeCronOrAdmin(request);
   if (!auth) {
+    console.log(
+      "[telegram-channel-post] unauthorized GET",
+      request.headers.get("user-agent"),
+    );
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const summary = await runChannelPost(false);

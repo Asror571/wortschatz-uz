@@ -125,6 +125,11 @@ export async function postVideoToChannel(
   const messageId = (sent.result as { message_id?: number } | undefined)
     ?.message_id;
   if (!sent.ok || !messageId) {
+    console.log(
+      "[telegram-channel-post] sendVideo failed",
+      post.itemId,
+      sent.description,
+    );
     // Release the claim so a genuine retry (not a race) can try again.
     await admin
       .from("telegram_channel_posts")
