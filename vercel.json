@@ -3,20 +3,8 @@
   "installCommand": "npm install",
   "crons": [
     {
-      "path": "/api/cron/cleanup-media",
-      "schedule": "0 3 * * *"
-    },
-    {
-      "path": "/api/cron/reset-leaderboard",
-      "schedule": "5 0 * * 1"
-    },
-    {
-      "path": "/api/cron/telegram-reengagement",
-      "schedule": "0 5 * * *"
-    },
-    {
-      "path": "/api/cron/telegram-channel-post",
-      "schedule": "30 6 * * *"
+      "path": "/api/cron/dispatch",
+      "schedule": "*/5 * * * *"
     }
   ]
 }

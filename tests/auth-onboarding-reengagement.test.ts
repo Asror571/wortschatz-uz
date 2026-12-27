@@ -275,7 +275,13 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
       new URL("../vercel.json", import.meta.url),
       "utf8",
     );
-    expect(vercelJson).toContain("/api/cron/telegram-reengagement");
+    expect(vercelJson).toContain("/api/cron/dispatch");
+
+    const dispatchSrc = readFileSync(
+      new URL("../app/api/cron/dispatch/route.ts", import.meta.url),
+      "utf8",
+    );
+    expect(dispatchSrc).toContain("runTelegramReengagementBatch");
   });
 
   it("blocks all guest learning routes (/study, /tg) and removes SMS OTP from Login", () => {
