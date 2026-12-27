@@ -50,6 +50,7 @@ export async function GET(request: NextRequest) {
     );
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  console.log("[telegram-channel-post] authorized GET", auth.mode);
   const summary = await runChannelPost(false);
   return NextResponse.json(summary, {
     headers: { "Cache-Control": "no-store" },
