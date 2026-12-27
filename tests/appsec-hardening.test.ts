@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+
+vi.mock("server-only", () => ({}));
 import {
   checkSlidingRateLimit,
   detectImageMagicMime,
@@ -148,7 +150,9 @@ describe("AppSec hardening regressions", () => {
     ).toBe("image/jpeg");
     expect(
       detectImageMagicMime(
-        new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]),
+        new Uint8Array([
+          0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0,
+        ]),
       ),
     ).toBe("image/png");
     const svgBytes = new TextEncoder().encode("<svg onload=alert(1)></svg>");
@@ -176,14 +180,20 @@ describe("AppSec hardening regressions", () => {
 
   it("blocks unauthenticated access to /api/admin/curriculum GET, POST, and PATCH", async () => {
     const reqGet = new NextRequest("https://app.example/api/admin/curriculum");
-    const reqPost = new NextRequest("https://app.example/api/admin/curriculum", {
-      method: "POST",
-      body: JSON.stringify({}),
-    });
-    const reqPatch = new NextRequest("https://app.example/api/admin/curriculum", {
-      method: "PATCH",
-      body: JSON.stringify({ id: "x", status: "published" }),
-    });
+    const reqPost = new NextRequest(
+      "https://app.example/api/admin/curriculum",
+      {
+        method: "POST",
+        body: JSON.stringify({}),
+      },
+    );
+    const reqPatch = new NextRequest(
+      "https://app.example/api/admin/curriculum",
+      {
+        method: "PATCH",
+        body: JSON.stringify({ id: "x", status: "published" }),
+      },
+    );
 
     expect((await curriculumGet(reqGet)).status).toBe(403);
     expect((await curriculumPost(reqPost)).status).toBe(403);

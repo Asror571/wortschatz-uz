@@ -2,12 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { staffIdentity } from "@/lib/admin/access";
 import { sameOrigin } from "@/lib/auth/http";
-import { constantTimeSecretMatch } from "@/lib/security/request";
+import { isAuthorizedCronCall } from "@/lib/cron/trigger-token";
 
 async function isAuthorizedCronOrAdmin(request: Request): Promise<boolean> {
-  const cronSecret = process.env.CRON_SECRET;
-  const authHeader = request.headers.get("authorization") ?? "";
-  if (cronSecret && constantTimeSecretMatch(authHeader, `Bearer ${cronSecret}`)) {
+  if (await isAuthorizedCronCall(request)) {
     return true;
   }
   const identity = await staffIdentity(request).catch(() => null);
@@ -35,10 +33,7 @@ export async function POST(request: NextRequest) {
     const cutoff = new Date(Date.now() - 30 * 86_400_000).toISOString();
 
     const { data: essayRpcCount } = await admin.rpc("cleanup_expired_ai_media");
-    await admin
-      .from("speaking_submissions")
-      .delete()
-      .lt("created_at", cutoff);
+    await admin.from("speaking_submissions").delete().lt("created_at", cutoff);
 
     return NextResponse.json({
       ok: true,

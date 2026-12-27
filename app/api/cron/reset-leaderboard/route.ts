@@ -2,12 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdmin } from "@/lib/supabase/admin";
 import { staffIdentity } from "@/lib/admin/access";
 import { sameOrigin } from "@/lib/auth/http";
-import { constantTimeSecretMatch } from "@/lib/security/request";
+import { isAuthorizedCronCall } from "@/lib/cron/trigger-token";
 
 async function isAuthorizedCronOrAdmin(request: Request): Promise<boolean> {
-  const secret = process.env.CRON_SECRET;
-  const auth = request.headers.get("authorization") ?? "";
-  if (secret && constantTimeSecretMatch(auth, `Bearer ${secret}`)) {
+  if (await isAuthorizedCronCall(request)) {
     return true;
   }
   const identity = await staffIdentity(request).catch(() => null);
