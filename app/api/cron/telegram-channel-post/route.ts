@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { staffIdentity } from "@/lib/admin/access";
 import { sameOrigin } from "@/lib/auth/http";
+import { isAuthorizedCronCall } from "@/lib/cron/trigger-token";
 import {
   hasPostedWithinHours,
   postNextQueuedVideo,
 } from "@/lib/telegram/channel-post";
 
 async function authorizeCronOrAdmin(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  const authHeader = request.headers.get("authorization");
-  if (secret && authHeader === `Bearer ${secret}`) {
+  if (await isAuthorizedCronCall(request)) {
     return { mode: "cron" as const };
   }
   const identity = await staffIdentity(request).catch(() => null);

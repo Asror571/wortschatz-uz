@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
+vi.mock("server-only", () => ({}));
+
 const f = vi.hoisted(() => ({
   staffIdentity: vi.fn(),
   sameOrigin: vi.fn(),
@@ -13,6 +15,13 @@ vi.mock("../lib/auth/http", () => ({ sameOrigin: f.sameOrigin }));
 vi.mock("../lib/telegram/channel-post", () => ({
   hasPostedWithinHours: f.hasPostedWithinHours,
   postNextQueuedVideo: f.postNextQueuedVideo,
+}));
+vi.mock("../lib/cron/trigger-token", () => ({
+  isAuthorizedCronCall: async (request: Request) => {
+    const secret = process.env.CRON_SECRET;
+    const auth = request.headers.get("authorization");
+    return Boolean(secret && auth === `Bearer ${secret}`);
+  },
 }));
 
 import { GET, POST } from "../app/api/cron/telegram-channel-post/route";
