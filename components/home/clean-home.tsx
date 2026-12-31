@@ -50,12 +50,35 @@ export function CleanHome() {
       setSavedCount(loadSavedSearchWords().length);
       const goalId = loadGuestSnapshot().onboarding?.goal;
       const progress = loadRoadmapProgress();
-      const rec = goalId ? (GOAL_RECOMMENDATIONS[goalId] ?? null) : null;
-      setGoalRec(
-        rec
-          ? { ...rec, href: resolveGoalRecommendationHref(rec, progress) }
-          : null,
-      );
+      const applyGoal = (id: string | undefined) => {
+        const rec = id ? (GOAL_RECOMMENDATIONS[id] ?? null) : null;
+        setGoalRec(
+          rec
+            ? { ...rec, href: resolveGoalRecommendationHref(rec, progress) }
+            : null,
+        );
+      };
+      applyGoal(goalId);
+
+      // No goal in this browser's own storage (e.g. a new device/reinstall) —
+      // fall back to the goal saved server-side during onboarding so the
+      // recommendation still shows up instead of silently disappearing.
+      if (!goalId) {
+        fetch("/api/profile/onboarding", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (
+              data?.authenticated &&
+              data?.onboardingCompleted &&
+              data?.goal
+            ) {
+              applyGoal(data.goal);
+            }
+          })
+          .catch(() => {
+            // Non-blocking: the card just stays hidden
+          });
+      }
       const passedCount = ALL_ROADMAP_LESSONS.filter((l) =>
         isLessonPassed(progress[l.id]?.bestScore ?? 0),
       ).length;
