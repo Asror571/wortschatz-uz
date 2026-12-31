@@ -32,7 +32,7 @@ const PUBLIC_PREFIX_ROUTES = [
 ];
 
 const STATIC_ASSET_RE =
-  /\.(?:svg|png|jpg|jpeg|webp|ico|js|css|json|webmanifest|txt|xml)$/i;
+  /\.(?:svg|png|jpg|jpeg|webp|ico|js|css|json|webmanifest|txt|xml|mp4|webm|mp3|m4a)$/i;
 
 /**
  * Determines whether a pathname is accessible without an authenticated learner session.
