@@ -34,6 +34,18 @@ describe("Auth Audit, Onboarding Route Guard, DB Migration & Telegram Re-engagem
     expect(isPublicLearnerRoute("/tests/cefr")).toBe(true);
     expect(isPublicLearnerRoute("/tests/placement")).toBe(true);
     expect(isPublicLearnerRoute("/tests/verify/LM-TEST-2026")).toBe(true);
+
+    // Public static video/audio files must stay fetchable with no auth
+    // cookie (e.g. Telegram's sendVideo fetches by URL) - regression for a
+    // bug where /videos/*.mp4 302'd to /login, so the daily channel-post
+    // cron's sendVideo call failed with "failed to get HTTP URL content".
+    expect(isPublicLearnerRoute("/videos/hoeren-a1-transport-uz.mp4")).toBe(
+      true,
+    );
+    expect(
+      isPublicLearnerRoute("/videos/hoeren-a1-transport-uz-poster.jpg"),
+    ).toBe(true);
+
     expect(
       resolveGuardedRedirect({
         pathname: "/tests",
