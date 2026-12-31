@@ -722,6 +722,99 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-artikllar-hikoya",
+    level: "A0",
+    title_uz: "8. der / die / das — hikoya",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Bozordagi mevalar orqali artikllar",
+    duration_label: "0:50",
+    videos: [
+      {
+        videoUrl: "/videos/hoeren-a0-artikllar-hikoya-uz.mp4",
+        posterUrl: "/videos/hoeren-a0-artikllar-hikoya-uz-poster.jpg",
+        title_de: "Der, die, das am Marktstand (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o'zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a0-artikllar-hikoya",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
+    ],
+    transcript_de:
+      "Das ist ein Apfel. Der Apfel. Die Apfel? Nein! Der Apfel. Männlich! Der Banane? Nein, die Banane! Weiblich. Also... das Brot? Ja! Das Brot. Richtig!",
+    transcript_uz:
+      "Bu olma. Der Apfel. Die Apfel? Yo'q! Der Apfel. Erkak jinsi! Der Banane? Yo'q, die Banane! Ayol jinsi. Unda... das Brot? Ha! Das Brot. To'g'ri!",
+    vocab: [
+      { de: "der Apfel", uz: "olma (erkak jins)" },
+      { de: "die Banane", uz: "banan (ayol jins)" },
+      { de: "das Brot", uz: "non (neytral jins)" },
+      { de: "männlich", uz: "erkak jinsiga oid" },
+      { de: "weiblich", uz: "ayol jinsiga oid" },
+      { de: "richtig", uz: "to'g'ri" },
+    ],
+    pronunciationTipUz:
+      "«Banane» so'zidagi ikkala «a» ham cho'ziq talaffuz qilinadi: ba-NA-ne. Urg'u ikkinchi bo'g'inga tushadi.",
+    grammarNotes: [
+      {
+        patternDe: "der / die / das",
+        titleUz: "Nemis tilida 3 xil artikl",
+        explanationUz:
+          "Har bir nemis oti uchta jinsdan biriga tegishli: erkak (der), ayol (die) yoki neytral (das). Artikl otning o'zidan ajralmas qismi — uni ot bilan birga yodlash kerak.",
+      },
+      {
+        patternDe: "der Apfel — die Banane",
+        titleUz: "Jinsni ma'nodan taxmin qilib bo'lmaydi",
+        explanationUz:
+          "Otning jinsini ma'nosidan bilib bo'lmaydi — «Apfel» (olma) erkak jins, «Banane» (banan) esa ayol jins, garchi ikkisi ham meva bo'lsa ham. Shuning uchun har doim artikl bilan birga yodlanadi.",
+      },
+      {
+        patternDe: "ein Apfel (artikl o'zgaradi)",
+        titleUz: "Noaniq artikl: ein / eine",
+        explanationUz:
+          "Noaniq artiklda erkak va neytral jins «ein» bo'ladi («ein Apfel», «ein Brot»), ayol jinsida esa «eine» («eine Banane»).",
+      },
+    ],
+    lines: [
+      { de: "Das ist ein Apfel. Der Apfel.", uz: "Bu olma. Der Apfel." },
+      { de: "Nein! Der Apfel. Männlich!", uz: "Yo'q! Der Apfel. Erkak jinsi!" },
+      { de: "Nein, die Banane! Weiblich.", uz: "Yo'q, die Banane! Ayol jinsi." },
+      { de: "Also... das Brot?", uz: "Unda... das Brot?" },
+      { de: "Ja! Das Brot. Richtig!", uz: "Ha! Das Brot. To'g'ri!" },
+    ],
+    questions: [
+      {
+        id: "a0-artikl-h-q1",
+        prompt_uz: "«der Apfel» qaysi jinsga tegishli?",
+        options: ["Ayol", "Erkak", "Neytral", "Ko'plik"],
+        correct_answer: "Erkak",
+        explanation_uz: "«der» — erkak jins artikli.",
+      },
+      {
+        id: "a0-artikl-h-q2",
+        prompt_uz: "«Banane» (banan) so'zining to'g'ri artikli qaysi?",
+        options: ["der Banane", "die Banane", "das Banane", "dem Banane"],
+        correct_answer: "die Banane",
+        explanation_uz: "«Banane» — ayol jins, artikli «die».",
+      },
+      {
+        id: "a0-artikl-h-q3",
+        prompt_uz: "«Brot» (non) qaysi jinsga tegishli?",
+        options: ["Erkak", "Ayol", "Neytral", "Ko'plik"],
+        correct_answer: "Neytral",
+        explanation_uz: "«das Brot» — neytral jins.",
+      },
+      {
+        id: "a0-artikl-h-q4",
+        prompt_uz: "Otning jinsini qanday aniqlash mumkin?",
+        options: [
+          "Ma'nosidan taxmin qilib",
+          "Har doim artikl bilan birga yodlab",
+          "Harflar soniga qarab",
+          "Uzunligiga qarab",
+        ],
+        correct_answer: "Har doim artikl bilan birga yodlab",
+        explanation_uz: "Nemis tilida ot jinsini ma'nodan bilib bo'lmaydi — har bir ot o'z artikli bilan birga yodlanadi.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
