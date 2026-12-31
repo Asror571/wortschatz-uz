@@ -122,7 +122,7 @@
     "guest": "Hisobga kirish",
     "guestDetail": "Darslar va progressni saqlash uchun hisobingizga kiring.",
     "providersUnavailable": "Google va Telegram kirishi hozircha vaqtincha cheklangan. Quyida email orqali kirishingiz mumkin.",
-    "error": "Kirish yoki progressni birlashtirish amalga oshmadi. Yana urinib ko‘ring.",
+    "error": "Kirish havolasi ishlamadi, lekin hisobingiz saqlangan. Pastdagi usullardan biri bilan qayta kiring.",
     "accountTitle": "Hisobim",
     "signedIn": "Hisobingizga kirgansiz. O‘rganishni davom ettirishingiz mumkin.",
     "logout": "Hisobdan chiqish",

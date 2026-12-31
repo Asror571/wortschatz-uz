@@ -281,7 +281,13 @@ export function CleanHome() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={nextLesson ? `/lesson/${nextLesson.id}` : "/roadmap"}
+                href={
+                  nextLesson
+                    ? `/lesson/${nextLesson.id}${
+                        !isResuming && lessonsDone === 0 ? "?tab=intro" : ""
+                      }`
+                    : "/roadmap"
+                }
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--lm-primary)] px-6 text-sm font-bold text-[var(--lm-on-primary)] shadow-xs transition hover:bg-[var(--lm-primary-hover)]"
               >
                 <LummeoIcon name="play" className="size-4" />
