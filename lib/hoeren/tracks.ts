@@ -722,6 +722,94 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     ],
   },
   {
+    id: "hoeren-a0-sonlash-hikoya",
+    level: "A0",
+    title_uz: "7. Sonlash (1-5) — hikoya",
+    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Bozorda olma sotib olish",
+    duration_label: "0:50",
+    videos: [
+      {
+        videoUrl: "/videos/hoeren-a0-sonlash-hikoya-uz.mp4",
+        posterUrl: "/videos/hoeren-a0-sonlash-hikoya-uz-poster.jpg",
+        title_de: "Zahlen beim Markt (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o'zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a0-sonlash-hikoya",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
+    ],
+    transcript_de:
+      "Eins, zwei, drei, vier, fünf. Fünf Äpfel für dich! Danke! Eins, zwei, drei... sechs, sieben? Nein, Aziz! Nur fünf! Ach so! Eins, zwei, drei, vier, fünf. Genau! Fünf Äpfel. Danke, Lena! Tschüss!",
+    transcript_uz:
+      "Bir, ikki, uch, to'rt, besh. Senga besh ta olma! Rahmat! Bir, ikki, uch... olti, yetti? Yo'q, Aziz! Faqat besh! Voy, tushundim! Bir, ikki, uch, to'rt, besh. To'g'ri! Besh ta olma. Rahmat, Lena! Xayr!",
+    vocab: [
+      { de: "eins", uz: "bir" },
+      { de: "zwei", uz: "ikki" },
+      { de: "drei", uz: "uch" },
+      { de: "vier", uz: "to'rt" },
+      { de: "fünf", uz: "besh" },
+      { de: "der Apfel", uz: "olma" },
+    ],
+    pronunciationTipUz:
+      "«zwei»dagi «z» harfi nemis tilida «ts» deb talaffuz qilinadi (tsvay), inglizcha «z» kabi emas. «vier»dagi «v» esa «f» deb o'qiladi (fir).",
+    grammarNotes: [
+      {
+        patternDe: "ein Apfel / fünf Äpfel",
+        titleUz: "Ko'plikda ot shakli o'zgaradi",
+        explanationUz:
+          "«der Apfel» — birlik. Ko'plikda artikl tushadi va ba'zan unli tovush o'zgaradi: «die Äpfel» (olmalar). Son bilan ishlatilganda artiklsiz keladi: «fünf Äpfel».",
+      },
+      {
+        patternDe: "eins / ein",
+        titleUz: "«eins» va «ein» farqi",
+        explanationUz:
+          "Sanashda yolg'iz holda «eins» ishlatiladi (eins, zwei, drei...). Ot oldidan kelganda esa «ein» bo'ladi: «ein Apfel» (bitta olma).",
+      },
+      {
+        patternDe: "Nur fünf!",
+        titleUz: "«nur» — faqat",
+        explanationUz:
+          "«nur» so'zi chegarani bildiradi — «faqat», «bor-yo'g'i». Kundalik nutqda juda ko'p ishlatiladi.",
+      },
+    ],
+    lines: [
+      { de: "Eins, zwei, drei, vier, fünf.", uz: "Bir, ikki, uch, to'rt, besh." },
+      { de: "Fünf Äpfel für dich!", uz: "Senga besh ta olma!" },
+      { de: "Nein, Aziz! Nur fünf!", uz: "Yo'q, Aziz! Faqat besh!" },
+      { de: "Genau! Fünf Äpfel.", uz: "To'g'ri! Besh ta olma." },
+      { de: "Danke, Lena! Tschüss!", uz: "Rahmat, Lena! Xayr!" },
+    ],
+    questions: [
+      {
+        id: "a0-sonlash-q1",
+        prompt_uz: "«fünf» soni nechchiga teng?",
+        options: ["Uch", "To'rt", "Besh", "Olti"],
+        correct_answer: "Besh",
+        explanation_uz: "«fünf» — besh.",
+      },
+      {
+        id: "a0-sonlash-q2",
+        prompt_uz: "«zwei» so'zi qanday talaffuz qilinadi?",
+        options: ["zvay", "tsvay", "zvey", "dvay"],
+        correct_answer: "tsvay",
+        explanation_uz: "Nemis tilida «z» harfi «ts» deb o'qiladi.",
+      },
+      {
+        id: "a0-sonlash-q3",
+        prompt_uz: "Ot oldidan «bitta» ma'nosida qaysi so'z ishlatiladi?",
+        options: ["eins", "ein", "eine", "einen"],
+        correct_answer: "ein",
+        explanation_uz: "Sanashda «eins», ot oldida esa (erkak/neytral jinsda) «ein» ishlatiladi.",
+      },
+      {
+        id: "a0-sonlash-q4",
+        prompt_uz: "«Nur fünf!» iborasi nimani anglatadi?",
+        options: ["Yana besh", "Faqat besh", "Besh emas", "Besh ketdi"],
+        correct_answer: "Faqat besh",
+        explanation_uz: "«nur» — «faqat» degani.",
+      },
+    ],
+  },
+  {
     id: "hoeren-a1-vorstellung",
     level: "A1",
     title_uz: "1. Tanishuv va soat nechada uchrashish",
