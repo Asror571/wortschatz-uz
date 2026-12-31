@@ -612,12 +612,7 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a0-salom-q3",
         prompt_uz: "«Wie geht's?» savoliga nima deb javob berish mumkin?",
-        options: [
-          "Tschüss!",
-          "Danke, gut!",
-          "Guten Tag!",
-          "Bitte schön!",
-        ],
+        options: ["Tschüss!", "Danke, gut!", "Guten Tag!", "Bitte schön!"],
         correct_answer: "Danke, gut!",
         explanation_uz:
           "«Danke, gut!» (rahmat, yaxshi!) — «Wie geht's?» savoliga eng keng tarqalgan javob.",
@@ -636,7 +631,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-a0-ranglar-vaqt",
     level: "A0",
     title_uz: "6. Ranglar va vaqt so‘zlari",
-    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Ranglar va bugun/ertaga",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Ranglar va bugun/ertaga",
     duration_label: "0:53",
     videos: [
       {
@@ -715,7 +711,12 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       {
         id: "a0-ranglar-q4",
         prompt_uz: "«heute Abend» birikmasi nimani anglatadi?",
-        options: ["Ertaga ertalab", "Bugun kechqurun", "Kecha kechqurun", "Har kuni"],
+        options: [
+          "Ertaga ertalab",
+          "Bugun kechqurun",
+          "Kecha kechqurun",
+          "Har kuni",
+        ],
         correct_answer: "Bugun kechqurun",
         explanation_uz: "«heute Abend» — «bugun kechqurun» degani.",
       },
@@ -725,7 +726,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-a0-sonlash-hikoya",
     level: "A0",
     title_uz: "7. Sonlash (1-5) — hikoya",
-    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Bozorda olma sotib olish",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Bozorda olma sotib olish",
     duration_label: "0:50",
     videos: [
       {
@@ -772,7 +774,10 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
       },
     ],
     lines: [
-      { de: "Eins, zwei, drei, vier, fünf.", uz: "Bir, ikki, uch, to'rt, besh." },
+      {
+        de: "Eins, zwei, drei, vier, fünf.",
+        uz: "Bir, ikki, uch, to'rt, besh.",
+      },
       { de: "Fünf Äpfel für dich!", uz: "Senga besh ta olma!" },
       { de: "Nein, Aziz! Nur fünf!", uz: "Yo'q, Aziz! Faqat besh!" },
       { de: "Genau! Fünf Äpfel.", uz: "To'g'ri! Besh ta olma." },
@@ -798,7 +803,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         prompt_uz: "Ot oldidan «bitta» ma'nosida qaysi so'z ishlatiladi?",
         options: ["eins", "ein", "eine", "einen"],
         correct_answer: "ein",
-        explanation_uz: "Sanashda «eins», ot oldida esa (erkak/neytral jinsda) «ein» ishlatiladi.",
+        explanation_uz:
+          "Sanashda «eins», ot oldida esa (erkak/neytral jinsda) «ein» ishlatiladi.",
       },
       {
         id: "a0-sonlash-q4",
@@ -813,7 +819,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     id: "hoeren-a0-artikllar-hikoya",
     level: "A0",
     title_uz: "8. der / die / das — hikoya",
-    subtitle_uz: "A0 — Nol darajadan boshlovchilar uchun · Bozordagi mevalar orqali artikllar",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Bozordagi mevalar orqali artikllar",
     duration_label: "0:50",
     videos: [
       {
@@ -821,7 +828,8 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
         posterUrl: "/videos/hoeren-a0-artikllar-hikoya-uz-poster.jpg",
         title_de: "Der, die, das am Marktstand (Uzbek izohli hikoya)",
         source_label_uz: "Lummeo o'zbekcha izohli qisqa video",
-        course_url: "https://lummeo.vercel.app/video/hoeren-a0-artikllar-hikoya",
+        course_url:
+          "https://lummeo.vercel.app/video/hoeren-a0-artikllar-hikoya",
         link_label_uz: "Lummeo tomonidan tayyorlangan",
       },
     ],
@@ -862,7 +870,10 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
     lines: [
       { de: "Das ist ein Apfel. Der Apfel.", uz: "Bu olma. Der Apfel." },
       { de: "Nein! Der Apfel. Männlich!", uz: "Yo'q! Der Apfel. Erkak jinsi!" },
-      { de: "Nein, die Banane! Weiblich.", uz: "Yo'q, die Banane! Ayol jinsi." },
+      {
+        de: "Nein, die Banane! Weiblich.",
+        uz: "Yo'q, die Banane! Ayol jinsi.",
+      },
       { de: "Also... das Brot?", uz: "Unda... das Brot?" },
       { de: "Ja! Das Brot. Richtig!", uz: "Ha! Das Brot. To'g'ri!" },
     ],
@@ -898,7 +909,114 @@ export const HOEREN_TRACKS: HoerenTrack[] = [
           "Uzunligiga qarab",
         ],
         correct_answer: "Har doim artikl bilan birga yodlab",
-        explanation_uz: "Nemis tilida ot jinsini ma'nodan bilib bo'lmaydi — har bir ot o'z artikli bilan birga yodlanadi.",
+        explanation_uz:
+          "Nemis tilida ot jinsini ma'nodan bilib bo'lmaydi — har bir ot o'z artikli bilan birga yodlanadi.",
+      },
+    ],
+  },
+  {
+    id: "hoeren-a0-tanishuv-hikoya",
+    level: "A0",
+    title_uz: "9. Tanishuv — hikoya",
+    subtitle_uz:
+      "A0 — Nol darajadan boshlovchilar uchun · Parkda ism va yurtni so'rash",
+    duration_label: "0:50",
+    videos: [
+      {
+        videoUrl: "/videos/hoeren-a0-tanishuv-hikoya-uz.mp4",
+        posterUrl: "/videos/hoeren-a0-tanishuv-hikoya-uz-poster.jpg",
+        title_de: "Kennenlernen im Park (Uzbek izohli hikoya)",
+        source_label_uz: "Lummeo o'zbekcha izohli qisqa video",
+        course_url: "https://lummeo.vercel.app/video/hoeren-a0-tanishuv-hikoya",
+        link_label_uz: "Lummeo tomonidan tayyorlangan",
+      },
+    ],
+    transcript_de:
+      "Hallo! Wie heißt du? Ich heiße Lena. Und du? Ich heiße... äh... Aziz? Nein, warte... ich heiße Aziz! Haha! Freut mich, Aziz! Freut mich auch! Woher kommst du? Ich komme aus Usbekistan.",
+    transcript_uz:
+      "Salom! Ismingiz nima? Mening ismim Lena. Sizniki-chi? Mening ismim... oh... Aziz? Yo'q, kutib turing... Mening ismim Aziz! Haha! Tanishganimdan xursandman, Aziz! Men ham xursandman! Qayerdan kelasiz? Men O'zbekistondan kelaman.",
+    vocab: [
+      { de: "Wie heißt du?", uz: "Ismingiz nima?" },
+      { de: "Ich heiße...", uz: "Mening ismim..." },
+      { de: "Woher kommst du?", uz: "Qayerdan kelasiz?" },
+      { de: "Ich komme aus...", uz: "Men ...dan kelaman" },
+      { de: "Freut mich!", uz: "Tanishganimdan xursandman!" },
+      { de: "Usbekistan", uz: "O'zbekiston" },
+    ],
+    pronunciationTipUz:
+      "«heißt»dagi «ß» harfi «ss» kabi talaffuz qilinadi (hayst). «Woher» so'zidagi «h» aniq eshitiladi — «vo-her».",
+    grammarNotes: [
+      {
+        patternDe: "Wie heißt du? — Ich heiße...",
+        titleUz: "Ism so'rash va javob berish",
+        explanationUz:
+          "«heißen» fe'li — «ism bilan atalmoq». «Wie heißt du?» so'roq, «Ich heiße...» javob — fe'l shaxsga qarab o'zgaradi (du heißt / ich heiße).",
+      },
+      {
+        patternDe: "Woher kommst du? — Ich komme aus...",
+        titleUz: "Yurt so'rash va javob berish",
+        explanationUz:
+          "«kommen» — «kelmoq». «Woher» — «qayerdan» so'roq so'zi. Javobda «aus» old qo'shimchasi mamlakat nomidan oldin keladi: «aus Usbekistan».",
+      },
+      {
+        patternDe: "Ich heiße... äh... Aziz?",
+        titleUz: "Ikkilanish so'zlari",
+        explanationUz:
+          "«äh» — nemis tilida o'ylab turganda ishlatiladigan tovush, o'zbekcha «ээ...» ga teng. Tabiiy nutqda juda tez-tez ishlatiladi.",
+      },
+    ],
+    lines: [
+      { de: "Hallo! Wie heißt du?", uz: "Salom! Ismingiz nima?" },
+      { de: "Ich heiße Lena. Und du?", uz: "Mening ismim Lena. Sizniki-chi?" },
+      { de: "Freut mich, Aziz!", uz: "Tanishganimdan xursandman, Aziz!" },
+      { de: "Woher kommst du?", uz: "Qayerdan kelasiz?" },
+      { de: "Ich komme aus Usbekistan.", uz: "Men O'zbekistondan kelaman." },
+    ],
+    questions: [
+      {
+        id: "a0-tanishuv-q1",
+        prompt_uz: "«Wie heißt du?» nimani so'raydi?",
+        options: [
+          "Yoshingiz nechida?",
+          "Ismingiz nima?",
+          "Qayerdansiz?",
+          "Qalaysiz?",
+        ],
+        correct_answer: "Ismingiz nima?",
+        explanation_uz: "«Wie heißt du?» — «Ismingiz nima?» degani.",
+      },
+      {
+        id: "a0-tanishuv-q2",
+        prompt_uz: "«Ich komme aus...» nimani anglatadi?",
+        options: [
+          "Men ketaman...",
+          "Men ...dan kelaman",
+          "Men yashayman...",
+          "Men boraman...",
+        ],
+        correct_answer: "Men ...dan kelaman",
+        explanation_uz:
+          "«Ich komme aus...» — qayerdan kelganini aytish uchun ishlatiladi.",
+      },
+      {
+        id: "a0-tanishuv-q3",
+        prompt_uz: "«ß» harfi qanday talaffuz qilinadi?",
+        options: ["b", "ss", "sh", "z"],
+        correct_answer: "ss",
+        explanation_uz: "«ß» (Eszett) — «ss» tovushini bildiradi.",
+      },
+      {
+        id: "a0-tanishuv-q4",
+        prompt_uz: "«Freut mich!» qanday holatda ishlatiladi?",
+        options: [
+          "Xayrlashganda",
+          "Tanishganda",
+          "Uzr so'raganda",
+          "Rahmat aytganda",
+        ],
+        correct_answer: "Tanishganda",
+        explanation_uz:
+          "«Freut mich!» — «Tanishganimdan xursandman!» — kimdir bilan tanishganda aytiladi.",
       },
     ],
   },
