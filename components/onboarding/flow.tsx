@@ -327,7 +327,7 @@ export function OnboardingFlow({
       : level === "placement"
         ? "/tests/placement"
         : firstLessonId
-          ? `/lesson/${firstLessonId}`
+          ? `/lesson/${firstLessonId}?tab=intro`
           : `/roadmap?level=${level}`;
 
     if (typeof window !== "undefined") {

@@ -122,7 +122,7 @@
     "guest": "Sign in",
     "guestDetail": "Sign in to open lessons and save your progress.",
     "providersUnavailable": "Google and Telegram sign-in are currently unavailable. Please use email sign-in below.",
-    "error": "Failed to merge login or progress. Please try again.",
+    "error": "The login link didn't work, but your account was saved. Sign in again with one of the options below.",
     "accountTitle": "My account",
     "signedIn": "You are logged in to your account. You can continue learning.",
     "logout": "Sign out",

@@ -35,7 +35,10 @@ export async function GET(request: Request) {
         const { createAdmin } = await import("@/lib/supabase/admin");
         const admin = createAdmin();
         const meta = (data.user.user_metadata ?? {}) as Record<string, unknown>;
-        const appMeta = (data.user.app_metadata ?? {}) as Record<string, unknown>;
+        const appMeta = (data.user.app_metadata ?? {}) as Record<
+          string,
+          unknown
+        >;
         const provider =
           typeof appMeta.provider === "string" ? appMeta.provider : "google";
         const displayName =
@@ -85,7 +88,11 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.redirect(`${appOrigin()}/auth/complete`);
-  } catch {
+  } catch (err) {
+    console.error("auth_callback_failed", {
+      message: err instanceof Error ? err.message : String(err),
+      name: err instanceof Error ? err.name : undefined,
+    });
     return NextResponse.redirect(`${appOrigin()}/login?error=auth`);
   }
 }
