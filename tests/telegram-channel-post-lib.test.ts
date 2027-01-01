@@ -146,6 +146,11 @@ it("posts a video once, with a source-tagged default CTA button", async () => {
     "https://t.me/lummeo_bot?start=src_a1_yonalish",
   );
   expect(f.rows.get("a1_yonalish")?.message_id).toBe(42);
+  // Cache-bust so a retry (e.g. after Telegram negatively cached an earlier
+  // failed fetch of the same URL) is never sent as the exact same URL again.
+  expect(sendCall.video).toMatch(
+    /^https:\/\/lummeo\.vercel\.app\/videos\/a1_yonalish\.mp4\?cb=\d+$/,
+  );
 });
 
 it("never posts the same item twice", async () => {

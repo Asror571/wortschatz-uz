@@ -105,9 +105,17 @@ export async function postVideoToChannel(
 
   const buttonUrl =
     post.buttonUrl ?? `https://t.me/${botUsername()}?start=src_${post.itemId}`;
+  // Cache-bust: Telegram's servers appear to remember a URL that failed to
+  // fetch (same "failed to get HTTP URL content" error recurred on a later
+  // retry even after the real bug - videos being auth-gated - was fixed and
+  // confirmed fetchable from every other client). A fresh query string makes
+  // each attempt look like a new URL to Telegram.
+  const videoUrlForSend = `${post.videoUrl}${
+    post.videoUrl.includes("?") ? "&" : "?"
+  }cb=${Date.now()}`;
   const sent = await callTelegram(token, "sendVideo", {
     chat_id: channel,
-    video: post.videoUrl,
+    video: videoUrlForSend,
     caption: post.caption,
     protect_content: false,
     reply_markup: {
